@@ -19,13 +19,16 @@ export default function AccountClient({ user, plan }: Props) {
   const [cancelMsg, setCancelMsg] = useState('');
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem('aimforge-storage');
-      const parsed = raw ? JSON.parse(raw) : null;
-      setLocalCount(parsed?.state?.trainingHistory?.length ?? 0);
-    } catch {
-      setLocalCount(0);
-    }
+    const timerId = window.setTimeout(() => {
+      try {
+        const raw = localStorage.getItem('aimforge-storage');
+        const parsed = raw ? JSON.parse(raw) : null;
+        setLocalCount(parsed?.state?.trainingHistory?.length ?? 0);
+      } catch {
+        setLocalCount(0);
+      }
+    }, 0);
+    return () => window.clearTimeout(timerId);
   }, []);
 
   // 登录后首次进账号页自动同步一次

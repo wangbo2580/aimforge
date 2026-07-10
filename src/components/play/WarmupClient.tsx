@@ -235,6 +235,16 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       setProgress(nextProgress);
 
       const currentSummary = getWarmupSummary(resultsRef.current);
+      setAiDiagnosis(
+        buildLocalAimCoachDiagnosis({
+          routineId: routine.id,
+          routineLabel: routine.label,
+          results: resultsRef.current,
+          summary: currentSummary,
+          localRuns: trainingHistory.length,
+          streak: nextProgress.streak,
+        })
+      );
       trackEvent('warmup_complete', {
         routine_id: routine.id,
         avg_accuracy: Number(currentSummary.avgAccuracy.toFixed(1)),
@@ -244,7 +254,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
         streak: nextProgress.streak,
       });
     }
-  }, [routine.id]);
+  }, [routine.id, routine.label, trainingHistory.length]);
 
   const continueRoutine = useCallback(() => {
     setStepReviewResult(null);
@@ -298,23 +308,6 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       });
     }
   }, [isFinished, results.length, routine.id, selectedRole, summary.weakMode, trainingHistory.length]);
-
-  // 训练完成：先给本地即时诊断（免费、0 AI 成本）。
-  // AI 深度诊断改为「深入诊断」按钮触发，且一局仅一次（见 requestDeepDiagnosis）。
-  useEffect(() => {
-    if (!isFinished || results.length === 0) return;
-    setAiDiagnosis((prev) =>
-      prev ??
-      buildLocalAimCoachDiagnosis({
-        routineId: routine.id,
-        routineLabel: routine.label,
-        results,
-        summary,
-        localRuns: trainingHistory.length,
-        streak: progress.streak,
-      })
-    );
-  }, [isFinished, progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
 
   const requestDeepDiagnosis = useCallback(() => {
     if (aiRequestedRef.current) return; // 一局仅一次：点过即锁，换新一局（restart）才解锁

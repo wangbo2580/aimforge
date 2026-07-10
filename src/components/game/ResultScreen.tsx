@@ -3,7 +3,7 @@
 // 训练结果展示组件 (F005)
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { TrainingResult } from '@/types/game';
 import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
@@ -53,6 +53,13 @@ interface ResultScreenProps {
 
 export default function ResultScreen({
   result,
+  ...props
+}: ResultScreenProps) {
+  return <ResultScreenContent key={result.timestamp} result={result} {...props} />;
+}
+
+function ResultScreenContent({
+  result,
   onRestart,
   onBack,
   routineAction,
@@ -69,13 +76,6 @@ export default function ResultScreen({
   const [aiDiagnosis, setAiDiagnosis] = useState<AimCoachDiagnosis | null>(null);
   const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
   const aiRequestedRef = useRef(false);
-
-  // 每局独立：换新一局（result.timestamp 变）时重置，保证「一局一次」且下一局按钮恢复
-  useEffect(() => {
-    setAiDiagnosis(null);
-    setAiStatus('idle');
-    aiRequestedRef.current = false;
-  }, [result.timestamp]);
 
   const previousSameMode = trainingHistory.filter(
     (record) =>

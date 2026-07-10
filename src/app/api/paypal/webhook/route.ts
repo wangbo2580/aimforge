@@ -49,24 +49,69 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient();
 
-  // 幂等：event id 已存在 → 唯一约束报错 → 视为已处理
+  // 幂等：只有 result=ok 才视为已处理。
+  // processing 说明另一个请求仍在执行；error 允许删除旧占位后重新认领，供 PayPal/人工重放恢复。
   const { error: insErr } = await admin.from('webhook_events').insert({
     paypal_event_id: event.id,
     event_type: event.event_type,
     result: 'processing',
   });
   if (insErr) {
-    return NextResponse.json({ received: true, duplicate: true });
+    if (insErr.code !== '23505') {
+      return NextResponse.json({ error: 'idempotency_claim_failed' }, { status: 500 });
+    }
+
+    const { data: existing, error: readErr } = await admin
+      .from('webhook_events')
+      .select('result, processed_at')
+      .eq('paypal_event_id', event.id)
+      .maybeSingle();
+    if (readErr) {
+      return NextResponse.json({ error: 'idempotency_read_failed' }, { status: 500 });
+    }
+    if (existing?.result === 'ok') {
+      return NextResponse.json({ received: true, duplicate: true });
+    }
+    const processingIsStale =
+      existing?.result === 'processing' &&
+      Date.now() - new Date(existing.processed_at).getTime() > 5 * 60_000;
+    if (existing?.result === 'processing' && !processingIsStale) {
+      return NextResponse.json({ error: 'event_processing' }, { status: 409 });
+    }
+
+    const { error: deleteErr } = await admin
+      .from('webhook_events')
+      .delete()
+      .eq('paypal_event_id', event.id)
+      .neq('result', 'ok');
+    if (deleteErr) {
+      return NextResponse.json({ error: 'idempotency_reset_failed' }, { status: 500 });
+    }
+
+    const { error: retryClaimErr } = await admin.from('webhook_events').insert({
+      paypal_event_id: event.id,
+      event_type: event.event_type,
+      result: 'processing',
+    });
+    if (retryClaimErr) {
+      return NextResponse.json({ error: 'event_retry_conflict' }, { status: 409 });
+    }
   }
 
   try {
     await handleEvent(admin, event);
-    await admin.from('webhook_events').update({ result: 'ok' }).eq('paypal_event_id', event.id);
+    const { error: doneErr } = await admin
+      .from('webhook_events')
+      .update({ result: 'ok' })
+      .eq('paypal_event_id', event.id);
+    if (doneErr) throw doneErr;
   } catch (e) {
     await admin
       .from('webhook_events')
       .update({ result: `error: ${String(e)}` })
       .eq('paypal_event_id', event.id);
+    // 必须返回非 2xx，PayPal 才会重试；同一 event 重放时上面的 error 分支会重新认领。
+    return NextResponse.json({ error: 'event_processing_failed' }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });
@@ -79,7 +124,7 @@ async function handleEvent(admin: SupabaseClient, event: WebhookEvent) {
   // 订阅号：订阅类事件（BILLING.SUBSCRIPTION.*）在 resource.id；
   // 支付类事件（PAYMENT.SALE.COMPLETED 续费到账）在 resource.billing_agreement_id。
   const subscriptionId = resource.billing_agreement_id ?? resource.id;
-  if (!subscriptionId) return;
+  if (!subscriptionId) throw new Error('missing_subscription_id');
 
   // 拉最新订阅详情（status + custom_id + 下次计费时间）——续费靠它拿到顺延后的到期时间
   let sub = resource;
@@ -105,7 +150,7 @@ async function handleEvent(admin: SupabaseClient, event: WebhookEvent) {
       .maybeSingle();
     uid = (existing?.user_id as string | undefined) ?? null;
   }
-  if (!uid) return;
+  if (!uid) throw new Error('missing_subscription_user');
 
   // 只写有值的字段，避免用兜底 null 覆盖已存的 plan_id / current_period_end
   const subRow: Record<string, unknown> = {
@@ -116,7 +161,10 @@ async function handleEvent(admin: SupabaseClient, event: WebhookEvent) {
   };
   if (sub.plan_id) subRow.plan_id = sub.plan_id;
   if (nextBilling) subRow.current_period_end = nextBilling;
-  await admin.from('subscriptions').upsert(subRow, { onConflict: 'paypal_subscription_id' });
+  const { error: subErr } = await admin
+    .from('subscriptions')
+    .upsert(subRow, { onConflict: 'paypal_subscription_id' });
+  if (subErr) throw subErr;
 
   const activate =
     status === 'ACTIVE' ||
@@ -134,14 +182,20 @@ async function handleEvent(admin: SupabaseClient, event: WebhookEvent) {
     // 到下次计费时间前有效；续费事件带来新的 next_billing_time → plan_expires_at 顺延
     const patch: Record<string, unknown> = { plan: 'pro', updated_at: nowIso };
     if (nextBilling) patch.plan_expires_at = nextBilling; // 拿不到就不动已有到期，避免误降级付费用户
-    await admin.from('profiles').update(patch).eq('id', uid);
+    const { error: profileErr } = await admin.from('profiles').update(patch).eq('id', uid);
+    if (profileErr) throw profileErr;
   } else if (expired) {
-    await admin.from('profiles').update({ plan: 'free', updated_at: nowIso }).eq('id', uid);
+    const { error: profileErr } = await admin
+      .from('profiles')
+      .update({ plan: 'free', updated_at: nowIso })
+      .eq('id', uid);
+    if (profileErr) throw profileErr;
   } else if (cancelled) {
     // 保留 Pro 到期末（plan_expires_at 不动），到期后 getEntitlements 自动降级
-    await admin
+    const { error: cancelErr } = await admin
       .from('subscriptions')
       .update({ cancel_at_period_end: true })
       .eq('paypal_subscription_id', subscriptionId);
+    if (cancelErr) throw cancelErr;
   }
 }

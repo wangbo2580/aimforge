@@ -15,13 +15,14 @@ interface EntState {
 const Ctx = createContext<EntState>({ isPro: false, signedIn: false, loaded: false });
 
 export function EntitlementsProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<EntState>({ isPro: false, signedIn: false, loaded: false });
+  const [state, setState] = useState<EntState>(() => ({
+    isPro: false,
+    signedIn: false,
+    loaded: !isSupabaseConfigured(),
+  }));
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) {
-      setState({ isPro: false, signedIn: false, loaded: true });
-      return;
-    }
+    if (!isSupabaseConfigured()) return;
     let active = true;
     fetch('/api/me')
       .then((r) => (r.ok ? r.json() : { isPro: false, signedIn: false }))
