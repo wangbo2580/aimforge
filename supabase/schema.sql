@@ -42,6 +42,9 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- 仅允许数据库 trigger 调用；禁止通过 Data API/RPC 直接执行 SECURITY DEFINER 函数
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
 -- ---------- 2. training_runs：云端训练历史（本地同步上来） ----------
 create table if not exists public.training_runs (
   id                 bigint generated always as identity primary key,
@@ -135,24 +138,24 @@ alter table public.usage_counters  enable row level security;
 -- profiles：本人可读；不允许客户端改 plan（plan 只由服务端改）
 drop policy if exists "profiles_select_own" on public.profiles;
 create policy "profiles_select_own" on public.profiles
-  for select using (auth.uid() = id);
+  for select using ((select auth.uid()) = id);
 
 -- training_runs：本人可读、可插入自己的记录（同步用）；删除靠账号级联
 drop policy if exists "runs_select_own" on public.training_runs;
 create policy "runs_select_own" on public.training_runs
-  for select using (auth.uid() = user_id);
+  for select using ((select auth.uid()) = user_id);
 drop policy if exists "runs_insert_own" on public.training_runs;
 create policy "runs_insert_own" on public.training_runs
-  for insert with check (auth.uid() = user_id);
+  for insert with check ((select auth.uid()) = user_id);
 
 -- weekly_reports：本人只读（生成走服务端）
 drop policy if exists "reports_select_own" on public.weekly_reports;
 create policy "reports_select_own" on public.weekly_reports
-  for select using (auth.uid() = user_id);
+  for select using ((select auth.uid()) = user_id);
 
 -- subscriptions：本人只读（写走 webhook 服务端）
 drop policy if exists "subs_select_own" on public.subscriptions;
 create policy "subs_select_own" on public.subscriptions
-  for select using (auth.uid() = user_id);
+  for select using ((select auth.uid()) = user_id);
 
 -- webhook_events / usage_counters：无客户端策略 = 客户端零访问，仅 service_role
