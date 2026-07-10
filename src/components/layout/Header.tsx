@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
+import AuthButton from '@/components/auth/AuthButton';
 
 export default function Header() {
   const pathname = usePathname();
@@ -58,6 +59,7 @@ export default function Header() {
                 </Link>
               );
             })}
+            <AuthButton />
             <div className="ml-2 hidden md:block">
               <LanguageSwitcher />
             </div>

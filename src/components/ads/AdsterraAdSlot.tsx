@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 type AdsterraAdSlotProps = {
   className?: string;
@@ -57,6 +58,7 @@ export default function AdsterraAdSlot({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { isPro } = useEntitlements(); // Pro 用户全站无广告（付费卖点）
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 640px)');
@@ -75,7 +77,7 @@ export default function AdsterraAdSlot({
 
   useEffect(() => {
     const root = containerRef.current;
-    if (!root || !isMounted || !hasConfig(format)) {
+    if (!root || !isMounted || isPro || !hasConfig(format)) {
       return;
     }
 
@@ -113,9 +115,9 @@ export default function AdsterraAdSlot({
       script.src = normalizeScriptSrc(banner.src);
       root.appendChild(script);
     }
-  }, [format, isMobile, isMounted]);
+  }, [format, isMobile, isMounted, isPro]);
 
-  if (!hasConfig(format)) {
+  if (isPro || !hasConfig(format)) {
     return null;
   }
 

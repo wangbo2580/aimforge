@@ -4,11 +4,14 @@
 
 import { ReactNode } from 'react';
 import { I18nProvider } from '@/lib/i18n';
+import { EntitlementsProvider } from '@/lib/entitlements/context';
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
     <I18nProvider>
-      {children}
+      <EntitlementsProvider>
+        {children}
+      </EntitlementsProvider>
     </I18nProvider>
   );
 }

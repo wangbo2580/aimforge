@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Header from '@/components/layout/Header';
 import GameCanvas from '@/components/game/GameCanvas';
 import SensitivityConfig from '@/components/game/SensitivityConfig';
+import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
@@ -153,6 +154,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const resultsRef = useRef<TrainingResult[]>([]);
   const finishRecordedRef = useRef(false);
   const planPreviewTrackedRef = useRef(false);
+  const aiRequestedRef = useRef(false);
 
   const routine = useMemo(() => getRoutineById(routineId), [routineId]);
   const routineSteps = routine.steps;
@@ -269,6 +271,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     resultsRef.current = [];
     finishRecordedRef.current = false;
     planPreviewTrackedRef.current = false;
+    aiRequestedRef.current = false;
     setResults([]);
     setIsFinished(false);
     setActiveIndex(0);
@@ -296,8 +299,27 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     }
   }, [isFinished, results.length, routine.id, selectedRole, summary.weakMode, trainingHistory.length]);
 
+  // 训练完成：先给本地即时诊断（免费、0 AI 成本）。
+  // AI 深度诊断改为「深入诊断」按钮触发，且一局仅一次（见 requestDeepDiagnosis）。
   useEffect(() => {
     if (!isFinished || results.length === 0) return;
+    setAiDiagnosis((prev) =>
+      prev ??
+      buildLocalAimCoachDiagnosis({
+        routineId: routine.id,
+        routineLabel: routine.label,
+        results,
+        summary,
+        localRuns: trainingHistory.length,
+        streak: progress.streak,
+      })
+    );
+  }, [isFinished, progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
+
+  const requestDeepDiagnosis = useCallback(() => {
+    if (aiRequestedRef.current) return; // 一局仅一次：点过即锁，换新一局（restart）才解锁
+    aiRequestedRef.current = true;
+    setAiStatus('loading');
 
     const input: AimCoachInput = {
       routineId: routine.id,
@@ -308,44 +330,36 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       streak: progress.streak,
     };
 
-    const controller = new AbortController();
-    const timerId = window.setTimeout(() => {
-      setAiDiagnosis(buildLocalAimCoachDiagnosis(input));
-      setAiStatus('loading');
+    trackEvent('ai_coach_deep_click', {
+      routine_id: routine.id,
+      weak_mode: summary.weakMode,
+      local_runs: trainingHistory.length,
+    });
 
-      fetch('/api/aim-coach', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(input),
-        signal: controller.signal,
+    fetch('/api/aim-coach', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data?.diagnosis) {
+          setAiDiagnosis(data.diagnosis);
+          setAiStatus(data.usedFallback ? 'fallback' : 'ready');
+          trackEvent('ai_coach_result', {
+            routine_id: routine.id,
+            source: data.diagnosis.source,
+            used_fallback: Boolean(data.usedFallback),
+            model: data.diagnosis.model,
+          });
+        } else {
+          setAiStatus('fallback');
+        }
       })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data?.diagnosis) {
-            setAiDiagnosis(data.diagnosis);
-            setAiStatus(data.usedFallback ? 'fallback' : 'ready');
-            trackEvent('ai_coach_result', {
-              routine_id: routine.id,
-              source: data.diagnosis.source,
-              used_fallback: Boolean(data.usedFallback),
-              model: data.diagnosis.model,
-            });
-          } else {
-            setAiStatus('fallback');
-          }
-        })
-        .catch((error) => {
-          if (error?.name !== 'AbortError') {
-            setAiStatus('fallback');
-          }
-        });
-    }, 0);
-
-    return () => {
-      window.clearTimeout(timerId);
-      controller.abort();
-    };
-  }, [isFinished, progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
+      .catch(() => {
+        setAiStatus('fallback');
+      });
+  }, [progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
 
   const handleRoleSelect = (role: CoachRole) => {
     setSelectedRole(role);
@@ -537,6 +551,46 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 {aiDiagnosis?.caution ??
                   `Raw input was active in ${summary.rawInputRuns}/${results.length} steps.`}
               </p>
+
+              {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}
+              {aiStatus === 'idle' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={requestDeepDiagnosis}
+                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    🧠 Get AI deep analysis
+                  </button>
+                  <p className="mt-2 text-xs text-gray-500">One AI analysis per run.</p>
+                </>
+              )}
+              {aiStatus === 'loading' && (
+                <p className="mt-5 text-sm text-blue-200">Analyzing your run with AI…</p>
+              )}
+              {(aiStatus === 'ready' || aiStatus === 'fallback') && (
+                <p className="mt-5 text-xs text-gray-500">
+                  {aiStatus === 'ready'
+                    ? 'AI deep analysis added above · one per run.'
+                    : 'AI was unavailable — showing the local coach read · one per run.'}
+                </p>
+              )}
+
+              {aiDiagnosis && (
+                <AiCoachFeedback
+                  source="warmup_ai_coach"
+                  diagnosisHeadline={aiDiagnosis.headline}
+                  diagnosisSource={aiDiagnosis.source}
+                  model={aiDiagnosis.model}
+                  context={{
+                    trainingMode: summary.weakMode,
+                    weakMode: summary.weakMode,
+                    accuracy: Number(summary.avgAccuracy.toFixed(1)),
+                    routineId: routine.id,
+                    localRuns: trainingHistory.length,
+                  }}
+                />
+              )}
             </section>
 
             <section className="rounded-lg bg-gray-800 p-6">

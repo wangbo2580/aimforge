@@ -3,8 +3,10 @@
 // 训练结果展示组件 (F005)
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TrainingResult } from '@/types/game';
+import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
+import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { useGameStore } from '@/store/game-store';
@@ -64,6 +66,16 @@ export default function ResultScreen({
   const [quickStatus, setQuickStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [retentionAnswer, setRetentionAnswer] = useState<string | null>(null);
   const [retentionStatus, setRetentionStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [aiDiagnosis, setAiDiagnosis] = useState<AimCoachDiagnosis | null>(null);
+  const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
+  const aiRequestedRef = useRef(false);
+
+  // 每局独立：换新一局（result.timestamp 变）时重置，保证「一局一次」且下一局按钮恢复
+  useEffect(() => {
+    setAiDiagnosis(null);
+    setAiStatus('idle');
+    aiRequestedRef.current = false;
+  }, [result.timestamp]);
 
   const previousSameMode = trainingHistory.filter(
     (record) =>
@@ -162,6 +174,57 @@ export default function ResultScreen({
   };
 
   const nextDrill = getNextDrill();
+
+  const requestDeepDiagnosis = () => {
+    if (aiRequestedRef.current) return; // 一局仅一次
+    aiRequestedRef.current = true;
+    setAiStatus('loading');
+
+    const input: AimCoachInput = {
+      results: [result],
+      summary: {
+        avgAccuracy: result.accuracy,
+        avgScore: result.score,
+        avgReaction: result.avgReactionTime,
+        rawInputRuns: result.inputMode === 'raw' ? 1 : 0,
+        weakMode: result.trainingType,
+        weakModeLabel: getTrainingTypeLabel(result.trainingType),
+        recommendation: nextDrill.reason,
+      },
+      localRuns: trainingHistory.length,
+    };
+
+    trackEvent('ai_coach_deep_click', {
+      mode: result.trainingType,
+      score: result.score,
+      accuracy: Number(result.accuracy.toFixed(1)),
+      local_runs: trainingHistory.length,
+    });
+
+    fetch('/api/aim-coach', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data?.diagnosis) {
+          setAiDiagnosis(data.diagnosis);
+          setAiStatus(data.usedFallback ? 'fallback' : 'ready');
+          trackEvent('ai_coach_result', {
+            mode: result.trainingType,
+            source: data.diagnosis.source,
+            used_fallback: Boolean(data.usedFallback),
+            model: data.diagnosis.model,
+          });
+        } else {
+          setAiStatus('fallback');
+        }
+      })
+      .catch(() => {
+        setAiStatus('fallback');
+      });
+  };
 
   const trackRoutineContinue = () => {
     trackEvent('routine_continue_click', {
@@ -367,6 +430,78 @@ export default function ResultScreen({
               </div>
             ))}
           </div>
+        </div>
+
+        {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}
+        <div className="mb-6 rounded-lg border border-blue-500/30 bg-blue-500/10 p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+              AI Aim Coach
+            </p>
+            {aiDiagnosis && (
+              <span className="rounded bg-gray-950/70 px-2 py-1 text-xs font-semibold text-blue-200">
+                {aiStatus === 'ready' ? 'AI' : 'Local coach'}
+              </span>
+            )}
+          </div>
+
+          {!aiDiagnosis && aiStatus !== 'loading' && (
+            <>
+              <p className="mt-2 text-sm text-gray-300">
+                Get an AI read on this run — what looked solid, your weakest signal, and what to
+                drill next.
+              </p>
+              <button
+                type="button"
+                onClick={requestDeepDiagnosis}
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+              >
+                🧠 Get AI deep analysis
+              </button>
+              <p className="mt-2 text-xs text-gray-500">One AI analysis per run.</p>
+            </>
+          )}
+
+          {aiStatus === 'loading' && (
+            <p className="mt-3 text-sm text-blue-200">Analyzing your run with AI…</p>
+          )}
+
+          {aiDiagnosis && (
+            <div className="mt-3">
+              <h3 className="text-lg font-bold text-white">{aiDiagnosis.headline}</h3>
+              <p className="mt-2 text-sm text-gray-300">{aiDiagnosis.diagnosis}</p>
+              <div className="mt-3 rounded-lg bg-gray-950/60 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  Next drill
+                </p>
+                <p className="mt-1 text-sm text-white">{aiDiagnosis.nextDrill}</p>
+              </div>
+              {aiDiagnosis.caution && (
+                <p className="mt-3 text-xs text-gray-400">{aiDiagnosis.caution}</p>
+              )}
+              <p className="mt-2 text-xs text-gray-500">
+                {aiStatus === 'fallback'
+                  ? 'AI was unavailable — local coach read shown · one per run.'
+                  : 'One AI analysis per run.'}
+              </p>
+
+              <AiCoachFeedback
+                source="drill_ai_coach"
+                diagnosisHeadline={aiDiagnosis.headline}
+                diagnosisSource={aiDiagnosis.source}
+                model={aiDiagnosis.model}
+                context={{
+                  trainingMode: result.trainingType,
+                  weakMode: result.trainingType,
+                  score: result.score,
+                  accuracy: Number(result.accuracy.toFixed(1)),
+                  inputMode: result.inputMode,
+                  routineId: result.routineId,
+                  localRuns: trainingHistory.length,
+                }}
+              />
+            </div>
+          )}
         </div>
 
         <div className="mb-6 rounded-lg border border-gray-700 bg-gray-900/70 p-4">
