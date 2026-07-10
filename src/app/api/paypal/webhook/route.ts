@@ -58,6 +58,7 @@ export async function POST(request: Request) {
   });
   if (insErr) {
     if (insErr.code !== '23505') {
+      console.error('PayPal webhook idempotency claim failed', insErr);
       return NextResponse.json({ error: 'idempotency_claim_failed' }, { status: 500 });
     }
 
@@ -106,6 +107,11 @@ export async function POST(request: Request) {
       .eq('paypal_event_id', event.id);
     if (doneErr) throw doneErr;
   } catch (e) {
+    console.error('PayPal webhook processing failed', {
+      eventId: event.id,
+      eventType: event.event_type,
+      error: e,
+    });
     await admin
       .from('webhook_events')
       .update({ result: `error: ${String(e)}` })
