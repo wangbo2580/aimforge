@@ -52,6 +52,8 @@ export class FlickingEngine {
   private score: number = 0;
   private hits: number = 0;
   private misses: number = 0;
+  private clickMisses: number = 0;
+  private expiredTargets: number = 0;
   private totalTargets: number = 0;
   private reactionTimes: number[] = [];
   private flickDistances: number[] = [];
@@ -89,6 +91,8 @@ export class FlickingEngine {
     this.score = 0;
     this.hits = 0;
     this.misses = 0;
+    this.clickMisses = 0;
+    this.expiredTargets = 0;
     this.totalTargets = 0;
     this.reactionTimes = [];
     this.flickDistances = [];
@@ -161,6 +165,7 @@ export class FlickingEngine {
     const age = performance.now() - this.currentTarget.createdAt;
     if (age > 2000) {
       this.misses++;
+      this.expiredTargets++;
       this.callbacks.onTargetExpire?.(this.currentTarget);
       this.spawnTarget();
     }
@@ -240,7 +245,8 @@ export class FlickingEngine {
 
   private drawHUD() {
     const ctx = this.ctx;
-    const accuracy = this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0;
+    const shots = this.hits + this.clickMisses;
+    const accuracy = shots > 0 ? (this.hits / shots) * 100 : 0;
     const avgFlick = this.flickDistances.length > 0
       ? this.flickDistances.reduce((a, b) => a + b, 0) / this.flickDistances.length
       : 0;
@@ -328,6 +334,7 @@ export class FlickingEngine {
     } else {
       // 未命中
       this.misses++;
+      this.clickMisses++;
       this.callbacks.onTargetMiss?.();
       return false;
     }
@@ -346,12 +353,14 @@ export class FlickingEngine {
 
     return {
       score: this.score,
-      accuracy: this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0,
+      accuracy: this.hits + this.clickMisses > 0 ? (this.hits / (this.hits + this.clickMisses)) * 100 : 0,
       avgReactionTime: Math.round(avgReactionTime),
       bestReactionTime: Math.round(bestReactionTime),
       totalTargets: this.totalTargets,
       hits: this.hits,
       misses: this.misses,
+      clickMisses: this.clickMisses,
+      expiredTargets: this.expiredTargets,
       avgFlickDistance: Math.round(avgFlickDistance),
     };
   }
@@ -361,7 +370,7 @@ export class FlickingEngine {
       gameState: this.gameState,
       remainingTime: this.remainingTime,
       score: this.score,
-      accuracy: this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0,
+      accuracy: this.hits + this.clickMisses > 0 ? (this.hits / (this.hits + this.clickMisses)) * 100 : 0,
     };
   }
 

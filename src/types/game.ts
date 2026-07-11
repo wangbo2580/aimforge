@@ -55,6 +55,10 @@ export interface TrainingResult {
   totalTargets: number;
   hits: number;
   misses: number;
+  clickMisses?: number;
+  expiredTargets?: number;
+  trackingTime?: number;
+  totalActiveTime?: number;
   duration: number;
   timestamp: number;
   config: TrainingConfig;

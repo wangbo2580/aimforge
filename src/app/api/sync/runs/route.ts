@@ -13,6 +13,10 @@ interface IncomingRun {
   totalTargets?: number;
   hits?: number;
   misses?: number;
+  clickMisses?: number;
+  expiredTargets?: number;
+  trackingTime?: number;
+  totalActiveTime?: number;
   duration?: number;
   timestamp?: number;
   inputMode?: string;
@@ -68,6 +72,10 @@ export async function POST(request: Request) {
       total_targets: r.totalTargets ?? null,
       hits: r.hits ?? null,
       misses: r.misses ?? null,
+      click_misses: r.clickMisses ?? null,
+      expired_targets: r.expiredTargets ?? null,
+      tracking_time: r.trackingTime ?? null,
+      total_active_time: r.totalActiveTime ?? null,
       duration: r.duration ?? null,
       input_mode: r.inputMode ?? null,
       calibration_multiplier: r.calibrationMultiplier ?? null,

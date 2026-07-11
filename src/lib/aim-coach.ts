@@ -119,7 +119,14 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     step: result.routineStepName,
     score: result.score,
     accuracy: Number(result.accuracy.toFixed(1)),
-    avgReactionTime: result.avgReactionTime,
+    avgReactionTime: result.trainingType === 'flicking' ? result.avgReactionTime : null,
+    hitsPerSecond: result.trainingType === 'gridshot' && result.duration > 0
+      ? Number((result.hits / result.duration).toFixed(2))
+      : null,
+    clickMisses: result.clickMisses,
+    expiredTargets: result.expiredTargets,
+    activeSeconds: result.trainingType === 'tracking' ? Number(((result.totalActiveTime ?? 0) / 1000).toFixed(1)) : null,
+    onTargetSeconds: result.trainingType === 'tracking' ? Number(((result.trackingTime ?? 0) / 1000).toFixed(1)) : null,
     hits: result.hits,
     misses: result.misses,
     duration: result.duration,
@@ -137,6 +144,7 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     'Cite concrete run metrics. With only one run, never declare a long-term weakness; state that more data is needed.',
     'Recommend only a drill that exists in the supplied results and only settings present in its config. Never invent a mode or setting.',
     'The next drill must be immediately executable in this product and should include one measurable target.',
+    'Metric definitions: Gridshot speed is hits per second; do not use its target-age reaction time. Flicking speed uses average single-target reaction time. Tracking uses on-target accuracy, active seconds, and on-target seconds.',
     'Return strict JSON with keys: headline, evidence, diagnosis, nextDrill, caution, confidence.',
     'confidence must be high, medium, or low.',
     '',

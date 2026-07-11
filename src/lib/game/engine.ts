@@ -45,6 +45,8 @@ export class GameEngine {
   private score: number = 0;
   private hits: number = 0;
   private misses: number = 0;
+  private clickMisses: number = 0;
+  private expiredTargets: number = 0;
   private totalTargets: number = 0;
   private reactionTimes: number[] = [];
 
@@ -82,6 +84,8 @@ export class GameEngine {
     this.score = 0;
     this.hits = 0;
     this.misses = 0;
+    this.clickMisses = 0;
+    this.expiredTargets = 0;
     this.totalTargets = 0;
     this.reactionTimes = [];
     this.targets = [];
@@ -164,6 +168,7 @@ export class GameEngine {
       if (age > 3000 && !target.isHit) {
         // 目标存在超过3秒未命中
         this.misses++;
+        this.expiredTargets++;
         this.callbacks.onTargetExpire?.(target);
         return false;
       }
@@ -254,7 +259,8 @@ export class GameEngine {
 
   private drawHUD() {
     const ctx = this.ctx;
-    const accuracy = this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0;
+    const shots = this.hits + this.clickMisses;
+    const accuracy = shots > 0 ? (this.hits / shots) * 100 : 0;
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 24px Inter, system-ui, sans-serif';
@@ -334,6 +340,7 @@ export class GameEngine {
       return true;
     }
     this.misses++;
+    this.clickMisses++;
     this.callbacks.onTargetMiss?.();
     return false;
   }
@@ -360,12 +367,14 @@ export class GameEngine {
 
     return {
       score: this.score,
-      accuracy: this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0,
+      accuracy: this.hits + this.clickMisses > 0 ? (this.hits / (this.hits + this.clickMisses)) * 100 : 0,
       avgReactionTime: Math.round(avgReactionTime),
       bestReactionTime: Math.round(bestReactionTime),
       totalTargets: this.totalTargets,
       hits: this.hits,
       misses: this.misses,
+      clickMisses: this.clickMisses,
+      expiredTargets: this.expiredTargets,
     };
   }
 
@@ -375,7 +384,7 @@ export class GameEngine {
       gameState: this.gameState,
       remainingTime: this.remainingTime,
       score: this.score,
-      accuracy: this.totalTargets > 0 ? (this.hits / this.totalTargets) * 100 : 0,
+      accuracy: this.hits + this.clickMisses > 0 ? (this.hits / (this.hits + this.clickMisses)) * 100 : 0,
     };
   }
 

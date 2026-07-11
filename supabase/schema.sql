@@ -61,6 +61,10 @@ create table if not exists public.training_runs (
   total_targets      integer,
   hits               integer,
   misses             integer,
+  click_misses       integer,
+  expired_targets    integer,
+  tracking_time      real,                         -- milliseconds
+  total_active_time  real,                         -- milliseconds
   duration           integer,
   input_mode         text,                         -- raw|pointer-lock|browser-fallback
   calibration_multiplier real,

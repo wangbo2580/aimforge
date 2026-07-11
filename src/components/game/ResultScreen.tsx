@@ -106,39 +106,67 @@ function ResultScreenContent({
 
   const hitsPerSecond = result.duration > 0 ? result.hits / result.duration : 0;
   const precisionScore = clampScore(result.accuracy);
+  const activeRatio = result.duration > 0
+    ? (result.totalActiveTime ?? 0) / (result.duration * 1000)
+    : 0;
+  const effectiveTrackingRatio = result.duration > 0
+    ? (result.trackingTime ?? 0) / (result.duration * 1000)
+    : 0;
   const speedScore = clampScore(
-    result.avgReactionTime > 0
-      ? ((650 - result.avgReactionTime) / 350) * 100
-      : (hitsPerSecond / 1.5) * 100
+    result.trainingType === 'gridshot'
+      ? (hitsPerSecond / 1.5) * 100
+      : result.trainingType === 'flicking' && result.avgReactionTime > 0
+      ? ((1250 - result.avgReactionTime) / 950) * 100
+      : activeRatio * 100
   );
   const controlScore = clampScore(
-    result.trainingType === 'tracking'
-      ? result.accuracy
-      : result.totalTargets > 0
-      ? 100 - (result.misses / result.totalTargets) * 120
-      : result.accuracy
+    result.trainingType === 'gridshot'
+      ? typeof result.expiredTargets === 'number'
+        ? (result.hits / Math.max(1, result.hits + result.expiredTargets)) * 100
+        : result.totalTargets > 0
+        ? 100 - (result.misses / result.totalTargets) * 100
+        : result.accuracy
+      : result.trainingType === 'flicking'
+      ? typeof result.expiredTargets === 'number'
+        ? (result.hits / Math.max(1, result.hits + result.expiredTargets)) * 100
+        : result.accuracy
+      : effectiveTrackingRatio * 100
   );
   const drillScore = clampScore(
     result.trainingType === 'tracking'
-      ? precisionScore * 0.65 + controlScore * 0.35
+      ? precisionScore * 0.5 + speedScore * 0.15 + controlScore * 0.35
       : result.trainingType === 'flicking'
-      ? precisionScore * 0.55 + speedScore * 0.3 + controlScore * 0.15
+      ? precisionScore * 0.5 + speedScore * 0.35 + controlScore * 0.15
       : precisionScore * 0.5 + speedScore * 0.35 + controlScore * 0.15
   );
   const { grade, color, band } = gradeFromScore(drillScore);
   const cm360 = calculateCm360(settings.sensitivity);
 
-  const weakestMetric =
-    [
-      { label: text('precision', '准确性'), score: precisionScore },
-      { label: result.trainingType === 'tracking' ? text('control uptime', '持续控制') : text('speed', '速度'), score: speedScore },
-      { label: text('miss control', '失误控制'), score: controlScore },
-    ].sort((a, b) => a.score - b.score)[0]?.label ?? 'precision';
+  const scoreMetrics = result.trainingType === 'gridshot'
+    ? [
+        { label: text('Accuracy', '准确性'), score: precisionScore, hint: text(`${result.accuracy.toFixed(1)}% shot accuracy`, `${result.accuracy.toFixed(1)}% 点击准确率`) },
+        { label: text('Pace', '点击节奏'), score: speedScore, hint: `${hitsPerSecond.toFixed(2)} hits/s` },
+        { label: text('Target coverage', '目标处理'), score: controlScore, hint: text(`${result.expiredTargets ?? 0} expired`, `${result.expiredTargets ?? 0} 个目标超时`) },
+      ]
+    : result.trainingType === 'flicking'
+    ? [
+        { label: text('Accuracy', '准确性'), score: precisionScore, hint: text(`${result.accuracy.toFixed(1)}% shot accuracy`, `${result.accuracy.toFixed(1)}% 点击准确率`) },
+        { label: text('Reaction speed', '反应速度'), score: speedScore, hint: result.avgReactionTime > 0 ? `${result.avgReactionTime}ms avg` : '—' },
+        { label: text('Target coverage', '目标处理'), score: controlScore, hint: text(`${result.expiredTargets ?? 0} expired`, `${result.expiredTargets ?? 0} 个目标超时`) },
+      ]
+    : [
+        { label: text('On-target control', '跟枪准确率'), score: precisionScore, hint: `${result.accuracy.toFixed(1)}%` },
+        { label: text('Engagement', '有效操作时间'), score: speedScore, hint: text(`${((result.totalActiveTime ?? 0) / 1000).toFixed(1)}s active`, `操作 ${((result.totalActiveTime ?? 0) / 1000).toFixed(1)} 秒`) },
+        { label: text('Effective tracking', '有效跟枪时间'), score: controlScore, hint: text(`${((result.trackingTime ?? 0) / 1000).toFixed(1)}s on target`, `命中目标 ${((result.trackingTime ?? 0) / 1000).toFixed(1)} 秒`) },
+      ];
+  const weakestMetric = [...scoreMetrics].sort((a, b) => a.score - b.score)[0]?.label ?? text('accuracy', '准确性');
 
   const gradeReason =
     result.trainingType === 'tracking'
-      ? text(`This tracking grade weighs time-on-target most heavily. Your weakest signal was ${weakestMetric}.`, `Tracking 评级最看重持续跟住目标的时间。你本轮最弱的信号是${weakestMetric}。`)
-      : text(`This ${result.trainingType} grade weighs precision first, then speed and miss control. Your weakest signal was ${weakestMetric}.`, `本项评级优先考虑准确性，其次是速度和失误控制。你本轮最弱的信号是${weakestMetric}。`);
+      ? text(`This tracking grade combines on-target control, active engagement, and effective tracking time. Your weakest signal was ${weakestMetric}.`, `Tracking 评级综合跟枪准确率、有效操作时间和有效跟枪时间。你本轮最弱的信号是${weakestMetric}。`)
+      : result.trainingType === 'gridshot'
+      ? text(`This Gridshot grade combines shot accuracy, hits per second, and expired-target control. Your weakest signal was ${weakestMetric}.`, `Gridshot 评级综合点击准确率、每秒命中数和目标超时控制。你本轮最弱的信号是${weakestMetric}。`)
+      : text(`This Flicking grade combines shot accuracy, reaction speed, and expired-target control. Your weakest signal was ${weakestMetric}.`, `Flicking 评级综合点击准确率、反应速度和目标超时控制。你本轮最弱的信号是${weakestMetric}。`);
 
   const getNextDrill = () => {
     if (result.accuracy < 75) {
@@ -406,29 +434,16 @@ function ResultScreenContent({
             </span>
           </div>
           <div className="grid gap-2 sm:grid-cols-3">
-            {[
-              { label: text('Precision', '准确性'), value: precisionScore, hint: text(`${result.accuracy.toFixed(1)}% accuracy`, `${result.accuracy.toFixed(1)}% 准确率`) },
-              {
-                label: result.trainingType === 'tracking' ? text('Control', '控制') : text('Speed', '速度'),
-                value: result.trainingType === 'tracking' ? controlScore : speedScore,
-                hint:
-                  result.trainingType === 'tracking'
-                    ? 'time on target'
-                    : result.avgReactionTime > 0
-                    ? `${result.avgReactionTime}ms avg`
-                    : `${hitsPerSecond.toFixed(2)} hits/s`,
-              },
-              { label: text('Miss control', '失误控制'), value: controlScore, hint: text(`${result.misses} misses`, `${result.misses} 次未命中`) },
-            ].map((metric) => (
+            {scoreMetrics.map((metric) => (
               <div key={metric.label} className="rounded-lg bg-gray-800/80 p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-gray-300">{metric.label}</span>
-                  <span className="font-semibold text-white">{metric.value}</span>
+                  <span className="font-semibold text-white">{metric.score}</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-700">
                   <div
                     className="h-full rounded-full bg-blue-400"
-                    style={{ width: `${metric.value}%` }}
+                    style={{ width: `${metric.score}%` }}
                   />
                 </div>
                 <div className="mt-1 text-xs text-gray-500">{metric.hint}</div>
@@ -585,7 +600,7 @@ function ResultScreenContent({
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">{t('result_hits')}</span>
             <span className="text-white font-medium">
-              {result.hits}/{result.totalTargets}
+              {result.hits}
             </span>
           </div>
           <div className="flex justify-between text-sm">
