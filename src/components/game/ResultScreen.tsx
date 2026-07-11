@@ -130,15 +130,15 @@ function ResultScreenContent({
 
   const weakestMetric =
     [
-      { label: 'precision', score: precisionScore },
-      { label: result.trainingType === 'tracking' ? 'control uptime' : 'speed', score: speedScore },
-      { label: 'miss control', score: controlScore },
+      { label: text('precision', '准确性'), score: precisionScore },
+      { label: result.trainingType === 'tracking' ? text('control uptime', '持续控制') : text('speed', '速度'), score: speedScore },
+      { label: text('miss control', '失误控制'), score: controlScore },
     ].sort((a, b) => a.score - b.score)[0]?.label ?? 'precision';
 
   const gradeReason =
     result.trainingType === 'tracking'
-      ? `This tracking grade weighs time-on-target most heavily. Your weakest signal was ${weakestMetric}.`
-      : `This ${result.trainingType} grade weighs precision first, then speed and miss control. Your weakest signal was ${weakestMetric}.`;
+      ? text(`This tracking grade weighs time-on-target most heavily. Your weakest signal was ${weakestMetric}.`, `Tracking 评级最看重持续跟住目标的时间。你本轮最弱的信号是${weakestMetric}。`)
+      : text(`This ${result.trainingType} grade weighs precision first, then speed and miss control. Your weakest signal was ${weakestMetric}.`, `本项评级优先考虑准确性，其次是速度和失误控制。你本轮最弱的信号是${weakestMetric}。`);
 
   const getNextDrill = () => {
     if (result.accuracy < 75) {
@@ -375,11 +375,11 @@ function ResultScreenContent({
             </p>
             <h2 className="mt-2 text-3xl font-black text-white">{t('result_complete')}</h2>
             <p className="mt-2 max-w-xl text-sm text-gray-400">
-              This is a drill score for this browser session, not a CS2 rank.
+              {text('This is a drill score for this browser session, not a CS2 rank.', '这是本次浏览器训练得分，不代表你的 CS2 段位。')}
             </p>
           </div>
           <div className="rounded-lg bg-gray-950 px-4 py-3 text-left md:text-right">
-            <div className="text-xs text-gray-500">Drill score</div>
+            <div className="text-xs text-gray-500">{text('Drill score', '训练评分')}</div>
             <div className="mt-1 text-2xl font-black text-white">{drillScore}/100</div>
           </div>
         </div>
@@ -387,16 +387,16 @@ function ResultScreenContent({
         {/* 评级 */}
         <div className="mb-6 rounded-lg border border-gray-800 bg-gray-950/60 p-5 text-center">
           <div className={`text-7xl font-black ${color}`}>{grade}</div>
-          <div className="mt-1 text-sm font-semibold text-white">Drill Grade: {band}</div>
+          <div className="mt-1 text-sm font-semibold text-white">{text('Drill Grade', '训练评级')}: {locale === 'zh' ? ({ Elite: '顶尖', Strong: '优秀', Solid: '稳定', Developing: '进步中', Unstable: '不稳定', 'Needs work': '需要加强' }[band] ?? band) : band}</div>
           <p className="mx-auto mt-2 max-w-xl text-xs text-gray-400">{gradeReason}</p>
         </div>
 
         <div className="mb-6 rounded-lg border border-gray-800 bg-gray-950/60 p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-white">Why this grade?</p>
+              <p className="text-sm font-semibold text-white">{text('Why this grade?', '为什么是这个评级？')}</p>
               <p className="mt-1 text-xs text-gray-400">
-                S 95+, A 90-94, B 80-89, C 70-79, D 60-69, F below 60.
+                {text('S 95+, A 90-94, B 80-89, C 70-79, D 60-69, F below 60.', 'S 为 95 分以上，A 为 90–94，B 为 80–89，C 为 70–79，D 为 60–69，F 为 60 以下。')}
               </p>
             </div>
             <span className="rounded bg-gray-950 px-2 py-1 text-sm font-bold text-gray-200">
@@ -405,9 +405,9 @@ function ResultScreenContent({
           </div>
           <div className="grid gap-2 sm:grid-cols-3">
             {[
-              { label: 'Precision', value: precisionScore, hint: `${result.accuracy.toFixed(1)}% accuracy` },
+              { label: text('Precision', '准确性'), value: precisionScore, hint: text(`${result.accuracy.toFixed(1)}% accuracy`, `${result.accuracy.toFixed(1)}% 准确率`) },
               {
-                label: result.trainingType === 'tracking' ? 'Control' : 'Speed',
+                label: result.trainingType === 'tracking' ? text('Control', '控制') : text('Speed', '速度'),
                 value: result.trainingType === 'tracking' ? controlScore : speedScore,
                 hint:
                   result.trainingType === 'tracking'
@@ -416,7 +416,7 @@ function ResultScreenContent({
                     ? `${result.avgReactionTime}ms avg`
                     : `${hitsPerSecond.toFixed(2)} hits/s`,
               },
-              { label: 'Miss control', value: controlScore, hint: `${result.misses} misses` },
+              { label: text('Miss control', '失误控制'), value: controlScore, hint: text(`${result.misses} misses`, `${result.misses} 次未命中`) },
             ].map((metric) => (
               <div key={metric.label} className="rounded-lg bg-gray-800/80 p-3">
                 <div className="flex items-center justify-between text-xs">
@@ -451,15 +451,14 @@ function ResultScreenContent({
           {!aiDiagnosis && aiStatus !== 'loading' && (
             <>
               <p className="mt-2 text-sm text-gray-300">
-                Get an AI read on this run — what looked solid, your weakest signal, and what to
-                drill next.
+                {text('Get an AI read on this run — what looked solid, your weakest signal, and what to drill next.', '让 AI 分析本轮哪些表现稳定、最弱的信号是什么，以及下一步应该练什么。')}
               </p>
               <button
                 type="button"
                 onClick={requestDeepDiagnosis}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
               >
-                🧠 Get AI deep analysis
+                {text('Get AI deep analysis', '获取 AI 深度分析')}
               </button>
               <p className="mt-2 text-xs text-gray-500">{text('One initial analysis per run; signed-in users can follow up below.', '每轮可生成一次初始分析；登录后可在下方继续追问。')}</p>
             </>
@@ -520,10 +519,10 @@ function ResultScreenContent({
             <p className="text-sm font-semibold text-white">{text('Mouse input confidence', '鼠标输入可信度')}</p>
               <p className="mt-1 text-xs text-gray-400">
                 {result.inputMode === 'raw'
-                  ? 'Raw mouse input was active for this run.'
+                  ? text('Raw mouse input was active for this run.', '本轮已启用原始鼠标输入。')
                   : result.inputMode === 'pointer-lock'
-                  ? 'Pointer Lock was active, but raw input was not confirmed.'
-                  : 'Browser fallback was used; this run may not feel like CS2.'}
+                  ? text('Pointer Lock was active, but raw input was not confirmed.', '本轮启用了指针锁定，但未确认原始输入。')
+                  : text('Browser fallback was used; this run may not feel like CS2.', '本轮使用浏览器兼容输入，手感可能与 CS2 不同。')}
               </p>
             </div>
             <span
@@ -543,7 +542,7 @@ function ResultScreenContent({
             </span>
           </div>
           <div className="mt-3 text-xs text-gray-500">
-            Aim model: {result.aimEngine === 'angular' ? 'CS2-like angular' : 'cursor'} - Browser calibration: {(result.calibrationMultiplier ?? 1).toFixed(2)}x
+            {text('Aim model', '瞄准模型')}: {result.aimEngine === 'angular' ? text('CS2-like angular', '类似 CS2 的角度模型') : text('cursor', '光标模型')} - {text('Browser calibration', '浏览器校准')}: {(result.calibrationMultiplier ?? 1).toFixed(2)}x
             {' '}- Sens: {settings.sensitivity.game.toUpperCase()} {settings.sensitivity.sensitivity} @ {settings.sensitivity.dpi} DPI ({cm360.toFixed(1)} cm/360)
           </div>
           <Link
@@ -671,7 +670,7 @@ function ResultScreenContent({
                 }}
                 className="rounded-lg bg-gray-700 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-gray-600"
               >
-                View progress &amp; 7-session plan
+                {text('View progress & 7-session plan', '查看进步与 7 次训练计划')}
               </Link>
             </div>
           </div>
