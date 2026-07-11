@@ -328,8 +328,9 @@ function ResultScreenContent({
     { value: 'one_time_use', label: t('retention_one_time') },
   ];
 
-  const handleQuickFeedback = async (option: typeof quickFeedbackOptions[number]) => {
-    setQuickFeedback(option.value);
+  const handleQuickFeedback = async () => {
+    const option = quickFeedbackOptions.find((item) => item.value === quickFeedback);
+    if (!option) return;
     setQuickStatus('sending');
 
     try {
@@ -347,8 +348,9 @@ function ResultScreenContent({
     }
   };
 
-  const handleRetentionFeedback = async (option: typeof retentionOptions[number]) => {
-    setRetentionAnswer(option.value);
+  const handleRetentionFeedback = async () => {
+    const option = retentionOptions.find((item) => item.value === retentionAnswer);
+    if (!option) return;
     setRetentionStatus('sending');
 
     try {
@@ -688,7 +690,7 @@ function ResultScreenContent({
               <button
                 key={option.value}
                 type="button"
-                onClick={() => handleQuickFeedback(option)}
+                onClick={() => { setQuickFeedback(option.value); setQuickStatus('idle'); }}
                 disabled={quickStatus === 'sending'}
                 className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
                   quickFeedback === option.value
@@ -707,6 +709,14 @@ function ResultScreenContent({
             rows={2}
             className="mt-3 w-full resize-none rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
           />
+          <button
+            type="button"
+            onClick={handleQuickFeedback}
+            disabled={!quickFeedback || quickStatus === 'sending' || quickStatus === 'success'}
+            className="mt-3 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {quickStatus === 'sending' ? t('feedback_sending') : t('feedback_submit')}
+          </button>
           {quickStatus === 'success' && (
             <p className="mt-2 text-xs text-green-400">{t('quick_feedback_thanks')}</p>
           )}
@@ -737,7 +747,7 @@ function ResultScreenContent({
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => handleRetentionFeedback(option)}
+                  onClick={() => { setRetentionAnswer(option.value); setRetentionStatus('idle'); }}
                   disabled={retentionStatus === 'sending'}
                   className={`rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
                     retentionAnswer === option.value
@@ -749,8 +759,19 @@ function ResultScreenContent({
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={handleRetentionFeedback}
+              disabled={!retentionAnswer || retentionStatus === 'sending' || retentionStatus === 'success'}
+              className="mt-3 rounded-lg bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {retentionStatus === 'sending' ? t('feedback_sending') : t('feedback_submit')}
+            </button>
             {retentionStatus === 'success' && (
               <p className="mt-2 text-xs text-green-400">{t('quick_feedback_thanks')}</p>
+            )}
+            {retentionStatus === 'error' && (
+              <p className="mt-2 text-xs text-red-400">{t('quick_feedback_error')}</p>
             )}
             {(retentionAnswer === 'more_drills' || retentionAnswer === 'pro_routines') && (
               <div className="mt-4 rounded-lg bg-gray-950/60 p-4">
