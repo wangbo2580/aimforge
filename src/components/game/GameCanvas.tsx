@@ -228,17 +228,31 @@ export default function GameCanvas({
 
   // 处理锁定状态变化
   useEffect(() => {
+    let transitionTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (isLocked && gameState === 'idle') {
-      setInputMode(lockMode === 'raw' ? 'raw' : 'pointer-lock');
-      startGame();
+      // Pointer Lock 的状态由浏览器事件驱动；延后到下一轮任务，避免在 effect
+      // 同步派发状态更新导致级联渲染。
+      transitionTimer = setTimeout(() => {
+        setInputMode(lockMode === 'raw' ? 'raw' : 'pointer-lock');
+        startGame();
+      }, 0);
     } else if (isLocked && gameState === 'paused' && resumePendingRef.current) {
       resumePendingRef.current = false;
       engineRef.current?.resume();
-      setGameState('playing');
+      transitionTimer = setTimeout(() => {
+        setGameState('playing');
+      }, 0);
     } else if (!isLocked && gameState === 'playing' && inputMode !== 'browser-fallback') {
       engineRef.current?.pause();
-      setGameState('paused');
+      transitionTimer = setTimeout(() => {
+        setGameState('paused');
+      }, 0);
     }
+
+    return () => {
+      if (transitionTimer) clearTimeout(transitionTimer);
+    };
   }, [isLocked, lockMode, gameState, startGame, inputMode]);
 
   const resumeTraining = useCallback(async () => {
