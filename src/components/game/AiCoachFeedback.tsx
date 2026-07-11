@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
 import { buildFeedbackContext, submitFeedback, type FeedbackContext } from '@/lib/feedback';
+import { useI18n } from '@/lib/i18n';
 
 const ANALYSIS_DIMENSIONS = [
   { value: 'sensitivity', label: 'Sensitivity & cm/360' },
@@ -33,6 +34,13 @@ export default function AiCoachFeedback({
   model,
   context = {},
 }: AiCoachFeedbackProps) {
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
+  const zhDimensionLabels: Record<string, string> = {
+    sensitivity: '灵敏度与 cm/360', progress_trend: '与历史训练的进步趋势',
+    reaction_benchmark: '反应时间基准', drill_mix: '训练项目搭配',
+    role_specific: '位置专项（步枪手、狙击手等）', other: '其他内容',
+  };
   const [helpful, setHelpful] = useState<'up' | 'down' | null>(null);
   const [dims, setDims] = useState<string[]>([]);
   const [note, setNote] = useState('');
@@ -90,7 +98,7 @@ export default function AiCoachFeedback({
   if (status === 'success') {
     return (
       <p className="mt-4 border-t border-gray-800 pt-3 text-xs text-green-400">
-        Thanks — this tells us what to add to the AI coach next.
+        {zh ? '谢谢，你的反馈会帮助我们改进 AI 教练。' : 'Thanks — this tells us what to add to the AI coach next.'}
       </p>
     );
   }
@@ -100,7 +108,7 @@ export default function AiCoachFeedback({
   return (
     <div className="mt-4 border-t border-gray-800 pt-4">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-xs font-medium text-gray-300">Was this helpful?</span>
+        <span className="text-xs font-medium text-gray-300">{zh ? '这份分析有帮助吗？' : 'Was this helpful?'}</span>
         <button
           type="button"
           onClick={() => vote('up')}
@@ -126,7 +134,7 @@ export default function AiCoachFeedback({
       </div>
 
       <p className="mt-3 text-xs font-medium text-gray-300">
-        Want the AI to analyze something else? (helps us improve it)
+        {zh ? '还希望 AI 分析哪些内容？（帮助我们持续改进）' : 'Want the AI to analyze something else? (helps us improve it)'}
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {ANALYSIS_DIMENSIONS.map((dim) => (
@@ -140,7 +148,7 @@ export default function AiCoachFeedback({
                 : 'border-gray-700 text-gray-400 hover:border-gray-500'
             }`}
           >
-            {dim.label}
+            {zh ? zhDimensionLabels[dim.value] : dim.label}
           </button>
         ))}
       </div>
@@ -148,7 +156,7 @@ export default function AiCoachFeedback({
       <textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Anything specific you wish the AI told you? (optional)"
+        placeholder={zh ? '你还希望 AI 告诉你什么？（选填）' : 'Anything specific you wish the AI told you? (optional)'}
         rows={2}
         className="mt-3 w-full resize-none rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
       />
@@ -159,10 +167,10 @@ export default function AiCoachFeedback({
         disabled={!canSend || status === 'sending'}
         className="mt-3 rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-700 disabled:opacity-50"
       >
-        {status === 'sending' ? 'Sending…' : 'Send feedback'}
+        {status === 'sending' ? (zh ? '正在发送…' : 'Sending…') : (zh ? '发送反馈' : 'Send feedback')}
       </button>
       {status === 'error' && (
-        <p className="mt-2 text-xs text-red-400">Could not send — try again in a moment.</p>
+        <p className="mt-2 text-xs text-red-400">{zh ? '暂时无法发送，请稍后再试。' : 'Could not send — try again in a moment.'}</p>
       )}
     </div>
   );

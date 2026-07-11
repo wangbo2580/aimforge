@@ -17,6 +17,14 @@ function compactHistory(messages: AimCoachMessage[]) {
   return [{ role: 'assistant' as const, content: `Earlier discussion summary: ${older.map((m) => `${m.role}: ${m.content}`).join(' | ').slice(0, 1200)}` }, ...messages.slice(-4)];
 }
 
+function sanitizeCoachAnswer(value: unknown) {
+  return String(value ?? '')
+    .replace(/\*\*/g, '')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/`/g, '')
+    .trim();
+}
+
 export async function POST(request: NextRequest) {
   const entitlements = await getEntitlements();
   if (!entitlements.userId) return NextResponse.json({ error: 'sign_in_required' }, { status: 401 });
@@ -55,7 +63,7 @@ export async function POST(request: NextRequest) {
     body: JSON.stringify({
       model,
       messages: [
-        { role: 'system', content: `You are a concise CS2 browser aim-training coach. Answer only from the supplied training data. Do not act as a general chatbot. Do not claim knowledge of match rank, recoil, game sense, or real in-game improvement. Reply in ${body.locale === 'zh' ? 'Simplified Chinese' : 'English'}, in 2-4 short paragraphs, with a concrete next action. Do not use markdown headings.` },
+        { role: 'system', content: `You are a concise CS2 browser aim-training coach. Answer only from the supplied training data. Do not act as a general chatbot. Do not claim knowledge of match rank, recoil, game sense, or real in-game improvement. Only recommend drills and controls that appear in the training context. Gridshot supports duration, target size, and target count; Tracking supports speed and pattern; Flicking supports distance. Never invent modes, settings, or measurements. If inputMode is browser-fallback or accuracy is 0%, explicitly lower confidence, prioritize fixing input/aim interaction, and avoid precise improvement claims. Reply in ${body.locale === 'zh' ? 'Simplified Chinese' : 'English'}, in 2-4 short paragraphs, with a concrete next action. Use plain text only: no Markdown, JSON, headings, or formatting symbols.` },
         { role: 'user', content: `Training context:\n${JSON.stringify({
           routineId: body.training.routineId,
           routineLabel: body.training.routineLabel,
@@ -73,7 +81,7 @@ export async function POST(request: NextRequest) {
   });
   if (!response.ok) return NextResponse.json({ error: 'coach_unavailable' }, { status: 503 });
   const payload = await response.json();
-  const answer = String(payload?.choices?.[0]?.message?.content ?? '').trim();
+  const answer = sanitizeCoachAnswer(payload?.choices?.[0]?.message?.content);
   if (!answer) return NextResponse.json({ error: 'coach_unavailable' }, { status: 503 });
 
   const usage = Number(payload?.usage?.total_tokens ?? 0);
