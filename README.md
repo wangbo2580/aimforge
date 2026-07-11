@@ -23,6 +23,7 @@ AI Aim Coach uses OpenRouter by default. If the key is missing or the request fa
 ```bash
 OPENROUTER_API_KEY=...
 AI_COACH_MODEL=deepseek/deepseek-v4-flash
+AI_COACH_PRO_MODEL=deepseek/deepseek-v4-pro
 ```
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.

@@ -27,6 +27,28 @@ export interface AimCoachDiagnosis {
   model?: string;
 }
 
+export interface AimCoachMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface AimCoachFollowUpInput {
+  clientRunId: string;
+  locale: 'en' | 'zh';
+  question: string;
+  training: AimCoachInput;
+  diagnosis: AimCoachDiagnosis;
+}
+
+export function shouldUseDeepCoach(question: string) {
+  const normalized = question.toLowerCase();
+  return [
+    '7 day', '7-day', 'weekly', 'trend', 'compare', 'history', 'plan', 'schedule',
+    'why did', 'root cause', 'sensitivity', '七天', '一周', '趋势', '对比', '历史',
+    '计划', '安排', '为什么', '根因', '灵敏度',
+  ].some((term) => normalized.includes(term));
+}
+
 function getAccuracyTrend(results: TrainingResult[]) {
   if (results.length < 2) return 'not enough history';
   const first = results[0].accuracy;

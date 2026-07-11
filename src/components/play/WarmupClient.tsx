@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header';
 import GameCanvas from '@/components/game/GameCanvas';
 import SensitivityConfig from '@/components/game/SensitivityConfig';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
+import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
@@ -570,19 +571,28 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               )}
 
               {aiDiagnosis && (
-                <AiCoachFeedback
-                  source="warmup_ai_coach"
-                  diagnosisHeadline={aiDiagnosis.headline}
-                  diagnosisSource={aiDiagnosis.source}
-                  model={aiDiagnosis.model}
-                  context={{
-                    trainingMode: summary.weakMode,
-                    weakMode: summary.weakMode,
-                    accuracy: Number(summary.avgAccuracy.toFixed(1)),
-                    routineId: routine.id,
-                    localRuns: trainingHistory.length,
-                  }}
-                />
+                <>
+                  <AiCoachFeedback
+                    source="warmup_ai_coach"
+                    diagnosisHeadline={aiDiagnosis.headline}
+                    diagnosisSource={aiDiagnosis.source}
+                    model={aiDiagnosis.model}
+                    context={{
+                      trainingMode: summary.weakMode,
+                      weakMode: summary.weakMode,
+                      accuracy: Number(summary.avgAccuracy.toFixed(1)),
+                      routineId: routine.id,
+                      localRuns: trainingHistory.length,
+                    }}
+                  />
+                  {aiStatus === 'ready' && (
+                    <AiCoachFollowUp
+                      clientRunId={`routine-${routine.id}-${results[results.length - 1]?.timestamp ?? 'completed'}`}
+                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak }}
+                      diagnosis={aiDiagnosis}
+                    />
+                  )}
+                </>
               )}
             </section>
 

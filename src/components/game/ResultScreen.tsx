@@ -7,6 +7,7 @@ import { useRef, useState } from 'react';
 import { TrainingResult } from '@/types/game';
 import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
+import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { useGameStore } from '@/store/game-store';
@@ -175,24 +176,24 @@ function ResultScreenContent({
 
   const nextDrill = getNextDrill();
 
+  const aiCoachInput: AimCoachInput = {
+    results: [result],
+    summary: {
+      avgAccuracy: result.accuracy,
+      avgScore: result.score,
+      avgReaction: result.avgReactionTime,
+      rawInputRuns: result.inputMode === 'raw' ? 1 : 0,
+      weakMode: result.trainingType,
+      weakModeLabel: getTrainingTypeLabel(result.trainingType),
+      recommendation: nextDrill.reason,
+    },
+    localRuns: trainingHistory.length,
+  };
+
   const requestDeepDiagnosis = () => {
     if (aiRequestedRef.current) return; // 一局仅一次
     aiRequestedRef.current = true;
     setAiStatus('loading');
-
-    const input: AimCoachInput = {
-      results: [result],
-      summary: {
-        avgAccuracy: result.accuracy,
-        avgScore: result.score,
-        avgReaction: result.avgReactionTime,
-        rawInputRuns: result.inputMode === 'raw' ? 1 : 0,
-        weakMode: result.trainingType,
-        weakModeLabel: getTrainingTypeLabel(result.trainingType),
-        recommendation: nextDrill.reason,
-      },
-      localRuns: trainingHistory.length,
-    };
 
     trackEvent('ai_coach_deep_click', {
       mode: result.trainingType,
@@ -204,7 +205,7 @@ function ResultScreenContent({
     fetch('/api/aim-coach', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(input),
+      body: JSON.stringify(aiCoachInput),
     })
       .then((response) => response.json())
       .then((data) => {
@@ -500,6 +501,13 @@ function ResultScreenContent({
                   localRuns: trainingHistory.length,
                 }}
               />
+              {aiStatus === 'ready' && (
+                <AiCoachFollowUp
+                  clientRunId={String(result.timestamp)}
+                  training={aiCoachInput}
+                  diagnosis={aiDiagnosis}
+                />
+              )}
             </div>
           )}
         </div>

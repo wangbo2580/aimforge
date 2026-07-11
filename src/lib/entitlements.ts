@@ -4,9 +4,6 @@
 import { createClient } from '@/lib/supabase/server';
 
 // Free 每周 AI Coach 次数上限；Pro 视为无限（设一个防滥用的高上限）
-export const FREE_WEEKLY_AI_COACH_LIMIT = 3;
-export const PRO_WEEKLY_AI_COACH_LIMIT = 1000;
-
 export interface Entitlements {
   userId: string | null;
   isPro: boolean;
