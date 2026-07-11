@@ -7,7 +7,7 @@ import { syncLocalHistory } from '@/lib/sync/history-sync';
 import AuthButton from '@/components/auth/AuthButton';
 
 interface Props {
-  user: { id: string; email: string; name: string } | null;
+  user: { id: string; email: string; name: string; avatarUrl: string } | null;
   plan: 'free' | 'pro';
 }
 
@@ -45,7 +45,11 @@ export default function AccountClient({ user, plan }: Props) {
     setSyncMsg('');
     const r = await syncLocalHistory();
     setSyncing(false);
-    setSyncMsg('synced' in r ? `Synced ${r.synced} new runs to cloud.` : `Sync error: ${r.error}`);
+    setSyncMsg(
+      'synced' in r
+        ? `${r.synced} new, ${r.existing} already synced. ${r.cloudTotal} runs are now in your cloud history${r.failed ? `; ${r.failed} invalid runs skipped` : ''}.`
+        : `Sync error: ${r.error}`
+    );
   };
 
   const signOut = async () => {
@@ -80,10 +84,21 @@ export default function AccountClient({ user, plan }: Props) {
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
-        <div className="text-sm text-gray-400">Signed in as</div>
-        <div className="text-lg font-medium text-white">{user.email}</div>
-        <div className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${planBadge}`}>
-          {plan === 'pro' ? 'Pro' : 'Free'}
+        <div className="flex items-center gap-4">
+          <span
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-600 bg-cover bg-center text-lg font-bold text-white ring-2 ring-blue-400/40"
+            style={user.avatarUrl ? { backgroundImage: `url(${user.avatarUrl})` } : undefined}
+          >
+            {!user.avatarUrl && (user.name || user.email).slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <div className="text-sm text-gray-400">Signed in as</div>
+            {user.name && <div className="truncate text-lg font-semibold text-white">{user.name}</div>}
+            <div className="truncate text-sm text-gray-300">{user.email}</div>
+            <div className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${planBadge}`}>
+              {plan === 'pro' ? 'Pro active' : 'Free plan'}
+            </div>
+          </div>
         </div>
       </div>
 

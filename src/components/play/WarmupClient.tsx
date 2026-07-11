@@ -683,7 +683,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   : 'I want this'}
               </button>
               <Link
-                href="/pro-beta"
+                href="/upgrade"
                 onClick={() =>
                   trackEvent('pro_beta_details_click', {
                     source: 'warmup_complete_card',
@@ -692,7 +692,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 }
                 className="mt-3 block text-center text-sm font-semibold text-yellow-200 underline decoration-yellow-500/50 underline-offset-4 hover:text-yellow-100"
               >
-                See Founder Beta details
+                See Pro benefits
               </Link>
               {interestStatus === 'error' && (
                 <p className="mt-2 text-xs text-red-300">Could not record this. Try again later.</p>
@@ -715,9 +715,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 </p>
               </div>
               <Link
-                href={`/pro-beta?source=warmup_result&weak_mode=${encodeURIComponent(
-                  summary.weakMode
-                )}&role=${encodeURIComponent(selectedRole)}`}
+                href="/upgrade"
                 onClick={() => {
                   trackEvent('training_plan_unlock_click', {
                     routine_id: routine.id,
@@ -734,7 +732,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 }}
                 className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
               >
-                Join $4.99 Founder Beta
+                Unlock Pro — $4.99/mo
               </Link>
             </div>
 
@@ -773,8 +771,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </div>
 
             <div className="mt-5 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-gray-300">
-              Founder Beta will test three prices before payment is added: $4.99/mo early access,
-              $7.99/mo standard Pro, and a $19 one-time 4-week plan.
+              Pro is $4.99/month and includes unlimited AI Coach follow-ups, automatic deep
+              analysis, synced history, weekly reports, personal plans, and an ad-free site.
             </div>
           </section>
 

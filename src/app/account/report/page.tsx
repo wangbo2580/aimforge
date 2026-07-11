@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getEntitlements } from '@/lib/entitlements';
 import AuthButton from '@/components/auth/AuthButton';
 import ReportClient from './ReportClient';
+import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
   title: 'Weekly Report — CS2 Practice Pro',
@@ -13,7 +14,7 @@ export default async function WeeklyReportPage() {
   const ent = await getEntitlements();
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !ent.userId) {
-    return (
+    return (<><Header />
       <div className="container mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="mb-4 text-2xl font-bold text-white">Weekly progress report</h1>
         <p className="mb-6 text-gray-400">
@@ -22,11 +23,11 @@ export default async function WeeklyReportPage() {
         </p>
         <AuthButton />
       </div>
-    );
+    </>);
   }
 
   if (!ent.isPro) {
-    return (
+    return (<><Header />
       <div className="container mx-auto max-w-lg px-4 py-16 text-center">
         <div className="mb-3 inline-block rounded-full bg-blue-600/20 px-3 py-1 text-xs font-semibold text-blue-300">
           Pro feature
@@ -43,13 +44,17 @@ export default async function WeeklyReportPage() {
           Go Pro — $4.99/mo
         </Link>
       </div>
-    );
+    </>);
   }
 
-  return (
+  return (<><Header />
     <div className="container mx-auto max-w-2xl px-4 py-12">
+      <div className="mb-5 flex flex-wrap gap-4 text-sm font-medium">
+        <Link href="/account" className="text-gray-400 hover:text-white">← Back to account</Link>
+        <Link href="/" className="text-gray-400 hover:text-white">Home</Link>
+      </div>
       <h1 className="mb-6 text-2xl font-bold text-white">Your weekly report</h1>
       <ReportClient />
     </div>
-  );
+  </>);
 }

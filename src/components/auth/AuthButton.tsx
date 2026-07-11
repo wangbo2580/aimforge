@@ -9,6 +9,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 export default function AuthButton() {
   const [user, setUser] = useState<User | null>(null);
+  const [isPro, setIsPro] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -17,6 +18,9 @@ export default function AuthButton() {
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user ?? null);
       setReady(true);
+      if (data.user) {
+        fetch('/api/me').then((response) => response.json()).then((result) => setIsPro(Boolean(result.isPro))).catch(() => undefined);
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
@@ -38,12 +42,22 @@ export default function AuthButton() {
   if (!ready) return null;
 
   if (user) {
+    const avatarUrl = user.user_metadata?.avatar_url as string | undefined;
+    const displayName = (user.user_metadata?.full_name as string | undefined) ?? user.email ?? 'Account';
     return (
       <Link
         href="/account"
-        className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-blue-300 transition-colors hover:bg-gray-800 hover:text-white md:px-4"
+        aria-label={`${displayName} account${isPro ? ', Pro' : ''}`}
+        className="flex shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-blue-200 transition-colors hover:bg-gray-800 hover:text-white"
       >
-        Account
+        <span
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 bg-cover bg-center text-xs font-bold text-white ring-2 ring-blue-400/40"
+          style={avatarUrl ? { backgroundImage: `url(${avatarUrl})` } : undefined}
+        >
+          {!avatarUrl && displayName.slice(0, 1).toUpperCase()}
+        </span>
+        <span className="hidden max-w-28 truncate lg:inline">{displayName.split(' ')[0]}</span>
+        {isPro && <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-blue-200">Pro</span>}
       </Link>
     );
   }

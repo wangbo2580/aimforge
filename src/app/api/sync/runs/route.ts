@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   }
 
   const runs = Array.isArray(body.runs) ? body.runs.slice(0, 500) : [];
-  const rows = runs
+  const candidateRows = runs
     .filter((r) => typeof r.timestamp === 'number')
     .map((r) => ({
       user_id: user.id,
@@ -65,22 +65,32 @@ export async function POST(request: Request) {
       aim_engine: r.aimEngine ?? null,
       performed_at: new Date(r.timestamp as number).toISOString(),
     }));
+  const rows = Array.from(new Map(candidateRows.map((row) => [row.client_run_id, row])).values());
+  const failed = runs.length - rows.length;
 
   if (rows.length === 0) {
-    return NextResponse.json({ synced: 0 });
+    const { count: cloudTotal } = await supabase.from('training_runs').select('*', { count: 'exact', head: true }).eq('user_id', user.id);
+    return NextResponse.json({ synced: 0, existing: 0, failed, cloudTotal: cloudTotal ?? 0 });
   }
 
-  const { error, count } = await supabase
-    .from('training_runs')
-    .upsert(rows, {
-      onConflict: 'user_id,client_run_id',
-      ignoreDuplicates: true,
-      count: 'exact',
-    });
+  const ids = rows.map((row) => row.client_run_id);
+  const { data: existingRows, error: existingError } = await supabase.from('training_runs').select('client_run_id').eq('user_id', user.id).in('client_run_id', ids);
+  if (existingError) return NextResponse.json({ error: existingError.message }, { status: 500 });
+  const existingIds = new Set((existingRows ?? []).map((row) => row.client_run_id));
+  const newRows = rows.filter((row) => !existingIds.has(row.client_run_id));
+
+  const { error } = newRows.length > 0
+    ? await supabase.from('training_runs').upsert(newRows, {
+        onConflict: 'user_id,client_run_id',
+        ignoreDuplicates: true,
+      })
+    : { error: null };
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ synced: count ?? 0 });
+  const { count: cloudTotal, error: countError } = await supabase.from('training_runs').select('*', { count: 'exact', head: true }).eq('user_id', user.id);
+  if (countError) return NextResponse.json({ error: countError.message }, { status: 500 });
+  return NextResponse.json({ synced: newRows.length, existing: existingIds.size, failed, cloudTotal: cloudTotal ?? 0 });
 }

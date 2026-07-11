@@ -163,12 +163,12 @@ export default function SevenDayPlan({
               Want this plan as a weekly progress report?
             </h3>
             <p className="mt-2 max-w-2xl text-sm text-gray-300">
-              Founder Beta tests $4.99/mo personal plans, weak-point reports, and role-based CS2
-              routines before a paid subscription is built.
+              Pro turns your synced training history into a weekly weak-point report, a personal
+              7-day plan, and unlimited follow-ups with AI Coach.
             </p>
           </div>
           <Link
-            href={`/pro-beta?source=stats_plan&weak_mode=${encodeURIComponent(weakMode)}`}
+            href="/upgrade"
             onClick={() => {
               trackEvent('training_plan_unlock_click', {
                 source: 'stats_plan',
@@ -185,7 +185,7 @@ export default function SevenDayPlan({
             }}
             className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
           >
-            Join $4.99 Founder Beta
+            Unlock Pro — $4.99/mo
           </Link>
         </div>
       </div>

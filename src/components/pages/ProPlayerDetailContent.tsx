@@ -77,7 +77,6 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
   const faqs = getPlayerFaqs(player);
   const crosshairDesc = getPlayerCrosshairDescription(player);
   const roleText = player.role.toLowerCase();
-  const roleParam = roleText.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pro';
   const recommendedRoutine = roleText.includes('awp')
     ? {
         href: '/play/routines/awp-flick',
@@ -454,11 +453,11 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             Want the plan after testing this setup?
           </p>
           <p className="mt-1 text-xs text-gray-300">
-            AI Coach Pro Beta turns a pro setup test into a role-based 7-day routine and weekly
-            progress report.
+            AI Coach Pro turns your training data into unlimited coaching follow-ups, a focused
+            7-day routine, and a weekly progress report.
           </p>
           <Link
-            href={`/pro-beta?source=pro_detail&role=${encodeURIComponent(roleParam)}`}
+            href="/upgrade"
             onClick={() =>
               trackEvent('pro_beta_details_click', {
                 source: 'pro_detail',
@@ -468,7 +467,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             }
             className="mt-3 inline-flex rounded-lg bg-yellow-500 px-4 py-2 text-sm font-bold text-gray-950 transition-colors hover:bg-yellow-400"
           >
-            Join $4.99 Founder Beta
+            Unlock Pro — $4.99/mo
           </Link>
         </div>
       </div>

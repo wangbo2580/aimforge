@@ -84,11 +84,11 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
             Test a setup in 90 seconds
           </Link>
           <Link
-            href="/pro-beta?source=pro_hero"
+            href="/upgrade"
             onClick={() => trackEvent('pro_beta_details_click', { source: 'pro_hero' })}
             className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-5 py-3 font-semibold text-yellow-100 transition-colors hover:border-yellow-300"
           >
-            Get a role-based routine
+            Unlock AI Coach Pro
           </Link>
         </div>
       </div>

@@ -187,19 +187,19 @@ export default function PlayClient() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                    AI Coach Pro Founder Beta
+                    AI Coach Pro
                   </p>
                   <h2 className="mt-2 text-2xl font-black text-white">
                     Get a personal warm-up plan after your next run
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm text-gray-300">
-                    Testing $4.99/mo Founder pricing for weekly progress reports, weak-point
-                    planning, and role-based routines for riflers, AWPers, entries, and support.
+                    Get unlimited coaching follow-ups, automatic deep analysis, weekly progress
+                    reports, and a personal 7-day training plan.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/pro-beta?source=play_hub&role=not_selected"
+                    href="/upgrade"
                     onClick={() =>
                       trackEvent('pro_beta_details_click', {
                         source: 'play_hub',
@@ -209,7 +209,7 @@ export default function PlayClient() {
                     }
                     className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
                   >
-                    Join Founder Beta
+                    Unlock Pro — $4.99/mo
                   </Link>
                   <Link
                     href={primaryWarmupHref}
