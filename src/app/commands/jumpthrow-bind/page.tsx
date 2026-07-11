@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import { cookies } from 'next/headers';
+import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 
@@ -104,7 +106,8 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
   );
 }
 
-export default function JumpthrowBindPage() {
+export default async function JumpthrowBindPage() {
+  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="jumpthrow-bind" />;
   return (
     <div className="min-h-screen flex flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

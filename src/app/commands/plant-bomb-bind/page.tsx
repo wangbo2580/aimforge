@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import { cookies } from 'next/headers';
+import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
 import TrackedLink from '@/components/ui/TrackedLink';
 
@@ -150,7 +152,8 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
   );
 }
 
-export default function PlantBombBindPage() {
+export default async function PlantBombBindPage() {
+  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="plant-bomb-bind" />;
   return (
     <div className="min-h-screen flex flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

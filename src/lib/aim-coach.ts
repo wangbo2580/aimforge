@@ -1,6 +1,7 @@
 import { TrainingResult } from '@/types/game';
 
 export interface AimCoachInput {
+  locale?: 'en' | 'zh';
   routineId?: string;
   routineLabel?: string;
   results: TrainingResult[];
@@ -24,6 +25,7 @@ export interface AimCoachDiagnosis {
   nextDrill: string;
   caution: string;
   confidence: 'high' | 'medium' | 'low';
+  evidence?: string;
   model?: string;
 }
 
@@ -49,21 +51,34 @@ export function shouldUseDeepCoach(question: string) {
   ].some((term) => normalized.includes(term));
 }
 
-function getAccuracyTrend(results: TrainingResult[]) {
-  if (results.length < 2) return 'not enough history';
+function getAccuracyTrend(results: TrainingResult[], zh: boolean) {
+  if (results.length < 2) return zh ? '目前只有一轮数据，暂时不能判断长期趋势' : 'There is only one run, so a longer-term trend cannot be judged yet';
   const first = results[0].accuracy;
   const last = results[results.length - 1].accuracy;
-  if (last - first >= 5) return 'accuracy improved through the routine';
-  if (first - last >= 5) return 'accuracy dropped through the routine';
-  return 'accuracy stayed stable through the routine';
+  if (last - first >= 5) return zh ? '本次流程中准确率逐步提升' : 'accuracy improved through the routine';
+  if (first - last >= 5) return zh ? '本次流程后段准确率有所下降' : 'accuracy dropped through the routine';
+  return zh ? '本次流程中的准确率相对稳定' : 'accuracy stayed stable through the routine';
 }
 
 export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagnosis {
   const { summary, results } = input;
+  const zh = input.locale === 'zh';
   const lowInputConfidence = summary.rawInputRuns < Math.max(1, Math.ceil(results.length / 2));
-  const trend = getAccuracyTrend(results);
+  const trend = getAccuracyTrend(results, zh);
+  const latest = results.at(-1);
+  const evidence = latest
+    ? (zh
+      ? `本轮准确率 ${latest.accuracy.toFixed(1)}%，命中 ${latest.hits} 次，失误 ${latest.misses} 次。`
+      : `This run recorded ${latest.accuracy.toFixed(1)}% accuracy, ${latest.hits} hits, and ${latest.misses} misses.`)
+    : '';
 
-  const weakModeCopy =
+  const weakModeCopy = zh
+    ? summary.weakMode === 'tracking'
+      ? { headline: '目前更值得关注持续跟枪控制', diagnosis: `现有数据中 Tracking 表现相对较弱，但${results.length < 2 ? '单轮结果不足以确认这是长期弱点' : '仍需结合后续训练确认是否稳定出现'}。`, nextDrill: '使用与本轮相同设置再完成一次 Tracking，先保持准星稳定接触目标，再追求分数。' }
+      : summary.weakMode === 'flicking'
+      ? { headline: '目前更值得关注甩枪落点稳定性', diagnosis: `现有数据中 Flicking 表现相对较弱，但${results.length < 2 ? '单轮结果不足以确认这是长期弱点' : '仍需结合后续训练确认是否稳定出现'}。`, nextDrill: '使用与本轮相同设置再完成一次 Flicking，先确认准星落稳再点击。' }
+      : { headline: '目前先稳定点击准确率', diagnosis: `现有数据更适合先观察点击准确率和失误数量，${results.length < 2 ? '还不能据此判断点击节奏是长期弱点' : '再根据多轮变化判断是否需要加速'}。`, nextDrill: '使用与本轮相同设置再完成一次 Gridshot，优先减少失误，暂时不要提高难度。' }
+    :
     summary.weakMode === 'tracking'
       ? {
           headline: 'Tracking control needs the most attention today',
@@ -88,12 +103,13 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
   return {
     source: 'local',
     headline: weakModeCopy.headline,
-    diagnosis: `${weakModeCopy.diagnosis} ${trend}.`,
+    diagnosis: `${weakModeCopy.diagnosis} ${trend}${zh ? '。' : '.'}`,
+    evidence,
     nextDrill: weakModeCopy.nextDrill,
     caution: lowInputConfidence
-      ? 'Input confidence was limited. Treat this as a browser practice result, not a precise CS2 hand-feel benchmark.'
-      : 'Input confidence looked acceptable for a browser trainer. Keep the same sensitivity for a few days before changing it.',
-    confidence: lowInputConfidence ? 'medium' : 'high',
+      ? (zh ? '本轮输入可信度有限，只能作为浏览器训练参考，不能等同于 CS2 实战手感。' : 'Input confidence was limited. Treat this as a browser practice result, not a precise CS2 hand-feel benchmark.')
+      : (zh ? '本轮输入状态正常。建议保持当前灵敏度和训练设置，先积累可比较的数据。' : 'Input confidence looked acceptable. Keep the same sensitivity and settings while building comparable history.'),
+    confidence: results.length < 2 || lowInputConfidence ? 'low' : 'high',
   };
 }
 
@@ -107,6 +123,7 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     hits: result.hits,
     misses: result.misses,
     duration: result.duration,
+    config: result.config,
     inputMode: result.inputMode,
     aimEngine: result.aimEngine,
   }));
@@ -116,7 +133,11 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     'Give a concise, honest diagnosis based only on the provided drill data.',
     'Do not claim to know the user CS2 rank, match performance, recoil skill, game sense, or real in-game improvement.',
     'Mention input confidence if raw input was not active for most runs.',
-    'Return strict JSON with keys: headline, diagnosis, nextDrill, caution, confidence.',
+    `Reply in ${input.locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
+    'Cite concrete run metrics. With only one run, never declare a long-term weakness; state that more data is needed.',
+    'Recommend only a drill that exists in the supplied results and only settings present in its config. Never invent a mode or setting.',
+    'The next drill must be immediately executable in this product and should include one measurable target.',
+    'Return strict JSON with keys: headline, evidence, diagnosis, nextDrill, caution, confidence.',
     'confidence must be high, medium, or low.',
     '',
     JSON.stringify(
@@ -127,6 +148,11 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
         localRuns: input.localRuns,
         streak: input.streak,
         results: compactResults,
+        supportedCapabilities: {
+          gridshot: ['duration', 'targetSize', 'targetCount'],
+          tracking: ['duration', 'targetSize', 'movePattern', 'speed'],
+          flicking: ['duration', 'targetSize', 'targetDistance'],
+        },
       },
       null,
       2

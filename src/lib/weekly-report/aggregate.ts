@@ -20,6 +20,10 @@ export interface WeeklyMetrics {
   totalRuns: number;
   activeDays: number;
   overallAvgAccuracy: number;
+  bestAccuracy: number;
+  firstAccuracy: number | null;
+  latestAccuracy: number | null;
+  accuracyDelta: number | null;
   byMode: Record<string, ModeStat>;
   weakestMode: string | null;
   accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient';
@@ -90,6 +94,11 @@ export function computeWeeklyMetrics(
     accuracyTrend =
       lastAvg - firstAvg >= 3 ? 'up' : firstAvg - lastAvg >= 3 ? 'down' : 'flat';
   }
+  const firstAccuracy = withAcc.length ? withAcc[0].accuracy as number : null;
+  const latestAccuracy = withAcc.length ? withAcc.at(-1)!.accuracy as number : null;
+  const accuracyDelta = firstAccuracy !== null && latestAccuracy !== null
+    ? +(latestAccuracy - firstAccuracy).toFixed(1)
+    : null;
 
   return {
     weekStart: weekStart.toISOString().slice(0, 10),
@@ -97,6 +106,10 @@ export function computeWeeklyMetrics(
     totalRuns: valid.length,
     activeDays: days.size,
     overallAvgAccuracy,
+    bestAccuracy: withAcc.length ? +Math.max(...withAcc.map((run) => run.accuracy as number)).toFixed(1) : 0,
+    firstAccuracy,
+    latestAccuracy,
+    accuracyDelta,
     byMode,
     weakestMode,
     accuracyTrend,

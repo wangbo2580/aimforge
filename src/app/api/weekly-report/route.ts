@@ -45,6 +45,14 @@ export async function GET(request: Request) {
   const weekEnd = new Date(weekStart.getTime() + 6 * 86_400_000);
   const weekStartStr = weekStart.toISOString().slice(0, 10);
 
+  // A saved report is valid only while the underlying weekly run count is unchanged.
+  const { data: currentRuns } = await supabase
+    .from('training_runs')
+    .select('training_type, accuracy, score, avg_reaction_time, performed_at')
+    .eq('user_id', ent.userId)
+    .gte('performed_at', weekStart.toISOString());
+  const currentMetrics = computeWeeklyMetrics((currentRuns ?? []) as CloudRun[], weekStart, weekEnd);
+
   // 1. 缓存命中直返
   const { data: cached } = await supabase
     .from('weekly_reports')
@@ -58,8 +66,10 @@ export async function GET(request: Request) {
       weakFocus?: string;
       nextWeekPlan?: unknown[];
       locale?: string;
+      schemaVersion?: number;
     };
-    if (planJson.locale === locale) return NextResponse.json({
+    const cachedMetrics = cached.metrics as { totalRuns?: number } | null;
+    if (planJson.locale === locale && planJson.schemaVersion === 2 && cachedMetrics?.totalRuns === currentMetrics.totalRuns) return NextResponse.json({
       cached: true,
       metrics: cached.metrics,
       content: {
@@ -73,13 +83,7 @@ export async function GET(request: Request) {
   }
 
   // 2. 拉本周训练记录
-  const { data: runs } = await supabase
-    .from('training_runs')
-    .select('training_type, accuracy, score, avg_reaction_time, performed_at')
-    .eq('user_id', ent.userId)
-    .gte('performed_at', weekStart.toISOString());
-
-  const metrics = computeWeeklyMetrics((runs ?? []) as CloudRun[], weekStart, weekEnd);
+  const metrics = currentMetrics;
 
   if (metrics.totalRuns < MIN_RUNS) {
     return NextResponse.json({ notEnough: true, metrics, needed: MIN_RUNS });
@@ -148,7 +152,7 @@ export async function GET(request: Request) {
       week_end: weekEnd.toISOString().slice(0, 10),
       metrics,
       report_body: content.summary,
-      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan, locale },
+      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan, locale, schemaVersion: 2 },
       model: content.source === 'ai' ? content.model : null,
       token_usage: tokenUsage,
       status: 'ready',

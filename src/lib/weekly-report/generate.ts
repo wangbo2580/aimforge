@@ -89,7 +89,9 @@ export function buildWeeklyReportPrompt(m: WeeklyMetrics, locale: 'en' | 'zh' = 
     'Write a short, honest weekly progress report and a 7-day next-week warm-up plan, based ONLY on the metrics provided.',
     'Do not claim to know the user real CS2 rank, match performance, or in-game skill. Base everything on the drill metrics.',
     `Write all user-facing text in ${locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
-    'Return STRICT JSON with keys: summary (2-4 specific sentences), weakFocus (identify the weakest measured signal, explain why it matters, and give one measurable target), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
+    'Explain the change from first to latest accuracy and mention the best measured accuracy when available. Do not confuse a single run with a trend.',
+    'Only recommend Gridshot, Tracking, Flicking, the 90-second warm-up, or the 5-minute warm-up. Never invent drills or unsupported settings.',
+    'Return STRICT JSON with keys: summary (3-5 specific sentences with evidence), weakFocus (identify the weakest measured signal, explain why it matters, and give one measurable target), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
     '',
     JSON.stringify(m, null, 2),
   ].join('\n');

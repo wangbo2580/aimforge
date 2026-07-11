@@ -23,6 +23,12 @@ function parseJsonObject(text: string) {
   }
 }
 
+function matchesRequestedLanguage(data: Partial<AimCoachDiagnosis> | null, locale: AimCoachInput['locale']) {
+  if (!data || locale !== 'zh') return true;
+  const userText = [data.headline, data.evidence, data.diagnosis, data.nextDrill, data.caution].filter(Boolean).join('');
+  return /[\u4e00-\u9fff]/.test(userText);
+}
+
 function normalizeDiagnosis(
   data: Partial<AimCoachDiagnosis> | null,
   fallback: AimCoachDiagnosis,
@@ -36,6 +42,7 @@ function normalizeDiagnosis(
     diagnosis: data.diagnosis || fallback.diagnosis,
     nextDrill: data.nextDrill || fallback.nextDrill,
     caution: data.caution || fallback.caution,
+    evidence: data.evidence || fallback.evidence,
     confidence:
       data.confidence === 'high' || data.confidence === 'medium' || data.confidence === 'low'
         ? data.confidence
@@ -85,7 +92,7 @@ export async function POST(request: NextRequest) {
               {
                 role: 'system',
                 content:
-                  'You write short, accurate aim-training diagnostics. You avoid overclaiming and return valid JSON only.',
+                  `You write short, accurate aim-training diagnostics in ${input.locale === 'zh' ? 'Simplified Chinese' : 'English'}. You avoid overclaiming, use only supported product capabilities, and return valid JSON only.`,
               },
               {
                 role: 'user',
@@ -114,10 +121,10 @@ export async function POST(request: NextRequest) {
     const content = data?.choices?.[0]?.message?.content;
     const parsed = typeof content === 'string' ? parseJsonObject(content) : null;
 
-    return NextResponse.json({
-      diagnosis: normalizeDiagnosis(parsed, fallback, model),
-      usedFallback: false,
-    });
+    if (!matchesRequestedLanguage(parsed, input.locale)) {
+      return NextResponse.json({ diagnosis: fallback, usedFallback: true, reason: 'language_mismatch' });
+    }
+    return NextResponse.json({ diagnosis: normalizeDiagnosis(parsed, fallback, model), usedFallback: false });
   } catch (error) {
     console.error('AI coach error:', error);
     return NextResponse.json({

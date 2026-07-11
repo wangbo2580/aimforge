@@ -21,6 +21,26 @@ export default function AccountClient({ user, plan }: Props) {
   const [cancelling, setCancelling] = useState(false);
   const [cancelMsg, setCancelMsg] = useState('');
 
+  const formatSyncResult = (result: Awaited<ReturnType<typeof syncLocalHistory>>, automatic = false) => {
+    if (!('synced' in result)) return text(`Sync error: ${result.error}`, `同步失败：${result.error}`);
+    if (automatic) {
+      return text(
+        `Automatic sync: ${result.synced} new, ${result.existing} already in cloud. ${result.cloudTotal} total.`,
+        `刚刚自动同步：新增 ${result.synced} 条，已有 ${result.existing} 条。云端目前共 ${result.cloudTotal} 条训练记录。`
+      );
+    }
+    if (result.synced === 0) {
+      return text(
+        `No new runs this time. All ${result.existing} local runs are already in cloud; ${result.cloudTotal} total.`,
+        `本次没有新增记录，本地 ${result.existing} 条均已在云端。云端目前共 ${result.cloudTotal} 条训练记录。`
+      );
+    }
+    return text(
+      `${result.synced} new, ${result.existing} already synced. ${result.cloudTotal} runs are now in cloud.`,
+      `新增 ${result.synced} 条，已有 ${result.existing} 条。云端目前共 ${result.cloudTotal} 条训练记录。`
+    );
+  };
+
   useEffect(() => {
     const timerId = window.setTimeout(() => {
       try {
@@ -36,7 +56,15 @@ export default function AccountClient({ user, plan }: Props) {
 
   // 登录后首次进账号页自动同步一次
   useEffect(() => {
-    if (user) void syncLocalHistory();
+    let active = true;
+    if (user) {
+      void syncLocalHistory().then((result) => {
+        if (active) setSyncMsg(formatSyncResult(result, true));
+      });
+    }
+    return () => { active = false; };
+  // Locale changes should update future messages, not repeat the sync.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   if (!user) {
@@ -48,11 +76,7 @@ export default function AccountClient({ user, plan }: Props) {
     setSyncMsg('');
     const r = await syncLocalHistory();
     setSyncing(false);
-    setSyncMsg(
-      'synced' in r
-        ? text(`${r.synced} new, ${r.existing} already synced. ${r.cloudTotal} runs are now in your cloud history${r.failed ? `; ${r.failed} invalid runs skipped` : ''}.`, `新增 ${r.synced} 条，已有 ${r.existing} 条。云端目前共 ${r.cloudTotal} 条训练记录${r.failed ? `；跳过 ${r.failed} 条无效记录` : ''}。`)
-        : text(`Sync error: ${r.error}`, `同步失败：${r.error}`)
-    );
+    setSyncMsg(formatSyncResult(r));
   };
 
   const signOut = async () => {

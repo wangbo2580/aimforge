@@ -86,6 +86,8 @@ export default async function CommandsHubPage() {
     const cat = categoryLabels[cmd.category] ?? categoryLabels.bind;
     const diff = difficultyLabels[cmd.difficulty] ?? difficultyLabels.beginner;
     const localized = localizedCommands[cmd.slug];
+    const categoryName = zh ? ({ bind: '按键绑定', console: '控制台', practice: '训练服' }[cmd.category] ?? cat.label) : cat.label;
+    const difficultyName = zh ? ({ beginner: '入门', intermediate: '进阶', advanced: '高级' }[cmd.difficulty] ?? diff.label) : diff.label;
     return (
       <TrackedLink
         key={cmd.slug}
@@ -95,8 +97,8 @@ export default async function CommandsHubPage() {
         className="group block rounded-2xl bg-gray-800 p-6 transition-all hover:bg-gray-700 hover:ring-2 hover:ring-blue-500"
       >
         <div className="mb-3 flex items-center gap-2">
-          <span className={`rounded px-2 py-1 text-xs font-medium ${cat.color}`}>{cat.label}</span>
-          <span className={`text-xs font-medium ${diff.color}`}>{diff.label}</span>
+          <span className={`rounded px-2 py-1 text-xs font-medium ${cat.color}`}>{categoryName}</span>
+          <span className={`text-xs font-medium ${diff.color}`}>{difficultyName}</span>
         </div>
         <h3 className="text-xl font-bold transition-colors group-hover:text-blue-400">{zh ? localized?.title ?? cmd.title : cmd.title}</h3>
         <p className="mt-2 text-sm text-gray-400">{zh ? localized?.description ?? cmd.description : cmd.description}</p>

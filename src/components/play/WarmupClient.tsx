@@ -336,7 +336,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     fetch('/api/aim-coach', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(input),
+      body: JSON.stringify({ ...input, locale }),
     })
       .then((response) => response.json())
       .then((data) => {
@@ -356,7 +356,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       .catch(() => {
         setAiStatus('fallback');
       });
-  }, [progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
+  }, [locale, progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
 
   const handleRoleSelect = (role: CoachRole) => {
     setSelectedRole(role);
@@ -533,6 +533,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                     : 'Local coach'}
                 </span>
               </div>
+              {aiDiagnosis?.evidence && <p className="mt-3 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}
               <p className="mt-3 text-sm text-gray-300">
                 {aiDiagnosis?.diagnosis ?? summary.recommendation}
               </p>
@@ -568,13 +569,20 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               {(aiStatus === 'ready' || aiStatus === 'fallback') && (
                 <p className="mt-5 text-xs text-gray-500">
                   {aiStatus === 'ready'
-                    ? 'AI deep analysis added above · one per run.'
-                    : 'AI was unavailable — showing the local coach read · one per run.'}
+                    ? text('Initial AI analysis complete. Continue with a follow-up below.', '初始 AI 分析已完成，可以在下方继续追问。')
+                    : text('AI was unavailable — a local coach analysis is shown.', 'AI 暂时不可用，当前显示本地教练分析。')}
                 </p>
               )}
 
               {aiDiagnosis && (
                 <>
+                  {aiStatus === 'ready' && (
+                    <AiCoachFollowUp
+                      clientRunId={`routine-${routine.id}-${results[results.length - 1]?.timestamp ?? 'completed'}`}
+                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak }}
+                      diagnosis={aiDiagnosis}
+                    />
+                  )}
                   <AiCoachFeedback
                     source="warmup_ai_coach"
                     diagnosisHeadline={aiDiagnosis.headline}
@@ -588,13 +596,6 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                       localRuns: trainingHistory.length,
                     }}
                   />
-                  {aiStatus === 'ready' && (
-                    <AiCoachFollowUp
-                      clientRunId={`routine-${routine.id}-${results[results.length - 1]?.timestamp ?? 'completed'}`}
-                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak }}
-                      diagnosis={aiDiagnosis}
-                    />
-                  )}
                 </>
               )}
             </section>

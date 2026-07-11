@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import { cookies } from 'next/headers';
+import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
 
 export const metadata: Metadata = {
@@ -105,7 +107,8 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
   );
 }
 
-export default function NoclipBindPage() {
+export default async function NoclipBindPage() {
+  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="noclip-bind" />;
   return (
     <div className="min-h-screen flex flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

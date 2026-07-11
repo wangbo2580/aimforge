@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 
 export default function HomeClient() {
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
 
   const trainingModes = [
     {
@@ -216,6 +218,23 @@ export default function HomeClient() {
                   <p className="text-sm text-gray-400">{t(feature.descKey)}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-blue-500/15 bg-blue-500/5 px-4 py-14">
+          <div className="container mx-auto max-w-5xl">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">AI Coach Pro</p>
+                <h2 className="mt-3 text-3xl font-black text-white">{zh ? '从一次训练，变成持续进步' : 'Turn isolated runs into measurable progress'}</h2>
+                <p className="mt-3 text-gray-300">{zh ? '免费版帮你完成训练、获得 AI 总结并追问一次。Pro 将训练历史同步到云端，用持续追问、趋势和每周计划把每次训练连接起来。' : 'Free gives you every core drill, an AI summary, and one follow-up. Pro connects your history with ongoing coaching, trends, and a weekly plan.'}</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-gray-700 bg-gray-900 p-5"><p className="font-bold text-white">{zh ? '免费训练闭环' : 'Free training loop'}</p><p className="mt-2 text-sm text-gray-400">{zh ? '训练 → AI 总结 → 免费追问一次' : 'Train → AI summary → one free follow-up'}</p></div>
+                <div className="rounded-xl border border-blue-500/40 bg-blue-500/10 p-5"><p className="font-bold text-blue-100">Pro</p><p className="mt-2 text-sm text-blue-100/80">{zh ? '云端历史 → 持续追问 → 趋势 → 每周计划' : 'Cloud history → ongoing coaching → trends → weekly plan'}</p></div>
+                <Link href="/upgrade" className="sm:col-span-2 rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-500">{zh ? '查看 Pro 如何帮助你进步' : 'See how Pro helps you improve'}</Link>
+              </div>
             </div>
           </div>
         </section>

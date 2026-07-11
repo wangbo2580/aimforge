@@ -7,7 +7,7 @@ import { useI18n } from '@/lib/i18n';
 interface PlanDay { day: number; focus: string; drills: string }
 interface ModeStat { runs: number; avgAccuracy: number; bestScore: number }
 interface Content { source: 'local' | 'ai'; summary: string; weakFocus: string; nextWeekPlan: PlanDay[]; model?: string }
-interface Metrics { weekStart: string; weekEnd: string; totalRuns: number; activeDays: number; overallAvgAccuracy: number; byMode: Record<string, ModeStat>; weakestMode: string | null; accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient' }
+interface Metrics { weekStart: string; weekEnd: string; totalRuns: number; activeDays: number; overallAvgAccuracy: number; bestAccuracy: number; firstAccuracy: number | null; latestAccuracy: number | null; accuracyDelta: number | null; byMode: Record<string, ModeStat>; weakestMode: string | null; accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient' }
 interface ApiResponse { notEnough?: boolean; needed?: number; cached?: boolean; metrics?: Metrics; content?: Content; error?: string }
 
 export default function ReportClient() {
@@ -45,10 +45,11 @@ export default function ReportClient() {
       <p className="mt-2 text-sm text-gray-400">{metrics.weekStart} → {metrics.weekEnd} · {data?.cached ? text('Saved report', '已保存报告') : text('Fresh analysis', '最新分析')}</p>
     </div>
 
-    <section className="grid gap-3 sm:grid-cols-3">
+    <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Training volume', '训练量')}</p><p className="mt-2 text-2xl font-bold text-white">{metrics.totalRuns}</p><p className="text-xs text-gray-500">{text(`${metrics.activeDays} active day(s)`, `覆盖 ${metrics.activeDays} 天`)}</p></div>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Average accuracy', '平均准确率')}</p><p className="mt-2 text-2xl font-bold text-white">{metrics.overallAvgAccuracy}%</p><p className="text-xs text-gray-500">{text('Across all browser drills', '覆盖全部浏览器训练')}</p></div>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Accuracy trend', '准确率趋势')}</p><p className="mt-2 text-2xl font-bold text-blue-300">{trend}</p><p className="text-xs text-gray-500">{text('First half vs second half', '前半周与后半周对比')}</p></div>
+      <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Best accuracy', '本周最佳准确率')}</p><p className="mt-2 text-2xl font-bold text-green-300">{metrics.bestAccuracy}%</p><p className="text-xs text-gray-500">{metrics.accuracyDelta === null ? text('More runs needed', '需要更多训练记录') : text(`${metrics.accuracyDelta >= 0 ? '+' : ''}${metrics.accuracyDelta}% first to latest`, `首轮到最新 ${metrics.accuracyDelta >= 0 ? '+' : ''}${metrics.accuracyDelta}%`)}</p></div>
     </section>
 
     <section className="rounded-xl border border-blue-500/25 bg-blue-500/10 p-5">

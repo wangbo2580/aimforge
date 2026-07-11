@@ -207,7 +207,7 @@ function ResultScreenContent({
     fetch('/api/aim-coach', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(aiCoachInput),
+      body: JSON.stringify({ ...aiCoachInput, locale }),
     })
       .then((response) => response.json())
       .then((data) => {
@@ -465,12 +465,13 @@ function ResultScreenContent({
           )}
 
           {aiStatus === 'loading' && (
-            <p className="mt-3 text-sm text-blue-200">Analyzing your run with AI…</p>
+            <p className="mt-3 text-sm text-blue-200">{text('Analyzing your run with AI…', 'AI 正在分析本轮训练…')}</p>
           )}
 
           {aiDiagnosis && (
             <div className="mt-3">
               <h3 className="text-lg font-bold text-white">{aiDiagnosis.headline}</h3>
+              {aiDiagnosis.evidence && <p className="mt-2 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}
               <p className="mt-2 text-sm text-gray-300">{aiDiagnosis.diagnosis}</p>
               <div className="mt-3 rounded-lg bg-gray-950/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
@@ -483,10 +484,17 @@ function ResultScreenContent({
               )}
               <p className="mt-2 text-xs text-gray-500">
                 {aiStatus === 'fallback'
-                  ? 'AI was unavailable — local coach read shown · one per run.'
-                  : 'One AI analysis per run.'}
+                  ? text('AI was unavailable — a local coach analysis is shown.', 'AI 暂时不可用，当前显示本地教练分析。')
+                  : text('Initial AI analysis complete. Continue with a follow-up below.', '初始 AI 分析已完成，可以在下方继续追问。')}
               </p>
 
+              {aiStatus === 'ready' && (
+                <AiCoachFollowUp
+                  clientRunId={String(result.timestamp)}
+                  training={aiCoachInput}
+                  diagnosis={aiDiagnosis}
+                />
+              )}
               <AiCoachFeedback
                 source="drill_ai_coach"
                 diagnosisHeadline={aiDiagnosis.headline}
@@ -502,13 +510,6 @@ function ResultScreenContent({
                   localRuns: trainingHistory.length,
                 }}
               />
-              {aiStatus === 'ready' && (
-                <AiCoachFollowUp
-                  clientRunId={String(result.timestamp)}
-                  training={aiCoachInput}
-                  diagnosis={aiDiagnosis}
-                />
-              )}
             </div>
           )}
         </div>
