@@ -8,7 +8,7 @@ import SensitivityConfig from '@/components/game/SensitivityConfig';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import { trackEvent } from '@/lib/analytics';
-import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis } from '@/lib/aim-coach';
+import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
 import {
@@ -548,10 +548,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </div>
               {aiDiagnosis && (
                 <p className="mt-3 text-xs font-medium text-blue-300">
-                  {text(
-                    `Based on ${aiDiagnosis.analysisRunCount ?? results.length} run(s)${aiDiagnosis.historySource === 'cloud' ? ' from Pro cloud history' : ' from this device'}`,
-                    `分析范围：${aiDiagnosis.analysisRunCount ?? results.length} 轮${aiDiagnosis.historySource === 'cloud' ? '（Pro 云端历史）' : '（本设备记录）'}`
-                  )}
+                  {formatAnalysisScope(aiDiagnosis, locale, results.length)}
                 </p>
               )}
               {aiDiagnosis?.evidence && <p className="mt-3 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}

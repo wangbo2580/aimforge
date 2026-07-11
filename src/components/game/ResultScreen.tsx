@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { TrainingResult } from '@/types/game';
-import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
+import { AimCoachDiagnosis, AimCoachInput, formatAnalysisScope } from '@/lib/aim-coach';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import { useI18n, useTranslation } from '@/lib/i18n';
@@ -494,10 +494,7 @@ function ResultScreenContent({
           {aiDiagnosis && (
             <div className="mt-3">
               <p className="mb-2 text-xs font-medium text-blue-300">
-                {text(
-                  `Based on ${aiDiagnosis.analysisRunCount ?? 1} run(s)${aiDiagnosis.historySource === 'cloud' ? ' from Pro cloud history' : ' from this device'}`,
-                  `分析范围：${aiDiagnosis.analysisRunCount ?? 1} 轮${aiDiagnosis.historySource === 'cloud' ? '（Pro 云端历史）' : '（本设备记录）'}`
-                )}
+                {formatAnalysisScope(aiDiagnosis, locale, 1)}
               </p>
               <h3 className="text-lg font-bold text-white">{aiDiagnosis.headline}</h3>
               {aiDiagnosis.evidence && <p className="mt-2 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}

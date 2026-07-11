@@ -1,5 +1,7 @@
 import { TrainingResult } from '@/types/game';
 
+export type AimCoachHistorySource = 'current' | 'local' | 'cloud' | 'hybrid';
+
 export interface AimCoachInput {
   locale?: 'en' | 'zh';
   routineId?: string;
@@ -17,7 +19,7 @@ export interface AimCoachInput {
   localRuns?: number;
   streak?: number;
   history?: TrainingResult[];
-  historySource?: 'local' | 'cloud';
+  historySource?: AimCoachHistorySource;
 }
 
 export interface AimCoachDiagnosis {
@@ -30,12 +32,23 @@ export interface AimCoachDiagnosis {
   evidence?: string;
   model?: string;
   analysisRunCount?: number;
-  historySource?: 'local' | 'cloud';
+  historySource?: AimCoachHistorySource;
 }
 
 export interface AimCoachMessage {
   role: 'user' | 'assistant';
   content: string;
+}
+
+export function formatAnalysisScope(diagnosis: Pick<AimCoachDiagnosis, 'analysisRunCount' | 'historySource'>, locale: 'en' | 'zh', currentRunFallback = 1) {
+  const count = diagnosis.analysisRunCount ?? currentRunFallback;
+  const source = diagnosis.historySource ?? (count > currentRunFallback ? 'local' : 'current');
+  if (locale === 'zh') {
+    const label = source === 'cloud' ? 'Pro 云端历史' : source === 'hybrid' ? 'Pro 云端与本地历史' : source === 'local' ? '本设备记录' : '仅本次训练';
+    return `分析范围：${count} 轮（${label}）`;
+  }
+  const label = source === 'cloud' ? 'Pro cloud history' : source === 'hybrid' ? 'Pro cloud and device history' : source === 'local' ? 'this device' : 'current training only';
+  return `Based on ${count} run${count === 1 ? '' : 's'} (${label})`;
 }
 
 export interface AimCoachFollowUpInput {
