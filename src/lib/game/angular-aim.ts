@@ -15,7 +15,7 @@ export interface ProjectedTarget {
 }
 
 const HORIZONTAL_FOV_DEGREES = 90;
-const MAX_PITCH_DEGREES = 45;
+export const MAX_PITCH_DEGREES = 45;
 
 const ANGULAR_TARGET_RADIUS: Record<TargetSize, number> = {
   small: 1.2,
@@ -92,10 +92,22 @@ export function randomAngularTarget(
   targetSize: TargetSize,
   range: { yawMin: number; yawMax: number; pitchMin: number; pitchMax: number }
 ): Pick<Target, 'yaw' | 'pitch' | 'angularRadius'> {
+  const angularRadius = getAngularTargetRadius(targetSize);
+  const playableMin = -MAX_PITCH_DEGREES + angularRadius;
+  const playableMax = MAX_PITCH_DEGREES - angularRadius;
+  const pitchMin = Math.max(playableMin, range.pitchMin);
+  const pitchMax = Math.min(playableMax, range.pitchMax);
   return {
     yaw: range.yawMin + Math.random() * (range.yawMax - range.yawMin),
-    pitch: range.pitchMin + Math.random() * (range.pitchMax - range.pitchMin),
-    angularRadius: getAngularTargetRadius(targetSize),
+    pitch: pitchMin + Math.random() * Math.max(0, pitchMax - pitchMin),
+    angularRadius,
   };
+}
+
+export function clampTargetPitch(pitch: number, angularRadius: number): number {
+  return Math.max(
+    -MAX_PITCH_DEGREES + angularRadius,
+    Math.min(MAX_PITCH_DEGREES - angularRadius, pitch)
+  );
 }
 

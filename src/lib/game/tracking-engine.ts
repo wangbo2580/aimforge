@@ -5,6 +5,7 @@ import {
   AngularCamera,
   getAngularTargetRadius,
   isTargetCentered,
+  clampTargetPitch,
   projectTarget,
   rotateCamera,
 } from './angular-aim';
@@ -228,6 +229,12 @@ export class TrackingEngine {
     if (Math.abs(pitch - this.camera.pitch) > 12) {
       this.target.velocityY = -(this.target.velocityY || 0);
       this.target.pitch = this.camera.pitch + Math.sign(pitch - this.camera.pitch) * 12;
+    }
+    const radius = this.target.angularRadius ?? getAngularTargetRadius(this.config.targetSize);
+    const reachablePitch = clampTargetPitch(this.target.pitch ?? 0, radius);
+    if (reachablePitch !== this.target.pitch) {
+      this.target.velocityY = -(this.target.velocityY || 0);
+      this.target.pitch = reachablePitch;
     }
   }
 
