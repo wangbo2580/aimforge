@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getEntitlements } from '@/lib/entitlements';
 import { AimCoachFollowUpInput, AimCoachMessage, shouldUseDeepCoach } from '@/lib/aim-coach';
+import { enrichAimCoachHistory } from '@/lib/aim-coach-history';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const FLASH_MODEL = 'deepseek/deepseek-v4-flash';
@@ -32,6 +33,7 @@ export async function POST(request: NextRequest) {
   let body: AimCoachFollowUpInput;
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'invalid_request' }, { status: 400 }); }
   if (!isValidBody(body) || body.question.trim().length > 500) return NextResponse.json({ error: 'invalid_request' }, { status: 400 });
+  body.training = await enrichAimCoachHistory(body.training);
 
   const admin = createAdminClient();
   const { data: conversation, error: conversationError } = await admin.from('ai_coach_conversations').upsert({

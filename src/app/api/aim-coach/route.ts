@@ -5,6 +5,7 @@ import {
   buildAimCoachPrompt,
   buildLocalAimCoachDiagnosis,
 } from '@/lib/aim-coach';
+import { enrichAimCoachHistory } from '@/lib/aim-coach-history';
 
 const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash';
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
@@ -71,6 +72,8 @@ function normalizeDiagnosis(
         ? data.confidence
         : fallback.confidence,
     model,
+    analysisRunCount: fallback.analysisRunCount,
+    historySource: fallback.historySource,
   };
 }
 
@@ -82,6 +85,8 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
+
+  input = await enrichAimCoachHistory(input);
 
   const fallback = buildLocalAimCoachDiagnosis(input);
   const apiKey = process.env.OPENROUTER_API_KEY;

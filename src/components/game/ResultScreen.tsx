@@ -119,6 +119,10 @@ function ResultScreenContent({
       ? ((1250 - result.avgReactionTime) / 950) * 100
       : activeRatio * 100
   );
+  const recentSameModeHistory = trainingHistory
+    .filter((item) => item.trainingType === result.trainingType && item.timestamp !== result.timestamp)
+    .slice(0, 5)
+    .reverse();
   const controlScore = clampScore(
     result.trainingType === 'gridshot'
       ? typeof result.expiredTargets === 'number'
@@ -218,6 +222,8 @@ function ResultScreenContent({
       recommendation: nextDrill.reason,
     },
     localRuns: trainingHistory.length,
+    history: recentSameModeHistory,
+    historySource: 'local',
   };
 
   const requestDeepDiagnosis = () => {
@@ -487,6 +493,12 @@ function ResultScreenContent({
 
           {aiDiagnosis && (
             <div className="mt-3">
+              <p className="mb-2 text-xs font-medium text-blue-300">
+                {text(
+                  `Based on ${aiDiagnosis.analysisRunCount ?? 1} run(s)${aiDiagnosis.historySource === 'cloud' ? ' from Pro cloud history' : ' from this device'}`,
+                  `分析范围：${aiDiagnosis.analysisRunCount ?? 1} 轮${aiDiagnosis.historySource === 'cloud' ? '（Pro 云端历史）' : '（本设备记录）'}`
+                )}
+              </p>
               <h3 className="text-lg font-bold text-white">{aiDiagnosis.headline}</h3>
               {aiDiagnosis.evidence && <p className="mt-2 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}
               <p className="mt-2 text-sm text-gray-300">{aiDiagnosis.diagnosis}</p>

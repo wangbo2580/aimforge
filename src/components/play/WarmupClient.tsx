@@ -315,6 +315,15 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     }
   }, [isFinished, results.length, routine.id, selectedRole, summary.weakMode, trainingHistory.length]);
 
+  const recentCoachHistory = useMemo(() => {
+    const currentResultTimestamps = new Set(results.map((result) => result.timestamp));
+    const relevantResultModes = new Set(results.map((result) => result.trainingType));
+    return trainingHistory
+      .filter((result) => relevantResultModes.has(result.trainingType) && !currentResultTimestamps.has(result.timestamp))
+      .slice(0, 5)
+      .reverse();
+  }, [results, trainingHistory]);
+
   const requestDeepDiagnosis = useCallback(() => {
     if (aiRequestedRef.current) return; // 一局仅一次：点过即锁，换新一局（restart）才解锁
     aiRequestedRef.current = true;
@@ -327,6 +336,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       summary,
       localRuns: trainingHistory.length,
       streak: progress.streak,
+      history: recentCoachHistory,
+      historySource: 'local',
     };
 
     trackEvent('ai_coach_deep_click', {
@@ -358,7 +369,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       .catch(() => {
         setAiStatus('fallback');
       });
-  }, [locale, progress.streak, results, routine.id, routine.label, summary, trainingHistory.length]);
+  }, [locale, progress.streak, recentCoachHistory, results, routine.id, routine.label, summary, trainingHistory.length]);
 
   const handleRoleSelect = (role: CoachRole) => {
     setSelectedRole(role);
@@ -535,6 +546,14 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                     : 'Local coach'}
                 </span>
               </div>
+              {aiDiagnosis && (
+                <p className="mt-3 text-xs font-medium text-blue-300">
+                  {text(
+                    `Based on ${aiDiagnosis.analysisRunCount ?? results.length} run(s)${aiDiagnosis.historySource === 'cloud' ? ' from Pro cloud history' : ' from this device'}`,
+                    `分析范围：${aiDiagnosis.analysisRunCount ?? results.length} 轮${aiDiagnosis.historySource === 'cloud' ? '（Pro 云端历史）' : '（本设备记录）'}`
+                  )}
+                </p>
+              )}
               {aiDiagnosis?.evidence && <p className="mt-3 text-sm font-medium text-blue-200">{aiDiagnosis.evidence}</p>}
               <p className="mt-3 text-sm text-gray-300">
                 {aiDiagnosis?.diagnosis ?? summary.recommendation}
@@ -581,7 +600,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   {aiStatus === 'ready' && (
                     <AiCoachFollowUp
                       clientRunId={`routine-${routine.id}-${results[results.length - 1]?.timestamp ?? 'completed'}`}
-                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak }}
+                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak, history: recentCoachHistory, historySource: 'local' }}
                       diagnosis={aiDiagnosis}
                     />
                   )}
@@ -848,7 +867,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                     : 'border-transparent bg-gray-900'
                 }`}
               >
-                <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-3">
                   <div className="text-sm font-semibold text-white">{step.name}</div>
                   <div className="text-xs text-gray-400">{formatDuration(step.duration)}</div>
                 </div>

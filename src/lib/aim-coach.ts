@@ -16,6 +16,8 @@ export interface AimCoachInput {
   };
   localRuns?: number;
   streak?: number;
+  history?: TrainingResult[];
+  historySource?: 'local' | 'cloud';
 }
 
 export interface AimCoachDiagnosis {
@@ -27,6 +29,8 @@ export interface AimCoachDiagnosis {
   confidence: 'high' | 'medium' | 'low';
   evidence?: string;
   model?: string;
+  analysisRunCount?: number;
+  historySource?: 'local' | 'cloud';
 }
 
 export interface AimCoachMessage {
@@ -55,16 +59,18 @@ function getAccuracyTrend(results: TrainingResult[], zh: boolean) {
   if (results.length < 2) return zh ? '目前只有一轮数据，暂时不能判断长期趋势' : 'There is only one run, so a longer-term trend cannot be judged yet';
   const first = results[0].accuracy;
   const last = results[results.length - 1].accuracy;
-  if (last - first >= 5) return zh ? '本次流程中准确率逐步提升' : 'accuracy improved through the routine';
-  if (first - last >= 5) return zh ? '本次流程后段准确率有所下降' : 'accuracy dropped through the routine';
-  return zh ? '本次流程中的准确率相对稳定' : 'accuracy stayed stable through the routine';
+  if (last - first >= 5) return zh ? '近期可比训练的准确率整体上升' : 'accuracy improved across the recent comparable runs';
+  if (first - last >= 5) return zh ? '近期可比训练的准确率整体下降' : 'accuracy declined across the recent comparable runs';
+  return zh ? '近期可比训练的准确率相对稳定' : 'accuracy was relatively stable across the recent comparable runs';
 }
 
 export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagnosis {
   const { summary, results } = input;
   const zh = input.locale === 'zh';
   const lowInputConfidence = summary.rawInputRuns < Math.max(1, Math.ceil(results.length / 2));
-  const trend = getAccuracyTrend(results, zh);
+  const comparableResults = [...(input.history ?? []), ...results];
+  const sameModeResults = comparableResults.filter((result) => result.trainingType === summary.weakMode);
+  const trend = getAccuracyTrend(sameModeResults, zh);
   const latest = results.at(-1);
   const evidence = latest
     ? (zh
@@ -109,7 +115,9 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
     caution: lowInputConfidence
       ? (zh ? '本轮输入可信度有限，只能作为浏览器训练参考，不能等同于 CS2 实战手感。' : 'Input confidence was limited. Treat this as a browser practice result, not a precise CS2 hand-feel benchmark.')
       : (zh ? '本轮输入状态正常。建议保持当前灵敏度和训练设置，先积累可比较的数据。' : 'Input confidence looked acceptable. Keep the same sensitivity and settings while building comparable history.'),
-    confidence: results.length < 2 || lowInputConfidence ? 'low' : 'high',
+    confidence: sameModeResults.length < 2 || lowInputConfidence ? 'low' : 'high',
+    analysisRunCount: comparableResults.length,
+    historySource: input.historySource,
   };
 }
 
@@ -134,6 +142,17 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     inputMode: result.inputMode,
     aimEngine: result.aimEngine,
   }));
+  const compactHistory = (input.history ?? []).map((result) => ({
+    mode: result.trainingType,
+    score: result.score,
+    accuracy: Number(result.accuracy.toFixed(1)),
+    avgReactionTime: result.trainingType === 'flicking' ? result.avgReactionTime : null,
+    hitsPerSecond: result.trainingType === 'gridshot' && result.duration > 0 ? Number((result.hits / result.duration).toFixed(2)) : null,
+    hits: result.hits,
+    misses: result.misses,
+    duration: result.duration,
+    timestamp: result.timestamp,
+  }));
 
   return [
     'You are an AI warm-up coach for a browser-based CS2-style aim trainer.',
@@ -142,6 +161,7 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     'Mention input confidence if raw input was not active for most runs.',
     `Reply in ${input.locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
     'Cite concrete run metrics. With only one run, never declare a long-term weakness; state that more data is needed.',
+    `Analysis scope: ${compactResults.length} current run(s) plus ${compactHistory.length} recent comparable ${input.historySource ?? 'local'} run(s). State the scope honestly and do not claim a trend beyond it.`,
     'Recommend only a drill that exists in the supplied results and only settings present in its config. Never invent a mode or setting.',
     'The next drill must be immediately executable in this product and should include one measurable target.',
     'Metric definitions: Gridshot speed is hits per second; do not use its target-age reaction time. Flicking speed uses average single-target reaction time. Tracking uses on-target accuracy, active seconds, and on-target seconds.',
@@ -156,6 +176,7 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
         localRuns: input.localRuns,
         streak: input.streak,
         results: compactResults,
+        recentHistory: compactHistory,
         supportedCapabilities: {
           gridshot: ['duration', 'targetSize', 'targetCount'],
           tracking: ['duration', 'targetSize', 'movePattern', 'speed'],
