@@ -115,7 +115,8 @@ export default async function CommandsHubPage() {
         <div className="container mx-auto max-w-5xl">
           <header className="mb-10">
             <h1 className="text-4xl font-bold text-white mb-3">{zh ? 'CS2 指令、按键绑定与训练配置' : 'CS2 Commands, Binds & Practice Configs'}</h1>
-            <p className="text-gray-400 text-lg max-w-2xl">
+            {zh && <p className="max-w-2xl text-lg text-gray-400">可直接复制使用的 CS2 按键绑定和控制台指令，包含跳投、下包、滚轮跳、FPS、连跳、穿墙飞行和训练服配置，并说明如何写入 autoexec 长期保存。</p>}
+            <p className={`${zh ? 'hidden' : ''} text-gray-400 text-lg max-w-2xl`}>
               Copy-paste configs for the binds and console commands every CS2 player ends up
               setting. Jumpthrow, plant bomb, scroll wheel jump, fps_max, bhop, noclip, ESP, and the
               full sv_cheats reference — each page is a single command done well, with autoexec
@@ -130,9 +131,9 @@ export default async function CommandsHubPage() {
               eventParams={{ hub: 'commands', path: 'essential_binds' }}
               className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-5 hover:border-blue-400"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-blue-300">Play online</span>
-              <h2 className="mt-2 text-xl font-bold text-white">Matchmaking-legal binds</h2>
-              <p className="mt-2 text-sm text-gray-400">Jumpthrow, plant, scroll jump, FPS cap, and chat binds.</p>
+              <span className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? '在线对战' : 'Play online'}</span>
+              <h2 className="mt-2 text-xl font-bold text-white">{zh ? '匹配可用绑定' : 'Matchmaking-legal binds'}</h2>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '跳投、下包、滚轮跳、FPS 上限和聊天绑定。' : 'Jumpthrow, plant, scroll jump, FPS cap, and chat binds.'}</p>
             </TrackedLink>
             <TrackedLink
               href="/commands/cheats-commands-list"
@@ -140,9 +141,9 @@ export default async function CommandsHubPage() {
               eventParams={{ hub: 'commands', path: 'practice_server' }}
               className="rounded-xl border border-green-500/30 bg-green-500/10 p-5 hover:border-green-400"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-green-300">Private server</span>
-              <h2 className="mt-2 text-xl font-bold text-white">Practice commands</h2>
-              <p className="mt-2 text-sm text-gray-400">Noclip, grenade trajectory, bhop, infinite ammo, and visibility.</p>
+              <span className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '私人服务器' : 'Private server'}</span>
+              <h2 className="mt-2 text-xl font-bold text-white">{zh ? '训练指令' : 'Practice commands'}</h2>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '穿墙飞行、投掷物轨迹、连跳、无限弹药和透视练习。' : 'Noclip, grenade trajectory, bhop, infinite ammo, and visibility.'}</p>
             </TrackedLink>
             <TrackedLink
               href="/play/quick-warmup"
@@ -150,32 +151,32 @@ export default async function CommandsHubPage() {
               eventParams={{ source_page: 'commands_hub', destination: 'quick_warmup' }}
               className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-5 hover:border-purple-400"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-purple-300">Mechanics</span>
-              <h2 className="mt-2 text-xl font-bold text-white">Warm up after setup</h2>
-              <p className="mt-2 text-sm text-gray-400">Commands improve repetition; the 90-second routine prepares your aim.</p>
+              <span className="text-xs font-semibold uppercase tracking-wide text-purple-300">{zh ? '基本功' : 'Mechanics'}</span>
+              <h2 className="mt-2 text-xl font-bold text-white">{zh ? '配置后开始热身' : 'Warm up after setup'}</h2>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '指令提高重复练习效率，90 秒热身帮助你进入瞄准状态。' : 'Commands improve repetition; the 90-second routine prepares your aim.'}</p>
             </TrackedLink>
           </section>
 
           <section className="mb-12">
             <div className="mb-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">Official servers</p>
-              <h2 className="mt-1 text-2xl font-bold text-white">Essential CS2 binds</h2>
-              <p className="mt-2 text-sm text-gray-400">Safe for Premier, Competitive, FaceIt, and normal matchmaking.</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? '官方服务器' : 'Official servers'}</p>
+              <h2 className="mt-1 text-2xl font-bold text-white">{zh ? '常用 CS2 绑定' : 'Essential CS2 binds'}</h2>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '可用于 Premier、竞技模式、FaceIt 和普通匹配。' : 'Safe for Premier, Competitive, FaceIt, and normal matchmaking.'}</p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">{legalCommands.map(renderCommandCard)}</div>
           </section>
 
           <section className="mb-16">
             <div className="mb-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-green-300">Private servers only</p>
-              <h2 className="mt-1 text-2xl font-bold text-white">Practice-server commands</h2>
-              <p className="mt-2 text-sm text-gray-400">These require server control or `sv_cheats 1`; they do not work in matchmaking.</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '仅限私人服务器' : 'Private servers only'}</p>
+              <h2 className="mt-1 text-2xl font-bold text-white">{zh ? '训练服指令' : 'Practice-server commands'}</h2>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '这些指令需要服务器控制权或 sv_cheats 1，不能用于匹配。' : 'These require server control or `sv_cheats 1`; they do not work in matchmaking.'}</p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">{practiceCommands.map(renderCommandCard)}</div>
           </section>
 
           {/* SEO Content */}
-          <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
+          {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。跳投、下包、滚轮跳、聊天和 FPS 设置属于普通绑定，可以用于官方匹配和第三方平台，也可以保存到 autoexec。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和透视练习需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们用于学习地图、投掷物和预瞄位置，在匹配服务器中会被服务端禁用。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先配置跳投和滚轮跳，解决最常见的操作一致性问题。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Two kinds of commands: matchmaking-legal and practice-only</h2>
               <p>
@@ -351,7 +352,7 @@ export default async function CommandsHubPage() {
                 covers that side.
               </p>
             </section>
-          </article>
+          </article>}
         </div>
       </main>
     </div>

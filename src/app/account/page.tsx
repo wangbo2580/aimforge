@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import AccountClient from './AccountClient';
 import Header from '@/components/layout/Header';
+import AccountHeading from './AccountHeading';
 
 export const metadata: Metadata = {
   title: 'Account — CS2 Practice',
@@ -43,8 +43,7 @@ export default async function AccountPage() {
 
   return (<><Header />
     <div className="container mx-auto max-w-2xl px-4 py-12">
-      <Link href="/" className="mb-5 inline-flex text-sm font-medium text-gray-400 hover:text-white">← Back to home</Link>
-      <h1 className="mb-6 text-2xl font-bold text-white">Your account</h1>
+      <AccountHeading />
       <AccountClient
         user={{
           id: user.id,

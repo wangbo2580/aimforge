@@ -6,8 +6,10 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { User } from '@supabase/supabase-js';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { useI18n } from '@/lib/i18n';
 
 export default function AuthButton() {
+  const { locale } = useI18n();
   const [user, setUser] = useState<User | null>(null);
   const [isPro, setIsPro] = useState(false);
   const [ready, setReady] = useState(false);
@@ -47,7 +49,7 @@ export default function AuthButton() {
     return (
       <Link
         href="/account"
-        aria-label={`${displayName} account${isPro ? ', Pro' : ''}`}
+        aria-label={`${displayName}${locale === 'zh' ? '的账号' : ' account'}${isPro ? ', Pro' : ''}`}
         className="flex shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-blue-200 transition-colors hover:bg-gray-800 hover:text-white"
       >
         <span
@@ -67,7 +69,7 @@ export default function AuthButton() {
       onClick={signIn}
       className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-800 hover:text-white md:px-4"
     >
-      Sign in
+      {locale === 'zh' ? '登录' : 'Sign in'}
     </button>
   );
 }

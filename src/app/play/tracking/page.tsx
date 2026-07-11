@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import TrackingClient from '@/components/play/TrackingClient';
+import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
   title: 'Tracking Trainer Online — Free CS2 / Valorant Aim Practice',
@@ -26,13 +27,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TrackingPage() {
+export default async function TrackingPage() {
+  const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
   return (
     <>
       <TrackingClient />
 
       {/* SEO content below the fold */}
-      <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">
+      {zh ? <article className="border-t border-gray-800 bg-gray-950 px-4 py-16"><div className="container mx-auto max-w-3xl space-y-6 text-gray-300"><h2 className="text-3xl font-bold text-white">CS2 Tracking 跟枪训练</h2><p>Tracking 训练准星持续跟随移动目标的能力，对扫射转火、近距离移动目标和鼠标控制稳定性更有帮助。</p><h3 className="text-xl font-semibold text-white">训练重点</h3><p>不要预测目标后猛拉鼠标，而要尽量保持目标处于准星中心。先用较慢速度建立平滑控制，再逐渐增加移动速度。准确率下降明显时，应降低速度而不是用更大的修正动作追分。</p><p>跟枪训练不能替代点击和甩枪。建议在完整热身中搭配 Gridshot 和 Flicking，每项练习 60–90 秒。</p></div></article> : <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">
         <div className="container mx-auto max-w-3xl text-gray-300 space-y-8">
           <header>
             <h2 className="text-3xl font-bold text-white mb-3">About Tracking</h2>
@@ -116,7 +118,7 @@ export default function TrackingPage() {
             </p>
           </section>
         </div>
-      </article>
+      </article>}
     </>
   );
 }
