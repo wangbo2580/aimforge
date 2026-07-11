@@ -5,10 +5,12 @@ import { useEffect, useState } from 'react';
 import Header from '@/components/layout/Header';
 import { trackEvent } from '@/lib/analytics';
 import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/training-routines';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 
 export default function PlayClient() {
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const [warmupProgress, setWarmupProgress] = useState<WarmupProgress>({
     completions: 0,
     streak: 0,
@@ -106,15 +108,15 @@ export default function PlayClient() {
                 className="group rounded-lg border border-blue-500/30 bg-blue-500/10 p-6 transition-colors hover:border-blue-400 hover:bg-blue-500/15"
               >
                 <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
-                  {isFirstWarmup ? 'Best first run' : 'Recommended today'}
+                  {isFirstWarmup ? text('Best first run', '首次训练推荐') : text('Recommended today', '今日推荐')}
                 </p>
                 <h1 className="mt-2 text-4xl font-black text-white">
-                  {isFirstWarmup ? '90-second CS2 warm-up' : '5-minute CS2 warm-up'}
+                  {isFirstWarmup ? text('90-second CS2 warm-up', '90 秒 CS2 热身') : text('5-minute CS2 warm-up', '5 分钟 CS2 热身')}
                 </h1>
                 <p className="mt-3 max-w-2xl text-gray-300">
                   {isFirstWarmup
-                    ? 'Three 30-second checks. No account, no setup wall—finish with an AI weak-point diagnosis.'
-                    : 'Gridshot, Tracking, and Flicking in one guided flow. Finish with a diagnosis, input confidence, and your local streak.'}
+                    ? text('Three 30-second checks. No account or setup wall—finish with an AI weak-point diagnosis.', '三项各 30 秒，无需账号和复杂设置，完成后获得 AI 弱项诊断。')
+                    : text('Gridshot, Tracking, and Flicking in one guided flow. Finish with a diagnosis, input confidence, and your local streak.', '在一个流程中完成 Gridshot、Tracking 和 Flicking，结束后查看诊断、输入可信度和连续训练记录。')}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3 text-sm">
                   <span className="rounded bg-gray-950/70 px-3 py-1 text-gray-200">
@@ -128,20 +130,20 @@ export default function PlayClient() {
                   </span>
                 </div>
                 <div className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-blue-500">
-                  {isFirstWarmup ? 'Start the 90-second check' : 'Start today’s warm-up'}
+                  {isFirstWarmup ? text('Start the 90-second check', '开始 90 秒检测') : text('Start today’s warm-up', '开始今日热身')}
                   <span aria-hidden>→</span>
                 </div>
               </Link>
 
               <div className="rounded-lg bg-gray-800 p-6">
-                <p className="text-sm font-semibold text-white">Your warm-up habit</p>
+                <p className="text-sm font-semibold text-white">{text('Your warm-up habit', '你的热身习惯')}</p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <div className="rounded-lg bg-gray-900 p-4">
-                    <div className="text-xs text-gray-400">Streak</div>
+                    <div className="text-xs text-gray-400">{text('Streak', '连续天数')}</div>
                     <div className="mt-2 text-3xl font-bold text-white">{warmupProgress.streak}</div>
                   </div>
                   <div className="rounded-lg bg-gray-900 p-4">
-                    <div className="text-xs text-gray-400">Completed</div>
+                    <div className="text-xs text-gray-400">{text('Completed', '完成次数')}</div>
                     <div className="mt-2 text-3xl font-bold text-white">
                       {warmupProgress.completions}
                     </div>
@@ -173,7 +175,7 @@ export default function PlayClient() {
                 }
                 className="rounded-lg border border-gray-700 bg-gray-800 px-5 py-4 text-sm font-semibold text-white transition-colors hover:border-blue-500 hover:bg-gray-700"
               >
-                {isFirstWarmup ? 'Prefer the full 5-minute routine?' : 'Need a 90-second quick check?'}
+                {isFirstWarmup ? text('Prefer the full 5-minute routine?', '想做完整的 5 分钟热身？') : text('Need a 90-second quick check?', '只需要 90 秒快速检测？')}
               </Link>
               <Link
                 href="/stats"
@@ -187,14 +189,13 @@ export default function PlayClient() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                    AI Coach Pro
+                    {text('AI Coach Pro', 'AI Coach Pro')}
                   </p>
                   <h2 className="mt-2 text-2xl font-black text-white">
-                    Get a personal warm-up plan after your next run
+                    {text('Get a personal warm-up plan after your next run', '下一轮训练后获得个性化热身计划')}
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm text-gray-300">
-                    Get unlimited coaching follow-ups, automatic deep analysis, weekly progress
-                    reports, and a personal 7-day training plan.
+                    {text('Get unlimited coaching follow-ups, automatic deep analysis, weekly progress reports, and a personal 7-day training plan.', '获得不限次数的教练追问、自动深度分析、每周进步报告和个性化 7 天训练计划。')}
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
@@ -209,7 +210,7 @@ export default function PlayClient() {
                     }
                     className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
                   >
-                    Unlock Pro — $4.99/mo
+                    {text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
                   </Link>
                   <Link
                     href={primaryWarmupHref}
@@ -289,7 +290,7 @@ export default function PlayClient() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
                   Pro-style routines
                 </p>
-                <h2 className="mt-1 text-2xl font-bold text-white">Train for a role, not just a score</h2>
+                <h2 className="mt-1 text-2xl font-bold text-white">{text('Train for a role, not just a score', '按位置训练，不只是追求分数')}</h2>
               </div>
               <p className="max-w-xl text-sm text-gray-400">
                 These routines answer the early feedback asking for more drills and pro routines.
@@ -313,7 +314,7 @@ export default function PlayClient() {
                   </span>
                   <h3 className="mt-4 text-lg font-bold text-white">{routine.title}</h3>
                   <p className="mt-2 text-sm text-gray-400">{routine.description}</p>
-                  <div className="mt-4 text-sm font-semibold text-blue-300">Start routine</div>
+                  <div className="mt-4 text-sm font-semibold text-blue-300">{text('Start routine', '开始训练流程')}</div>
                 </Link>
               ))}
             </div>

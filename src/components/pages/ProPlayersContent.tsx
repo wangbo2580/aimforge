@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { ProPlayer, countryToFlag } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { trackEvent } from '@/lib/analytics';
@@ -14,6 +14,8 @@ interface ProPlayersContentProps {
 
 export default function ProPlayersContent({ featured, others }: ProPlayersContentProps) {
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const allPlayers = useMemo(() => [...featured, ...others], [featured, others]);
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('All roles');
@@ -69,7 +71,7 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
             onClick={() => trackEvent('hub_path_click', { hub: 'pro', path: 'hero_pro_crosshairs' })}
             className="rounded-lg bg-green-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-green-500"
           >
-            Copy pro crosshair codes
+            {text('Copy pro crosshair codes', '复制职业选手准星代码')}
           </Link>
           <Link
             href="/play/quick-warmup"
@@ -81,14 +83,14 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
             }
             className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-500"
           >
-            Test a setup in 90 seconds
+            {text('Test a setup in 90 seconds', '用 90 秒测试这套配置')}
           </Link>
           <Link
             href="/upgrade"
             onClick={() => trackEvent('pro_beta_details_click', { source: 'pro_hero' })}
             className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-5 py-3 font-semibold text-yellow-100 transition-colors hover:border-yellow-300"
           >
-            Unlock AI Coach Pro
+            {text('Unlock AI Coach Pro', '解锁 AI Coach Pro')}
           </Link>
         </div>
       </div>
@@ -100,8 +102,8 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-5 text-left transition-colors hover:border-purple-400"
         >
           <span className="text-xs font-semibold uppercase tracking-wide text-purple-300">AWPers</span>
-          <h2 className="mt-2 text-xl font-bold text-white">Lower, steadier sensitivity</h2>
-          <p className="mt-2 text-sm text-gray-400">Compare scoped aim, cm/360, zoom sensitivity, and AWP gear.</p>
+          <h2 className="mt-2 text-xl font-bold text-white">{text('Lower, steadier sensitivity', '更低、更稳定的灵敏度')}</h2>
+          <p className="mt-2 text-sm text-gray-400">{text('Compare scoped aim, cm/360, zoom sensitivity, and AWP gear.', '对比开镜瞄准、cm/360、开镜灵敏度和 AWP 装备。')}</p>
         </button>
         <button
           type="button"
@@ -109,8 +111,8 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-5 text-left transition-colors hover:border-blue-400"
         >
           <span className="text-xs font-semibold uppercase tracking-wide text-blue-300">Riflers</span>
-          <h2 className="mt-2 text-xl font-bold text-white">Crosshair placement and control</h2>
-          <p className="mt-2 text-sm text-gray-400">Compare eDPI, stretched resolutions, mice, and static crosshairs.</p>
+          <h2 className="mt-2 text-xl font-bold text-white">{text('Crosshair placement and control', '准星预瞄与控制')}</h2>
+          <p className="mt-2 text-sm text-gray-400">{text('Compare eDPI, stretched resolutions, mice, and static crosshairs.', '对比 eDPI、拉伸分辨率、鼠标和静态准星。')}</p>
         </button>
         <Link
           href="/crosshairs/pro"
@@ -118,8 +120,8 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           className="rounded-xl border border-green-500/30 bg-green-500/10 p-5 transition-colors hover:border-green-400"
         >
           <span className="text-xs font-semibold uppercase tracking-wide text-green-300">Crosshairs</span>
-          <h2 className="mt-2 text-xl font-bold text-white">Copy pro crosshair codes</h2>
-          <p className="mt-2 text-sm text-gray-400">Browse visual previews when you only want the code, not the full setup.</p>
+          <h2 className="mt-2 text-xl font-bold text-white">{text('Copy pro crosshair codes', '复制职业选手准星代码')}</h2>
+          <p className="mt-2 text-sm text-gray-400">{text('Browse visual previews when you only want the code, not the full setup.', '如果只需要准星代码，可以直接浏览可视化预览。')}</p>
         </Link>
         <Link
           href="/tools/crosshair-generator"
@@ -127,8 +129,8 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           className="rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-5 transition-colors hover:border-yellow-400"
         >
           <span className="text-xs font-semibold uppercase tracking-wide text-yellow-300">Generator</span>
-          <h2 className="mt-2 text-xl font-bold text-white">Edit before you copy</h2>
-          <p className="mt-2 text-sm text-gray-400">Load a pro crosshair, tweak gap or color, then export a CS2 share code.</p>
+          <h2 className="mt-2 text-xl font-bold text-white">{text('Edit before you copy', '复制前先调整')}</h2>
+          <p className="mt-2 text-sm text-gray-400">{text('Load a pro crosshair, tweak gap or color, then export a CS2 share code.', '加载职业选手准星，调整间距或颜色，再导出 CS2 分享代码。')}</p>
         </Link>
       </section>
 
@@ -182,21 +184,21 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           <div>
             <h2 className="text-2xl font-bold">{t('pro_all_players')}</h2>
             <p className="mt-1 text-sm text-gray-400">
-              Showing {filteredPlayers.length} of {allPlayers.length} players.
+              {text(`Showing ${filteredPlayers.length} of ${allPlayers.length} players.`, `显示 ${filteredPlayers.length}/${allPlayers.length} 名选手`) }
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="text-xs text-gray-400">
-              Search
+              {text('Search', '搜索')}
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Player, team, mouse..."
+                placeholder={text('Player, team, mouse...', '选手、战队、鼠标…')}
                 className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white outline-none focus:border-blue-500"
               />
             </label>
             <label className="text-xs text-gray-400">
-              Role
+              {text('Role', '位置')}
               <select
                 value={role}
                 onChange={(event) => selectRole(event.target.value)}
@@ -206,15 +208,15 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
               </select>
             </label>
             <label className="text-xs text-gray-400">
-              Sort
+              {text('Sort', '排序')}
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value as typeof sort)}
                 className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white outline-none focus:border-blue-500"
               >
-                <option value="featured">Default</option>
-                <option value="edpi-low">Lowest eDPI</option>
-                <option value="edpi-high">Highest eDPI</option>
+                <option value="featured">{text('Default', '默认')}</option>
+                <option value="edpi-low">{text('Lowest eDPI', 'eDPI 从低到高')}</option>
+                <option value="edpi-high">{text('Highest eDPI', 'eDPI 从高到低')}</option>
               </select>
             </label>
           </div>
@@ -265,7 +267,7 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           </div>
           {filteredPlayers.length === 0 && (
             <div className="p-8 text-center text-gray-400">
-              No player matches this search. Clear the role or try a team name.
+              {text('No player matches this search. Clear the role or try a team name.', '没有符合条件的选手，请清除位置筛选或尝试搜索战队名称。')}
             </div>
           )}
         </div>

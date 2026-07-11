@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { commands } from '@/data/commands';
 import TrackedLink from '@/components/ui/TrackedLink';
+import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
   title: 'CS2 Commands & Binds — Copy-Paste Setups for Console and Autoexec',
@@ -61,7 +62,19 @@ const difficultyLabels: Record<string, { label: string; color: string }> = {
   advanced: { label: 'Advanced', color: 'text-orange-400' },
 };
 
-export default function CommandsHubPage() {
+export default async function CommandsHubPage() {
+  const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
+  const localizedCommands: Record<string, { title: string; description: string }> = {
+    'jumpthrow-bind': { title: 'CS2 跳投绑定', description: '稳定完成烟雾弹跳投，并保存到 autoexec。' },
+    'plant-bomb-bind': { title: '一键下包绑定', description: '减少残局中的下包操作失误。' },
+    'scroll-wheel-jump-bind': { title: '滚轮跳绑定', description: '用滚轮触发跳跃，提高连续跳跃稳定性。' },
+    'fps-max-bind': { title: 'FPS 上限设置', description: '设置、切换或取消帧率上限。' },
+    'bind-say-message': { title: '聊天消息绑定', description: '一键发送常用报点和队伍消息。' },
+    'cheats-commands-list': { title: '训练服指令大全', description: '私服练习常用的 sv_cheats 指令合集。' },
+    'noclip-bind': { title: '穿墙飞行绑定', description: '快速移动到投掷点，提高道具练习效率。' },
+    'bhop-console': { title: '连跳训练指令', description: '在私人服务器中配置连跳与空中加速。' },
+    'esp-command-practice': { title: '透视练习指令', description: '仅用于私服预瞄和站位练习。' },
+  };
   const legalCommands = commands.filter((command) =>
     ['jumpthrow-bind', 'plant-bomb-bind', 'scroll-wheel-jump-bind', 'fps-max-bind', 'bind-say-message'].includes(command.slug)
   );
@@ -72,6 +85,7 @@ export default function CommandsHubPage() {
   const renderCommandCard = (cmd: (typeof commands)[number]) => {
     const cat = categoryLabels[cmd.category] ?? categoryLabels.bind;
     const diff = difficultyLabels[cmd.difficulty] ?? difficultyLabels.beginner;
+    const localized = localizedCommands[cmd.slug];
     return (
       <TrackedLink
         key={cmd.slug}
@@ -84,9 +98,9 @@ export default function CommandsHubPage() {
           <span className={`rounded px-2 py-1 text-xs font-medium ${cat.color}`}>{cat.label}</span>
           <span className={`text-xs font-medium ${diff.color}`}>{diff.label}</span>
         </div>
-        <h3 className="text-xl font-bold transition-colors group-hover:text-blue-400">{cmd.title}</h3>
-        <p className="mt-2 text-sm text-gray-400">{cmd.description}</p>
-        <p className="mt-4 text-xs text-gray-500">Target query: {cmd.primaryKeyword}</p>
+        <h3 className="text-xl font-bold transition-colors group-hover:text-blue-400">{zh ? localized?.title ?? cmd.title : cmd.title}</h3>
+        <p className="mt-2 text-sm text-gray-400">{zh ? localized?.description ?? cmd.description : cmd.description}</p>
+        {!zh && <p className="mt-4 text-xs text-gray-500">Target query: {cmd.primaryKeyword}</p>}
       </TrackedLink>
     );
   };
@@ -100,7 +114,7 @@ export default function CommandsHubPage() {
       <main className="flex-1 py-12 px-4">
         <div className="container mx-auto max-w-5xl">
           <header className="mb-10">
-            <h1 className="text-4xl font-bold text-white mb-3">CS2 Commands, Binds &amp; Practice Configs</h1>
+            <h1 className="text-4xl font-bold text-white mb-3">{zh ? 'CS2 指令、按键绑定与训练配置' : 'CS2 Commands, Binds & Practice Configs'}</h1>
             <p className="text-gray-400 text-lg max-w-2xl">
               Copy-paste configs for the binds and console commands every CS2 player ends up
               setting. Jumpthrow, plant bomb, scroll wheel jump, fps_max, bhop, noclip, ESP, and the

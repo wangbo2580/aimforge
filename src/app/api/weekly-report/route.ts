@@ -16,7 +16,7 @@ import {
 } from '@/lib/weekly-report/generate';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash';
+const DEFAULT_MODEL = 'deepseek/deepseek-v4-pro';
 const MIN_RUNS = 3;
 
 function parseJsonObject(text: unknown) {
@@ -34,7 +34,8 @@ function parseJsonObject(text: unknown) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const locale = new URL(request.url).searchParams.get('locale') === 'zh' ? 'zh' : 'en';
   const ent = await getEntitlements();
   if (!ent.userId) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   if (!ent.isPro) return NextResponse.json({ error: 'pro_required' }, { status: 403 });
@@ -56,8 +57,9 @@ export async function GET() {
     const planJson = (cached.plan_json ?? {}) as {
       weakFocus?: string;
       nextWeekPlan?: unknown[];
+      locale?: string;
     };
-    return NextResponse.json({
+    if (planJson.locale === locale) return NextResponse.json({
       cached: true,
       metrics: cached.metrics,
       content: {
@@ -84,9 +86,10 @@ export async function GET() {
   }
 
   // 3. 生成（AI 优先，失败回退本地规则）
-  let content: WeeklyReportContent = buildLocalWeeklyReport(metrics);
+  let content: WeeklyReportContent = buildLocalWeeklyReport(metrics, locale);
   const apiKey = process.env.OPENROUTER_API_KEY;
-  const model = process.env.AI_COACH_MODEL || DEFAULT_MODEL;
+  const model = process.env.AI_COACH_PRO_MODEL || DEFAULT_MODEL;
+  let tokenUsage = 0;
 
   if (apiKey) {
     try {
@@ -109,7 +112,7 @@ export async function GET() {
               content:
                 'You write short, accurate weekly aim-training reports and plans. Return valid JSON only.',
             },
-            { role: 'user', content: buildWeeklyReportPrompt(metrics) },
+            { role: 'user', content: buildWeeklyReportPrompt(metrics, locale) },
           ],
           temperature: 0.4,
           max_tokens: 900,
@@ -119,6 +122,7 @@ export async function GET() {
 
       if (res.ok) {
         const data = await res.json();
+        tokenUsage = Number(data?.usage?.total_tokens ?? 0);
         const parsed = parseJsonObject(data?.choices?.[0]?.message?.content);
         if (parsed?.summary && Array.isArray(parsed?.nextWeekPlan)) {
           content = {
@@ -144,8 +148,9 @@ export async function GET() {
       week_end: weekEnd.toISOString().slice(0, 10),
       metrics,
       report_body: content.summary,
-      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan },
+      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan, locale },
       model: content.source === 'ai' ? content.model : null,
+      token_usage: tokenUsage,
       status: 'ready',
     },
     { onConflict: 'user_id,week_start' }

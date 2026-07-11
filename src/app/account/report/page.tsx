@@ -4,6 +4,7 @@ import { getEntitlements } from '@/lib/entitlements';
 import AuthButton from '@/components/auth/AuthButton';
 import ReportClient from './ReportClient';
 import Header from '@/components/layout/Header';
+import ReportNav from './ReportNav';
 
 export const metadata: Metadata = {
   title: 'Weekly Report — CS2 Practice Pro',
@@ -49,11 +50,7 @@ export default async function WeeklyReportPage() {
 
   return (<><Header />
     <div className="container mx-auto max-w-2xl px-4 py-12">
-      <div className="mb-5 flex flex-wrap gap-4 text-sm font-medium">
-        <Link href="/account" className="text-gray-400 hover:text-white">← Back to account</Link>
-        <Link href="/" className="text-gray-400 hover:text-white">Home</Link>
-      </div>
-      <h1 className="mb-6 text-2xl font-bold text-white">Your weekly report</h1>
+      <ReportNav />
       <ReportClient />
     </div>
   </>);

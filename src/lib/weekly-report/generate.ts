@@ -22,7 +22,20 @@ const MODE_LABEL: Record<string, string> = {
   flicking: 'Flicking',
 };
 
-export function buildLocalPlan(weakMode: string | null): WeeklyPlanDay[] {
+export function buildLocalPlan(weakMode: string | null, locale: 'en' | 'zh' = 'en'): WeeklyPlanDay[] {
+  if (locale === 'zh') {
+    const label: Record<string, string> = { gridshot: 'Gridshot 点击', tracking: 'Tracking 跟枪', flicking: 'Flicking 甩枪' };
+    const weak = (weakMode && label[weakMode]) || 'Flicking 甩枪';
+    return [
+      { focus: `${weak}专项`, drills: `完成 2 轮 ${weak}，先保证准确率，再提高速度` },
+      { focus: '完整热身', drills: '完成 5 分钟热身：Gridshot + Tracking + Flicking' },
+      { focus: `${weak}稳定性`, drills: `完成 2 轮 ${weak}，前半程放慢，后半程再提速` },
+      { focus: '轻量恢复', drills: '完成 90 秒快速热身，避免疲劳训练' },
+      { focus: `${weak}与跟枪`, drills: `1 轮 ${weak} + 2 轮 Tracking` },
+      { focus: '完整热身', drills: '完成 5 分钟 CS2 热身，保持相同灵敏度' },
+      { focus: '周基准测试', drills: '每种模式各 1 轮，与本周最佳成绩对比' },
+    ].map((item, index) => ({ day: index + 1, ...item }));
+  }
   const label: Record<string, string> = { gridshot: 'Gridshot', tracking: 'Tracking', flicking: 'Flicking' };
   const w = (weakMode && label[weakMode]) || 'Flicking';
   const template = [
@@ -37,7 +50,18 @@ export function buildLocalPlan(weakMode: string | null): WeeklyPlanDay[] {
   return template.map((d, i) => ({ day: i + 1, ...d }));
 }
 
-export function buildLocalWeeklyReport(m: WeeklyMetrics): WeeklyReportContent {
+export function buildLocalWeeklyReport(m: WeeklyMetrics, locale: 'en' | 'zh' = 'en'): WeeklyReportContent {
+  if (locale === 'zh') {
+    const modeLabel: Record<string, string> = { gridshot: 'Gridshot 点击', tracking: 'Tracking 跟枪', flicking: 'Flicking 甩枪' };
+    const weak = m.weakestMode ? modeLabel[m.weakestMode] ?? m.weakestMode : 'Flicking 甩枪';
+    const trend = m.accuracyTrend === 'up' ? '准确率呈上升趋势' : m.accuracyTrend === 'down' ? '后半周准确率有所下降' : m.accuracyTrend === 'flat' ? '准确率整体稳定' : '目前数据还不足以判断趋势';
+    return {
+      source: 'local',
+      summary: `本周你在 ${m.activeDays} 天内完成了 ${m.totalRuns} 次训练，平均准确率为 ${m.overallAvgAccuracy}%。${trend}。`,
+      weakFocus: `当前最需要优先改善的是 ${weak}。下一周先稳定准确率和动作控制，再追求更高分数。`,
+      nextWeekPlan: buildLocalPlan(m.weakestMode, locale),
+    };
+  }
   const weak = m.weakestMode ? MODE_LABEL[m.weakestMode] ?? m.weakestMode : 'Flicking';
   const trendText =
     m.accuracyTrend === 'up'
@@ -59,12 +83,13 @@ export function buildLocalWeeklyReport(m: WeeklyMetrics): WeeklyReportContent {
   };
 }
 
-export function buildWeeklyReportPrompt(m: WeeklyMetrics): string {
+export function buildWeeklyReportPrompt(m: WeeklyMetrics, locale: 'en' | 'zh' = 'en'): string {
   return [
     'You are an AI aim-training coach for a browser-based CS2-style aim trainer.',
     'Write a short, honest weekly progress report and a 7-day next-week warm-up plan, based ONLY on the metrics provided.',
     'Do not claim to know the user real CS2 rank, match performance, or in-game skill. Base everything on the drill metrics.',
-    'Return STRICT JSON with keys: summary (2-4 sentences), weakFocus (1-2 sentences on the weakest area and how to fix it), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
+    `Write all user-facing text in ${locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
+    'Return STRICT JSON with keys: summary (2-4 specific sentences), weakFocus (identify the weakest measured signal, explain why it matters, and give one measurable target), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
     '',
     JSON.stringify(m, null, 2),
   ].join('\n');

@@ -10,6 +10,7 @@ import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
+import { useI18n } from '@/lib/i18n';
 import {
   CS2_WARMUP_ROUTINE_ID,
   getAdaptiveStepConfig,
@@ -135,6 +136,8 @@ interface WarmupClientProps {
 }
 
 export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: WarmupClientProps) {
+  const { locale } = useI18n();
+  const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const updateTrainingConfig = useGameStore((state) => state.updateTrainingConfig);
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -481,9 +484,9 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
         <main className="mx-auto max-w-5xl px-4 py-10">
           <div className="mb-8">
             <Link href="/play" className="text-sm text-gray-400 transition-colors hover:text-white">
-              Back to training
+              {text('Back to training', '返回训练')}
             </Link>
-            <h1 className="mt-3 text-4xl font-black text-white">Warm-up complete</h1>
+            <h1 className="mt-3 text-4xl font-black text-white">{text('Warm-up complete', '热身完成')}</h1>
             <p className="mt-3 max-w-2xl text-gray-400">
               AI Coach turns this from a score screen into a next-step plan: what felt solid,
               what looked weak, and what to repeat before queueing.
@@ -504,11 +507,11 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </div>
             </div>
             <div className="rounded-lg bg-gray-800 p-5">
-              <div className="text-sm text-gray-400">Weakest signal</div>
+              <div className="text-sm text-gray-400">{text('Weakest signal', '最弱信号')}</div>
               <div className="mt-2 text-2xl font-bold text-white">{summary.weakModeLabel}</div>
             </div>
             <div className="rounded-lg bg-gray-800 p-5">
-              <div className="text-sm text-gray-400">Warm-up streak</div>
+              <div className="text-sm text-gray-400">{text('Warm-up streak', '连续热身')}</div>
               <div className="mt-2 text-3xl font-bold text-white">{progress.streak} day</div>
             </div>
           </div>
@@ -516,7 +519,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <section className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
-                AI Aim Coach
+                {text('AI Aim Coach', 'AI 瞄准教练')}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <h2 className="text-2xl font-bold text-white">
@@ -535,7 +538,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </p>
               <div className="mt-4 rounded-lg bg-gray-950/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                  Next drill
+                  {text('Next drill', '下一项训练')}
                 </p>
                 <p className="mt-1 text-sm text-white">
                   {aiDiagnosis?.nextDrill ?? summary.recommendation}
@@ -556,11 +559,11 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   >
                     🧠 Get AI deep analysis
                   </button>
-                  <p className="mt-2 text-xs text-gray-500">One AI analysis per run.</p>
+                  <p className="mt-2 text-xs text-gray-500">{text('One initial analysis per run; signed-in users can follow up.', '每轮可生成一次初始分析；登录用户可以继续追问。')}</p>
                 </>
               )}
               {aiStatus === 'loading' && (
-                <p className="mt-5 text-sm text-blue-200">Analyzing your run with AI…</p>
+                <p className="mt-5 text-sm text-blue-200">{text('Analyzing your run with AI…', 'AI 正在分析本轮训练…')}</p>
               )}
               {(aiStatus === 'ready' || aiStatus === 'fallback') && (
                 <p className="mt-5 text-xs text-gray-500">
@@ -597,7 +600,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </section>
 
             <section className="rounded-lg bg-gray-800 p-6">
-              <p className="text-sm font-semibold text-white">Routine progress</p>
+              <p className="text-sm font-semibold text-white">{text('Routine progress', '训练流程进度')}</p>
               <div className="mt-4 space-y-3">
                 {routineSteps.map((step) => {
                   const result = results.find((item) => item.routineStepId === step.id);

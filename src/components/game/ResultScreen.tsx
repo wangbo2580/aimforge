@@ -8,7 +8,7 @@ import { TrainingResult } from '@/types/game';
 import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { useGameStore } from '@/store/game-store';
 import { calculateCm360 } from '@/lib/sensitivity';
@@ -67,6 +67,8 @@ function ResultScreenContent({
   hideRoutineRecommendation = false,
 }: ResultScreenProps) {
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const settings = useGameStore((state) => state.settings);
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
@@ -437,7 +439,7 @@ function ResultScreenContent({
         <div className="mb-6 rounded-lg border border-blue-500/30 bg-blue-500/10 p-5">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
-              AI Aim Coach
+              {text('AI Aim Coach', 'AI 瞄准教练')}
             </p>
             {aiDiagnosis && (
               <span className="rounded bg-gray-950/70 px-2 py-1 text-xs font-semibold text-blue-200">
@@ -459,7 +461,7 @@ function ResultScreenContent({
               >
                 🧠 Get AI deep analysis
               </button>
-              <p className="mt-2 text-xs text-gray-500">One AI analysis per run.</p>
+              <p className="mt-2 text-xs text-gray-500">{text('One initial analysis per run; signed-in users can follow up below.', '每轮可生成一次初始分析；登录后可在下方继续追问。')}</p>
             </>
           )}
 
@@ -473,7 +475,7 @@ function ResultScreenContent({
               <p className="mt-2 text-sm text-gray-300">{aiDiagnosis.diagnosis}</p>
               <div className="mt-3 rounded-lg bg-gray-950/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                  Next drill
+                  {text('Next drill', '下一项训练')}
                 </p>
                 <p className="mt-1 text-sm text-white">{aiDiagnosis.nextDrill}</p>
               </div>
@@ -515,7 +517,7 @@ function ResultScreenContent({
         <div className="mb-6 rounded-lg border border-gray-700 bg-gray-900/70 p-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-white">Mouse input confidence</p>
+            <p className="text-sm font-semibold text-white">{text('Mouse input confidence', '鼠标输入可信度')}</p>
               <p className="mt-1 text-xs text-gray-400">
                 {result.inputMode === 'raw'
                   ? 'Raw mouse input was active for this run.'
@@ -548,7 +550,7 @@ function ResultScreenContent({
             href="/settings"
             className="mt-4 inline-flex rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-700"
           >
-            Open calibration helper
+            {text('Open calibration helper', '打开灵敏度校准')}
           </Link>
         </div>
 
