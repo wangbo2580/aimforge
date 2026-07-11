@@ -416,7 +416,7 @@ export default function GameCanvas({
 
   const inputStatus = getInputStatus();
   const showCompactInputStatus =
-    gameState === 'playing' || gameState === 'paused' || gameState === 'countdown';
+    Boolean(result) || gameState === 'playing' || gameState === 'paused' || gameState === 'countdown';
 
   return (
     <div ref={containerRef} className="relative w-full h-full bg-gray-900">
