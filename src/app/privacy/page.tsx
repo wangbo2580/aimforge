@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
@@ -140,11 +139,6 @@ export default function PrivacyPage() {
             </section>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-gray-800">
-            <Link href="/" className="text-blue-400 hover:underline">
-              ← Back to Home
-            </Link>
-          </div>
         </div>
       </main>
     </div>

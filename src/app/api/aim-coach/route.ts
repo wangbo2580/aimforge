@@ -29,20 +29,43 @@ function matchesRequestedLanguage(data: Partial<AimCoachDiagnosis> | null, local
   return /[\u4e00-\u9fff]/.test(userText);
 }
 
+function normalizeText(value: unknown, fallback: string, locale: AimCoachInput['locale'], field: keyof AimCoachDiagnosis) {
+  if (typeof value === 'string' && value.trim()) return value.trim();
+  if (!value || typeof value !== 'object') return fallback;
+
+  const record = value as Record<string, unknown>;
+  if (field === 'nextDrill') {
+    const mode = typeof record.mode === 'string' ? record.mode : '';
+    const target = typeof record.target === 'string' ? record.target : '';
+    const config = record.config && typeof record.config === 'object'
+      ? Object.entries(record.config as Record<string, unknown>).map(([key, item]) => `${key}: ${String(item)}`).join(', ')
+      : '';
+    if (mode || target) {
+      return locale === 'zh'
+        ? `下一轮完成 ${mode || '相同训练'}${config ? `（${config}）` : ''}${target ? `，目标：${target}` : ''}`
+        : `Complete another ${mode || 'matching drill'}${config ? ` (${config})` : ''}${target ? `. Target: ${target}` : ''}`;
+    }
+  }
+
+  const scalarText = Object.values(record).filter((item) => typeof item === 'string' || typeof item === 'number').join('；');
+  return scalarText || fallback;
+}
+
 function normalizeDiagnosis(
   data: Partial<AimCoachDiagnosis> | null,
   fallback: AimCoachDiagnosis,
-  model: string
+  model: string,
+  locale: AimCoachInput['locale']
 ): AimCoachDiagnosis {
   if (!data) return fallback;
 
   return {
     source: 'ai',
-    headline: data.headline || fallback.headline,
-    diagnosis: data.diagnosis || fallback.diagnosis,
-    nextDrill: data.nextDrill || fallback.nextDrill,
-    caution: data.caution || fallback.caution,
-    evidence: data.evidence || fallback.evidence,
+    headline: normalizeText(data.headline, fallback.headline, locale, 'headline'),
+    diagnosis: normalizeText(data.diagnosis, fallback.diagnosis, locale, 'diagnosis'),
+    nextDrill: normalizeText(data.nextDrill, fallback.nextDrill, locale, 'nextDrill'),
+    caution: normalizeText(data.caution, fallback.caution, locale, 'caution'),
+    evidence: normalizeText(data.evidence, fallback.evidence ?? '', locale, 'evidence'),
     confidence:
       data.confidence === 'high' || data.confidence === 'medium' || data.confidence === 'low'
         ? data.confidence
@@ -124,7 +147,7 @@ export async function POST(request: NextRequest) {
     if (!matchesRequestedLanguage(parsed, input.locale)) {
       return NextResponse.json({ diagnosis: fallback, usedFallback: true, reason: 'language_mismatch' });
     }
-    return NextResponse.json({ diagnosis: normalizeDiagnosis(parsed, fallback, model), usedFallback: false });
+    return NextResponse.json({ diagnosis: normalizeDiagnosis(parsed, fallback, model, input.locale), usedFallback: false });
   } catch (error) {
     console.error('AI coach error:', error);
     return NextResponse.json({
