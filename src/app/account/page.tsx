@@ -28,7 +28,7 @@ export default async function AccountPage() {
       <div className="container mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="mb-4 text-2xl font-bold text-white">Sign in</h1>
         <p className="mb-6 text-gray-400">
-          Sign in to sync your training history across devices and unlock AI Coach Pro.
+          Sign in to use account features. Pro members can choose to sync training history across devices.
         </p>
         <AccountClient user={null} plan="free" />
       </div>

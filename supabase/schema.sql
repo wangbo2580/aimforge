@@ -173,13 +173,16 @@ drop policy if exists "profiles_select_own" on public.profiles;
 create policy "profiles_select_own" on public.profiles
   for select using ((select auth.uid()) = id);
 
--- training_runs：本人可读、可插入自己的记录（同步用）；删除靠账号级联
+-- training_runs：本人可读、可插入自己的记录；账号页可删除自己的云端历史
 drop policy if exists "runs_select_own" on public.training_runs;
 create policy "runs_select_own" on public.training_runs
   for select using ((select auth.uid()) = user_id);
 drop policy if exists "runs_insert_own" on public.training_runs;
 create policy "runs_insert_own" on public.training_runs
   for insert with check ((select auth.uid()) = user_id);
+drop policy if exists "runs_delete_own" on public.training_runs;
+create policy "runs_delete_own" on public.training_runs
+  for delete using ((select auth.uid()) = user_id);
 
 -- weekly_reports：本人只读（生成走服务端）
 drop policy if exists "reports_select_own" on public.weekly_reports;

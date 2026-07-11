@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { syncLocalHistory } from '@/lib/sync/history-sync';
+import { useCloudSyncPreference } from '@/lib/sync/preference';
 import AuthButton from '@/components/auth/AuthButton';
 import { useI18n } from '@/lib/i18n';
 
@@ -20,6 +21,8 @@ export default function AccountClient({ user, plan }: Props) {
   const [syncMsg, setSyncMsg] = useState('');
   const [cancelling, setCancelling] = useState(false);
   const [cancelMsg, setCancelMsg] = useState('');
+  const [deletingCloud, setDeletingCloud] = useState(false);
+  const { preference, setPreference } = useCloudSyncPreference();
 
   const formatSyncResult = (result: Awaited<ReturnType<typeof syncLocalHistory>>, automatic = false) => {
     if (!('synced' in result)) return text(`Sync error: ${result.error}`, `同步失败：${result.error}`);
@@ -54,29 +57,30 @@ export default function AccountClient({ user, plan }: Props) {
     return () => window.clearTimeout(timerId);
   }, []);
 
-  // 登录后首次进账号页自动同步一次
-  useEffect(() => {
-    let active = true;
-    if (user) {
-      void syncLocalHistory().then((result) => {
-        if (active) setSyncMsg(formatSyncResult(result, true));
-      });
-    }
-    return () => { active = false; };
-  // Locale changes should update future messages, not repeat the sync.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
-
   if (!user) {
     return <AuthButton />;
   }
 
   const doSync = async () => {
+    setPreference('enabled');
     setSyncing(true);
     setSyncMsg('');
     const r = await syncLocalHistory();
     setSyncing(false);
     setSyncMsg(formatSyncResult(r));
+  };
+
+  const deleteCloudHistory = async () => {
+    if (!window.confirm(text('Delete all training records stored in your account? Local records on this device will remain.', '确定删除账号中的全部云端训练记录吗？本设备上的本地记录会保留。'))) return;
+    setDeletingCloud(true);
+    const response = await fetch('/api/sync/runs', { method: 'DELETE' });
+    setDeletingCloud(false);
+    if (response.ok) {
+      setPreference('disabled');
+      setSyncMsg(text('Cloud history deleted. Automatic sync is off.', '云端训练记录已删除，自动同步已关闭。'));
+    } else {
+      setSyncMsg(text('Could not delete cloud history. Please try again.', '暂时无法删除云端记录，请稍后重试。'));
+    }
   };
 
   const signOut = async () => {
@@ -172,13 +176,33 @@ export default function AccountClient({ user, plan }: Props) {
         <div className="mt-1 text-sm text-gray-400">
           {localCount === null ? '…' : text(`${localCount} runs stored on this device`, `此设备保存了 ${localCount} 条训练记录`)}
         </div>
-        <button
-          onClick={doSync}
-          disabled={syncing}
-          className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-60"
-        >
-          {syncing ? text('Syncing…', '同步中…') : text('Sync to cloud', '同步到云端')}
-        </button>
+        {plan === 'pro' ? (
+          <>
+            <p className="mt-2 text-sm text-gray-300">
+              {preference === 'enabled'
+                ? text('Automatic cloud sync is on. New runs are synced after training.', '自动云同步已开启，后续训练完成后会自动同步。')
+                : text('Cloud sync is off. Your training stays on this device until you enable it.', '云同步已关闭，开启前训练记录只保存在本设备。')}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              {preference !== 'enabled' ? (
+                <button onClick={doSync} disabled={syncing} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-60">
+                  {syncing ? text('Syncing…', '同步中…') : text('Enable sync and upload', '开启同步并上传')}
+                </button>
+              ) : (
+                <button onClick={() => { setPreference('disabled'); setSyncMsg(text('Automatic sync is off.', '自动同步已关闭。')); }} className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">
+                  {text('Turn off automatic sync', '关闭自动同步')}
+                </button>
+              )}
+              <button onClick={deleteCloudHistory} disabled={deletingCloud} className="rounded-lg border border-red-500/40 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-500/10 disabled:opacity-60">
+                {deletingCloud ? text('Deleting…', '正在删除…') : text('Delete cloud history', '删除云端记录')}
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-gray-300">
+            {text('Free accounts keep training history on this device. Upgrade to Pro for automatic cross-device sync.', '免费账号的训练历史仅保存在本设备。升级 Pro 后可自动跨设备同步。')}
+          </p>
+        )}
         {syncMsg && <div className="mt-2 text-sm text-gray-400">{syncMsg}</div>}
       </div>
 

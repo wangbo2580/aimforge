@@ -6,6 +6,7 @@ import { useI18n, useTranslation } from '@/lib/i18n';
 import { ProPlayer, countryToFlag } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { trackEvent } from '@/lib/analytics';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 interface ProPlayersContentProps {
   featured: ProPlayer[];
@@ -15,6 +16,7 @@ interface ProPlayersContentProps {
 export default function ProPlayersContent({ featured, others }: ProPlayersContentProps) {
   const { t } = useTranslation();
   const { locale } = useI18n();
+  const { isPro } = useEntitlements();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const allPlayers = useMemo(() => [...featured, ...others], [featured, others]);
   const [query, setQuery] = useState('');
@@ -86,11 +88,11 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
             {text('Test a setup in 90 seconds', '用 90 秒测试这套配置')}
           </Link>
           <Link
-            href="/upgrade"
+            href={isPro ? '/play/warmup' : '/upgrade'}
             onClick={() => trackEvent('pro_beta_details_click', { source: 'pro_hero' })}
             className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-5 py-3 font-semibold text-yellow-100 transition-colors hover:border-yellow-300"
           >
-            {text('Unlock AI Coach Pro', '解锁 AI Coach Pro')}
+            {isPro ? text('Start Pro-guided warm-up', '开始 Pro 指导热身') : text('Unlock AI Coach Pro', '解锁 AI Coach Pro')}
           </Link>
         </div>
       </div>

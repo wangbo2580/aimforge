@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Do I need an account?',
-    a: 'No, and that\'s deliberate. Stats and settings save to your browser\'s local storage. Nothing gets uploaded. Downside: clear your browser data and your stats are gone. Use a different device and you start from zero. Tradeoff for not having to manage accounts.',
+    a: 'No. Core training, settings, and local stats work without an account. Signing in does not upload your local history by itself. Active Pro members can explicitly enable cloud sync for cross-device history, trends, plans, and weekly reports.',
   },
   {
     q: 'Does my CS2 sensitivity transfer correctly?',
@@ -78,8 +78,8 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">What CS2 Practice is</h2>
               <p className="text-gray-300">
-                A free, browser-based aim trainer. No account, no download.
-                Open the warm-up, train, get a diagnosis. Your settings and stats stay in your browser&apos;s local storage.
+                A free, browser-based aim trainer with no download required.
+                Core settings and stats stay in your browser. An account is optional, and Pro members can choose to enable cloud sync.
               </p>
               <p className="text-gray-300 mt-3">
                 Current features:

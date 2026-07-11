@@ -8,6 +8,7 @@ import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 interface ProPlayerDetailContentProps {
   player: ProPlayer;
@@ -72,6 +73,7 @@ function GearRow({
 }
 
 export default function ProPlayerDetailContent({ player, similarPlayers }: ProPlayerDetailContentProps) {
+  const { isPro } = useEntitlements();
   const { t } = useTranslation();
   const config = getPlayerConfig(player);
   const faqs = getPlayerFaqs(player);
@@ -457,7 +459,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             7-day routine, and a weekly progress report.
           </p>
           <Link
-            href="/upgrade"
+            href={isPro ? '/play/warmup' : '/upgrade'}
             onClick={() =>
               trackEvent('pro_beta_details_click', {
                 source: 'pro_detail',
@@ -467,7 +469,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             }
             className="mt-3 inline-flex rounded-lg bg-yellow-500 px-4 py-2 text-sm font-bold text-gray-950 transition-colors hover:bg-yellow-400"
           >
-            Unlock Pro — $4.99/mo
+            {isPro ? 'Start Pro-guided warm-up' : 'Unlock Pro — $4.99/mo'}
           </Link>
         </div>
       </div>

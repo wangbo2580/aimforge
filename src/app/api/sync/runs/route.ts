@@ -2,6 +2,7 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { getEntitlements } from '@/lib/entitlements';
 
 interface IncomingRun {
   trainingType?: string;
@@ -25,6 +26,14 @@ interface IncomingRun {
 export async function POST(request: Request) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
     return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+  }
+
+  const entitlements = await getEntitlements();
+  if (!entitlements.userId) {
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  }
+  if (!entitlements.isPro) {
+    return NextResponse.json({ error: 'pro_required' }, { status: 403 });
   }
 
   const supabase = await createClient();
@@ -93,4 +102,17 @@ export async function POST(request: Request) {
   const { count: cloudTotal, error: countError } = await supabase.from('training_runs').select('*', { count: 'exact', head: true }).eq('user_id', user.id);
   if (countError) return NextResponse.json({ error: countError.message }, { status: 500 });
   return NextResponse.json({ synced: newRows.length, existing: existingIds.size, failed, cloudTotal: cloudTotal ?? 0 });
+}
+
+export async function DELETE() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+  }
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+
+  const { error } = await supabase.from('training_runs').delete().eq('user_id', user.id);
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json({ deleted: true });
 }

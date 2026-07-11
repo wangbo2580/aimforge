@@ -24,6 +24,7 @@ import {
 } from '@/lib/training-routines';
 import { useGameStore } from '@/store/game-store';
 import { TrainingResult, TrainingType } from '@/types/game';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 function formatDuration(seconds: number) {
   const minutes = Math.floor(seconds / 60);
@@ -137,6 +138,7 @@ interface WarmupClientProps {
 
 export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: WarmupClientProps) {
   const { locale } = useI18n();
+  const { isPro } = useEntitlements();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const updateTrainingConfig = useGameStore((state) => state.updateTrainingConfig);
   const trainingHistory = useGameStore((state) => state.trainingHistory);
@@ -665,7 +667,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </div>
             </section>
 
-            <section className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-6">
+            {!isPro && <section className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
                 AI Coach Pro
               </p>
@@ -701,14 +703,14 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               {interestStatus === 'error' && (
                 <p className="mt-2 text-xs text-red-300">Could not record this. Try again later.</p>
               )}
-            </section>
+            </section>}
           </div>
 
           <section className="mt-6 rounded-2xl border border-yellow-500/30 bg-gray-900 p-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                  Pro preview
+                  {isPro ? 'Your Pro plan' : 'Pro preview'}
                 </p>
                 <h2 className="mt-2 text-2xl font-black text-white">
                   Your first 7-day plan would start with {summary.weakModeLabel.toLowerCase()}
@@ -719,7 +721,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 </p>
               </div>
               <Link
-                href="/upgrade"
+                href={isPro ? '/account/report' : '/upgrade'}
                 onClick={() => {
                   trackEvent('training_plan_unlock_click', {
                     routine_id: routine.id,
@@ -736,7 +738,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 }}
                 className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
               >
-                Unlock Pro — $4.99/mo
+                {isPro ? 'View weekly report' : 'Unlock Pro — $4.99/mo'}
               </Link>
             </div>
 

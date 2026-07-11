@@ -4,11 +4,13 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 export default function HomeClient() {
   const { t } = useTranslation();
   const { locale } = useI18n();
   const zh = locale === 'zh';
+  const { isPro } = useEntitlements();
 
   const trainingModes = [
     {
@@ -233,7 +235,7 @@ export default function HomeClient() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-gray-700 bg-gray-900 p-5"><p className="font-bold text-white">{zh ? '免费训练闭环' : 'Free training loop'}</p><p className="mt-2 text-sm text-gray-400">{zh ? '训练 → AI 总结 → 免费追问一次' : 'Train → AI summary → one free follow-up'}</p></div>
                 <div className="rounded-xl border border-blue-500/40 bg-blue-500/10 p-5"><p className="font-bold text-blue-100">Pro</p><p className="mt-2 text-sm text-blue-100/80">{zh ? '云端历史 → 持续追问 → 趋势 → 每周计划' : 'Cloud history → ongoing coaching → trends → weekly plan'}</p></div>
-                <Link href="/upgrade" className="sm:col-span-2 rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-500">{zh ? '查看 Pro 如何帮助你进步' : 'See how Pro helps you improve'}</Link>
+                <Link href={isPro ? '/account/report' : '/upgrade'} className="sm:col-span-2 rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-500">{isPro ? (zh ? '查看我的每周报告' : 'View my weekly report') : (zh ? '查看 Pro 如何帮助你进步' : 'See how Pro helps you improve')}</Link>
               </div>
             </div>
           </div>

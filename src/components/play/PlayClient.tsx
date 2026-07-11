@@ -6,10 +6,12 @@ import Header from '@/components/layout/Header';
 import { trackEvent } from '@/lib/analytics';
 import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/training-routines';
 import { useI18n, useTranslation } from '@/lib/i18n';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 export default function PlayClient() {
   const { t } = useTranslation();
   const { locale } = useI18n();
+  const { isPro } = useEntitlements();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const [warmupProgress, setWarmupProgress] = useState<WarmupProgress>({
     completions: 0,
@@ -200,7 +202,7 @@ export default function PlayClient() {
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/upgrade"
+                    href={isPro ? '/account/report' : '/upgrade'}
                     onClick={() =>
                       trackEvent('pro_beta_details_click', {
                         source: 'play_hub',
@@ -210,7 +212,7 @@ export default function PlayClient() {
                     }
                     className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
                   >
-                    {text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
+                    {isPro ? text('View weekly report', '查看每周报告') : text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
                   </Link>
                   <Link
                     href={primaryWarmupHref}

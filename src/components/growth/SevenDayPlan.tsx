@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { TrainingResult, TrainingType } from '@/types/game';
 import { trackEvent } from '@/lib/analytics';
+import { useEntitlements } from '@/lib/entitlements/context';
 import {
   buildTrainingPlan,
   getTrainingPlanSnapshot,
@@ -21,6 +22,7 @@ export default function SevenDayPlan({
   history,
   weakMode = 'gridshot',
 }: SevenDayPlanProps) {
+  const { isPro } = useEntitlements();
   const [storageError, setStorageError] = useState(false);
   const stateSnapshot = useSyncExternalStore(
     (onStoreChange) => {
@@ -168,7 +170,7 @@ export default function SevenDayPlan({
             </p>
           </div>
           <Link
-            href="/upgrade"
+            href={isPro ? '/account/report' : '/upgrade'}
             onClick={() => {
               trackEvent('training_plan_unlock_click', {
                 source: 'stats_plan',
@@ -185,7 +187,7 @@ export default function SevenDayPlan({
             }}
             className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
           >
-            Unlock Pro — $4.99/mo
+            {isPro ? 'View weekly report' : 'Unlock Pro — $4.99/mo'}
           </Link>
         </div>
       </div>

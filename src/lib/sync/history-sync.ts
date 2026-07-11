@@ -16,7 +16,10 @@ export async function syncLocalHistory(): Promise<SyncResult> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ runs: history }),
     });
-    if (!res.ok) return { error: `sync failed: ${res.status}` };
+    if (!res.ok) {
+      const data = await res.json().catch(() => null);
+      return { error: data?.error ?? `sync failed: ${res.status}` };
+    }
     return await res.json();
   } catch (e) {
     return { error: String(e) };

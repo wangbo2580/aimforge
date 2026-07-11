@@ -1,146 +1,32 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | CS2 Practice',
-  description: 'Privacy Policy for CS2 Practice. Learn how we handle your data, what we collect, and how we use cookies, analytics, advertising, and affiliate links.',
+  description: 'How CS2 Practice handles account, training, subscription, AI, analytics, and feedback data.',
   alternates: { canonical: '/privacy' },
 };
 
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section><h2 className="mb-3 text-xl font-semibold">{title}</h2><div className="space-y-3 text-gray-300">{children}</div></section>
+);
+
 export default function PrivacyPage() {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-
-      <main className="flex-1 py-12 px-4">
-        <div className="container mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold mb-8">Privacy Policy</h1>
-
-          <div className="prose prose-invert prose-gray max-w-none space-y-6">
-            <p className="text-gray-400">Last updated: June 2026</p>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
-              <p className="text-gray-300">
-                CS2 Practice (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy. This Privacy Policy explains
-                how we collect, use, and protect your information when you use our Service.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">2. Information We Collect</h2>
-
-              <h3 className="text-lg font-medium mt-4 mb-2">2.1 Local Storage Data</h3>
-              <p className="text-gray-300">
-                Your training data, settings, and preferences are stored locally in your browser using localStorage.
-                This data never leaves your device and is not transmitted to our servers.
-              </p>
-
-              <h3 className="text-lg font-medium mt-4 mb-2">2.2 Analytics Data</h3>
-              <p className="text-gray-300">
-                We use Google Analytics to collect anonymous usage data, including:
-              </p>
-              <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1">
-                <li>Pages visited and time spent</li>
-                <li>Device type and browser</li>
-                <li>General geographic location (country/city level)</li>
-                <li>Referral sources</li>
-              </ul>
-              <p className="text-gray-300 mt-2">
-                This data is anonymized and used solely to improve the Service.
-              </p>
-
-              <h3 className="text-lg font-medium mt-4 mb-2">2.3 Feedback Data</h3>
-              <p className="text-gray-300">
-                If you submit feedback, we may collect the message content and optionally your email address
-                if you choose to provide it.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">3. How We Use Your Information</h2>
-              <p className="text-gray-300">We use the collected information to:</p>
-              <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1">
-                <li>Provide and maintain the Service</li>
-                <li>Understand how users interact with the Service</li>
-                <li>Improve and optimize the user experience</li>
-                <li>Respond to user feedback and inquiries</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">4. Data Storage and Security</h2>
-              <p className="text-gray-300">
-                Your training data is stored locally on your device. We do not have access to this data.
-                Analytics data is processed by Google Analytics in accordance with their privacy policy.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">5. Cookies</h2>
-              <p className="text-gray-300">
-                We use cookies and similar technologies for analytics purposes (Google Analytics), for
-                displaying advertisements through third-party advertising partners, and for tracking
-                qualifying affiliate referrals. Advertising partners may use cookies or similar identifiers
-                to measure ad impressions, prevent fraud, and serve ads based on your prior visits to this
-                website or other websites.
-              </p>
-              <p className="text-gray-300 mt-2">
-                You can disable cookies in your browser settings, though this may affect some functionality.
-                Some advertising providers also offer their own opt-out or privacy controls.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">6. Third-Party Services</h2>
-              <p className="text-gray-300">We use the following third-party services:</p>
-              <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1">
-                <li><strong>Google Analytics</strong> - for usage analytics</li>
-                <li><strong>Third-party advertising networks</strong> - for displaying advertisements on non-training content pages</li>
-                <li><strong>Amazon Associates</strong> - for affiliate links on gear pages</li>
-                <li><strong>Vercel/Cloudflare</strong> - for hosting</li>
-              </ul>
-              <p className="text-gray-300 mt-2">
-                Each service has its own privacy policy governing the use of your data.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">7. Children&apos;s Privacy</h2>
-              <p className="text-gray-300">
-                The Service is not directed to children under 13. We do not knowingly collect
-                personal information from children under 13.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">8. Your Rights</h2>
-              <p className="text-gray-300">You have the right to:</p>
-              <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1">
-                <li>Clear your local training data at any time via Settings</li>
-                <li>Disable analytics tracking via browser settings</li>
-                <li>Request deletion of any feedback you&apos;ve submitted</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">9. Changes to This Policy</h2>
-              <p className="text-gray-300">
-                We may update this Privacy Policy from time to time. We will notify users of significant
-                changes by updating the &quot;Last updated&quot; date.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">10. Contact Us</h2>
-              <p className="text-gray-300">
-                If you have questions about this Privacy Policy, please contact us through our feedback form.
-              </p>
-            </section>
-          </div>
-
-        </div>
-      </main>
+  return <div className="flex min-h-screen flex-col"><Header /><main className="flex-1 px-4 py-12"><div className="container mx-auto max-w-3xl">
+    <h1 className="mb-8 text-3xl font-bold">Privacy Policy</h1>
+    <div className="prose prose-invert prose-gray max-w-none space-y-7">
+      <p className="text-gray-400">Last updated: July 11, 2026</p>
+      <Section title="1. Overview"><p>This policy explains what CS2 Practice collects, why we use it, where it is processed, and the controls available to you.</p></Section>
+      <Section title="2. Data stored on your device"><p>Training results, trainer settings, and preferences are saved in your browser so core training works without an account. Clearing browser storage may remove this local data.</p></Section>
+      <Section title="3. Account and cloud-sync data"><p>If you sign in, we process account identifiers such as your email, display name, avatar, and authentication session through Supabase. Signing in alone does not upload local training history.</p><p>Cloud sync is a Pro feature. When you explicitly enable it, existing and future training results from that browser are uploaded to your account. Synced fields can include drill type, score, accuracy, reaction times, hits, misses, duration, input mode, routine information, and training time. We use this data for cross-device history, progress trends, personal plans, and weekly reports.</p><p>You can turn off automatic sync or delete cloud training history from Account. Turning off sync does not delete records already uploaded.</p></Section>
+      <Section title="4. AI Coach"><p>When you request AI analysis or a follow-up, relevant training metrics, your question, language preference, and limited recent-history context may be sent to our AI service provider to generate the response. Do not include sensitive personal information in questions. AI feedback may be inaccurate and is training guidance, not professional advice.</p></Section>
+      <Section title="5. Subscription and payment data"><p>PayPal processes subscription payments. We receive identifiers and status information needed to activate, renew, cancel, and support Pro access. We do not receive or store your full payment-card or bank-account details.</p></Section>
+      <Section title="6. Analytics, advertising, and feedback"><p>We may process page usage, device/browser information, approximate location, referral source, and product events to operate and improve the service. Non-Pro pages may contain advertising or affiliate links whose providers can use cookies or similar identifiers. Feedback submissions can include your selected answers, message, page context, and account identifier when signed in.</p></Section>
+      <Section title="7. Service providers"><ul className="list-disc space-y-1 pl-6"><li>Supabase — authentication and cloud database</li><li>Vercel — application hosting and delivery</li><li>PayPal — subscription payments</li><li>OpenRouter and the selected AI model provider — AI Coach generation</li><li>Analytics, advertising, and affiliate providers shown on the site — measurement and monetisation</li></ul><p>These providers process data under their own terms and privacy commitments.</p></Section>
+      <Section title="8. Retention and security"><p>Local data remains until you clear it. Cloud training history remains until you delete it or the account is removed, subject to limited backups, fraud-prevention records, and legal obligations. Subscription records may be retained as required for accounting, disputes, and fraud prevention. We use reasonable technical and organisational safeguards, but no online system is completely secure.</p></Section>
+      <Section title="9. Your choices and rights"><ul className="list-disc space-y-1 pl-6"><li>Use core training without creating an account</li><li>Decline or disable cloud sync</li><li>Delete synced training history from Account</li><li>Cancel Pro from Account</li><li>Clear local data through your browser</li><li>Request access, correction, or deletion through our feedback/contact channel, subject to applicable law</li></ul></Section>
+      <Section title="10. Children and policy changes"><p>The service is not directed to children under 13, and we do not knowingly collect their personal information. We may update this policy as the product changes and will update the date above; material changes may also be presented in the service.</p></Section>
+      <Section title="11. Contact"><p>For privacy questions or requests, contact us through the site feedback form and include the email associated with your account when relevant.</p></Section>
     </div>
-  );
+  </div></main></div>;
 }
