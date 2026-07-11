@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getEntitlements } from '@/lib/entitlements';
-import { AimCoachFollowUpInput, AimCoachMessage, buildAimCoachPrompt, shouldUseDeepCoach } from '@/lib/aim-coach';
+import { AimCoachFollowUpInput, AimCoachMessage, shouldUseDeepCoach } from '@/lib/aim-coach';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const FLASH_MODEL = 'deepseek/deepseek-v4-flash';
@@ -56,7 +56,14 @@ export async function POST(request: NextRequest) {
       model,
       messages: [
         { role: 'system', content: `You are a concise CS2 browser aim-training coach. Answer only from the supplied training data. Do not act as a general chatbot. Do not claim knowledge of match rank, recoil, game sense, or real in-game improvement. Reply in ${body.locale === 'zh' ? 'Simplified Chinese' : 'English'}, in 2-4 short paragraphs, with a concrete next action. Do not use markdown headings.` },
-        { role: 'user', content: `${buildAimCoachPrompt(body.training)}\n\nInitial diagnosis:\n${JSON.stringify(body.diagnosis)}` },
+        { role: 'user', content: `Training context:\n${JSON.stringify({
+          routineId: body.training.routineId,
+          routineLabel: body.training.routineLabel,
+          summary: body.training.summary,
+          results: body.training.results,
+          localRuns: body.training.localRuns,
+          streak: body.training.streak,
+        })}\n\nInitial diagnosis:\n${JSON.stringify(body.diagnosis)}\n\nUse this only as factual context. Answer follow-up questions in natural language, never JSON.` },
         ...compactHistory(history),
         { role: 'user', content: body.question.trim() },
       ],
