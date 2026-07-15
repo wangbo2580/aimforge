@@ -8,7 +8,7 @@ import { useCloudSyncPreference } from '@/lib/sync/preference';
 import { useGameStore } from '@/store/game-store';
 
 export default function CloudSyncManager() {
-  const { isPro, loaded } = useEntitlements();
+  const { signedIn, isPro, loaded } = useEntitlements();
   const { locale } = useI18n();
   const { preference, setPreference } = useCloudSyncPreference();
   const trainingHistory = useGameStore((state) => state.trainingHistory);
@@ -16,13 +16,13 @@ export default function CloudSyncManager() {
   const lastAttemptedRun = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!loaded || !isPro || preference !== 'enabled' || trainingHistory.length === 0) return;
+    if (!loaded || !signedIn || preference !== 'enabled' || trainingHistory.length === 0) return;
     const newestRun = String(trainingHistory[0]?.timestamp ?? trainingHistory.length);
     if (lastAttemptedRun.current === newestRun) return;
     lastAttemptedRun.current = newestRun;
     const timer = window.setTimeout(() => void syncLocalHistory(), 600);
     return () => window.clearTimeout(timer);
-  }, [isPro, loaded, preference, trainingHistory]);
+  }, [loaded, preference, signedIn, trainingHistory]);
 
   if (!loaded || !isPro || preference !== 'unset') return null;
 

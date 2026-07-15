@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Is it really free?',
-    a: 'Yes. The trainer, warm-up routines, and core stats are free. I may test optional AI Coach Pro features later, but the basic training flow is not locked behind a paywall.',
+    a: 'Yes. Core drills, warm-up routines, local stats, an initial AI summary, and one follow-up are free. A free account can optionally keep the latest three runs as a cloud baseline. Pro adds complete cross-device history, longer-term trends, personal plans, weekly reports, unlimited follow-ups, and an ad-free site.',
   },
   {
     q: 'How is this different from Aim Lab or Kovaak\'s?',
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Do I need an account?',
-    a: 'No. Core training, settings, and local stats work without an account. Signing in does not upload your local history by itself. Active Pro members can explicitly enable cloud sync for cross-device history, trends, plans, and weekly reports.',
+    a: 'No. Core training, settings, and local stats work without an account. If you choose “Save result and build baseline,” a free account keeps your latest three runs in the cloud. Pro keeps complete cross-device history for trends, plans, and weekly reports. You can turn saving off or delete account history at any time.',
   },
   {
     q: 'Does my CS2 sensitivity transfer correctly?',
@@ -79,7 +79,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">What CS2 Practice is</h2>
               <p className="text-gray-300">
                 A free, browser-based aim trainer with no download required.
-                Core settings and stats stay in your browser. An account is optional, and Pro members can choose to enable cloud sync.
+                Core settings and stats stay in your browser. An account is optional. If you choose to save a baseline, a free account keeps the latest three runs; Pro keeps complete cross-device history for longer-term analysis.
               </p>
               <p className="text-gray-300 mt-3">
                 Current features:
@@ -100,8 +100,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">How it&apos;s built</h2>
               <p className="text-gray-300">
                 CS2 Practice runs on Next.js and uses the HTML Canvas API for rendering the training modes.
-                Everything runs client-side &mdash; there&apos;s no server processing your clicks or storing your data.
-                The site is hosted on Vercel with edge caching for fast load times worldwide.
+                The drills and click processing run in your browser. Optional account features use Supabase for authentication and the training history you explicitly choose to save; PayPal handles Pro subscriptions, and the AI Coach uses a server endpoint for generated analysis. The site is hosted on Vercel for fast worldwide delivery.
               </p>
               <p className="text-gray-300 mt-3">
                 It&apos;s a side project. I work on it when I have time, which usually means after a frustrating
@@ -140,8 +139,7 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">Privacy</h2>
               <p className="text-gray-300">
-                Your training data stays on your device. I use Google Analytics to see which pages people
-                visit and that&apos;s about it. No tracking pixels, no selling data, no dark patterns.
+                Training stays on your device unless you explicitly enable baseline or full-history saving. A free account keeps the latest three runs; Pro can keep complete history. Google Analytics measures page and product usage, and training metrics are sent to the AI provider only when you request AI analysis. I do not sell your training data or use dark patterns.
                 Full details on the{' '}
                 <Link href="/privacy" className="text-blue-400 hover:underline">privacy policy</Link> page.
               </p>

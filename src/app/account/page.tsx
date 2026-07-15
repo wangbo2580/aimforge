@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import AccountClient from './AccountClient';
 import Header from '@/components/layout/Header';
 import AccountHeading from './AccountHeading';
+import AuthButton from '@/components/auth/AuthButton';
 
 export const metadata: Metadata = {
   title: 'Account — CS2 Practice',
@@ -28,9 +29,9 @@ export default async function AccountPage() {
       <div className="container mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="mb-4 text-2xl font-bold text-white">Sign in</h1>
         <p className="mb-6 text-gray-400">
-          Sign in to use account features. Pro members can choose to sync training history across devices.
+          Sign in with Google to save your latest three runs as a free baseline. Pro keeps your complete cross-device history, trends, plans, and reports.
         </p>
-        <AccountClient user={null} plan="free" />
+        <AuthButton source="account_page" intent="account" nextPath="/account" />
       </div>
     </>);
   }

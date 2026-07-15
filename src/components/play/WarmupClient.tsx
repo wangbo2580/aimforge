@@ -7,6 +7,7 @@ import GameCanvas from '@/components/game/GameCanvas';
 import SensitivityConfig from '@/components/game/SensitivityConfig';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
+import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
@@ -529,6 +530,10 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </div>
           </div>
 
+          <div className="mt-6">
+            <BaselineSaveCard source="warmup_complete" />
+          </div>
+
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <section className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
@@ -689,8 +694,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </p>
               <h2 className="mt-2 text-xl font-bold text-white">Want a personal warm-up plan?</h2>
               <p className="mt-2 text-sm text-gray-300">
-                Coming next: weekly AI report, role-based CS2 routines, and adaptive plans based
-                on your recent weak points.
+                Turn your recent weak points into a weekly report, role-based routines, and an
+                adaptive 7-day plan built from your training history.
               </p>
               <button
                 type="button"

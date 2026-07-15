@@ -1,15 +1,22 @@
 // 读取本地训练历史（zustand persist）并 POST 到 /api/sync/runs。登录后调用。
 
-export type SyncResult = { synced: number; existing: number; failed: number; cloudTotal: number } | { error: string };
+export type SyncResult = {
+  synced: number;
+  existing: number;
+  failed: number;
+  cloudTotal: number;
+  scope: 'baseline' | 'full_history';
+  limit: number;
+} | { error: string };
 
 export async function syncLocalHistory(): Promise<SyncResult> {
   try {
     const raw = localStorage.getItem('aimforge-storage');
-    if (!raw) return { synced: 0, existing: 0, failed: 0, cloudTotal: 0 };
+    if (!raw) return { synced: 0, existing: 0, failed: 0, cloudTotal: 0, scope: 'baseline', limit: 3 };
     const parsed = JSON.parse(raw);
     // zustand persist 结构：{ state: { trainingHistory: [...] }, version }
     const history = parsed?.state?.trainingHistory ?? [];
-    if (!Array.isArray(history) || history.length === 0) return { synced: 0, existing: 0, failed: 0, cloudTotal: 0 };
+    if (!Array.isArray(history) || history.length === 0) return { synced: 0, existing: 0, failed: 0, cloudTotal: 0, scope: 'baseline', limit: 3 };
 
     const res = await fetch('/api/sync/runs', {
       method: 'POST',

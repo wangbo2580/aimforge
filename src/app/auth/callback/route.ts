@@ -2,30 +2,53 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { appendQueryParams, normalizeNextPath } from '@/lib/auth-flow';
+
+function redirectOrigin(request: Request, origin: string) {
+  if (process.env.NODE_ENV === 'development') return origin;
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  return forwardedHost ? `https://${forwardedHost}` : origin;
+}
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const next = searchParams.get('next') ?? '/account';
+  const next = normalizeNextPath(searchParams.get('next'));
+  const source = searchParams.get('source') ?? 'unknown';
+  const intent = searchParams.get('intent') ?? 'account';
+  const destinationOrigin = redirectOrigin(request, origin);
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    return NextResponse.redirect(`${origin}/`);
+    return NextResponse.redirect(`${destinationOrigin}${appendQueryParams(next, {
+      auth_result: 'error',
+      auth_error: 'not_configured',
+      auth_source: source,
+      auth_intent: intent,
+    })}`);
   }
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      const forwardedHost = request.headers.get('x-forwarded-host');
-      const isLocalEnv = process.env.NODE_ENV === 'development';
-      if (isLocalEnv) {
-        return NextResponse.redirect(`${origin}${next}`);
-      } else if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}${next}`);
-      }
-      return NextResponse.redirect(`${origin}${next}`);
+      const createdAt = data.user?.created_at ? Date.parse(data.user.created_at) : 0;
+      const profileCreated = createdAt > 0 && Date.now() - createdAt < 2 * 60 * 1000;
+      console.log(JSON.stringify({ level: 'info', message: 'OAuth callback succeeded', source, intent, profileCreated }));
+      return NextResponse.redirect(`${destinationOrigin}${appendQueryParams(next, {
+        auth_result: 'success',
+        auth_source: source,
+        auth_intent: intent,
+        profile_created: profileCreated ? '1' : undefined,
+      })}`);
     }
+
+    console.error(JSON.stringify({ level: 'error', message: 'OAuth code exchange failed', source, intent, error: error.message }));
   }
 
-  return NextResponse.redirect(`${origin}/?auth_error=1`);
+  return NextResponse.redirect(`${destinationOrigin}${appendQueryParams(next, {
+    auth_result: 'error',
+    auth_error: code ? 'exchange_failed' : 'missing_code',
+    auth_source: source,
+    auth_intent: intent,
+  })}`);
 }

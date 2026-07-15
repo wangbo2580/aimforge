@@ -23,7 +23,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: July 11, 2026</p>
+            <p className="text-gray-400">Last updated: July 15, 2026</p>
 
             <Section title="1. What this policy covers">
               <p>
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
             <Section title="3. Local storage and trainer preferences">
               <p>
                 Core training results, sensitivity and display settings, language preference, training plans, feedback
-                identifiers, return-visit signals, and cloud-sync preference may be stored in your browser&apos;s local
+                identifiers, return-visit signals, and baseline/full-history saving preference may be stored in your browser&apos;s local
                 storage. Local storage is not a cookie, but it serves a similar persistence function. It remains on the
                 device until the site or you remove it, or until browser storage is cleared.
               </p>

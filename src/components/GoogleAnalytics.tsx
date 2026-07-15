@@ -19,8 +19,13 @@ export default function GoogleAnalytics() {
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
+          (window.__cs2AnalyticsQueue || []).forEach(function(item) {
+            gtag('event', item[0], item[1]);
+          });
+          window.__cs2AnalyticsQueue = [];
         `}
       </Script>
     </>

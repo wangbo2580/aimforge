@@ -17,6 +17,7 @@ import {
   FeedbackCategory,
   submitFeedback,
 } from '@/lib/feedback';
+import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 
 // 导流到已变现内容页（/pro Amazon 联盟、/crosshairs Adsterra）+ GA 事件埋点，
 // 用于衡量「训练页 → 变现内容页」导流效果（复盘实验 #2）。
@@ -456,6 +457,10 @@ function ResultScreenContent({
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mb-6">
+          <BaselineSaveCard source="result_screen" />
         </div>
 
         {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}

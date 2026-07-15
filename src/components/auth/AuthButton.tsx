@@ -7,12 +7,30 @@ import Link from 'next/link';
 import type { User } from '@supabase/supabase-js';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useI18n } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
+import { AuthIntent, normalizeNextPath } from '@/lib/auth-flow';
 
-export default function AuthButton() {
+interface AuthButtonProps {
+  source?: string;
+  intent?: AuthIntent;
+  nextPath?: string;
+  label?: { en: string; zh: string };
+  className?: string;
+}
+
+export default function AuthButton({
+  source = 'header',
+  intent = 'account',
+  nextPath = '/account',
+  label,
+  className,
+}: AuthButtonProps = {}) {
   const { locale } = useI18n();
   const [user, setUser] = useState<User | null>(null);
   const [isPro, setIsPro] = useState(false);
   const [ready, setReady] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
+  const [signInError, setSignInError] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -31,14 +49,44 @@ export default function AuthButton() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!ready || user) return;
+    trackEvent('auth_prompt_view', { source, intent, provider: 'google' });
+  }, [intent, ready, source, user]);
+
   if (!isSupabaseConfigured()) return null;
 
   const signIn = async () => {
+    if (signingIn) return;
+    setSigningIn(true);
+    setSignInError(false);
+    trackEvent('auth_click', { source, intent, provider: 'google' });
+
     const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=/account` },
+    const callbackParams = new URLSearchParams({
+      next: normalizeNextPath(nextPath),
+      source,
+      intent,
     });
+
+    trackEvent('oauth_started', { source, intent, provider: 'google' });
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?${callbackParams.toString()}`,
+      },
+    });
+
+    if (error) {
+      setSigningIn(false);
+      setSignInError(true);
+      trackEvent('oauth_start_error', {
+        source,
+        intent,
+        provider: 'google',
+        error_code: error.code ?? 'oauth_start_failed',
+      });
+    }
   };
 
   if (!ready) return null;
@@ -65,11 +113,24 @@ export default function AuthButton() {
   }
 
   return (
-    <button
-      onClick={signIn}
-      className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-800 hover:text-white md:px-4"
-    >
-      {locale === 'zh' ? '登录' : 'Sign in'}
-    </button>
+    <span className="inline-flex flex-col items-center">
+      <button
+        type="button"
+        onClick={signIn}
+        disabled={signingIn}
+        className={className ?? 'shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-800 hover:text-white disabled:cursor-wait disabled:opacity-60 md:px-4'}
+      >
+        {signingIn
+          ? (locale === 'zh' ? '正在连接 Google…' : 'Connecting to Google…')
+          : label
+          ? (locale === 'zh' ? label.zh : label.en)
+          : (locale === 'zh' ? '登录' : 'Sign in')}
+      </button>
+      {signInError && (
+        <span className="mt-1 text-xs text-red-300">
+          {locale === 'zh' ? '暂时无法打开 Google 登录，请重试。' : 'Could not open Google sign-in. Please try again.'}
+        </span>
+      )}
+    </span>
   );
 }

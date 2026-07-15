@@ -12,6 +12,7 @@ type GtagFn = (
 declare global {
   interface Window {
     gtag?: GtagFn;
+    __cs2AnalyticsQueue?: Array<[string, TrackEventParams]>;
   }
 }
 
@@ -19,10 +20,17 @@ export type TrackEventParams = Record<string, string | number | boolean | undefi
 
 export function trackEvent(eventName: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
-  if (typeof window.gtag !== 'function') return;
 
   try {
-    window.gtag('event', eventName, params);
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+      return;
+    }
+
+    // Providers can mount before gtag.js has finished loading. Queue conversion
+    // events so OAuth callbacks and other early lifecycle signals are not lost.
+    window.__cs2AnalyticsQueue = window.__cs2AnalyticsQueue ?? [];
+    window.__cs2AnalyticsQueue.push([eventName, params]);
   } catch (err) {
     // GA 失败不能影响主逻辑
     console.warn('[analytics] gtag event failed:', err);

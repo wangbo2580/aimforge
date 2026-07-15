@@ -22,7 +22,7 @@ const PRO_FEATURES = [
 const FREE_FEATURES = [
   ['All core drills: Gridshot, Tracking, Flicking', '全部核心训练：Gridshot、Tracking、Flicking'],
   ['90-second & 5-minute CS2 warm-ups', '90 秒和 5 分钟 CS2 热身'],
-  ['Local history & basic stats', '本地训练历史与基础统计'],
+  ['Local history, basic stats & optional 3-run cloud baseline', '本地训练历史、基础统计和可选的最近 3 次云端基线'],
   ['One AI follow-up per run', '每轮训练可免费追问 AI 一次'],
   ['No account required', '无需账号即可开始训练'],
 ];

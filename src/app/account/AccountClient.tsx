@@ -1,12 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { syncLocalHistory } from '@/lib/sync/history-sync';
 import { useCloudSyncPreference } from '@/lib/sync/preference';
 import AuthButton from '@/components/auth/AuthButton';
 import { useI18n } from '@/lib/i18n';
+import { useGameStore } from '@/store/game-store';
+import { baselineModeLabel, buildBaselineSnapshot, mergeBaselineRuns } from '@/lib/baseline';
+import { trackEvent } from '@/lib/analytics';
+import { useCloudBaseline } from '@/hooks/useCloudBaseline';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -16,13 +20,22 @@ interface Props {
 export default function AccountClient({ user, plan }: Props) {
   const { locale } = useI18n();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
-  const [localCount, setLocalCount] = useState<number | null>(null);
+  const trainingHistory = useGameStore((state) => state.trainingHistory);
+  const cloudBaseline = useCloudBaseline(Boolean(user));
+  const baseline = useMemo(
+    () => buildBaselineSnapshot(mergeBaselineRuns(trainingHistory, cloudBaseline.runs)),
+    [cloudBaseline.runs, trainingHistory]
+  );
+  const localCount = trainingHistory.length;
+  const [cloudTotalOverride, setCloudTotalOverride] = useState<number | null>(null);
+  const cloudTotal = cloudTotalOverride ?? cloudBaseline.total;
   const [syncing, setSyncing] = useState(false);
   const [syncMsg, setSyncMsg] = useState('');
   const [cancelling, setCancelling] = useState(false);
   const [cancelMsg, setCancelMsg] = useState('');
   const [deletingCloud, setDeletingCloud] = useState(false);
   const { preference, setPreference } = useCloudSyncPreference();
+  const handledSaveReturn = useRef(false);
 
   const formatSyncResult = (result: Awaited<ReturnType<typeof syncLocalHistory>>, automatic = false) => {
     if (!('synced' in result)) return text(`Sync error: ${result.error}`, `同步失败：${result.error}`);
@@ -45,17 +58,47 @@ export default function AccountClient({ user, plan }: Props) {
   };
 
   useEffect(() => {
-    const timerId = window.setTimeout(() => {
-      try {
-        const raw = localStorage.getItem('aimforge-storage');
-        const parsed = raw ? JSON.parse(raw) : null;
-        setLocalCount(parsed?.state?.trainingHistory?.length ?? 0);
-      } catch {
-        setLocalCount(0);
+    if (!user) return;
+    let active = true;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('save') !== 'baseline' || handledSaveReturn.current) {
+      return () => { active = false; };
+    }
+
+    handledSaveReturn.current = true;
+    const source = url.searchParams.get('source') ?? 'account_return';
+    const timerId = window.setTimeout(async () => {
+      setPreference('enabled');
+      setSyncing(true);
+      const result = await syncLocalHistory();
+      if (!active) return;
+      setSyncing(false);
+      if ('error' in result) {
+        setSyncMsg(locale === 'zh' ? '登录成功，但基线暂时无法保存。本地成绩仍然安全，请重试。' : 'You are signed in, but the baseline could not be saved yet. Your local result is safe; please retry.');
+        trackEvent('baseline_import_error', { source, error_code: result.error.slice(0, 80) });
+      } else {
+        setCloudTotalOverride(result.cloudTotal);
+        setSyncMsg(locale === 'zh'
+          ? `已保存基线：云端保留最近 ${result.cloudTotal} 次训练。下次训练后会自动比较。`
+          : `Baseline saved: ${result.cloudTotal} recent run${result.cloudTotal === 1 ? '' : 's'} in your account. Your next run will be compared automatically.`);
+        trackEvent('baseline_import_complete', {
+          source,
+          synced: result.synced,
+          existing: result.existing,
+          cloud_total: result.cloudTotal,
+          scope: result.scope,
+        });
       }
+      url.searchParams.delete('save');
+      url.searchParams.delete('source');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     }, 0);
-    return () => window.clearTimeout(timerId);
-  }, []);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timerId);
+    };
+  }, [locale, setPreference, user]);
 
   if (!user) {
     return <AuthButton />;
@@ -68,6 +111,18 @@ export default function AccountClient({ user, plan }: Props) {
     const r = await syncLocalHistory();
     setSyncing(false);
     setSyncMsg(formatSyncResult(r));
+    if ('cloudTotal' in r) {
+      setCloudTotalOverride(r.cloudTotal);
+      trackEvent('baseline_save_success', {
+        source: 'account',
+        synced: r.synced,
+        existing: r.existing,
+        cloud_total: r.cloudTotal,
+        scope: r.scope,
+      });
+    } else {
+      trackEvent('baseline_save_error', { source: 'account', error_code: r.error.slice(0, 80) });
+    }
   };
 
   const deleteCloudHistory = async () => {
@@ -77,6 +132,7 @@ export default function AccountClient({ user, plan }: Props) {
     setDeletingCloud(false);
     if (response.ok) {
       setPreference('disabled');
+      setCloudTotalOverride(0);
       setSyncMsg(text('Cloud history deleted. Automatic sync is off.', '云端训练记录已删除，自动同步已关闭。'));
     } else {
       setSyncMsg(text('Could not delete cloud history. Please try again.', '暂时无法删除云端记录，请稍后重试。'));
@@ -133,6 +189,41 @@ export default function AccountClient({ user, plan }: Props) {
         </div>
       </div>
 
+      <div className="rounded-xl border border-green-500/30 bg-green-500/10 p-5">
+        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-green-300">
+          {text('Your baseline', '你的训练基线')}
+        </div>
+        {baseline ? (
+          <>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-lg bg-gray-950/60 p-3">
+                <div className="text-xs text-gray-500">{text('Latest mode', '最近训练')}</div>
+                <div className="mt-1 font-bold text-white">{baselineModeLabel(baseline.mode, locale)}</div>
+              </div>
+              <div className="rounded-lg bg-gray-950/60 p-3">
+                <div className="text-xs text-gray-500">{text('Latest score', '最近得分')}</div>
+                <div className="mt-1 text-xl font-black text-white">{baseline.latestScore}</div>
+              </div>
+              <div className="rounded-lg bg-gray-950/60 p-3">
+                <div className="text-xs text-gray-500">{text('Change', '相对变化')}</div>
+                <div className={`mt-1 text-xl font-black ${baseline.scoreDelta === null ? 'text-gray-300' : baseline.scoreDelta >= 0 ? 'text-green-300' : 'text-yellow-300'}`}>
+                  {baseline.scoreDelta === null ? text('Need 1 more run', '还需 1 次训练') : `${baseline.scoreDelta >= 0 ? '+' : ''}${baseline.scoreDelta}`}
+                </div>
+              </div>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-gray-300">
+              {baseline.scoreDelta === null
+                ? text('Your latest result is ready. Complete the same drill again to get your first personal comparison.', '最近一次成绩已经准备好。再次完成同类训练后，就能得到第一次个人对比。')
+                : text(`Compared with the previous ${baseline.sessionCount - 1} comparable run${baseline.sessionCount > 2 ? 's' : ''}. This is a personal baseline, not a global rank.`, `与此前 ${baseline.sessionCount - 1} 次同类训练比较。这是你的个人基线，不是全球排名。`)}
+            </p>
+          </>
+        ) : (
+          <p className="mt-2 text-sm leading-6 text-gray-300">
+            {text('Complete one drill to create your first baseline result.', '完成一次训练，即可建立第一条个人基线。')}
+          </p>
+        )}
+      </div>
+
       {plan === 'pro' ? (
         <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
           <div className="font-medium text-white">CS2 Practice Pro</div>
@@ -174,35 +265,31 @@ export default function AccountClient({ user, plan }: Props) {
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
         <div className="font-medium text-white">{text('Training history', '训练历史')}</div>
         <div className="mt-1 text-sm text-gray-400">
-          {localCount === null ? '…' : text(`${localCount} runs stored on this device`, `此设备保存了 ${localCount} 条训练记录`)}
+          {text(`${localCount} runs on this device${cloudTotal === null ? '' : ` · ${cloudTotal} in your account`}`, `此设备 ${localCount} 条${cloudTotal === null ? '' : ` · 账号中 ${cloudTotal} 条`}`)}
         </div>
-        {plan === 'pro' ? (
-          <>
-            <p className="mt-2 text-sm text-gray-300">
-              {preference === 'enabled'
-                ? text('Automatic cloud sync is on. New runs are synced after training.', '自动云同步已开启，后续训练完成后会自动同步。')
-                : text('Cloud sync is off. Your training stays on this device until you enable it.', '云同步已关闭，开启前训练记录只保存在本设备。')}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {preference !== 'enabled' ? (
-                <button onClick={doSync} disabled={syncing} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-60">
-                  {syncing ? text('Syncing…', '同步中…') : text('Enable sync and upload', '开启同步并上传')}
-                </button>
-              ) : (
-                <button onClick={() => { setPreference('disabled'); setSyncMsg(text('Automatic sync is off.', '自动同步已关闭。')); }} className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">
-                  {text('Turn off automatic sync', '关闭自动同步')}
-                </button>
-              )}
-              <button onClick={deleteCloudHistory} disabled={deletingCloud} className="rounded-lg border border-red-500/40 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-500/10 disabled:opacity-60">
-                {deletingCloud ? text('Deleting…', '正在删除…') : text('Delete cloud history', '删除云端记录')}
-              </button>
-            </div>
-          </>
-        ) : (
-          <p className="mt-2 text-sm text-gray-300">
-            {text('Free accounts keep training history on this device. Upgrade to Pro for automatic cross-device sync.', '免费账号的训练历史仅保存在本设备。升级 Pro 后可自动跨设备同步。')}
-          </p>
-        )}
+        <p className="mt-2 text-sm leading-6 text-gray-300">
+          {preference === 'enabled'
+            ? plan === 'pro'
+              ? text('Full-history cloud sync is on. New runs are saved automatically for cross-device trends and reports.', '完整历史云同步已开启。新训练会自动保存，用于跨设备趋势和报告。')
+              : text('Free baseline saving is on. Your latest 3 runs are kept in your account and updated after training.', '免费基线保存已开启。账号会保留最近 3 次训练，并在训练后自动更新。')
+            : plan === 'pro'
+            ? text('Cloud sync is off. Enable it to upload this device history and keep future runs.', '云同步已关闭。开启后会上传本设备历史并保存后续训练。')
+            : text('Enable your free baseline to save the latest 3 runs. Pro keeps your complete cross-device history.', '开启免费基线后会保存最近 3 次训练；Pro 会保留完整的跨设备历史。')}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          {preference !== 'enabled' ? (
+            <button onClick={doSync} disabled={syncing} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-60">
+              {syncing ? text('Saving…', '正在保存…') : plan === 'pro' ? text('Enable full sync', '开启完整同步') : text('Save my free baseline', '保存免费基线')}
+            </button>
+          ) : (
+            <button onClick={() => { setPreference('disabled'); setSyncMsg(text('Automatic saving is off.', '自动保存已关闭。')); }} className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">
+              {text('Turn off automatic saving', '关闭自动保存')}
+            </button>
+          )}
+          <button onClick={deleteCloudHistory} disabled={deletingCloud} className="rounded-lg border border-red-500/40 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-500/10 disabled:opacity-60">
+            {deletingCloud ? text('Deleting…', '正在删除…') : text('Delete account history', '删除账号中的训练记录')}
+          </button>
+        </div>
         {syncMsg && <div className="mt-2 text-sm text-gray-400">{syncMsg}</div>}
       </div>
 
