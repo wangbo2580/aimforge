@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useEntitlements } from '@/lib/entitlements/context';
+import { trackEvent } from '@/lib/analytics';
 
 type AdsterraAdSlotProps = {
   className?: string;
   format?: 'native' | 'banner';
+  slotId?: string;
 };
 
 const nativeSrc = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SRC;
@@ -54,8 +56,11 @@ function hasConfig(format: 'native' | 'banner') {
 export default function AdsterraAdSlot({
   className = '',
   format = 'banner',
+  slotId,
 }: AdsterraAdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLElement>(null);
+  const trackedSlotIdRef = useRef<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { isPro } = useEntitlements(); // Pro 用户全站无广告（付费卖点）
@@ -117,6 +122,54 @@ export default function AdsterraAdSlot({
     }
   }, [format, isMobile, isMounted, isPro]);
 
+  useEffect(() => {
+    const slot = slotRef.current;
+    if (
+      !slot
+      || !slotId
+      || !isMounted
+      || isPro
+      || !hasConfig(format)
+      || trackedSlotIdRef.current === slotId
+    ) {
+      return;
+    }
+
+    let viewTimer: number | null = null;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isViewable = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+
+        if (isViewable && viewTimer === null) {
+          viewTimer = window.setTimeout(() => {
+            trackedSlotIdRef.current = slotId;
+            trackEvent('ad_slot_view', {
+              slot_id: slotId,
+              ad_format: format,
+              device_format: isMobile ? 'mobile' : 'desktop',
+              page_path: window.location.pathname,
+            });
+            viewTimer = null;
+            observer.disconnect();
+          }, 1000);
+        } else if (!isViewable && viewTimer !== null) {
+          window.clearTimeout(viewTimer);
+          viewTimer = null;
+        }
+      },
+      { threshold: 0.5 },
+    );
+
+    observer.observe(slot);
+
+    return () => {
+      observer.disconnect();
+      if (viewTimer !== null) {
+        window.clearTimeout(viewTimer);
+      }
+    };
+  }, [format, isMobile, isMounted, isPro, slotId]);
+
   if (isPro || !hasConfig(format)) {
     return null;
   }
@@ -127,6 +180,8 @@ export default function AdsterraAdSlot({
     <aside
       className={`mx-auto my-10 w-full max-w-5xl rounded-xl border border-gray-800 bg-gray-900/40 px-4 py-3 ${className}`}
       aria-label="Advertisement"
+      data-ad-slot={slotId}
+      ref={slotRef}
     >
       <div className="mb-2 text-center text-[11px] uppercase tracking-wide text-gray-600">
         Advertisement

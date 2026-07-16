@@ -16,6 +16,7 @@ import {
 } from '@/lib/crosshair-sharecode';
 import { proPlayers, featuredPlayers } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
+import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 
 const PRESET_COLORS: { label: string; value: number; hex: string }[] = [
   { label: 'Green', value: 1, hex: '#00FF00' },
@@ -307,6 +308,8 @@ export default function CrosshairGeneratorClient() {
               </div>
             </div>
           </div>
+
+          <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
 
           {/* SEO content */}
           <div className="prose-invert max-w-3xl space-y-8 text-gray-300">

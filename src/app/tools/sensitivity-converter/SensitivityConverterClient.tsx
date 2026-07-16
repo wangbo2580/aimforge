@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import { games, calculateCm360, convertSensitivity, getGameList } from '@/lib/sensitivity-converter';
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
+import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 
 export default function SensitivityConverterClient() {
   const { t } = useTranslation();
@@ -164,6 +165,8 @@ export default function SensitivityConverterClient() {
               ))}
             </div>
           </div>
+
+          <AdsterraAdSlot slotId="sensitivity_converter_after_results" />
 
           {/* Common DPI Presets */}
           <div className="bg-gray-800 rounded-2xl p-6 md:p-8 mb-8">

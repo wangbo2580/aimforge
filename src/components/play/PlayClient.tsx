@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/training-routines';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { useEntitlements } from '@/lib/entitlements/context';
+import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 
 export default function PlayClient() {
   const { t } = useTranslation();
@@ -285,6 +286,8 @@ export default function PlayClient() {
               </Link>
             ))}
           </div>
+
+          <AdsterraAdSlot slotId="play_after_training_modes" />
 
           <section className="mt-14 max-w-5xl mx-auto">
             <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
