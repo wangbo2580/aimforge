@@ -11,6 +11,7 @@ import { useGameStore } from '@/store/game-store';
 import { baselineModeLabel, buildBaselineSnapshot, mergeBaselineRuns } from '@/lib/baseline';
 import { trackEvent } from '@/lib/analytics';
 import { useCloudBaseline } from '@/hooks/useCloudBaseline';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -119,9 +120,14 @@ export default function AccountClient({ user, plan }: Props) {
         existing: r.existing,
         cloud_total: r.cloudTotal,
         scope: r.scope,
+        ...getCommunityAttributionParams(),
       });
     } else {
-      trackEvent('baseline_save_error', { source: 'account', error_code: r.error.slice(0, 80) });
+      trackEvent('baseline_save_error', {
+        source: 'account',
+        error_code: r.error.slice(0, 80),
+        ...getCommunityAttributionParams(),
+      });
     }
   };
 

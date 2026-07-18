@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import WarmupClient from '@/components/play/WarmupClient';
+import TrainingDeviceNotice from '@/components/training/TrainingDeviceNotice';
 import { CS2_QUICK_WARMUP_ROUTINE_ID } from '@/lib/training-routines';
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function QuickWarmupPage() {
   return (
     <>
+      <TrainingDeviceNotice routineId={CS2_QUICK_WARMUP_ROUTINE_ID} />
       <WarmupClient routineId={CS2_QUICK_WARMUP_ROUTINE_ID} />
 
       <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">

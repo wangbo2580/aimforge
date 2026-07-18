@@ -2,22 +2,22 @@ import { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
 
 export const metadata: Metadata = {
-  title: 'CS2 Practice - Free Online FPS Aim Trainer',
-  description: 'Free online aim trainer for CS2, Valorant and other FPS games. Run a 5-minute or 90-second CS2 warm-up with AI diagnosis, or practice Gridshot, Tracking and Flicking. No download required.',
+  title: '90-Second Pre-Queue CS2 Aim Check | CS2 Practice',
+  description: 'Run a free 90-second pre-queue CS2 aim check with Gridshot, Tracking, Flicking, and an AI weak-point diagnosis. Continue with the 5-minute warm-up when you need more practice. Best with a mouse and desktop browser.',
   keywords: ['aim trainer', 'cs2 aim trainer', 'fps aim trainer', 'valorant aim trainer', 'aim training online', 'cs2 practice', 'free aim trainer', 'gridshot', 'crosshair codes cs2', 'pro settings cs2'],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'CS2 Practice - Free Online FPS Aim Trainer',
-    description: 'Free aim trainer with CS2/Valorant sensitivity sync. Gridshot, Tracking, Flicking modes. 30+ pro settings, 100+ crosshair codes. No download.',
+    title: '90-Second Pre-Queue CS2 Aim Check',
+    description: 'Check click rhythm, tracking control, and flick confidence in 90 seconds, then continue with a focused 5-minute warm-up if needed.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CS2 Practice - Free Online FPS Aim Trainer',
-    description: 'Free aim trainer with CS2/Valorant sensitivity sync. No download required.',
+    title: '90-Second Pre-Queue CS2 Aim Check',
+    description: 'A fast browser-based CS2 aim check with a 5-minute follow-up path. Best with a mouse and desktop browser.',
   },
 };
 
@@ -26,7 +26,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'CS2 Practice',
   url: 'https://www.cs2practice.com',
-  description: 'Free online FPS aim trainer with CS2/Valorant sensitivity sync, pro player settings database, and crosshair code library.',
+  description: 'A free 90-second pre-queue CS2 aim check with a 5-minute warm-up path, pro player settings, and a crosshair code library.',
   publisher: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -48,7 +48,7 @@ const softwareSchema = {
     price: '0',
     priceCurrency: 'USD',
   },
-  description: 'Free browser-based aim trainer for CS2 and Valorant. Run a warm-up with AI diagnosis or practice Gridshot, Tracking, and Flicking with transparent browser calibration.',
+  description: 'Run a 90-second pre-queue CS2 aim check with AI diagnosis, then continue with a 5-minute warm-up or an individual drill. Mouse and desktop browser recommended.',
 };
 
 export default function Home() {

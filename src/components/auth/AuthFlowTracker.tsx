@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { trackEvent } from '@/lib/analytics';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 const TRACKING_PARAMS = [
   'auth_result',
@@ -21,9 +22,19 @@ export default function AuthFlowTracker() {
     const intent = url.searchParams.get('auth_intent') ?? 'account';
 
     if (result === 'success') {
-      trackEvent('auth_callback_success', { source, intent, provider: 'google' });
+      trackEvent('auth_callback_success', {
+        source,
+        intent,
+        provider: 'google',
+        ...getCommunityAttributionParams(),
+      });
       if (url.searchParams.get('profile_created') === '1') {
-        trackEvent('profile_created', { source, intent, provider: 'google' });
+        trackEvent('profile_created', {
+          source,
+          intent,
+          provider: 'google',
+          ...getCommunityAttributionParams(),
+        });
       }
     } else {
       trackEvent('auth_callback_error', {
@@ -31,6 +42,7 @@ export default function AuthFlowTracker() {
         intent,
         provider: 'google',
         error_code: url.searchParams.get('auth_error') ?? 'unknown',
+        ...getCommunityAttributionParams(),
       });
     }
 

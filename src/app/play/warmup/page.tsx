@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import WarmupClient from '@/components/play/WarmupClient';
+import TrainingDeviceNotice from '@/components/training/TrainingDeviceNotice';
+import { CS2_WARMUP_ROUTINE_ID } from '@/lib/training-routines';
 
 export const metadata: Metadata = {
   title: '5-Minute CS2 Warm-Up Routine — AI Aim Coach',
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
 export default function WarmupPage() {
   return (
     <>
+      <TrainingDeviceNotice routineId={CS2_WARMUP_ROUTINE_ID} />
       <WarmupClient />
 
       <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">

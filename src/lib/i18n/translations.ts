@@ -6,7 +6,7 @@ export const translations = {
   en: {
     // Common
     app_name: 'CS2 Practice',
-    app_description: 'Free online aim trainer for CS2, Valorant and other FPS games. Practice gridshot, tracking and flicking with CS2-style cm/360 calibration.',
+    app_description: 'Run a free 90-second pre-queue CS2 aim check, then continue with a 5-minute warm-up or focused drill.',
 
     // Navigation
     nav_home: 'Home',
@@ -17,9 +17,12 @@ export const translations = {
     nav_settings: 'Settings',
 
     // Home
-    home_title: 'CS2 Practice',
-    home_subtitle: 'Free online FPS aim trainer. Run a 5-minute CS2 warm-up or train Gridshot, Tracking, and Flicking with CS2-style cm/360 calibration.',
+    home_title: '90-Second Pre-Queue CS2 Aim Check',
+    home_subtitle: 'Check click rhythm, tracking control, and flick confidence before you queue. Continue with the 5-minute warm-up if one signal feels cold. Best with a mouse and desktop browser.',
     home_start: 'Start Training',
+    home_primary_cta: 'Start the 90-Second Check',
+    home_secondary_cta: 'Continue with the 5-Minute Warm-Up',
+    home_drills_cta: 'Or choose an individual drill',
     home_training_modes: 'Training Modes',
     home_why_choose: 'Why Choose CS2 Practice',
 
@@ -37,9 +40,9 @@ export const translations = {
     feature_sensitivity: 'Sensitivity Sync',
     feature_sensitivity_desc: 'Use CS2 or Valorant sensitivity settings with transparent browser calibration',
     feature_no_download: 'No Download',
-    feature_no_download_desc: 'Runs in browser, works instantly on all modern browsers',
+    feature_no_download_desc: 'Runs in the browser with no install; mouse and desktop browser recommended',
     feature_local: 'Local Storage',
-    feature_local_desc: 'Training records saved locally, no account required',
+    feature_local_desc: 'Training and local records stay in your browser by default; account baseline saving is optional',
 
     // Game
     game_click_to_start: 'Click to start training',
@@ -106,7 +109,7 @@ export const translations = {
     settings_clear_confirm: 'Are you sure you want to clear all training records? This cannot be undone.',
     settings_about: 'About',
     settings_version: 'Version',
-    settings_local_note: 'All data is stored locally in your browser and will not be uploaded to any server.',
+    settings_local_note: 'Training and local records stay in this browser by default. If you actively enable account baseline saving, free keeps the latest 3 runs and Pro keeps the complete history you enable.',
     settings_language: 'Language',
 
     // cm/360 hints
@@ -315,7 +318,7 @@ export const translations = {
   zh: {
     // Common
     app_name: 'CS2 Practice',
-    app_description: '免费的在线瞄准训练器，支持 CS2、Valorant 等 FPS 游戏。使用 CS2 风格 cm/360 校准练习 Gridshot、Tracking 和 Flicking。',
+    app_description: '排位前先做免费的 90 秒 CS2 瞄准检测，再按结果进入 5 分钟热身或单项训练。',
 
     // Navigation
     nav_home: '首页',
@@ -326,9 +329,12 @@ export const translations = {
     nav_settings: '设置',
 
     // Home
-    home_title: 'CS2 Practice',
-    home_subtitle: '免费的在线 FPS 瞄准训练器。可直接运行 5 分钟 CS2 热身，也可练习 Gridshot、Tracking、Flicking 三种模式。',
+    home_title: '排位前 90 秒 CS2 瞄准检测',
+    home_subtitle: '排队前快速检测点击节奏、追踪控制和甩枪状态；发现薄弱项后再进入 5 分钟热身。使用鼠标和桌面浏览器效果最佳。',
     home_start: '开始训练',
+    home_primary_cta: '开始 90 秒检测',
+    home_secondary_cta: '继续 5 分钟热身',
+    home_drills_cta: '或选择单项训练',
     home_training_modes: '训练模式',
     home_why_choose: '为什么选择 CS2 Practice',
 
@@ -346,9 +352,9 @@ export const translations = {
     feature_sensitivity: '灵敏度同步',
     feature_sensitivity_desc: '支持 CS2、Valorant 灵敏度设置，并显示浏览器输入可信度',
     feature_no_download: '无需下载',
-    feature_no_download_desc: '浏览器内运行，打开即用，支持所有现代浏览器',
+    feature_no_download_desc: '无需安装，浏览器内打开即用；推荐使用鼠标和桌面浏览器',
     feature_local: '本地存储',
-    feature_local_desc: '训练记录保存在本地，无需注册账号',
+    feature_local_desc: '训练与本地记录默认留在浏览器；是否保存账号基线由你主动选择',
 
     // Game
     game_click_to_start: '点击屏幕开始训练',
@@ -415,7 +421,7 @@ export const translations = {
     settings_clear_confirm: '确定要清除所有训练记录吗？此操作不可恢复。',
     settings_about: '关于',
     settings_version: '版本',
-    settings_local_note: '所有数据仅保存在本地浏览器中，不会上传到服务器。',
+    settings_local_note: '训练与本地记录默认留在当前浏览器。只有你主动开启账号基线保存时，免费账号才保留最近 3 次；Pro 保留你启用的完整历史。',
     settings_language: '语言',
 
     // cm/360 hints

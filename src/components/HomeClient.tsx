@@ -51,7 +51,7 @@ export default function HomeClient() {
         {/* Hero Section */}
         <section className="py-20 px-4">
           <div className="container mx-auto text-center">
-            <h1 className="text-5xl md:text-6xl font-black mb-6">
+            <h1 className="text-4xl font-black mb-6 sm:text-5xl md:text-6xl">
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                 {t('home_title')}
               </span>
@@ -68,9 +68,9 @@ export default function HomeClient() {
                     routine_id: 'cs2-90-second-quick-warmup',
                   })
                 }
-                className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 rounded-xl text-lg font-semibold transition-colors"
+                className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-center text-lg font-semibold transition-colors hover:bg-blue-500 sm:w-auto sm:px-8"
               >
-                Start 90-Second Warm-Up
+                {t('home_primary_cta')}
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -86,13 +86,25 @@ export default function HomeClient() {
                 </svg>
               </Link>
               <Link
-                href="/play"
-                onClick={() => trackEvent('training_hub_click', { source: 'homepage_secondary' })}
-                className="inline-flex items-center gap-2 px-8 py-4 border border-gray-700 hover:border-blue-500 hover:bg-gray-900 rounded-xl text-lg font-semibold transition-colors"
+                href="/play/warmup"
+                onClick={() =>
+                  trackEvent('warmup_cta_click', {
+                    source: 'homepage_secondary',
+                    routine_id: 'cs2-5-minute-warmup',
+                  })
+                }
+                className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl border border-gray-700 px-5 py-4 text-center text-lg font-semibold transition-colors hover:border-blue-500 hover:bg-gray-900 sm:w-auto sm:px-8"
               >
-                Choose a Drill
+                {t('home_secondary_cta')}
               </Link>
             </div>
+            <Link
+              href="/play"
+              onClick={() => trackEvent('training_hub_click', { source: 'homepage_drill_link' })}
+              className="mt-5 inline-flex text-sm font-semibold text-blue-300 transition-colors hover:text-blue-200 hover:underline"
+            >
+              {t('home_drills_cta')}
+            </Link>
           </div>
         </section>
 
@@ -213,8 +225,8 @@ export default function HomeClient() {
           <div className="container mx-auto">
             <h2 className="text-3xl font-bold text-center mb-12">{t('home_why_choose')}</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {features.map((feature, i) => (
-                <div key={i} className="bg-gray-800/50 rounded-xl p-6 text-center">
+              {features.map((feature) => (
+                <div key={feature.titleKey} className="bg-gray-800/50 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-4">{feature.icon}</div>
                   <h3 className="text-lg font-semibold mb-2">{t(feature.titleKey)}</h3>
                   <p className="text-sm text-gray-400">{t(feature.descKey)}</p>
@@ -230,7 +242,7 @@ export default function HomeClient() {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">AI Coach Pro</p>
                 <h2 className="mt-3 text-3xl font-black text-white">{zh ? '从一次训练，变成持续进步' : 'Turn isolated runs into measurable progress'}</h2>
-                <p className="mt-3 text-gray-300">{zh ? '免费版提供全部核心训练、AI 总结、一次追问，以及可选的最近 3 次云端基线。Pro 保留完整跨设备历史，用持续追问、长期趋势和每周计划把每次训练连接起来。' : 'Free includes every core drill, an AI summary, one follow-up, and an optional 3-run cloud baseline. Pro keeps complete cross-device history for ongoing coaching, long-term trends, and a weekly plan.'}</p>
+                <p className="mt-3 text-gray-300">{zh ? '训练与本地记录默认留在浏览器。只有你主动保存基线时，免费账号才在云端保留最近 3 次；Pro 保留你启用的完整历史，并提供持续追问、长期趋势和每周计划。' : 'Training and local records stay in your browser by default. Only when you actively save a baseline does a free account keep the latest 3 runs in the cloud; Pro keeps the complete history you enable for ongoing coaching, trends, and weekly plans.'}</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-gray-700 bg-gray-900 p-5"><p className="font-bold text-white">{zh ? '免费训练闭环' : 'Free training loop'}</p><p className="mt-2 text-sm text-gray-400">{zh ? '训练 → AI 总结 → 免费追问一次' : 'Train → AI summary → one free follow-up'}</p></div>
@@ -305,14 +317,17 @@ export default function HomeClient() {
             <div>
               <h2 className="text-2xl font-bold text-white mb-4">Why this exists</h2>
               <p>
-                Aim Lab and Kovaak&apos;s are good, just heavy. Aim Lab makes you create an
-                account, pick a &quot;journey&quot;, and sit through tutorials before you click
-                anything. Kovaak&apos;s is paid and lives on Steam. Both are overkill if you just
-                want a 5-minute warm-up before ranked.
+                Full desktop aim trainers are built for deep scenario libraries and longer practice
+                sessions. This browser flow serves a narrower job: check your current mechanics
+                quickly before queueing, without an install or required account.
               </p>
               <p className="mt-3">
-                This site is the opposite. Open the 5-minute warm-up, set your sens, click targets,
-                get an AI weak-point diagnosis, close the tab. Stats save in your browser and no account is required. If you choose to build a baseline, a free account saves only your latest three runs; Pro can keep the complete history you enable.
+                Start with the 90-second check, set your sensitivity, and review the weakest signal.
+                Continue into the 5-minute warm-up only when you need more reps. Training and local
+                records stay in your browser by default. If you actively choose to save a baseline,
+                a free account stores the latest three runs; Pro stores the complete history you enable.
+                The trainer works best with a mouse and desktop browser; mobile access is available,
+                but it is not intended to feel identical to desktop mouse input.
                 If you want to copy a pro&apos;s exact setup, the{' '}
                 <Link href="/pro" className="text-blue-400 hover:underline">
                   pro database

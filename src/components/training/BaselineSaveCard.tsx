@@ -10,6 +10,7 @@ import { syncLocalHistory } from '@/lib/sync/history-sync';
 import { useCloudSyncPreference } from '@/lib/sync/preference';
 import { useGameStore } from '@/store/game-store';
 import { useCloudBaseline } from '@/hooks/useCloudBaseline';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 export default function BaselineSaveCard({ source }: { source: 'result_screen' | 'warmup_complete' }) {
   const { locale } = useI18n();
@@ -55,7 +56,11 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
     const result = await syncLocalHistory();
     if ('error' in result) {
       setStatus('error');
-      trackEvent('baseline_save_error', { source, error_code: result.error.slice(0, 80) });
+      trackEvent('baseline_save_error', {
+        source,
+        error_code: result.error.slice(0, 80),
+        ...getCommunityAttributionParams(),
+      });
       return;
     }
     setStatus('saved');
@@ -65,6 +70,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
       existing: result.existing,
       cloud_total: result.cloudTotal,
       scope: result.scope,
+      ...getCommunityAttributionParams(),
     });
   };
 

@@ -9,6 +9,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useI18n } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { AuthIntent, normalizeNextPath } from '@/lib/auth-flow';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 interface AuthButtonProps {
   source?: string;
@@ -34,19 +35,30 @@ export default function AuthButton({
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
+    let active = true;
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
       setUser(data.user ?? null);
       setReady(true);
       if (data.user) {
-        fetch('/api/me').then((response) => response.json()).then((result) => setIsPro(Boolean(result.isPro))).catch(() => undefined);
+        fetch('/api/me')
+          .then((response) => response.json())
+          .then((result) => {
+            if (active) setIsPro(Boolean(result.isPro));
+          })
+          .catch(() => undefined);
       }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
       setUser(session?.user ?? null);
       setReady(true);
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -60,7 +72,12 @@ export default function AuthButton({
     if (signingIn) return;
     setSigningIn(true);
     setSignInError(false);
-    trackEvent('auth_click', { source, intent, provider: 'google' });
+    trackEvent('auth_click', {
+      source,
+      intent,
+      provider: 'google',
+      ...getCommunityAttributionParams(),
+    });
 
     const supabase = createClient();
     const callbackParams = new URLSearchParams({
@@ -69,7 +86,12 @@ export default function AuthButton({
       intent,
     });
 
-    trackEvent('oauth_started', { source, intent, provider: 'google' });
+    trackEvent('oauth_started', {
+      source,
+      intent,
+      provider: 'google',
+      ...getCommunityAttributionParams(),
+    });
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {

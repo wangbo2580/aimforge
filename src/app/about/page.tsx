@@ -4,7 +4,7 @@ import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
   title: 'About | CS2 Practice',
-  description: 'About CS2 Practice - a free browser-based aim trainer built for CS2 and FPS players who just want to practice without the bloat.',
+  description: 'About CS2 Practice - a free browser-based 90-second pre-queue CS2 aim check with focused warm-up paths.',
   alternates: { canonical: '/about' },
 };
 
@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'How is this different from Aim Lab or Kovaak\'s?',
-    a: 'They\'re proper desktop apps with way more features. Kovaak\'s has hundreds of community scenarios. Aim Lab has detailed analytics and a whole leveling system. This site has neither. It\'s just three drills you can run from your browser without installing anything. If you\'re grinding two hours a day, those tools are better. If you want a 5-minute warm-up, this is faster.',
+    a: 'Dedicated desktop trainers serve deep scenario libraries and longer practice plans. CS2 Practice serves a narrower pre-queue job: run a 90-second browser check, identify a cold mechanic, then continue with a focused 5-minute warm-up when needed.',
   },
   {
     q: 'Do I need an account?',
@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: 'Why no mobile app?',
-    a: 'Aim training needs a mouse. Touchscreen muscle memory has zero overlap with FPS muscle memory, so a mobile version would actively make people worse. Pass.',
+    a: 'The training interface can open on mobile, but mouse input in a desktop browser gives the most useful CS2-style practice. Mobile and coarse-pointer visitors receive a reminder and can still continue if they choose.',
   },
 ];
 
@@ -62,16 +62,17 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">Why this exists</h2>
               <p className="text-gray-300">
-                I play CS2. A lot. And like most people trying to get better, I went through the usual
-                aim trainer options &mdash; Aim Lab, Kovaak&apos;s, 3D Aim Trainer, you name it.
+                Dedicated desktop aim trainers are excellent for large scenario libraries and long,
+                structured practice sessions. I wanted a smaller pre-queue flow that opens immediately
+                in a browser and answers one question: what feels cold right now?
               </p>
               <p className="text-gray-300 mt-3">
-                Aim Lab wanted me to create an account, pick a &quot;journey&quot;, watch a tutorial, customize my
-                profile, and wade through a bunch of menus before I could click a single target. Kovaak&apos;s
-                costs money and lives on Steam. 3D Aim Trainer is decent but feels kind of dated.
+                The 90-second check keeps that job focused: one short pass through clicking, tracking,
+                and flicking, followed by a weak-point summary and a clear path into the 5-minute routine.
               </p>
               <p className="text-gray-300 mt-3">
-                All I wanted was to open a page, set my sensitivity, and start shooting targets. So I built that.
+                No account is required for the core check. Set your sensitivity, use a mouse in a desktop
+                browser when possible, and start.
               </p>
             </section>
 
@@ -85,7 +86,7 @@ export default function AboutPage() {
                 Current features:
               </p>
               <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1">
-                <li>5-minute and 90-second warm-up routines</li>
+                <li>A 90-second pre-queue check with a focused 5-minute follow-up routine</li>
                 <li>Three training modes: Gridshot, Tracking, and Flicking</li>
                 <li>CS2-style sensitivity calibration with input confidence</li>
                 <li>AI Aim Coach diagnosis after warm-up</li>
@@ -113,12 +114,13 @@ export default function AboutPage() {
               <p className="text-gray-300">
                 This isn&apos;t trying to replace Aim Lab or Kovaak&apos;s. Those are full-featured desktop
                 applications with years of development behind them. CS2 Practice is a lightweight alternative for
-                people who want quick, focused practice sessions without the overhead.
+                people who want a quick pre-queue check and a focused follow-up path.
               </p>
               <p className="text-gray-300 mt-3">
-                A browser will never match the input latency of a native desktop app. If you&apos;re a semi-pro
+                A browser session may not match the input characteristics of a native desktop app. If you&apos;re a semi-pro
                 grinding 2 hours of aim training daily, a dedicated tool is probably the better choice.
-                But if you want a 5-minute warm-up before hopping into ranked, this does the job.
+                For a quick check before ranked, start with the 90-second routine and continue only when
+                the result points to more practice.
               </p>
             </section>
 
@@ -139,7 +141,11 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">Privacy</h2>
               <p className="text-gray-300">
-                Training stays on your device unless you explicitly enable baseline or full-history saving. A free account keeps the latest three runs; Pro can keep complete history. Google Analytics measures page and product usage, and training metrics are sent to the AI provider only when you request AI analysis. I do not sell your training data or use dark patterns.
+                Training and local records stay in your browser by default. Only when you actively enable
+                account baseline saving does a free account keep the latest three runs; Pro keeps the
+                complete history you enable. Google Analytics measures page and product usage, and training
+                metrics are sent to the AI provider only when you request AI analysis. I do not sell your
+                training data or use dark patterns.
                 Full details on the{' '}
                 <Link href="/privacy" className="text-blue-400 hover:underline">privacy policy</Link> page.
               </p>
