@@ -3,16 +3,27 @@
 //
 // 所有 conversion 事件应通过这个函数走，便于后续添加额外的统计/打点平台。
 
-type GtagFn = (
-  command: 'event' | 'config' | 'js' | 'set',
-  eventName: string,
-  params?: Record<string, unknown>
-) => void;
+type LoginState = 'signed_in' | 'anonymous';
+
+type GtagFn = {
+  (command: 'event', eventName: string, params?: Record<string, unknown>): void;
+  (command: 'config', measurementId: string, params?: Record<string, unknown>): void;
+  (command: 'set', target: 'user_properties', params: Record<string, unknown>): void;
+  (command: 'js', initializedAt: Date): void;
+};
+
+type QueuedAnalyticsEvent = [string, Record<string, unknown>];
+
+interface AnalyticsIdentity {
+  userId: string | null;
+  loginState: LoginState;
+}
 
 declare global {
   interface Window {
     gtag?: GtagFn;
-    __cs2AnalyticsQueue?: Array<[string, TrackEventParams]>;
+    __cs2AnalyticsQueue?: QueuedAnalyticsEvent[];
+    __cs2AnalyticsIdentity?: AnalyticsIdentity;
   }
 }
 
@@ -34,5 +45,65 @@ export function trackEvent(eventName: string, params: TrackEventParams = {}): vo
   } catch (err) {
     // GA 失败不能影响主逻辑
     console.warn('[analytics] gtag event failed:', err);
+  }
+}
+
+export function trackEventAwaitable(
+  eventName: string,
+  params: TrackEventParams = {},
+  timeoutMs = 400,
+): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+
+  const boundedTimeout = Math.min(500, Math.max(300, timeoutMs));
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timerId);
+      resolve();
+    };
+    const timerId = window.setTimeout(finish, boundedTimeout);
+    const callbackParams: Record<string, unknown> = {
+      ...params,
+      event_callback: finish,
+      event_timeout: boundedTimeout,
+    };
+
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, callbackParams);
+      } else {
+        window.__cs2AnalyticsQueue = window.__cs2AnalyticsQueue ?? [];
+        window.__cs2AnalyticsQueue.push([eventName, callbackParams]);
+      }
+    } catch (err) {
+      console.warn('[analytics] awaitable gtag event failed:', err);
+      finish();
+    }
+  });
+}
+
+export function setAnalyticsUser(userId: string | null, loginState: LoginState): void {
+  if (typeof window === 'undefined') return;
+
+  const identity = { userId, loginState } satisfies AnalyticsIdentity;
+  window.__cs2AnalyticsIdentity = identity;
+
+  try {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('set', 'user_properties', { login_state: loginState });
+
+    const measurementId = process.env.NEXT_PUBLIC_GA_ID;
+    if (measurementId) {
+      window.gtag('config', measurementId, {
+        user_id: userId,
+        send_page_view: false,
+      });
+    }
+  } catch (err) {
+    console.warn('[analytics] gtag identity update failed:', err);
   }
 }

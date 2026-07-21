@@ -8,18 +8,21 @@ import { EntitlementsProvider } from '@/lib/entitlements/context';
 import CloudSyncManager from '@/components/sync/CloudSyncManager';
 import AuthFlowTracker from '@/components/auth/AuthFlowTracker';
 import CommunityAttributionTracker from '@/components/analytics/CommunityAttributionTracker';
+import AuthSessionTracker from '@/components/analytics/AuthSessionTracker';
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
     <I18nProvider>
-      <EntitlementsProvider>
-        <Suspense fallback={null}>
-          <CommunityAttributionTracker />
-        </Suspense>
-        {children}
-        <AuthFlowTracker />
-        <CloudSyncManager />
-      </EntitlementsProvider>
+      <AuthSessionTracker>
+        <EntitlementsProvider>
+          <Suspense fallback={null}>
+            <CommunityAttributionTracker />
+          </Suspense>
+          {children}
+          <AuthFlowTracker />
+          <CloudSyncManager />
+        </EntitlementsProvider>
+      </AuthSessionTracker>
     </I18nProvider>
   );
 }

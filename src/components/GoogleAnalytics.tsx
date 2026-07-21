@@ -21,7 +21,13 @@ export default function GoogleAnalytics() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GA_ID}');
+          var identity = window.__cs2AnalyticsIdentity;
+          if (identity) {
+            gtag('set', 'user_properties', { login_state: identity.loginState });
+            gtag('config', '${GA_ID}', { user_id: identity.userId });
+          } else {
+            gtag('config', '${GA_ID}');
+          }
           (window.__cs2AnalyticsQueue || []).forEach(function(item) {
             gtag('event', item[0], item[1]);
           });

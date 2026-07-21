@@ -4,12 +4,18 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import type { User } from '@supabase/supabase-js';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useI18n } from '@/lib/i18n';
-import { trackEvent } from '@/lib/analytics';
-import { AuthIntent, normalizeNextPath } from '@/lib/auth-flow';
+import { trackEvent, trackEventAwaitable } from '@/lib/analytics';
+import {
+  AuthIntent,
+  createAuthFlowId,
+  normalizeAuthSource,
+  normalizeNextPath,
+} from '@/lib/auth-flow';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
+import { useAuthSession } from '@/components/analytics/AuthSessionTracker';
+import { useEntitlements } from '@/lib/entitlements/context';
 
 interface AuthButtonProps {
   source?: string;
@@ -27,39 +33,10 @@ export default function AuthButton({
   className,
 }: AuthButtonProps = {}) {
   const { locale } = useI18n();
-  const [user, setUser] = useState<User | null>(null);
-  const [isPro, setIsPro] = useState(false);
-  const [ready, setReady] = useState(false);
+  const { user, ready } = useAuthSession();
+  const { isPro } = useEntitlements();
   const [signingIn, setSigningIn] = useState(false);
   const [signInError, setSignInError] = useState(false);
-
-  useEffect(() => {
-    if (!isSupabaseConfigured()) return;
-    let active = true;
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => {
-      if (!active) return;
-      setUser(data.user ?? null);
-      setReady(true);
-      if (data.user) {
-        fetch('/api/me')
-          .then((response) => response.json())
-          .then((result) => {
-            if (active) setIsPro(Boolean(result.isPro));
-          })
-          .catch(() => undefined);
-      }
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      setUser(session?.user ?? null);
-      setReady(true);
-    });
-    return () => {
-      active = false;
-      sub.subscription.unsubscribe();
-    };
-  }, []);
 
   useEffect(() => {
     if (!ready || user) return;
@@ -72,26 +49,31 @@ export default function AuthButton({
     if (signingIn) return;
     setSigningIn(true);
     setSignInError(false);
+    const authFlowId = createAuthFlowId();
+    const authSource = normalizeAuthSource(source);
     trackEvent('auth_click', {
-      source,
+      source: authSource,
       intent,
       provider: 'google',
+      auth_flow_id: authFlowId,
       ...getCommunityAttributionParams(),
     });
 
     const supabase = createClient();
     const callbackParams = new URLSearchParams({
       next: normalizeNextPath(nextPath),
-      source,
+      source: authSource,
       intent,
+      auth_flow_id: authFlowId,
     });
 
-    trackEvent('oauth_started', {
-      source,
+    await trackEventAwaitable('oauth_started', {
+      source: authSource,
       intent,
       provider: 'google',
+      auth_flow_id: authFlowId,
       ...getCommunityAttributionParams(),
-    });
+    }, 400);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -103,9 +85,10 @@ export default function AuthButton({
       setSigningIn(false);
       setSignInError(true);
       trackEvent('oauth_start_error', {
-        source,
+        source: authSource,
         intent,
         provider: 'google',
+        auth_flow_id: authFlowId,
         error_code: error.code ?? 'oauth_start_failed',
       });
     }

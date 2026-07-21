@@ -8,6 +8,7 @@ import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/tra
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { useEntitlements } from '@/lib/entitlements/context';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 export default function PlayClient() {
   const { t } = useTranslation();
@@ -202,8 +203,13 @@ export default function PlayClient() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <Link
+                  <UpgradeLink
                     href={isPro ? '/account/report' : '/upgrade'}
+                    source="play_hub"
+                    trackingParams={{
+                      streak: warmupProgress.streak,
+                      completions: warmupProgress.completions,
+                    }}
                     onClick={() =>
                       trackEvent('pro_beta_details_click', {
                         source: 'play_hub',
@@ -214,7 +220,7 @@ export default function PlayClient() {
                     className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
                   >
                     {isPro ? text('View weekly report', '查看每周报告') : text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
-                  </Link>
+                  </UpgradeLink>
                   <Link
                     href={primaryWarmupHref}
                     onClick={() =>

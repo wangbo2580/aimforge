@@ -8,6 +8,7 @@ import SensitivityConfig from '@/components/game/SensitivityConfig';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
@@ -709,8 +710,10 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   ? 'Recording...'
                   : 'I want this'}
               </button>
-              <Link
+              <UpgradeLink
                 href="/upgrade"
+                source="warmup_complete_card"
+                trackingParams={{ routine_id: routine.id }}
                 onClick={() =>
                   trackEvent('pro_beta_details_click', {
                     source: 'warmup_complete_card',
@@ -720,7 +723,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 className="mt-3 block text-center text-sm font-semibold text-yellow-200 underline decoration-yellow-500/50 underline-offset-4 hover:text-yellow-100"
               >
                 See Pro benefits
-              </Link>
+              </UpgradeLink>
               {interestStatus === 'error' && (
                 <p className="mt-2 text-xs text-red-300">Could not record this. Try again later.</p>
               )}
@@ -741,8 +744,14 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   screen, a weekly report, and routines that match how they play CS2.
                 </p>
               </div>
-              <Link
+              <UpgradeLink
                 href={isPro ? '/account/report' : '/upgrade'}
+                source="warmup_result_plan_preview"
+                trackingParams={{
+                  routine_id: routine.id,
+                  weak_mode: summary.weakMode,
+                  selected_role: selectedRole,
+                }}
                 onClick={() => {
                   trackEvent('training_plan_unlock_click', {
                     routine_id: routine.id,
@@ -760,7 +769,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
               >
                 {isPro ? 'View weekly report' : 'Unlock Pro — $4.99/mo'}
-              </Link>
+              </UpgradeLink>
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

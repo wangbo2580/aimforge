@@ -5,6 +5,7 @@ import { FormEvent, useState } from 'react';
 import { AimCoachDiagnosis, AimCoachInput } from '@/lib/aim-coach';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { useI18n } from '@/lib/i18n';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 export default function AiCoachFollowUp({ clientRunId, training, diagnosis }: { clientRunId: string; training: AimCoachInput; diagnosis: AimCoachDiagnosis }) {
   const { locale } = useI18n();
@@ -44,7 +45,7 @@ export default function AiCoachFollowUp({ clientRunId, training, diagnosis }: { 
         <p className={message.deep ? 'mt-2 whitespace-pre-wrap' : 'whitespace-pre-wrap'}>{message.answer}</p>
       </div>
     </div>)}
-    {!loaded ? null : !signedIn ? <Link href="/login?next=%2Faccount%3Fsave%3Dbaseline%26source%3Dai_coach_followup&source=ai_coach_followup&intent=ai_followup" className="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">{copy.signIn}</Link> : status === 'used' && !isPro ? <div className="mt-4 rounded-lg bg-gray-950/60 p-4 text-sm text-gray-300"><p>{copy.used}</p><Link href="/upgrade" className="mt-3 inline-flex font-semibold text-blue-300 hover:text-blue-200">{copy.upgrade} →</Link></div> : <form onSubmit={submit} className="mt-4">
+    {!loaded ? null : !signedIn ? <Link href="/login?next=%2Faccount%3Fsave%3Dbaseline%26source%3Dai_coach_followup&source=ai_coach_followup&intent=ai_followup" className="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">{copy.signIn}</Link> : status === 'used' && !isPro ? <div className="mt-4 rounded-lg bg-gray-950/60 p-4 text-sm text-gray-300"><p>{copy.used}</p><UpgradeLink href="/upgrade" source="ai_coach_followup" className="mt-3 inline-flex font-semibold text-blue-300 hover:text-blue-200">{copy.upgrade} →</UpgradeLink></div> : <form onSubmit={submit} className="mt-4">
       <textarea aria-label={copy.title} value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={500} rows={3} placeholder={copy.placeholder} className="w-full resize-none rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none" />
       <button type="submit" disabled={!question.trim() || status === 'sending'} className="mt-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50">{status === 'sending' ? copy.sending : copy.send}</button>
       {status === 'error' && <p className="mt-2 text-xs text-red-300">{copy.error}</p>}

@@ -9,6 +9,7 @@ import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 interface ProPlayerDetailContentProps {
   player: ProPlayer;
@@ -458,8 +459,10 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             AI Coach Pro turns your training data into unlimited coaching follow-ups, a focused
             7-day routine, and a weekly progress report.
           </p>
-          <Link
+          <UpgradeLink
             href={isPro ? '/play/warmup' : '/upgrade'}
+            source="pro_detail"
+            trackingParams={{ player: player.slug, player_role: player.role }}
             onClick={() =>
               trackEvent('pro_beta_details_click', {
                 source: 'pro_detail',
@@ -470,7 +473,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             className="mt-3 inline-flex rounded-lg bg-yellow-500 px-4 py-2 text-sm font-bold text-gray-950 transition-colors hover:bg-yellow-400"
           >
             {isPro ? 'Start Pro-guided warm-up' : 'Unlock Pro — $4.99/mo'}
-          </Link>
+          </UpgradeLink>
         </div>
       </div>
 

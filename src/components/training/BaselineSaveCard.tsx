@@ -101,8 +101,8 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
           </p>
           <p className="mt-2 text-xs leading-5 text-gray-400">
             {text(
-              'A free account keeps your latest 3 runs as a cloud baseline. Pro keeps full cross-device history, long-term trends, plans, and weekly reports.',
-              '免费账号会在云端保留最近 3 次训练作为基线；Pro 保留完整跨设备历史、长期趋势、训练计划和每周报告。'
+              'Only when you choose Save does a free account keep your latest 3 runs as a cloud baseline. Pro adds complete cross-device history, long-term trends, plans, weekly reports, and an ad-free site.',
+              '只有你主动选择保存时，免费账号才会在云端保留最近 3 次训练作为基线；Pro 提供完整跨设备历史、长期趋势、训练计划、每周报告和无广告体验。'
             )}
           </p>
         </div>

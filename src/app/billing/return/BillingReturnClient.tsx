@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 type ActivationState = 'checking' | 'active' | 'pending';
 
@@ -35,7 +36,11 @@ export default function BillingReturnClient() {
           if (!trackedActive.current && window.sessionStorage.getItem(storageKey) !== '1') {
             trackedActive.current = true;
             window.sessionStorage.setItem(storageKey, '1');
-            trackEvent('subscription_active', { provider: 'paypal', source: 'billing_return' });
+            trackEvent('subscription_active', {
+              provider: 'paypal',
+              source: 'billing_return',
+              ...getCommunityAttributionParams(),
+            });
           }
           return;
         }

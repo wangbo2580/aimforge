@@ -2,7 +2,13 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { appendQueryParams, normalizeNextPath } from '@/lib/auth-flow';
+import {
+  appendQueryParams,
+  normalizeAuthFlowId,
+  normalizeAuthIntent,
+  normalizeAuthSource,
+  normalizeNextPath,
+} from '@/lib/auth-flow';
 
 function redirectOrigin(request: Request, origin: string) {
   if (process.env.NODE_ENV === 'development') return origin;
@@ -14,8 +20,9 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const next = normalizeNextPath(searchParams.get('next'));
-  const source = searchParams.get('source') ?? 'unknown';
-  const intent = searchParams.get('intent') ?? 'account';
+  const source = normalizeAuthSource(searchParams.get('source'));
+  const intent = normalizeAuthIntent(searchParams.get('intent'));
+  const authFlowId = normalizeAuthFlowId(searchParams.get('auth_flow_id'));
   const destinationOrigin = redirectOrigin(request, origin);
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
@@ -24,6 +31,7 @@ export async function GET(request: Request) {
       auth_error: 'not_configured',
       auth_source: source,
       auth_intent: intent,
+      auth_flow_id: authFlowId,
     })}`);
   }
 
@@ -38,6 +46,7 @@ export async function GET(request: Request) {
         auth_result: 'success',
         auth_source: source,
         auth_intent: intent,
+        auth_flow_id: authFlowId,
         profile_created: profileCreated ? '1' : undefined,
       })}`);
     }
@@ -50,5 +59,6 @@ export async function GET(request: Request) {
     auth_error: code ? 'exchange_failed' : 'missing_code',
     auth_source: source,
     auth_intent: intent,
+    auth_flow_id: authFlowId,
   })}`);
 }

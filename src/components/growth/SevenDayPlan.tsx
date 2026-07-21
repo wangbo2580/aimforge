@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { TrainingResult, TrainingType } from '@/types/game';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import {
   buildTrainingPlan,
   getTrainingPlanSnapshot,
@@ -169,8 +170,9 @@ export default function SevenDayPlan({
               7-day plan, and unlimited follow-ups with AI Coach.
             </p>
           </div>
-          <Link
+          <UpgradeLink
             href={isPro ? '/account/report' : '/upgrade'}
+            source="stats_plan"
             onClick={() => {
               trackEvent('training_plan_unlock_click', {
                 source: 'stats_plan',
@@ -188,7 +190,7 @@ export default function SevenDayPlan({
             className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
           >
             {isPro ? 'View weekly report' : 'Unlock Pro — $4.99/mo'}
-          </Link>
+          </UpgradeLink>
         </div>
       </div>
     </section>

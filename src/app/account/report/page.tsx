@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getEntitlements } from '@/lib/entitlements';
 import AuthButton from '@/components/auth/AuthButton';
 import ReportClient from './ReportClient';
 import Header from '@/components/layout/Header';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 export const metadata: Metadata = {
   title: 'Weekly Report — CS2 Practice Pro',
@@ -37,12 +37,13 @@ export default async function WeeklyReportPage() {
           Every week, Pro turns your real training history into a progress report and a 7-day
           personalised warm-up plan — plus unlimited AI Coach and an ad-free site.
         </p>
-        <Link
+        <UpgradeLink
           href="/upgrade"
+          source="report_gate"
           className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-500"
         >
           Go Pro — $4.99/mo
-        </Link>
+        </UpgradeLink>
       </div>
     </>);
   }

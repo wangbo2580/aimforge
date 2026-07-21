@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AuthButton from '@/components/auth/AuthButton';
 import { useI18n } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
+import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; isPro: boolean }) {
   const { locale } = useI18n();
@@ -13,11 +14,21 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
   const [err, setErr] = useState('');
 
   useEffect(() => {
-    trackEvent('upgrade_view', { signed_in: signedIn, is_pro: isPro, source: 'upgrade_page' });
+    trackEvent('upgrade_view', {
+      signed_in: signedIn,
+      is_pro: isPro,
+      source: 'upgrade_page',
+      ...getCommunityAttributionParams(),
+    });
   }, [isPro, signedIn]);
 
   const subscribe = async (plan: 'monthly' | 'annual') => {
-    trackEvent('plan_select', { plan, source: 'upgrade_page', price_usd: plan === 'annual' ? 39.99 : 4.99 });
+    trackEvent('plan_select', {
+      plan,
+      source: 'upgrade_page',
+      price_usd: plan === 'annual' ? 39.99 : 4.99,
+      ...getCommunityAttributionParams(),
+    });
     setErr('');
     setLoading(plan);
     try {
@@ -28,14 +39,29 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
       });
       const data = await res.json();
       if (data.approveUrl) {
-        trackEvent('checkout_start', { plan, source: 'upgrade_page', provider: 'paypal' });
+        trackEvent('checkout_start', {
+          plan,
+          source: 'upgrade_page',
+          provider: 'paypal',
+          ...getCommunityAttributionParams(),
+        });
         window.location.href = data.approveUrl;
         return;
       }
-      trackEvent('checkout_error', { plan, source: 'upgrade_page', error_code: data.error ?? `http_${res.status}` });
+      trackEvent('checkout_error', {
+        plan,
+        source: 'upgrade_page',
+        error_code: data.error ?? `http_${res.status}`,
+        ...getCommunityAttributionParams(),
+      });
       setErr(data.error === 'plan_not_configured' ? (zh ? '当前暂时无法发起支付。' : 'Checkout is not available yet.') : (zh ? '暂时无法发起支付。' : 'Could not start checkout.'));
     } catch {
-      trackEvent('checkout_error', { plan, source: 'upgrade_page', error_code: 'network_error' });
+      trackEvent('checkout_error', {
+        plan,
+        source: 'upgrade_page',
+        error_code: 'network_error',
+        ...getCommunityAttributionParams(),
+      });
       setErr(zh ? '暂时无法发起支付。' : 'Could not start checkout.');
     }
     setLoading(null);
@@ -55,7 +81,16 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
   if (!signedIn) {
     return (
       <div className="text-center">
-        <p className="mb-3 text-sm text-gray-400">{zh ? '登录后升级 Pro' : 'Sign in to upgrade'}</p>
+        <p className="text-sm leading-6 text-gray-300">
+          {zh
+            ? '核心训练无需账号。订阅 Pro 时请使用 Google（目前唯一的登录方式）继续。'
+            : 'Core training works without an account. To subscribe to Pro, continue with Google, our only sign-in method.'}
+        </p>
+        <p className="mb-4 mt-2 text-xs leading-5 text-gray-500">
+          {zh
+            ? '免费账号只在你主动保存基线时保留最近 3 次；Pro 提供完整跨设备历史、长期趋势、计划、每周报告和无广告体验。'
+            : 'Free keeps the latest 3 runs only when you save a baseline; Pro adds complete cross-device history, long-term trends, plans, weekly reports, and an ad-free site.'}
+        </p>
         <AuthButton source="upgrade_page" intent="upgrade" nextPath="/upgrade" />
       </div>
     );

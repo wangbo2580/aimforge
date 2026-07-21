@@ -12,6 +12,7 @@ import { baselineModeLabel, buildBaselineSnapshot, mergeBaselineRuns } from '@/l
 import { trackEvent } from '@/lib/analytics';
 import { useCloudBaseline } from '@/hooks/useCloudBaseline';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -259,12 +260,13 @@ export default function AccountClient({ user, plan }: Props) {
           <div className="mt-1 text-sm text-gray-400">
             {text('Weekly AI progress report + personalised plan + ad-free site.', '每周 AI 进步报告、个性化计划和无广告体验。')}
           </div>
-          <Link
+          <UpgradeLink
             href="/upgrade"
+            source="account_page"
             className="mt-3 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500"
           >
             {text('Go Pro — $4.99/mo', '升级 Pro — 每月 $4.99')}
-          </Link>
+          </UpgradeLink>
         </div>
       )}
 

@@ -7,6 +7,7 @@ import { ProPlayer, countryToFlag } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 interface ProPlayersContentProps {
   featured: ProPlayer[];
@@ -87,13 +88,14 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           >
             {text('Test a setup in 90 seconds', '用 90 秒测试这套配置')}
           </Link>
-          <Link
+          <UpgradeLink
             href={isPro ? '/play/warmup' : '/upgrade'}
+            source="pro_hero"
             onClick={() => trackEvent('pro_beta_details_click', { source: 'pro_hero' })}
             className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-5 py-3 font-semibold text-yellow-100 transition-colors hover:border-yellow-300"
           >
             {isPro ? text('Start Pro-guided warm-up', '开始 Pro 指导热身') : text('Unlock AI Coach Pro', '解锁 AI Coach Pro')}
-          </Link>
+          </UpgradeLink>
         </div>
       </div>
 
