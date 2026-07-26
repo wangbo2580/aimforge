@@ -12,7 +12,9 @@ import { baselineModeLabel, buildBaselineSnapshot, mergeBaselineRuns } from '@/l
 import { trackEvent } from '@/lib/analytics';
 import { useCloudBaseline } from '@/hooks/useCloudBaseline';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
-import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import { normalizeAuthSource } from '@/lib/auth-flow';
+import { trackAccountActivation } from '@/lib/account-activation';
+import BaselineProPreview from '@/components/training/BaselineProPreview';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -38,6 +40,11 @@ export default function AccountClient({ user, plan }: Props) {
   const [deletingCloud, setDeletingCloud] = useState(false);
   const { preference, setPreference } = useCloudSyncPreference();
   const handledSaveReturn = useRef(false);
+  const localeRef = useRef(locale);
+
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
 
   const formatSyncResult = (result: Awaited<ReturnType<typeof syncLocalHistory>>, automatic = false) => {
     if (!('synced' in result)) return text(`Sync error: ${result.error}`, `同步失败：${result.error}`);
@@ -68,7 +75,10 @@ export default function AccountClient({ user, plan }: Props) {
     }
 
     handledSaveReturn.current = true;
-    const source = url.searchParams.get('source') ?? 'account_return';
+    const source = normalizeAuthSource(url.searchParams.get('source'), 'account_return');
+    url.searchParams.delete('save');
+    url.searchParams.delete('source');
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     const timerId = window.setTimeout(async () => {
       setPreference('enabled');
       setSyncing(true);
@@ -76,31 +86,49 @@ export default function AccountClient({ user, plan }: Props) {
       if (!active) return;
       setSyncing(false);
       if ('error' in result) {
-        setSyncMsg(locale === 'zh' ? '登录成功，但基线暂时无法保存。本地成绩仍然安全，请重试。' : 'You are signed in, but the baseline could not be saved yet. Your local result is safe; please retry.');
-        trackEvent('baseline_import_error', { source, error_code: result.error.slice(0, 80) });
+        setSyncMsg(localeRef.current === 'zh' ? '登录成功，但基线暂时无法保存。本地成绩仍然安全，请重试。' : 'You are signed in, but the baseline could not be saved yet. Your local result is safe; please retry.');
+        trackEvent('baseline_import_error', {
+          source,
+          error_code: result.error.slice(0, 80),
+          ...getCommunityAttributionParams(),
+        });
+      } else if (result.cloudTotal < 1) {
+        setCloudTotalOverride(0);
+        setSyncMsg(localeRef.current === 'zh'
+          ? '登录成功，但没有找到可保存的本地成绩。请完成一次训练后再保存基线。'
+          : 'You are signed in, but no local result was available to save. Complete one drill, then save your baseline.');
+        trackEvent('baseline_import_error', {
+          source,
+          error_code: 'no_local_result',
+          ...getCommunityAttributionParams(),
+        });
       } else {
         setCloudTotalOverride(result.cloudTotal);
-        setSyncMsg(locale === 'zh'
-          ? `已保存基线：云端保留最近 ${result.cloudTotal} 次训练。下次训练后会自动比较。`
-          : `Baseline saved: ${result.cloudTotal} recent run${result.cloudTotal === 1 ? '' : 's'} in your account. Your next run will be compared automatically.`);
+        setSyncMsg(localeRef.current === 'zh'
+          ? `基线已保存：账号中现有 ${result.cloudTotal} 次训练。下次再次完成同类训练后，即可看到变化。`
+          : `Baseline saved: ${result.cloudTotal} recent run${result.cloudTotal === 1 ? '' : 's'} in your account. Complete the same drill next time to see the change.`);
         trackEvent('baseline_import_complete', {
           source,
           synced: result.synced,
           existing: result.existing,
           cloud_total: result.cloudTotal,
           scope: result.scope,
+          ...getCommunityAttributionParams(),
+        });
+        trackAccountActivation({
+          userId: user.id,
+          activationMethod: 'import',
+          source,
+          baselineCount: result.cloudTotal,
         });
       }
-      url.searchParams.delete('save');
-      url.searchParams.delete('source');
-      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     }, 0);
 
     return () => {
       active = false;
       window.clearTimeout(timerId);
     };
-  }, [locale, setPreference, user]);
+  }, [setPreference, user]);
 
   if (!user) {
     return <AuthButton />;
@@ -122,6 +150,12 @@ export default function AccountClient({ user, plan }: Props) {
         cloud_total: r.cloudTotal,
         scope: r.scope,
         ...getCommunityAttributionParams(),
+      });
+      trackAccountActivation({
+        userId: user.id,
+        activationMethod: 'save',
+        source: 'account',
+        baselineCount: r.cloudTotal,
       });
     } else {
       trackEvent('baseline_save_error', {
@@ -231,6 +265,26 @@ export default function AccountClient({ user, plan }: Props) {
         )}
       </div>
 
+      {syncMsg && (
+        <div role="status" className="rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-100">
+          <p>{syncMsg}</p>
+          {cloudTotal !== null && cloudTotal > 0 && (
+            <a className="mt-2 inline-flex font-semibold text-green-300 hover:text-green-200" href="#training-history">
+              {text('View account history →', '查看账号训练历史 →')}
+            </a>
+          )}
+        </div>
+      )}
+
+      {plan === 'free' && cloudTotal !== null && cloudTotal > 0 && (
+        <BaselineProPreview
+          source="account_baseline"
+          placement="account_baseline_pro_preview"
+          baselineCount={cloudTotal}
+          trainingCount={localCount}
+        />
+      )}
+
       {plan === 'pro' ? (
         <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
           <div className="font-medium text-white">CS2 Practice Pro</div>
@@ -254,23 +308,9 @@ export default function AccountClient({ user, plan }: Props) {
           </div>
           {cancelMsg && <div className="mt-2 text-sm text-gray-400">{cancelMsg}</div>}
         </div>
-      ) : (
-        <div className="rounded-xl border border-blue-600/40 bg-gray-900 p-5">
-          <div className="font-medium text-white">{text('Upgrade to Pro', '升级到 Pro')}</div>
-          <div className="mt-1 text-sm text-gray-400">
-            {text('Weekly AI progress report + personalised plan + ad-free site.', '每周 AI 进步报告、个性化计划和无广告体验。')}
-          </div>
-          <UpgradeLink
-            href="/upgrade"
-            source="account_page"
-            className="mt-3 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500"
-          >
-            {text('Go Pro — $4.99/mo', '升级 Pro — 每月 $4.99')}
-          </UpgradeLink>
-        </div>
-      )}
+      ) : null}
 
-      <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
+      <div id="training-history" className="scroll-mt-24 rounded-xl border border-gray-800 bg-gray-900 p-5">
         <div className="font-medium text-white">{text('Training history', '训练历史')}</div>
         <div className="mt-1 text-sm text-gray-400">
           {text(`${localCount} runs on this device${cloudTotal === null ? '' : ` · ${cloudTotal} in your account`}`, `此设备 ${localCount} 条${cloudTotal === null ? '' : ` · 账号中 ${cloudTotal} 条`}`)}
@@ -298,7 +338,6 @@ export default function AccountClient({ user, plan }: Props) {
             {deletingCloud ? text('Deleting…', '正在删除…') : text('Delete account history', '删除账号中的训练记录')}
           </button>
         </div>
-        {syncMsg && <div className="mt-2 text-sm text-gray-400">{syncMsg}</div>}
       </div>
 
       <button onClick={signOut} className="text-sm text-gray-400 transition-colors hover:text-white">

@@ -6,9 +6,12 @@ import { useI18n } from '@/lib/i18n';
 import { syncLocalHistory } from '@/lib/sync/history-sync';
 import { useCloudSyncPreference } from '@/lib/sync/preference';
 import { useGameStore } from '@/store/game-store';
+import { useAuthSession } from '@/components/analytics/AuthSessionTracker';
+import { trackAccountActivation } from '@/lib/account-activation';
 
 export default function CloudSyncManager() {
   const { signedIn, isPro, loaded } = useEntitlements();
+  const { user } = useAuthSession();
   const { locale } = useI18n();
   const { preference, setPreference } = useCloudSyncPreference();
   const trainingHistory = useGameStore((state) => state.trainingHistory);
@@ -16,13 +19,23 @@ export default function CloudSyncManager() {
   const lastAttemptedRun = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!loaded || !signedIn || preference !== 'enabled' || trainingHistory.length === 0) return;
+    if (!loaded || !signedIn || !user?.id || preference !== 'enabled' || trainingHistory.length === 0) return;
     const newestRun = String(trainingHistory[0]?.timestamp ?? trainingHistory.length);
     if (lastAttemptedRun.current === newestRun) return;
     lastAttemptedRun.current = newestRun;
-    const timer = window.setTimeout(() => void syncLocalHistory(), 600);
+    const timer = window.setTimeout(async () => {
+      const result = await syncLocalHistory();
+      if ('cloudTotal' in result) {
+        trackAccountActivation({
+          userId: user.id,
+          activationMethod: 'save',
+          source: 'automatic_sync',
+          baselineCount: result.cloudTotal,
+        });
+      }
+    }, 600);
     return () => window.clearTimeout(timer);
-  }, [loaded, preference, signedIn, trainingHistory]);
+  }, [loaded, preference, signedIn, trainingHistory, user?.id]);
 
   if (!loaded || !isPro || preference !== 'unset') return null;
 

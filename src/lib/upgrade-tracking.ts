@@ -23,3 +23,18 @@ export function trackUpgradeCtaClick(
     ...getCommunityAttributionParams(),
   });
 }
+
+export function trackUpgradeCtaView(
+  source: string,
+  destination: string,
+  params: Omit<TrackEventParams, 'source'>,
+): void {
+  if (!isUpgradeDestination(destination) || typeof window === 'undefined') return;
+
+  trackEvent('upgrade_cta_view', {
+    source,
+    ...params,
+    page_path: window.location.pathname,
+    ...getCommunityAttributionParams(),
+  });
+}

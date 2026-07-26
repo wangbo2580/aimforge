@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import AuthButton from '@/components/auth/AuthButton';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { useI18n } from '@/lib/i18n';
@@ -11,10 +12,14 @@ import { useCloudSyncPreference } from '@/lib/sync/preference';
 import { useGameStore } from '@/store/game-store';
 import { useCloudBaseline } from '@/hooks/useCloudBaseline';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
+import { useAuthSession } from '@/components/analytics/AuthSessionTracker';
+import { trackAccountActivation } from '@/lib/account-activation';
+import BaselineProPreview from '@/components/training/BaselineProPreview';
 
 export default function BaselineSaveCard({ source }: { source: 'result_screen' | 'warmup_complete' }) {
   const { locale } = useI18n();
-  const { signedIn, loaded } = useEntitlements();
+  const { signedIn, isPro, loaded } = useEntitlements();
+  const { user } = useAuthSession();
   const history = useGameStore((state) => state.trainingHistory);
   const cloudBaseline = useCloudBaseline(loaded && signedIn);
   const latestTimestamp = history[0]?.timestamp ?? null;
@@ -22,6 +27,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>(
     preference === 'enabled' ? 'saved' : 'idle'
   );
+  const [savedCloudTotal, setSavedCloudTotal] = useState<number | null>(null);
   const snapshot = useMemo(
     () => buildBaselineSnapshot(mergeBaselineRuns(history, cloudBaseline.runs)),
     [cloudBaseline.runs, history]
@@ -63,6 +69,16 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
       });
       return;
     }
+    if (result.cloudTotal < 1) {
+      setStatus('error');
+      trackEvent('baseline_save_error', {
+        source,
+        error_code: 'no_persisted_baseline',
+        ...getCommunityAttributionParams(),
+      });
+      return;
+    }
+    setSavedCloudTotal(result.cloudTotal);
     setStatus('saved');
     trackEvent('baseline_save_success', {
       source,
@@ -72,6 +88,14 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
       scope: result.scope,
       ...getCommunityAttributionParams(),
     });
+    if (user?.id) {
+      trackAccountActivation({
+        userId: user.id,
+        activationMethod: 'save',
+        source,
+        baselineCount: result.cloudTotal,
+      });
+    }
   };
 
   const delta = snapshot.scoreDelta;
@@ -82,61 +106,97 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
     : delta < 0
     ? text(`${Math.abs(delta)} points below your recent baseline.`, `比近期基线低 ${Math.abs(delta)} 分。`)
     : text('Exactly level with your recent baseline.', '与近期基线持平。');
+  const persistedBaselineCount = savedCloudTotal ?? cloudBaseline.total;
 
   return (
-    <section className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-300">
-        {text('Your free baseline', '你的免费训练基线')}
-      </p>
-      <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 className="text-xl font-black text-white">
-            {text('Keep this result. See if the next one is better.', '保存这次成绩，下次直接看有没有进步。')}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
-            {text(
-              `Latest ${baselineModeLabel(snapshot.mode, 'en')} score: ${snapshot.latestScore}, ${snapshot.latestAccuracy.toFixed(1)}% accuracy. ${comparisonCopy}`,
-              `最近一次 ${baselineModeLabel(snapshot.mode, 'zh')}：${snapshot.latestScore} 分，准确率 ${snapshot.latestAccuracy.toFixed(1)}%。${comparisonCopy}`
-            )}
-          </p>
-          <p className="mt-2 text-xs leading-5 text-gray-400">
-            {text(
-              'Only when you choose Save does a free account keep your latest 3 runs as a cloud baseline. Pro adds complete cross-device history, long-term trends, plans, weekly reports, and an ad-free site.',
-              '只有你主动选择保存时，免费账号才会在云端保留最近 3 次训练作为基线；Pro 提供完整跨设备历史、长期趋势、训练计划、每周报告和无广告体验。'
-            )}
-          </p>
-        </div>
-
-        <div className="shrink-0">
-          {!loaded ? null : !signedIn ? (
-            <AuthButton
-              source={source}
-              intent="save_baseline"
-              nextPath={`/account?save=baseline&source=${source}`}
-              label={{ en: 'Save result & build baseline', zh: '保存成绩并建立基线' }}
-              className="rounded-lg bg-green-500 px-4 py-3 text-sm font-black text-gray-950 transition-colors hover:bg-green-400 disabled:cursor-wait disabled:opacity-60"
-            />
-          ) : preference === 'enabled' && status !== 'error' ? (
-            <div className="rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-3 text-sm font-semibold text-green-200">
-              {status === 'saving' ? text('Saving…', '正在保存…') : text('Baseline saving is on', '基线已开启自动保存')}
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={save}
-              disabled={status === 'saving'}
-              className="rounded-lg bg-green-500 px-4 py-3 text-sm font-black text-gray-950 transition-colors hover:bg-green-400 disabled:cursor-wait disabled:opacity-60"
-            >
-              {status === 'saving' ? text('Saving…', '正在保存…') : text('Save to my baseline', '保存到我的基线')}
-            </button>
-          )}
-          {status === 'error' && (
-            <p className="mt-2 max-w-52 text-xs text-red-300">
-              {text('Could not save yet. Your local result is safe; try again.', '暂时无法保存到账号。本地成绩仍然安全，请重试。')}
+    <div className="space-y-4">
+      <section className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-300">
+          {text('Your free baseline', '你的免费训练基线')}
+        </p>
+        <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-xl font-black text-white">
+              {text('Keep this exact result. Compare the next one.', '保存本次成绩，下次训练后直接对比。')}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
+              {text(
+                `Latest ${baselineModeLabel(snapshot.mode, 'en')} score: ${snapshot.latestScore}, ${snapshot.latestAccuracy.toFixed(1)}% accuracy. ${comparisonCopy}`,
+                `最近一次 ${baselineModeLabel(snapshot.mode, 'zh')}：${snapshot.latestScore} 分，准确率 ${snapshot.latestAccuracy.toFixed(1)}%。${comparisonCopy}`
+              )}
             </p>
-          )}
+            {!loaded ? null : !signedIn ? (
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
+                {text(
+                  'Core training needs no account. Continue with Google—the only sign-in method—to save this run as your baseline. Complete the same drill tomorrow or next time to see the change.',
+                  '核心训练无需账号。使用 Google（唯一登录方式）继续，即可把本次成绩保存为基线；明天或下次再次完成同类训练后，就能看到变化。'
+                )}
+              </p>
+            ) : null}
+            <p className="mt-2 text-xs leading-5 text-gray-400">
+              {text(
+                'Only when you choose Save does a free account keep your latest 3 runs as a cloud baseline. Pro adds complete cross-device history, long-term trends, plans, weekly reports, and an ad-free site.',
+                '只有你主动选择保存时，免费账号才会在云端保留最近 3 次训练作为基线；Pro 提供完整跨设备历史、长期趋势、训练计划、每周报告和无广告体验。'
+              )}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            {!loaded ? null : !signedIn ? (
+              <AuthButton
+                source={source}
+                intent="save_baseline"
+                nextPath={`/account?save=baseline&source=${source}`}
+                label={{ en: 'Continue with Google & save this baseline', zh: '使用 Google 继续并保存本次基线' }}
+                className="rounded-lg bg-green-500 px-4 py-3 text-sm font-black text-gray-950 transition-colors hover:bg-green-400 disabled:cursor-wait disabled:opacity-60"
+              />
+            ) : preference === 'enabled' && status !== 'error' ? (
+              <div className="rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-3 text-sm font-semibold text-green-200">
+                {status === 'saving' ? text('Saving…', '正在保存…') : text('Baseline saving is on', '基线已开启自动保存')}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={save}
+                disabled={status === 'saving'}
+                className="rounded-lg bg-green-500 px-4 py-3 text-sm font-black text-gray-950 transition-colors hover:bg-green-400 disabled:cursor-wait disabled:opacity-60"
+              >
+                {status === 'saving' ? text('Saving…', '正在保存…') : text('Save this run to my baseline', '把本次训练保存到基线')}
+              </button>
+            )}
+            {status === 'error' && (
+              <p className="mt-2 max-w-52 text-xs text-red-300">
+                {text('Could not save yet. Your local result is safe; try again.', '暂时无法保存到账号。本地成绩仍然安全，请重试。')}
+              </p>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+        {savedCloudTotal !== null && savedCloudTotal > 0 && (
+          <div role="status" className="mt-4 rounded-lg border border-green-400/30 bg-gray-950/40 p-4 text-sm text-green-100">
+            <p className="font-semibold">
+              {text('Baseline saved.', '基线已保存。')}
+            </p>
+            <p className="mt-1 text-gray-300">
+              {text(
+                'Complete the same drill next time to see the change.',
+                '下次再次完成同类训练后，即可看到变化。'
+              )}
+            </p>
+            <Link className="mt-2 inline-flex font-semibold text-green-300 hover:text-green-200" href="/account#training-history">
+              {text('View account history →', '查看账号训练历史 →')}
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {!isPro && typeof persistedBaselineCount === 'number' && persistedBaselineCount > 0 && (
+        <BaselineProPreview
+          source={`${source}_baseline`}
+          placement="baseline_result_pro_preview"
+          baselineCount={persistedBaselineCount}
+          trainingCount={history.length}
+        />
+      )}
+    </div>
   );
 }
