@@ -15,6 +15,9 @@ import { getCommunityAttributionParams } from '@/lib/community-attribution';
 import { normalizeAuthSource } from '@/lib/auth-flow';
 import { trackAccountActivation } from '@/lib/account-activation';
 import BaselineProPreview from '@/components/training/BaselineProPreview';
+import NextSessionCard from '@/components/training/NextSessionCard';
+import { summarizeTrainingDays } from '@/lib/training-days';
+import { trackTrainingDayMilestones } from '@/lib/training-retention';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -26,10 +29,12 @@ export default function AccountClient({ user, plan }: Props) {
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const cloudBaseline = useCloudBaseline(Boolean(user));
-  const baseline = useMemo(
-    () => buildBaselineSnapshot(mergeBaselineRuns(trainingHistory, cloudBaseline.runs)),
-    [cloudBaseline.runs, trainingHistory]
+  const baselineRuns = useMemo(
+    () => mergeBaselineRuns(trainingHistory, cloudBaseline.runs),
+    [cloudBaseline.runs, trainingHistory],
   );
+  const baseline = useMemo(() => buildBaselineSnapshot(baselineRuns), [baselineRuns]);
+  const trainingDays = useMemo(() => summarizeTrainingDays(baselineRuns), [baselineRuns]);
   const localCount = trainingHistory.length;
   const [cloudTotalOverride, setCloudTotalOverride] = useState<number | null>(null);
   const cloudTotal = cloudTotalOverride ?? cloudBaseline.total;
@@ -121,6 +126,11 @@ export default function AccountClient({ user, plan }: Props) {
           source,
           baselineCount: result.cloudTotal,
         });
+        trackTrainingDayMilestones({
+          userId: user.id,
+          runs: baselineRuns,
+          source,
+        });
       }
     }, 0);
 
@@ -128,7 +138,7 @@ export default function AccountClient({ user, plan }: Props) {
       active = false;
       window.clearTimeout(timerId);
     };
-  }, [setPreference, user]);
+  }, [baselineRuns, setPreference, user]);
 
   if (!user) {
     return <AuthButton />;
@@ -156,6 +166,11 @@ export default function AccountClient({ user, plan }: Props) {
         activationMethod: 'save',
         source: 'account',
         baselineCount: r.cloudTotal,
+      });
+      trackTrainingDayMilestones({
+        userId: user.id,
+        runs: baselineRuns,
+        source: 'account',
       });
     } else {
       trackEvent('baseline_save_error', {
@@ -276,7 +291,15 @@ export default function AccountClient({ user, plan }: Props) {
         </div>
       )}
 
-      {plan === 'free' && cloudTotal !== null && cloudTotal > 0 && (
+      {cloudTotal !== null && cloudTotal > 0 && (
+        <NextSessionCard runs={baselineRuns} source="account_baseline" />
+      )}
+
+      {plan === 'free'
+        && trainingDays.dayCount >= 2
+        && cloudTotal !== null
+        && cloudTotal > 0
+        && (
         <BaselineProPreview
           source="account_baseline"
           placement="account_baseline_pro_preview"

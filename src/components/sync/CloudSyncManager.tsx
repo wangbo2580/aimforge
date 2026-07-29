@@ -8,6 +8,7 @@ import { useCloudSyncPreference } from '@/lib/sync/preference';
 import { useGameStore } from '@/store/game-store';
 import { useAuthSession } from '@/components/analytics/AuthSessionTracker';
 import { trackAccountActivation } from '@/lib/account-activation';
+import { trackTrainingDayMilestones } from '@/lib/training-retention';
 
 export default function CloudSyncManager() {
   const { signedIn, isPro, loaded } = useEntitlements();
@@ -31,6 +32,11 @@ export default function CloudSyncManager() {
           activationMethod: 'save',
           source: 'automatic_sync',
           baselineCount: result.cloudTotal,
+        });
+        trackTrainingDayMilestones({
+          userId: user.id,
+          runs: trainingHistory,
+          source: 'automatic_sync',
         });
       }
     }, 600);

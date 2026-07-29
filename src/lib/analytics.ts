@@ -29,19 +29,44 @@ declare global {
 
 export type TrackEventParams = Record<string, string | number | boolean | undefined>;
 
+const ACQUISITION_PARAM_ALIASES = {
+  source: 'ui_source',
+  medium: 'ui_medium',
+  campaign: 'ui_campaign',
+} as const;
+
+function normalizeEventParams(params: TrackEventParams): TrackEventParams {
+  const normalized = { ...params };
+
+  // GA4 uses source/medium/campaign for acquisition reporting. Historically,
+  // this app also used those names for UI placements such as "header" and
+  // "result_screen", which can pollute attribution reports. Keep call sites
+  // backwards-compatible while ensuring product context uses its own namespace.
+  for (const [reservedName, productName] of Object.entries(ACQUISITION_PARAM_ALIASES)) {
+    const value = normalized[reservedName];
+    if (value !== undefined && normalized[productName] === undefined) {
+      normalized[productName] = value;
+    }
+    delete normalized[reservedName];
+  }
+
+  return normalized;
+}
+
 export function trackEvent(eventName: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
 
   try {
+    const eventParams = normalizeEventParams(params);
     if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
+      window.gtag('event', eventName, eventParams);
       return;
     }
 
     // Providers can mount before gtag.js has finished loading. Queue conversion
     // events so OAuth callbacks and other early lifecycle signals are not lost.
     window.__cs2AnalyticsQueue = window.__cs2AnalyticsQueue ?? [];
-    window.__cs2AnalyticsQueue.push([eventName, params]);
+    window.__cs2AnalyticsQueue.push([eventName, eventParams]);
   } catch (err) {
     // GA 失败不能影响主逻辑
     console.warn('[analytics] gtag event failed:', err);
@@ -56,6 +81,7 @@ export function trackEventAwaitable(
   if (typeof window === 'undefined') return Promise.resolve();
 
   const boundedTimeout = Math.min(500, Math.max(300, timeoutMs));
+  const eventParams = normalizeEventParams(params);
 
   return new Promise((resolve) => {
     let settled = false;
@@ -67,7 +93,7 @@ export function trackEventAwaitable(
     };
     const timerId = window.setTimeout(finish, boundedTimeout);
     const callbackParams: Record<string, unknown> = {
-      ...params,
+      ...eventParams,
       event_callback: finish,
       event_timeout: boundedTimeout,
     };

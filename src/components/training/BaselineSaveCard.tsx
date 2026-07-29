@@ -15,6 +15,9 @@ import { getCommunityAttributionParams } from '@/lib/community-attribution';
 import { useAuthSession } from '@/components/analytics/AuthSessionTracker';
 import { trackAccountActivation } from '@/lib/account-activation';
 import BaselineProPreview from '@/components/training/BaselineProPreview';
+import NextSessionCard from '@/components/training/NextSessionCard';
+import { summarizeTrainingDays } from '@/lib/training-days';
+import { trackTrainingDayMilestones } from '@/lib/training-retention';
 
 export default function BaselineSaveCard({ source }: { source: 'result_screen' | 'warmup_complete' }) {
   const { locale } = useI18n();
@@ -28,10 +31,12 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
     preference === 'enabled' ? 'saved' : 'idle'
   );
   const [savedCloudTotal, setSavedCloudTotal] = useState<number | null>(null);
-  const snapshot = useMemo(
-    () => buildBaselineSnapshot(mergeBaselineRuns(history, cloudBaseline.runs)),
-    [cloudBaseline.runs, history]
+  const baselineRuns = useMemo(
+    () => mergeBaselineRuns(history, cloudBaseline.runs),
+    [cloudBaseline.runs, history],
   );
+  const snapshot = useMemo(() => buildBaselineSnapshot(baselineRuns), [baselineRuns]);
+  const trainingDays = useMemo(() => summarizeTrainingDays(baselineRuns), [baselineRuns]);
   const trackedPrompt = useRef<string | null>(null);
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
 
@@ -94,6 +99,11 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
         activationMethod: 'save',
         source,
         baselineCount: result.cloudTotal,
+      });
+      trackTrainingDayMilestones({
+        userId: user.id,
+        runs: baselineRuns,
+        source,
       });
     }
   };
@@ -189,7 +199,15 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
         )}
       </section>
 
-      {!isPro && typeof persistedBaselineCount === 'number' && persistedBaselineCount > 0 && (
+      {signedIn && typeof persistedBaselineCount === 'number' && persistedBaselineCount > 0 && (
+        <NextSessionCard runs={baselineRuns} source={`${source}_baseline`} />
+      )}
+
+      {!isPro
+        && trainingDays.dayCount >= 2
+        && typeof persistedBaselineCount === 'number'
+        && persistedBaselineCount > 0
+        && (
         <BaselineProPreview
           source={`${source}_baseline`}
           placement="baseline_result_pro_preview"
