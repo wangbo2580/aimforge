@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { ProPlayer, countryToFlag, getPlayerConfig, getPlayerFaqs, getPlayerCrosshairDescription } from '@/data/pro-players';
 import CopyButton from '@/components/ui/CopyButton';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
@@ -10,6 +10,7 @@ import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
 
 interface ProPlayerDetailContentProps {
   player: ProPlayer;
@@ -76,10 +77,13 @@ function GearRow({
 export default function ProPlayerDetailContent({ player, similarPlayers }: ProPlayerDetailContentProps) {
   const { isPro } = useEntitlements();
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
   const config = getPlayerConfig(player);
   const faqs = getPlayerFaqs(player);
   const crosshairDesc = getPlayerCrosshairDescription(player);
   const roleText = player.role.toLowerCase();
+  const isDonk = player.slug === 'donk';
   const recommendedRoutine = roleText.includes('awp')
     ? {
         href: '/play/routines/awp-flick',
@@ -111,10 +115,21 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 mb-8 border border-gray-700">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-4xl">{countryToFlag(player.country)}</span>
-              <h1 className="text-4xl font-bold text-white">{player.name}</h1>
-            </div>
+            {isDonk ? (
+              <div className="mb-2">
+                <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
+                <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
+                  {zh
+                    ? 'donk CS2 设置：灵敏度、eDPI 与 cm/360'
+                    : 'donk CS2 Settings: Sensitivity, eDPI & cm/360'}
+                </h1>
+              </div>
+            ) : (
+              <div className="mb-2 flex items-center gap-3">
+                <span className="text-4xl">{countryToFlag(player.country)}</span>
+                <h1 className="text-4xl font-bold text-white">{player.name}</h1>
+              </div>
+            )}
             <p className="text-gray-400 text-lg">{player.realName}</p>
             <div className="flex items-center gap-4 mt-3">
               <span className="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm font-medium">
@@ -124,6 +139,13 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 {player.role}
               </span>
             </div>
+            {isDonk && (
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300">
+                {zh
+                  ? `设置快照核验于 ${player.lastUpdated === '2026-06' ? '2026 年 6 月' : player.lastUpdated}。他的 1000 eDPI 更适合快速突破转身；请只把这些数值当作测试起点，再与自己的结果比较。`
+                  : `Settings snapshot checked ${player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated}. His 1000 eDPI setup favors fast entry turns; copy the numbers only as a test, then compare them with your own result.`}
+              </p>
+            )}
           </div>
           <div className="flex gap-3">
             {player.twitter && (
@@ -186,6 +208,37 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           The crosshair code, a copy-paste config and full gear are below.
         </p>
       </div>
+
+      {isDonk && (
+        <LandingTaskCTA
+          sourcePage="/pro/donk"
+          queryCluster="donk_settings"
+          title={zh ? '应用 donk 的设置，比较后用相同数值测试' : "Apply donk's setup, compare it, then test the same numbers"}
+          description={zh ? `从 ${player.sensitivity} 灵敏度、${player.dpi} DPI（${player.edpi} eDPI，${player.cm360.toFixed(1)} cm/360°）开始。浏览器会在本地保存已应用的灵敏度，因此请先应用，再用相同设置进行步枪突破测试。` : `Start with ${player.sensitivity} sensitivity at ${player.dpi} DPI (${player.edpi} eDPI, ${player.cm360.toFixed(1)} cm/360°). The browser stores applied sensitivity locally, so use Apply first, then run the rifle-entry test with the same setup.`}
+          actions={[
+            {
+              href: `/settings?sens=${player.sensitivity}&dpi=${player.dpi}&source=pro_${player.slug}`,
+              destination: '/settings',
+              label: zh ? '应用 donk 的设置' : "Apply donk's setup",
+              uiSource: 'donk_setup_apply',
+              variant: 'primary',
+            },
+            {
+              href: '/tools/sensitivity-converter',
+              label: zh ? '与我的灵敏度比较' : 'Compare with my sensitivity',
+              uiSource: 'donk_setup_compare',
+              variant: 'secondary',
+            },
+            {
+              href: '/play/routines/rifle-entry',
+              label: zh ? '立即测试相同设置' : 'Test the same setup now',
+              uiSource: 'donk_setup_training',
+              variant: 'tertiary',
+            },
+          ]}
+          className="mb-8"
+        />
+      )}
 
       {/* Settings Grid */}
       <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -411,7 +464,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       <AdsterraAdSlot className="mb-8" />
 
       {/* Practice CTA */}
-      <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">
+      {!isDonk && <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">
         <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
           Try the setup, then measure it
         </p>
@@ -475,7 +528,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             {isPro ? 'Start Pro-guided warm-up' : 'Unlock Pro — $4.99/mo'}
           </UpgradeLink>
         </div>
-      </div>
+      </div>}
 
       {/* FAQ — visible Q&A; matching FAQPage JSON-LD is emitted in the page route */}
       {faqs.length > 0 && (

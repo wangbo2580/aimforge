@@ -5,8 +5,8 @@ import CrosshairsClient from './CrosshairsClient';
 import { crosshairs } from '@/data/crosshairs';
 
 export const metadata: Metadata = {
-  title: 'CS2 Crosshair Codes: Pro, Dot & Custom Copy-Paste Codes',
-  description: 'Search and copy CS2 crosshair codes by pro player, team, style, or color. Includes pro crosshairs, dot codes, CSGO compatibility, and a custom generator.',
+  title: 'CS2 Crosshair Codes: Copy-Paste & 90-Second Test',
+  description: 'Copy-paste CS2 crosshair codes, check visibility on bright and dark map angles, and run a 90-second target test. Dot codes and the generator keep their own focused pages.',
   keywords: [
     'cs2 crosshair codes',
     'cs2 crosshair code',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     canonical: '/crosshairs',
   },
   openGraph: {
-    title: 'CS2 Crosshair Codes — One-Click Copy & Paste',
-    description: 'Copy any CS2 crosshair code in one click. 30+ crosshairs, CSGO-compatible, with a full import guide.',
+    title: 'CS2 Crosshair Codes — Copy, Check Visibility, Test',
+    description: 'Copy a CS2 crosshair code, verify it on bright and dark map angles, then run a 90-second target test.',
     type: 'website',
   },
 };

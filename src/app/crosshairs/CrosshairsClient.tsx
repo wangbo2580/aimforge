@@ -5,12 +5,14 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { crosshairs, categories, Crosshair } from '@/data/crosshairs';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
-import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
+import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
 
 export default function CrosshairsClient() {
   const { t } = useTranslation();
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
   const [selectedCategory, setSelectedCategory] = useState<Crosshair['category'] | 'all'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -64,20 +66,44 @@ export default function CrosshairsClient() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              {t('crosshair_title')}
+              {zh ? 'CS2 准星代码：复制、检查可见性并测试' : 'CS2 Crosshair Codes: Copy, Check Visibility, Test'}
             </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              {t('crosshair_subtitle')}
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              {zh
+                ? '复制粘贴准星代码，在常玩地图的明暗点位检查可见性，再在排位前做一次 90 秒目标测试。'
+                : 'Copy-paste a code, check it against bright and dark angles on the maps you play, then run a 90-second target test before you queue.'}
             </p>
             <p className="text-sm text-gray-500 mt-2">
               {crosshairs.length} crosshairs &middot; {crosshairs.filter(c => c.category === 'pro').length} pro players &middot; copy-paste ready
             </p>
-            <Link
-              href="/tools/crosshair-generator"
-              className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-medium transition-colors"
-            >
-              🎯 Build your own — CS2 Crosshair Generator
-            </Link>
+
+            <LandingTaskCTA
+              sourcePage="/crosshairs"
+              queryCluster="cs2_crosshair_codes"
+              title={zh ? '复制代码，再验证能否快速重新捕捉目标' : 'Copy the code, then verify you can reacquire targets'}
+              description={zh ? '90 秒浏览器测试用于检查高速目标捕捉。决定长期使用前，还要在 CS2 中导入代码，并在 Mirage、Nuke、Vertigo 或你的主图上检查明暗点位。' : 'The 90-second browser check tests target pickup at speed. Before committing, also import the code in CS2 and inspect it on bright and dark angles in Mirage, Nuke, Vertigo, or your main maps.'}
+              actions={[
+                {
+                  href: '/play/quick-warmup',
+                  label: zh ? '进行 90 秒可见性测试' : 'Test visibility for 90 seconds',
+                  uiSource: 'crosshairs_hero_test',
+                  variant: 'primary',
+                },
+                {
+                  href: '/tools/crosshair-generator',
+                  label: zh ? '打开准星生成器' : 'Open the crosshair generator',
+                  uiSource: 'crosshairs_hero_generator',
+                  variant: 'secondary',
+                },
+                {
+                  href: '#crosshair-list',
+                  label: zh ? '浏览并复制代码' : 'Browse and copy codes',
+                  uiSource: 'crosshairs_hero_copy',
+                  variant: 'tertiary',
+                },
+              ]}
+              className="mx-auto mt-6 max-w-4xl text-left"
+            />
 
             {/* Browse by type — internal links to dedicated landing pages */}
             <nav className="flex flex-wrap justify-center gap-x-2 gap-y-1 mt-5 text-sm text-gray-400">
@@ -92,7 +118,7 @@ export default function CrosshairsClient() {
             </nav>
           </div>
 
-          <section className="mb-8 grid gap-4 md:grid-cols-3">
+          <section id="crosshair-list" className="mb-8 grid scroll-mt-24 gap-4 md:grid-cols-3">
             <Link
               href="/crosshairs/pro"
               onClick={() => trackEvent('hub_path_click', { hub: 'crosshairs', path: 'pro' })}
@@ -443,13 +469,6 @@ export default function CrosshairsClient() {
             </section>
           </article>
 
-          <ContentTrainingCTA
-            sourcePage="crosshairs"
-            title={t('crosshair_practice_cta')}
-            description="Copy a crosshair, then test whether you can see it clearly while clicking targets at speed."
-            primaryHref="/play/gridshot"
-            primaryLabel={t('start_training')}
-          />
         </div>
       </main>
     </div>

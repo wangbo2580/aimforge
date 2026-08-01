@@ -3,32 +3,50 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { commands } from '@/data/commands';
 import TrackedLink from '@/components/ui/TrackedLink';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
+import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'CS2 Commands & Binds — Copy-Paste Setups for Console and Autoexec',
+  title: 'CS2 Practice Config: Complete Copy-Paste Commands',
   description:
-    'Practical CS2 bind and console command guides. Jumpthrow, plant bomb, scroll wheel jump, fps_max, bhop, noclip, ESP and the full sv_cheats list — copy-paste setups with autoexec instructions and pro usage notes.',
+    'Copy a complete CS2 practice config for a private server, understand what each group does, restore defaults, or open a focused page for one command or bind.',
   keywords: [
-    'cs2 commands',
-    'cs2 binds',
-    'cs2 console commands',
-    'cs2 bind generator',
-    'cs2 autoexec',
-    'cs2 keybinds',
+    'cs2 practice config',
+    'cs2 practice config copy paste',
     'cs2 practice commands',
-    'cs2 sv_cheats',
-    'cs2 bhop commands',
+    'cs2 practice commands copy paste',
+    'cs2 private server config',
   ],
   alternates: { canonical: '/commands' },
   openGraph: {
-    title: 'CS2 Commands & Binds Hub',
+    title: 'CS2 Practice Config — Complete Copy-Paste Setup',
     description:
-      'Copy-paste CS2 binds and console commands — jumpthrow, plant bomb, scroll wheel jump, bhop, noclip, ESP, fps_max, sv_cheats list. Autoexec setup included.',
+      'Copy a complete private-server practice config, see its purpose and reset block, or open a focused command page.',
     url: '/commands',
     type: 'website',
   },
 };
+
+const COMPLETE_PRACTICE_CONFIG = `// CS2 private practice server config
+sv_cheats 1
+sv_infinite_ammo 1
+sv_showimpacts 1
+sv_grenade_trajectory_prac_pipreview 1
+ammo_grenade_limit_total 5
+bind "n" "noclip"
+bind "j" "sv_rethrow_last_grenade"
+mp_warmup_end
+mp_restartgame 1`;
+
+const RESTORE_PRACTICE_DEFAULTS = `// Restore the settings changed above
+sv_infinite_ammo 0
+sv_showimpacts 0
+sv_grenade_trajectory_prac_pipreview 0
+ammo_grenade_limit_total 4
+unbind "n"
+unbind "j"
+sv_cheats 0`;
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -116,17 +134,62 @@ export default async function CommandsHubPage() {
       <main className="flex-1 py-12 px-4">
         <div className="container mx-auto max-w-5xl">
           <header className="mb-10">
-            <h1 className="text-4xl font-bold text-white mb-3">{zh ? 'CS2 指令、按键绑定与训练配置' : 'CS2 Commands, Binds & Practice Configs'}</h1>
-            {zh && <p className="max-w-2xl text-lg text-gray-400">可直接复制使用的 CS2 按键绑定和控制台指令，包含跳投、下包、滚轮跳、FPS、连跳、穿墙飞行和训练服配置，并说明如何写入 autoexec 长期保存。</p>}
+            <h1 className="text-4xl font-bold text-white mb-3">{zh ? 'CS2 完整训练配置：复制、用途与恢复默认' : 'CS2 Practice Config: Copy, Run, and Restore'}</h1>
+            {zh && <p className="max-w-3xl text-lg text-gray-400">复制一套仅用于私人服务器的完整训练配置，了解每组指令的用途和恢复方式；跳投、连跳、穿墙飞行等单一任务继续由各自子页承接。</p>}
             <p className={`${zh ? 'hidden' : ''} text-gray-400 text-lg max-w-2xl`}>
-              Copy-paste configs for the binds and console commands every CS2 player ends up
-              setting. Jumpthrow, plant bomb, scroll wheel jump, fps_max, bhop, noclip, ESP, and the
-              full sv_cheats reference — each page is a single command done well, with autoexec
-              instructions so it survives a restart.
+              Copy one complete private-server practice config, see what it changes and how to
+              restore it. Need one specific bind or command instead? The focused pages below keep
+              jumpthrow, bhop, noclip, ESP, and other tasks separate.
             </p>
+
+            <LandingTaskCTA
+              sourcePage="/commands"
+              queryCluster="cs2_practice_config"
+              title={zh ? '先完成当前配置任务' : 'Finish the config task you came for'}
+              description={zh ? '复制完整训练配置，进入单项指令页，或配置完成后做一次短训练。' : 'Copy the complete practice setup, open the exact command page you need, or test your mechanics after configuration.'}
+              actions={[
+                {
+                  href: '#complete-practice-config',
+                  label: zh ? '打开完整训练配置' : 'Open the complete practice config',
+                  uiSource: 'commands_hero_config',
+                  variant: 'primary',
+                },
+                {
+                  href: '#practice-command-pages',
+                  label: zh ? '查找具体指令' : 'Find a specific command',
+                  uiSource: 'commands_hero_leaf_pages',
+                  variant: 'secondary',
+                },
+                {
+                  href: '/play/quick-warmup',
+                  label: zh ? '配置后进行 90 秒训练' : 'Run a 90-second check after setup',
+                  uiSource: 'commands_hero_training',
+                  variant: 'tertiary',
+                },
+              ]}
+              className="mt-6"
+            />
           </header>
 
-          <section className="mb-12 grid gap-4 md:grid-cols-3">
+          <section id="complete-practice-config" className="mb-12 scroll-mt-24 rounded-2xl border border-green-500/30 bg-gray-900 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '私人服务器完整配置' : 'Complete private-server config'}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{zh ? '复制一次，即可练枪线、投掷物和跑图' : 'Copy once for aim feedback, grenades, and map movement'}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-gray-300">
+              {zh
+                ? '这套配置开启无限弹药、弹着点、投掷物轨迹，并把 N/J 设为穿墙飞行和重新投掷。仅在你控制的本地或私人服务器使用；如果按键已有用途，请先换成空闲键。'
+                : 'This setup enables infinite ammo, impact markers, grenade trajectory, noclip on N, and grenade rethrow on J. Use it only on a local or private server you control. Change N/J first if they already have personal binds.'}
+            </p>
+            <CommandCodeBlock code={COMPLETE_PRACTICE_CONFIG} label={zh ? '完整训练配置' : 'Complete practice config'} commandSlug="practice-config" />
+            <h3 className="mt-6 text-lg font-semibold text-white">{zh ? '恢复本页改动' : 'Restore what this block changed'}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-gray-400">
+              {zh
+                ? '下面只恢复这段配置修改的变量，并解除 N/J。若这两个键原本有绑定，请重新写回自己的绑定；离开本地地图也会重置服务器侧变量。'
+                : 'This reset only reverses values changed by the block and unbinds N/J. Reapply your own N/J binds if you had them; leaving the local map also resets server-side practice variables.'}
+            </p>
+            <CommandCodeBlock code={RESTORE_PRACTICE_DEFAULTS} label={zh ? '恢复块' : 'Reset block'} commandSlug="practice-config-reset" />
+          </section>
+
+          <section id="practice-command-pages" className="mb-12 grid scroll-mt-24 gap-4 md:grid-cols-3">
             <TrackedLink
               href="/commands/jumpthrow-bind"
               eventName="hub_path_click"

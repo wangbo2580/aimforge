@@ -29,6 +29,21 @@ declare global {
 
 export type TrackEventParams = Record<string, string | number | boolean | undefined>;
 
+export type LandingTaskAttribution = TrackEventParams & {
+  source_page: string;
+  query_cluster: string;
+  destination: string;
+  ui_source: string;
+};
+
+interface StoredLandingTaskAttribution extends LandingTaskAttribution {
+  captured_at: number;
+}
+
+const LANDING_TASK_ATTRIBUTION_KEY = 'cs2_landing_task_attribution_v1';
+const LANDING_TASK_ATTRIBUTION_TTL_MS = 30 * 60 * 1000;
+const ATTRIBUTED_TRAINING_EVENTS = new Set(['start_training', 'complete_training']);
+
 const ACQUISITION_PARAM_ALIASES = {
   source: 'ui_source',
   medium: 'ui_medium',
@@ -53,11 +68,63 @@ function normalizeEventParams(params: TrackEventParams): TrackEventParams {
   return normalized;
 }
 
+function readLandingTaskAttribution(): LandingTaskAttribution | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const raw = window.sessionStorage.getItem(LANDING_TASK_ATTRIBUTION_KEY);
+    if (!raw) return null;
+
+    const stored = JSON.parse(raw) as Partial<StoredLandingTaskAttribution>;
+    const { source_page, query_cluster, destination, ui_source, captured_at } = stored;
+    const isComplete =
+      typeof source_page === 'string' &&
+      typeof query_cluster === 'string' &&
+      typeof destination === 'string' &&
+      typeof ui_source === 'string' &&
+      typeof captured_at === 'number';
+
+    if (!isComplete) {
+      window.sessionStorage.removeItem(LANDING_TASK_ATTRIBUTION_KEY);
+      return null;
+    }
+
+    if (Date.now() - captured_at > LANDING_TASK_ATTRIBUTION_TTL_MS) {
+      window.sessionStorage.removeItem(LANDING_TASK_ATTRIBUTION_KEY);
+      return null;
+    }
+
+    return {
+      source_page,
+      query_cluster,
+      destination,
+      ui_source,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function addLandingTaskAttribution(
+  eventName: string,
+  params: TrackEventParams,
+): TrackEventParams {
+  if (!ATTRIBUTED_TRAINING_EVENTS.has(eventName)) return params;
+
+  const attribution = readLandingTaskAttribution();
+  if (!attribution) return params;
+
+  return {
+    ...attribution,
+    ...params,
+  };
+}
+
 export function trackEvent(eventName: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
 
   try {
-    const eventParams = normalizeEventParams(params);
+    const eventParams = normalizeEventParams(addLandingTaskAttribution(eventName, params));
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);
       return;
@@ -71,6 +138,22 @@ export function trackEvent(eventName: string, params: TrackEventParams = {}): vo
     // GA 失败不能影响主逻辑
     console.warn('[analytics] gtag event failed:', err);
   }
+}
+
+export function trackLandingTaskCtaClick(attribution: LandingTaskAttribution): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const stored: StoredLandingTaskAttribution = {
+      ...attribution,
+      captured_at: Date.now(),
+    };
+    window.sessionStorage.setItem(LANDING_TASK_ATTRIBUTION_KEY, JSON.stringify(stored));
+  } catch {
+    // Attribution storage is best-effort. The click event must still be sent.
+  }
+
+  trackEvent('landing_task_cta_click', attribution);
 }
 
 export function trackEventAwaitable(

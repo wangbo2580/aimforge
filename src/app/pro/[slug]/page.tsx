@@ -23,13 +23,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sens = player.sensitivity;
   const dpi = player.dpi;
   const cm360 = player.cm360.toFixed(1);
+  const isDonk = player.slug === 'donk';
+  const checkedLabel = player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated;
 
   // Title puts the numbers up front — that's what people search for and what makes them click.
   // Length budget ~60 chars; longest player name + team still fits.
-  const title = `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
+  const title = isDonk
+    ? 'donk CS2 Settings: Sensitivity, eDPI & cm/360'
+    : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
 
   // Description leads with the actual numbers, no marketing fluff.
-  const description = `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
+  const description = isDonk
+    ? `Checked ${checkedLabel}: donk uses ${sens} sens at ${dpi} DPI (${player.edpi} eDPI, ${cm360} cm/360°). See why it fits aggressive entry play, apply it, compare it, then test the setup.`
+    : `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
 
   return {
     title,
@@ -48,8 +54,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/pro/${player.slug}`,
     },
     openGraph: {
-      title: `${player.name} CS2 Settings — ${sens} sens @ ${dpi} DPI`,
-      description: `What ${player.name} actually plays at ${player.team}: ${sens} sens, ${dpi} DPI, ${cm360} cm/360°. Crosshair code, mouse, keyboard and full gear inside.`,
+      title: isDonk
+        ? `donk CS2 Settings — ${player.edpi} eDPI, ${cm360} cm/360°`
+        : `${player.name} CS2 Settings — ${sens} sens @ ${dpi} DPI`,
+      description: isDonk
+        ? `Checked ${checkedLabel}: donk sensitivity, eDPI, cm/360°, playstyle fit, crosshair, config, and a same-setup browser test.`
+        : `What ${player.name} actually plays at ${player.team}: ${sens} sens, ${dpi} DPI, ${cm360} cm/360°. Crosshair code, mouse, keyboard and full gear inside.`,
       type: 'profile',
       url: `https://www.cs2practice.com/pro/${player.slug}`,
     },
