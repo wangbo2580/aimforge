@@ -120,8 +120,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
                 <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
                   {zh
-                    ? 'donk CS2 设置：灵敏度、eDPI 与 cm/360'
-                    : 'donk CS2 Settings: Sensitivity, eDPI & cm/360'}
+                    ? `donk CS2 灵敏度：${player.sensitivity} @ ${player.dpi} DPI（${player.edpi} eDPI）`
+                    : `donk CS2 Sensitivity: ${player.sensitivity} @ ${player.dpi} DPI (${player.edpi} eDPI)`}
                 </h1>
               </div>
             ) : (

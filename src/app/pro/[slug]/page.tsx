@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Title puts the numbers up front — that's what people search for and what makes them click.
   // Length budget ~60 chars; longest player name + team still fits.
   const title = isDonk
-    ? 'donk CS2 Settings: Sensitivity, eDPI & cm/360'
+    ? `donk CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
 
   // Description leads with the actual numbers, no marketing fluff.
