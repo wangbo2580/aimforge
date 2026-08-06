@@ -13,6 +13,7 @@ export const translations = {
     nav_play: 'Play',
     nav_pro: 'Pro Settings',
     nav_commands: 'Commands',
+    nav_tools: 'Tools',
     nav_stats: 'Stats',
     nav_settings: 'Settings',
 
@@ -325,6 +326,7 @@ export const translations = {
     nav_play: '训练',
     nav_pro: '职业选手',
     nav_commands: '指令',
+    nav_tools: '工具',
     nav_stats: '统计',
     nav_settings: '设置',
 

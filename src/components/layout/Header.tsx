@@ -17,6 +17,7 @@ export default function Header() {
     { href: '/play', labelKey: 'nav_play' as const },
     { href: '/pro', labelKey: 'nav_pro' as const },
     { href: '/commands', labelKey: 'nav_commands' as const },
+    { href: '/tools', labelKey: 'nav_tools' as const },
     { href: '/stats', labelKey: 'nav_stats' as const },
     { href: '/settings', labelKey: 'nav_settings' as const },
   ];
