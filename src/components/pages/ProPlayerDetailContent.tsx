@@ -84,6 +84,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
   const crosshairDesc = getPlayerCrosshairDescription(player);
   const roleText = player.role.toLowerCase();
   const isDonk = player.slug === 'donk';
+  const isS1mple = player.slug === 's1mple';
   const recommendedRoutine = roleText.includes('awp')
     ? {
         href: '/play/routines/awp-flick',
@@ -115,13 +116,13 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 mb-8 border border-gray-700">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            {isDonk ? (
+            {isDonk || isS1mple ? (
               <div className="mb-2">
                 <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
                 <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
                   {zh
-                    ? `donk CS2 灵敏度：${player.sensitivity} @ ${player.dpi} DPI（${player.edpi} eDPI）`
-                    : `donk CS2 Sensitivity: ${player.sensitivity} @ ${player.dpi} DPI (${player.edpi} eDPI)`}
+                    ? `${player.name} CS2 灵敏度：${player.sensitivity} @ ${player.dpi} DPI（${player.edpi} eDPI）`
+                    : `${player.name} CS2 Sensitivity: ${player.sensitivity} @ ${player.dpi} DPI (${player.edpi} eDPI)`}
                 </h1>
               </div>
             ) : (
@@ -139,11 +140,11 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 {player.role}
               </span>
             </div>
-            {isDonk && (
+            {(isDonk || isS1mple) && (
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300">
                 {zh
-                  ? `设置快照核验于 ${player.lastUpdated === '2026-06' ? '2026 年 6 月' : player.lastUpdated}。他的 1000 eDPI 更适合快速突破转身；请只把这些数值当作测试起点，再与自己的结果比较。`
-                  : `Settings snapshot checked ${player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated}. His 1000 eDPI setup favors fast entry turns; copy the numbers only as a test, then compare them with your own result.`}
+                  ? `设置快照核验于 ${player.lastUpdated === '2026-06' ? '2026 年 6 月' : player.lastUpdated}。${player.sensitivity} 灵敏度与 ${player.dpi} DPI 对应 ${player.edpi} eDPI；请把这些数值当作测试起点，再与自己的结果比较。`
+                  : `Settings snapshot checked ${player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated}. ${player.sensitivity} sensitivity at ${player.dpi} DPI equals ${player.edpi} eDPI; copy the numbers as a test, then compare them with your own result.`}
               </p>
             )}
           </div>
