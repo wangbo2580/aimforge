@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import Providers from '@/components/Providers';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import PlausibleAnalytics from '@/components/PlausibleAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
 
@@ -51,6 +52,7 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
+        <PlausibleAnalytics />
         <GoogleAnalytics />
         <Providers>
           <RetentionTracker />

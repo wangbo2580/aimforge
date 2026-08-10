@@ -55,10 +55,11 @@ export default function CookiePolicyPage() {
 
             <Section title="4. Analytics">
               <p>
-                We use Google Analytics to understand page usage, referrals, device and browser characteristics, and
-                product interactions. Google Analytics may use cookies or similar identifiers and can receive your IP
-                address and approximate location. We use these measurements to operate, secure, and improve the service,
-                not to read your local training history.
+                We use Plausible Analytics for privacy-friendly, cookie-free page and referral measurement. We also use
+                Google Analytics to understand device and browser characteristics and product interactions. Google
+                Analytics may use cookies or similar identifiers and can receive your IP address and approximate
+                location. We use these measurements to operate, secure, and improve the service, not to read your local
+                training history.
               </p>
             </Section>
 
