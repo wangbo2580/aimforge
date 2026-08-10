@@ -2558,7 +2558,7 @@ If you do get a cooldown after a true connection failure, it usually auto-clears
 
 If steps 1-6 don't fix it within 30 minutes, the problem is almost certainly on your ISP's routing to a Valve relay. Take a break, come back in 4-6 hours. ISP routing issues are common but transient — most resolve themselves overnight.
 
-Meanwhile, [warm up offline with our aim trainers](/play) so the session isn't wasted. If you're not sure where to start, [Gridshot](/play/gridshot) and [Reflex](/play/reflex) cover the two skills that decay fastest when you stop playing Ranked.
+Meanwhile, [warm up offline with our aim trainers](/play) so the session isn't wasted. If you're not sure where to start, [Gridshot](/play/gridshot) and [Flicking](/play/flicking) cover the two skills that decay fastest when you stop playing Ranked.
 
 ## Related Reading
 
@@ -2635,7 +2635,7 @@ Steam 库 → 右键 **Counter-Strike 2** → **属性 → 已安装文件 → �
 
 1-6 步 30 分钟内都没修好,问题几乎肯定在 ISP 到 Valve 中继的路由。休息一下,4-6 小时后再试。ISP 路由问题常见但是临时的——多数过夜自愈。
 
-期间[用我们的训练器线下练枪](/play),别浪费时间。不知道从哪练起,[Gridshot](/play/gridshot) 和 [Reflex](/play/reflex) 是停 Ranked 后掉得最快的两项技能。
+期间[用我们的训练器线下练枪](/play),别浪费时间。不知道从哪练起,[Gridshot](/play/gridshot) 和 [Flicking](/play/flicking) 是停 Ranked 后掉得最快的两项技能。
 
 ## 相关阅读
 
@@ -3215,7 +3215,7 @@ What's a healthy schedule?
 **For improvement (recommended):**
 
 - 3-5 matches per week
-- Warm up 15 minutes before each session ([Gridshot](/play/gridshot) or [Reflex](/play/reflex))
+- Warm up 15 minutes before each session ([Gridshot](/play/gridshot) or [Flicking](/play/flicking))
 - 1-2 demo reviews per week (your own demos, not pros')
 
 **For burnout (not recommended):**
@@ -3296,7 +3296,7 @@ If your goal is "reach Purple this year" and you're currently in Light Blue, you
 **为了进步(推荐):**
 
 - 每周 3-5 场
-- 每次开打前热身 15 分钟([Gridshot](/play/gridshot) 或 [Reflex](/play/reflex))
+- 每次开打前热身 15 分钟([Gridshot](/play/gridshot) 或 [Flicking](/play/flicking))
 - 每周 1-2 次 demo review(自己的 demo,不是 pro 的)
 
 **容易倦怠(不推荐):**
