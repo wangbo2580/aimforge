@@ -1,12 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/layout/Header';
+import NextSessionCard from '@/components/training/NextSessionCard';
 import { trackEvent } from '@/lib/analytics';
 import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/training-routines';
+import { summarizeTrainingDays } from '@/lib/training-days';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { useEntitlements } from '@/lib/entitlements/context';
+import { useGameStore } from '@/store/game-store';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
@@ -14,6 +17,11 @@ export default function PlayClient() {
   const { t } = useTranslation();
   const { locale } = useI18n();
   const { isPro } = useEntitlements();
+  const trainingHistory = useGameStore((state) => state.trainingHistory);
+  const trainingDays = useMemo(
+    () => summarizeTrainingDays(trainingHistory),
+    [trainingHistory],
+  );
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const [warmupProgress, setWarmupProgress] = useState<WarmupProgress>({
     completions: 0,
@@ -97,6 +105,12 @@ export default function PlayClient() {
       <main className="flex-1 py-12 px-4">
         <div className="container mx-auto">
           <section className="mx-auto mb-10 max-w-5xl">
+            {trainingDays.dayCount > 0 && (
+              <div className="mb-6">
+                <NextSessionCard runs={trainingHistory} source="play_hub_training_history" />
+              </div>
+            )}
+
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <Link
                 href={primaryWarmupHref}
@@ -189,54 +203,56 @@ export default function PlayClient() {
               </Link>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 p-5">
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                    {text('AI Coach Pro', 'AI Coach Pro')}
-                  </p>
-                  <h2 className="mt-2 text-2xl font-black text-white">
-                    {text('Get a personal warm-up plan after your next run', '下一轮训练后获得个性化热身计划')}
-                  </h2>
-                  <p className="mt-2 max-w-2xl text-sm text-gray-300">
-                    {text('Get unlimited coaching follow-ups, automatic deep analysis, weekly progress reports, and a personal 7-day training plan.', '获得不限次数的教练追问、自动深度分析、每周进步报告和个性化 7 天训练计划。')}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <UpgradeLink
-                    href={isPro ? '/account/report' : '/upgrade'}
-                    source="play_hub"
-                    trackingParams={{
-                      streak: warmupProgress.streak,
-                      completions: warmupProgress.completions,
-                    }}
-                    onClick={() =>
-                      trackEvent('pro_beta_details_click', {
-                        source: 'play_hub',
+            {(isPro || trainingDays.dayCount >= 2) && (
+              <div className="mt-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
+                      {text('AI Coach Pro', 'AI Coach Pro')}
+                    </p>
+                    <h2 className="mt-2 text-2xl font-black text-white">
+                      {text('Get a personal warm-up plan after your next run', '下一轮训练后获得个性化热身计划')}
+                    </h2>
+                    <p className="mt-2 max-w-2xl text-sm text-gray-300">
+                      {text('Get unlimited coaching follow-ups, automatic deep analysis, weekly progress reports, and a personal 7-day training plan.', '获得不限次数的教练追问、自动深度分析、每周进步报告和个性化 7 天训练计划。')}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <UpgradeLink
+                      href={isPro ? '/account/report' : '/upgrade'}
+                      source="play_hub"
+                      trackingParams={{
                         streak: warmupProgress.streak,
                         completions: warmupProgress.completions,
-                      })
-                    }
-                    className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
-                  >
-                    {isPro ? text('View weekly report', '查看每周报告') : text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
-                  </UpgradeLink>
-                  <Link
-                    href={primaryWarmupHref}
-                    onClick={() =>
-                      trackEvent('warmup_cta_click', {
-                        source: 'play_hub_pro_beta_card',
-                        routine_id: primaryRoutineId,
-                        first_warmup: isFirstWarmup,
-                      })
-                    }
-                    className="rounded-lg bg-gray-900 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-gray-700"
-                  >
-                    Run warm-up first
-                  </Link>
+                      }}
+                      onClick={() =>
+                        trackEvent('pro_beta_details_click', {
+                          source: 'play_hub',
+                          streak: warmupProgress.streak,
+                          completions: warmupProgress.completions,
+                        })
+                      }
+                      className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
+                    >
+                      {isPro ? text('View weekly report', '查看每周报告') : text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
+                    </UpgradeLink>
+                    <Link
+                      href={primaryWarmupHref}
+                      onClick={() =>
+                        trackEvent('warmup_cta_click', {
+                          source: 'play_hub_pro_beta_card',
+                          routine_id: primaryRoutineId,
+                          first_warmup: isFirstWarmup,
+                        })
+                      }
+                      className="rounded-lg bg-gray-900 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-gray-700"
+                    >
+                      Run warm-up first
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </section>
 
           <h2 className="text-2xl font-bold text-center mb-3">{t('play_title')}</h2>

@@ -120,6 +120,8 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
 
   return (
     <div className="space-y-4">
+      <NextSessionCard runs={baselineRuns} source={`${source}_training_history`} />
+
       <section className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-300">
           {text('Your free baseline', '你的免费训练基线')}
@@ -127,7 +129,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
         <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="text-xl font-black text-white">
-              {text('Keep this exact result. Compare the next one.', '保存本次成绩，下次训练后直接对比。')}
+              {text('This result is saved in this browser. Compare the next one.', '本次成绩已保存在当前浏览器，下次训练后直接对比。')}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
               {text(
@@ -138,15 +140,15 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
             {!loaded ? null : !signedIn ? (
               <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
                 {text(
-                  'Core training needs no account. Continue with Google—the only sign-in method—to save this run as your baseline. Complete the same drill tomorrow or next time to see the change.',
-                  '核心训练无需账号。使用 Google（唯一登录方式）继续，即可把本次成绩保存为基线；明天或下次再次完成同类训练后，就能看到变化。'
+                  'No account is required. Return in this browser tomorrow or next time and complete the same drill to see the change. Google sign-in is optional if you want a cloud backup.',
+                  '无需账号。明天或下次使用当前浏览器回来，再完成一次同类训练即可看到变化；如需云端备份，可选择使用 Google 登录。'
                 )}
               </p>
             ) : null}
             <p className="mt-2 text-xs leading-5 text-gray-400">
               {text(
-                'Only when you choose Save does a free account keep your latest 3 runs as a cloud baseline. Pro adds complete cross-device history, long-term trends, plans, weekly reports, and an ad-free site.',
-                '只有你主动选择保存时，免费账号才会在云端保留最近 3 次训练作为基线；Pro 提供完整跨设备历史、长期趋势、训练计划、每周报告和无广告体验。'
+                'This browser keeps up to 100 local runs. Only when you choose cloud backup does a free account keep your latest 3 runs across devices. Pro adds complete history, long-term trends, plans, weekly reports, and an ad-free site.',
+                '当前浏览器最多保留 100 次本地训练记录。只有你主动选择云端备份时，免费账号才会跨设备保留最近 3 次训练；Pro 提供完整历史、长期趋势、训练计划、每周报告和无广告体验。'
               )}
             </p>
           </div>
@@ -157,7 +159,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
                 source={source}
                 intent="save_baseline"
                 nextPath={`/account?save=baseline&source=${source}`}
-                label={{ en: 'Continue with Google & save this baseline', zh: '使用 Google 继续并保存本次基线' }}
+                label={{ en: 'Optional: back up with Google', zh: '可选：使用 Google 云端备份' }}
                 className="rounded-lg bg-green-500 px-4 py-3 text-sm font-black text-gray-950 transition-colors hover:bg-green-400 disabled:cursor-wait disabled:opacity-60"
               />
             ) : preference === 'enabled' && status !== 'error' ? (
@@ -198,10 +200,6 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
           </div>
         )}
       </section>
-
-      {signedIn && typeof persistedBaselineCount === 'number' && persistedBaselineCount > 0 && (
-        <NextSessionCard runs={baselineRuns} source={`${source}_baseline`} />
-      )}
 
       {!isPro
         && trainingDays.dayCount >= 2
