@@ -22,6 +22,12 @@ CS2 Practice (cs2practice.com) is a free tool and reference site for Counter-Str
 ## Tools
 - [Crosshair Generator](https://www.cs2practice.com/tools/crosshair-generator): Build a CS2 crosshair with live SVG preview, get a valid share code instantly, import a pro's code to tweak it.
 - [Sensitivity Converter](https://www.cs2practice.com/tools/sensitivity-converter): Convert sensitivity between games (e.g. Valorant ↔ CS2) and compute cm/360.
+- [CS2 eDPI Calculator](https://www.cs2practice.com/tools/edpi-calculator): Calculate eDPI and cm/360, reverse-solve sensitivity, and compare with the site's pro-settings snapshot.
+- [Mouse DPI Test](https://www.cs2practice.com/tools/mouse-dpi-test): Estimate effective DPI with a physical ruler and repeated browser movement trials; browsers cannot read firmware DPI directly.
+- [Mouse Polling Rate Test](https://www.cs2practice.com/tools/mouse-polling-rate-test): Measure browser-delivered mouse event Hz, timing jitter, and large gaps; this is not a direct USB hardware reading.
+- [Mouse Double Click Test](https://www.cs2practice.com/tools/mouse-double-click-test): Record per-button click intervals and flag suspicious repeat events under an adjustable threshold.
+- [Keyboard Event & Rollover Test](https://www.cs2practice.com/tools/keyboard-polling-rate-test): Visualize simultaneous keys, rollover combinations, and operating-system/browser repeat timing.
+- [CS2 Viewmodel Generator](https://www.cs2practice.com/tools/viewmodel-generator): Adjust viewmodel FOV and offsets, load pro presets, preview placement, and copy console commands.
 
 ## Commands & Binds
 - [Commands hub](https://www.cs2practice.com/commands): CS2 console commands and bind guides — jumpthrow bind, bhop, scroll-wheel jump, plant bind, fps_max, and more, with copy-paste config snippets.

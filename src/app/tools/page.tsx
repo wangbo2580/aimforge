@@ -1,159 +1,89 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 
 export const metadata: Metadata = {
-  title: 'Free FPS Gaming Tools | CS2 Practice',
-  description: 'Free tools for FPS gamers. Sensitivity converter for CS2, Valorant, Apex, OW2 and more. Crosshair code library, pro player settings database. All tools work in your browser.',
+  title: 'Free CS2 & FPS Tools — Input Tests, eDPI, Viewmodel',
+  description: 'Free browser tools for CS2 and FPS players: eDPI and sensitivity calculators, mouse DPI and event-rate tests, keyboard rollover, double-click diagnostics, crosshairs, and viewmodels.',
   alternates: { canonical: '/tools' },
 };
 
-const tools = [
+const categories = [
   {
-    href: '/tools/sensitivity-converter',
-    title: 'Sensitivity Converter',
-    description: 'Convert sensitivity between CS2, Valorant, Apex, OW2, and more',
-    icon: '🔄',
-    color: 'from-blue-500 to-cyan-500',
+    title: 'Input and hardware diagnostics',
+    description: 'Repeatable browser tests with explicit measurement limits. Use the results to isolate a setup problem before replacing hardware.',
+    tools: [
+      { href: '/tools/keyboard-polling-rate-test', title: 'Keyboard Event & Rollover Test', description: 'Visualize simultaneous keys, rollover combinations, ghosting symptoms, and OS/browser repeat timing.', icon: '⌨', tag: 'Keyboard' },
+      { href: '/tools/mouse-dpi-test', title: 'Mouse DPI Test', description: 'Estimate effective DPI with a ruler, multiple movement trials, median result, and measurement spread.', icon: '↔', tag: 'Calibration' },
+      { href: '/tools/mouse-polling-rate-test', title: 'Mouse Polling Rate Test', description: 'Measure browser-delivered event Hz, median timing, P95 interval, jitter, and large gaps.', icon: '〽', tag: 'Signal' },
+      { href: '/tools/mouse-double-click-test', title: 'Mouse Double Click Test', description: 'Flag suspicious same-button repeat events with an adjustable threshold and per-button evidence.', icon: '◉', tag: 'Buttons' },
+    ],
   },
   {
-    href: '/crosshairs',
-    title: 'Crosshair Codes',
-    description: 'Pro player crosshair codes ready to copy and paste',
-    icon: '🎯',
-    color: 'from-red-500 to-orange-500',
-  },
-  {
-    href: '/pro',
-    title: 'Pro Settings Database',
-    description: 'Complete settings for professional CS2 players',
-    icon: '⚙️',
-    color: 'from-purple-500 to-pink-500',
+    title: 'CS2 settings and converters',
+    description: 'Turn raw settings into values and commands you can compare, copy, and validate in training.',
+    tools: [
+      { href: '/tools/edpi-calculator', title: 'CS2 eDPI Calculator', description: 'Calculate eDPI and cm/360, reverse-solve sensitivity, and compare with the current pro-settings snapshot.', icon: '×', tag: 'Sensitivity' },
+      { href: '/tools/viewmodel-generator', title: 'CS2 Viewmodel Generator', description: 'Adjust FOV and offsets with an illustrative preview, then copy valid console commands or pro presets.', icon: '▱', tag: 'Viewmodel' },
+      { href: '/tools/sensitivity-converter', title: 'Sensitivity Converter', description: 'Convert sensitivity between CS2, Valorant, Apex, Overwatch 2, and other FPS games.', icon: '⇄', tag: 'Converter' },
+      { href: '/tools/crosshair-generator', title: 'Crosshair Generator', description: 'Build and preview a CS2 crosshair, import a share code, and copy the finished configuration.', icon: '＋', tag: 'Crosshair' },
+    ],
   },
 ];
 
 export default function ToolsPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-gray-950">
       <Header />
+      <main className="px-4 py-12 md:py-16">
+        <div className="container mx-auto max-w-6xl">
+          <header className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">Free browser utilities</p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">CS2 and FPS Tools</h1>
+            <p className="mt-5 text-lg leading-8 text-gray-300">Measure input behavior, calibrate sensitivity, generate settings, and move from a diagnostic result into a relevant CS2 practice task. No account or download required.</p>
+          </header>
 
-      <main className="flex-1 py-12 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              FPS Gaming Tools
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Free utilities to help you improve your FPS gaming setup
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tools.map((tool) => (
-              <Link
-                key={tool.href}
-                href={tool.href}
-                className="group bg-gray-800 rounded-2xl p-6 hover:bg-gray-700 transition-all hover:scale-[1.02] hover:shadow-xl"
-              >
-                <div
-                  className={`w-14 h-14 rounded-xl bg-gradient-to-br ${tool.color} flex items-center justify-center text-2xl mb-4`}
-                >
-                  {tool.icon}
+          <div className="mt-14 space-y-14">
+            {categories.map((category) => (
+              <section key={category.title} aria-labelledby={category.title.replaceAll(' ', '-').toLowerCase()}>
+                <div className="max-w-3xl">
+                  <h2 id={category.title.replaceAll(' ', '-').toLowerCase()} className="text-2xl font-bold text-white">{category.title}</h2>
+                  <p className="mt-2 leading-7 text-gray-400">{category.description}</p>
                 </div>
-                <h2 className="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">
-                  {tool.title}
-                </h2>
-                <p className="text-gray-400">{tool.description}</p>
-              </Link>
+                <div className="mt-6 grid gap-5 md:grid-cols-2">
+                  {category.tools.map((tool) => (
+                    <Link key={tool.href} href={tool.href} className="group rounded-2xl border border-gray-800 bg-gray-900/70 p-6 transition-all hover:-translate-y-0.5 hover:border-blue-500/60 hover:bg-gray-900">
+                      <div className="flex items-start gap-4">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-2xl font-bold text-blue-300" aria-hidden="true">{tool.icon}</span>
+                        <div>
+                          <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">{tool.tag}</span>
+                          <h3 className="mt-1 text-xl font-bold text-white transition-colors group-hover:text-blue-300">{tool.title}</h3>
+                          <p className="mt-2 leading-6 text-gray-400">{tool.description}</p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
-          {/* SEO content */}
-          <div className="mt-20 space-y-10 text-gray-300">
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-4">Why these exist</h2>
-              <p>
-                Most people who play FPS bounce between games. CS2, Valorant, maybe Apex if
-                you&apos;ve got friends still playing it. Each game uses its own sensitivity
-                scale, its own crosshair config, its own settings UI. Switching games means
-                re-doing all that math, which is annoying every single time.
-              </p>
-              <p className="mt-3">
-                These three tools are stuff I needed myself, so I built them. They run in your
-                browser, don&apos;t need an account, don&apos;t store anything on a server.
-              </p>
-            </section>
+          <section className="mt-16 grid gap-6 rounded-3xl border border-gray-800 bg-gray-900/60 p-6 md:grid-cols-2 md:p-8" aria-labelledby="tool-method-title">
+            <div>
+              <h2 id="tool-method-title" className="text-2xl font-bold text-white">Use a result as evidence, not a verdict</h2>
+              <p className="mt-4 leading-7 text-gray-300">A browser cannot read every hardware setting directly. Each diagnostic page explains what it measures, what can alter the result, and how many trials to run. DPI is a ruler-based effective estimate; polling rate is browser event cadence; short click intervals are evidence to review—not an automatic warranty diagnosis.</p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-white">Complete the setup loop</h2>
+              <p className="mt-4 leading-7 text-gray-300">Start with the hardware signal, convert it into a CS2 setting, then validate that setting under movement. Compare with the <Link href="/pro" className="text-blue-400 hover:underline">pro settings database</Link> for context and use the <Link href="/play" className="text-blue-400 hover:underline">aim trainer</Link> to judge control rather than copying a number blindly.</p>
+            </div>
+          </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">
-                <Link href="/tools/sensitivity-converter" className="hover:text-blue-400">
-                  Sensitivity Converter
-                </Link>
-              </h2>
-              <p>
-                CS2 uses cl_sensitivity. Valorant uses a 0-1 slider. Apex has its own scale per
-                zoom level. None of those numbers are comparable. The only number that matters
-                is cm/360°, the actual physical mouse distance for a full turn. That&apos;s
-                what your hand learns.
-              </p>
-              <p className="mt-3">
-                The converter takes your sensitivity in one game, computes cm/360°, then spits
-                out the equivalent in every other game. Switch from CS2 to Valorant in 10
-                seconds without recalibrating.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">
-                <Link href="/crosshairs" className="hover:text-blue-400">
-                  Crosshair Codes
-                </Link>
-              </h2>
-              <p>
-                CS2 lets you share crosshairs as a code string. Most pros publish theirs,
-                community favorites get passed around on Reddit. The library has the popular
-                ones (s1mple, ZywOo, NiKo, donk, m0NESY, plus minimal/static/classic presets)
-                with one-click copy. Paste in CS2&apos;s share menu and you&apos;re using
-                whatever crosshair the pros use this season.
-              </p>
-              <p className="mt-3">
-                I test every code in CS2 before adding it. If something&apos;s broken, the
-                feedback button takes me there.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">
-                <Link href="/pro" className="hover:text-blue-400">
-                  Pro Settings Database
-                </Link>
-              </h2>
-              <p>
-                Full setup for each player: sensitivity, DPI, eDPI, cm/360°, raw input, accel,
-                zoom sens, video resolution, aspect ratio, scaling, crosshair code, and gear
-                (mouse, mousepad, keyboard, monitor, headset). Sources are official team pages,
-                player streams, and Liquipedia.
-              </p>
-              <p className="mt-3">
-                Currently 30+ active CS2 pros, kept up to date when players publicly change
-                configs. Pros tweak settings constantly though, so if something looks off, the
-                contact link is at the bottom.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">Used together</h2>
-              <p>
-                Tools by themselves don&apos;t make anyone better. They remove friction. Lock in
-                a sensitivity that transfers across your games, copy a crosshair you can
-                actually see, then jump into{' '}
-                <Link href="/play" className="text-blue-400 hover:underline">
-                  the trainer
-                </Link>{' '}
-                for 5-10 minutes before queueing. That&apos;s the whole loop.
-              </p>
-            </section>
-          </div>
+          <section className="mt-12 rounded-3xl border border-blue-500/25 bg-gradient-to-r from-blue-600/15 to-purple-600/15 p-7 text-center">
+            <h2 className="text-2xl font-bold text-white">From measurement to practice</h2>
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-gray-300">Once DPI, eDPI, and input behavior look stable, keep the setup fixed long enough to measure your own performance.</p>
+            <Link href="/play/quick-warmup" className="mt-5 inline-flex rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-500">Start a quick warmup</Link>
+          </section>
         </div>
       </main>
     </div>

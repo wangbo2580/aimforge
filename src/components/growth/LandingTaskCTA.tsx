@@ -23,6 +23,7 @@ interface LandingTaskCTAProps {
   description: string;
   actions: LandingTaskAction[];
   className?: string;
+  toolSlug?: string;
 }
 
 const variantClasses = {
@@ -38,6 +39,7 @@ export default function LandingTaskCTA({
   description,
   actions,
   className = '',
+  toolSlug,
 }: LandingTaskCTAProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackedViewRef = useRef(false);
@@ -87,6 +89,13 @@ export default function LandingTaskCTA({
       ui_source: action.uiSource,
     };
     trackLandingTaskCtaClick(attribution);
+    if (toolSlug) {
+      trackEvent('tool_training_cta_click', {
+        tool_slug: toolSlug,
+        destination: action.destination ?? action.href,
+        placement: action.uiSource,
+      });
+    }
   };
 
   return (

@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { proPlayers } from '@/data/pro-players';
+import ToolPageShell from '@/components/tools/ToolPageShell';
+import ViewmodelGeneratorClient from './ViewmodelGeneratorClient';
+import { buildToolSchemas } from '@/lib/tool-schema';
+
+const description = 'Generate CS2 viewmodel commands for FOV and X, Y, Z weapon offsets. Start from player-profile presets, use an illustrative preview, copy the config, and learn how to reset it.';
+
+export const metadata: Metadata = {
+  title: 'CS2 Viewmodel Generator — FOV, X/Y/Z Commands & Pro Presets',
+  description,
+  keywords: ['cs2 viewmodel generator', 'cs2 viewmodel commands', 'viewmodel fov cs2', 'cs2 weapon position', 'cs2 pro viewmodel settings'],
+  alternates: { canonical: '/tools/viewmodel-generator' },
+  openGraph: { title: 'CS2 Viewmodel Generator — Copy Ready Commands', description, type: 'website', url: 'https://www.cs2practice.com/tools/viewmodel-generator' },
+};
+
+const schemaFaqs = [
+  { question: 'What commands change the CS2 viewmodel?', answer: 'The main position controls are viewmodel_fov and viewmodel_offset_x, viewmodel_offset_y, and viewmodel_offset_z. Set viewmodel_presetpos to 0 before custom offsets so a built-in preset does not replace them.' },
+  { question: 'Does changing the viewmodel change aim or recoil?', answer: 'No. It changes the local visual position of the hands and weapon. It does not alter bullet spread, recoil mechanics, sensitivity, or what other players see.' },
+  { question: 'How do I save a custom viewmodel?', answer: 'After applying the commands, run host_writeconfig or place the commands in an autoexec configuration. This generator includes host_writeconfig in the copied output.' },
+  { question: 'How do I reset the CS2 viewmodel?', answer: 'Run viewmodel_presetpos 1 and host_writeconfig to return to the first built-in preset. Other built-in preset numbers can also be selected in CS2.' },
+];
+const schemas = buildToolSchemas({ name: 'CS2 Viewmodel Generator', slug: 'viewmodel-generator', description, faqs: schemaFaqs });
+
+export default function ViewmodelGeneratorPage() {
+  const presets = proPlayers
+    .filter((player) => player.viewmodel)
+    .slice(0, 10)
+    .map((player) => ({ slug: player.slug, name: player.name, ...player.viewmodel!, lastUpdated: player.lastUpdated }));
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.webApplication) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faqPage) }} />
+      <ToolPageShell
+        slug="viewmodel-generator"
+        eyebrow="CS2 command generator"
+        title="CS2 Viewmodel Generator"
+        description="Adjust weapon FOV and position, compare presets from the existing CS2 Practice player database, and copy one command line that you can paste into CS2 and save."
+        tool={<ViewmodelGeneratorClient presets={presets} />}
+        accuracyNote={<>The generated console values are the real output. The on-page weapon graphic is only a directional 2D illustration—it cannot reproduce the exact in-game model, animation, aspect ratio, skin or map lighting. Verify the final look inside CS2.</>}
+        sections={[
+          { id: 'commands', title: 'What each viewmodel command changes', body: <><p><code>viewmodel_fov</code> changes how much of the weapon and hands are visible. The X offset moves the model left or right, Y changes apparent depth, and Z moves it vertically. These controls are cosmetic and local to your own view.</p><p>The generator sets <code>viewmodel_presetpos 0</code> before the offsets. Without custom mode, selecting or loading a built-in preset can overwrite the individual values.</p></> },
+          { id: 'visibility', title: 'Visibility, comfort and false performance claims', body: <><p>A less obstructive weapon position can make parts of the screen easier to see, but there is no universal competitive value. A setting can look clean in a screenshot and still feel distracting during movement, reloads or weapon switching.</p><p>Viewmodel settings do not change hit registration, recoil, spread, sensitivity or server-side mechanics. Treat them like crosshair settings: make a deliberate choice, then stop changing it long enough to evaluate.</p></> },
+          { id: 'workflow', title: 'How to apply and verify the command', body: <ol className="list-decimal space-y-2 pl-5"><li>Enable the developer console in CS2 Settings → Game.</li><li>Press ~, paste the generated command line, and press Enter.</li><li>Switch between a rifle, pistol, knife and grenade on a practice map.</li><li>If the position blocks information or feels distracting, adjust one axis at a time.</li><li>Use the reset command shown under the generator if you want the built-in preset back.</li></ol> },
+          { id: 'data', title: 'How the pro presets are sourced', body: <p>The buttons reuse the viewmodel fields already shown on CS2 Practice <Link href="/pro" className="text-blue-400 hover:underline">player profiles</Link>. They are a convenience snapshot, not a promise that a professional still uses the same value today. Open the profile for the full settings context and review date.</p> },
+        ]}
+        faqs={schemaFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))}
+        relatedTools={[
+          { href: '/tools/crosshair-generator', title: 'Crosshair Generator', description: 'Build and preview the other major on-screen CS2 setting.', accent: 'green' },
+          { href: '/commands', title: 'CS2 Commands', description: 'Find binds, practice commands and configuration guides.', accent: 'blue' },
+          { href: '/pro', title: 'Pro Settings', description: 'Compare viewmodel, sensitivity, crosshair and gear profiles.', accent: 'purple' },
+        ]}
+        cta={{ title: 'Check the setting while aiming', description: 'The preview only shows direction. Test visibility during targets, movement and weapon transitions before saving the setup.', primaryHref: '/play/gridshot', primaryLabel: 'Test in Gridshot', secondaryHref: '/crosshairs', secondaryLabel: 'Compare crosshairs' }}
+      />
+    </>
+  );
+}
+
