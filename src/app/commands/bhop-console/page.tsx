@@ -198,6 +198,13 @@ export default async function BhopConsolePage() {
               </p>
             </section>
 
+            <ContentTrainingCTA
+              className="mt-0"
+              sourcePage="bhop_console"
+              title="Warm up your mouse control before movement practice"
+              description="Bhop timing depends on controlled mouse turns. Use the quick warm-up first, then move into your private movement server."
+            />
+
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">What each command actually does</h2>
               <ul className="list-disc pl-6 space-y-3 mt-3">
@@ -338,12 +345,6 @@ export default async function BhopConsolePage() {
               </p>
             </section>
           </div>
-
-          <ContentTrainingCTA
-            sourcePage="bhop_console"
-            title="Warm up your mouse control before movement practice"
-            description="Bhop timing depends on controlled mouse turns. Use the quick warm-up first, then move into your private movement server."
-          />
 
           <aside className="mt-16 pt-8 border-t border-gray-800">
             <h2 className="text-lg font-bold text-white mb-4">Related commands</h2>
