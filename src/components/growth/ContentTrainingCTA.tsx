@@ -8,6 +8,7 @@ interface ContentTrainingCTAProps {
   description: string;
   primaryHref?: string;
   primaryLabel?: string;
+  className?: string;
 }
 
 export default function ContentTrainingCTA({
@@ -16,9 +17,10 @@ export default function ContentTrainingCTA({
   description,
   primaryHref = '/play/quick-warmup',
   primaryLabel = 'Start the 90-second warm-up',
+  className = 'mt-12',
 }: ContentTrainingCTAProps) {
   return (
-    <section className="mt-12 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-600/20 to-purple-600/20 p-7 text-center">
+    <section className={`${className} rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-600/20 to-purple-600/20 p-7 text-center`}>
       <h2 className="text-2xl font-bold text-white">{title}</h2>
       <p className="mx-auto mt-2 max-w-2xl text-gray-300">{description}</p>
       <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">

@@ -185,6 +185,14 @@ export default function DotCrosshairsPage() {
               )}
             </section>
 
+            <ContentTrainingCTA
+              sourcePage="dot_crosshairs"
+              title="Try the dot before committing to it"
+              description="Copy a code, then use a short Gridshot session to check visibility and click accuracy before taking it into a match."
+              primaryHref="/play/gridshot"
+              primaryLabel="Test it in Gridshot"
+            />
+
             <AdsterraAdSlot />
 
             {/* How to make from scratch */}
@@ -250,14 +258,6 @@ export default function DotCrosshairsPage() {
                 dot instead — it&apos;s the compromise most CS pros land on.
               </p>
             </section>
-
-            <ContentTrainingCTA
-              sourcePage="dot_crosshairs"
-              title="Try the dot before committing to it"
-              description="Copy a code, then use a short Gridshot session to check visibility and click accuracy before taking it into a match."
-              primaryHref="/play/gridshot"
-              primaryLabel="Test it in Gridshot"
-            />
 
             {/* Internal links */}
             <section className="mb-12">

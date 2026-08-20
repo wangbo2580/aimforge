@@ -14,6 +14,14 @@ type GtagFn = {
 
 type QueuedAnalyticsEvent = [string, Record<string, unknown>];
 
+type PlausibleFn = (
+  eventName: string,
+  options?: {
+    props?: Record<string, string | number | boolean>;
+    interactive?: boolean;
+  },
+) => void;
+
 interface AnalyticsIdentity {
   userId: string | null;
   loginState: LoginState;
@@ -22,6 +30,7 @@ interface AnalyticsIdentity {
 declare global {
   interface Window {
     gtag?: GtagFn;
+    plausible?: PlausibleFn;
     __cs2AnalyticsQueue?: QueuedAnalyticsEvent[];
     __cs2AnalyticsIdentity?: AnalyticsIdentity;
   }
@@ -43,6 +52,40 @@ interface StoredLandingTaskAttribution extends LandingTaskAttribution {
 const LANDING_TASK_ATTRIBUTION_KEY = 'cs2_landing_task_attribution_v1';
 const LANDING_TASK_ATTRIBUTION_TTL_MS = 30 * 60 * 1000;
 const ATTRIBUTED_TRAINING_EVENTS = new Set(['start_training', 'complete_training']);
+
+// Plausible defines a bounce as a visit with neither a second pageview nor an
+// interactive custom event. Keep this intentionally narrow: these are actions
+// that show a visitor completed a meaningful task, not passive UI impressions.
+const PLAUSIBLE_INTERACTIVE_EVENTS = new Set([
+  'copy_command',
+  'copy_crosshair',
+  'start_training',
+  'complete_training',
+  'warmup_step_complete',
+  'warmup_complete',
+  'warmup_cta_click',
+  'content_to_training_click',
+  'landing_task_cta_click',
+  'tool_training_cta_click',
+  'tool_test_complete',
+  'tool_result_copy',
+  'crosshair_import',
+  'crosshair_preset',
+]);
+
+// Do not forward arbitrary event parameters to Plausible. This lets the
+// cross-platform bridge keep useful product context without accepting user
+// supplied text, account identifiers, URLs with query strings, or other PII.
+const PLAUSIBLE_PROPERTY_KEYS = new Set([
+  'command',
+  'crosshair_id',
+  'destination',
+  'mode',
+  'query_cluster',
+  'source_page',
+  'tool_slug',
+  'ui_source',
+]);
 
 const ACQUISITION_PARAM_ALIASES = {
   source: 'ui_source',
@@ -120,6 +163,36 @@ function addLandingTaskAttribution(
   };
 }
 
+function trackPlausibleInteractiveEvent(eventName: string, params: TrackEventParams): void {
+  if (!PLAUSIBLE_INTERACTIVE_EVENTS.has(eventName) || typeof window.plausible !== 'function') {
+    return;
+  }
+
+  const props: Record<string, string | number | boolean> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (!PLAUSIBLE_PROPERTY_KEYS.has(key) || value === undefined) continue;
+
+    if (typeof value === 'string') {
+      const normalizedValue = value.trim();
+      if (!normalizedValue || normalizedValue.length > 100) continue;
+      props[key] = normalizedValue;
+      continue;
+    }
+
+    props[key] = value;
+  }
+
+  try {
+    window.plausible(eventName, {
+      interactive: true,
+      ...(Object.keys(props).length > 0 ? { props } : {}),
+    });
+  } catch (err) {
+    // A secondary measurement provider must never affect product interaction.
+    console.warn('[analytics] plausible event failed:', err);
+  }
+}
+
 export function trackEvent(eventName: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
 
@@ -127,16 +200,17 @@ export function trackEvent(eventName: string, params: TrackEventParams = {}): vo
     const eventParams = normalizeEventParams(addLandingTaskAttribution(eventName, params));
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);
-      return;
+    } else {
+      // Providers can mount before gtag.js has finished loading. Queue conversion
+      // events so OAuth callbacks and other early lifecycle signals are not lost.
+      window.__cs2AnalyticsQueue = window.__cs2AnalyticsQueue ?? [];
+      window.__cs2AnalyticsQueue.push([eventName, eventParams]);
     }
 
-    // Providers can mount before gtag.js has finished loading. Queue conversion
-    // events so OAuth callbacks and other early lifecycle signals are not lost.
-    window.__cs2AnalyticsQueue = window.__cs2AnalyticsQueue ?? [];
-    window.__cs2AnalyticsQueue.push([eventName, eventParams]);
+    trackPlausibleInteractiveEvent(eventName, eventParams);
   } catch (err) {
-    // GA 失败不能影响主逻辑
-    console.warn('[analytics] gtag event failed:', err);
+    // Analytics failures must not affect the primary product interaction.
+    console.warn('[analytics] event failed:', err);
   }
 }
 

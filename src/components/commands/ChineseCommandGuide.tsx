@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import CopyButton from '@/components/ui/CopyButton';
+import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 
 const GUIDES: Record<string, { title: string; intro: string; code: string; steps: string[]; note: string }> = {
   'jumpthrow-bind': { title: 'CS2 跳投绑定', intro: '用一个按键同时跳跃并释放投掷物，让烟雾弹和闪光弹点位更容易稳定复现。', code: 'alias "+jumpthrow" "+jump;-attack;-attack2"\nalias "-jumpthrow" "-jump"\nbind "MOUSE3" "+jumpthrow"', steps: ['打开 CS2 控制台并粘贴指令。', '按住鼠标左键拉开投掷物保险。', '保持瞄准点不动，按 MOUSE3 完成跳投。', '确认可用后将指令保存到 autoexec.cfg。'], note: '如果 MOUSE3 已被占用，可以替换为 v、alt 等未使用按键。' },
@@ -21,8 +22,9 @@ export default function ChineseCommandGuide({ slug }: { slug: string }) {
     <nav className="mb-6 text-sm text-gray-400"><Link href="/commands" className="hover:text-white">CS2 指令</Link><span className="mx-2">/</span><span className="text-white">{guide.title}</span></nav>
     <h1 className="text-3xl font-black text-white md:text-4xl">{guide.title}</h1><p className="mt-4 text-lg leading-8 text-gray-300">{guide.intro}</p>
     <section className="mt-8"><h2 className="text-xl font-bold text-white">可直接复制的指令</h2><div className="mt-3 flex items-start gap-3 rounded-xl border border-gray-800 bg-gray-900 p-4"><pre className="flex-1 whitespace-pre-wrap break-all font-mono text-sm text-green-400">{guide.code}</pre><CopyButton text={guide.code} trackingEvent="copy_command" trackingParams={{ command: slug }} /></div></section>
+    {slug === 'bhop-console' && <ContentTrainingCTA className="mt-8" sourcePage="command_bhop_console" title="配置好了？用 90 秒热身检查手感" description="复制完训练服参数后，先完成一轮短热身，再回到私人服务器练习连跳节奏。" />}
     <section className="mt-8"><h2 className="text-xl font-bold text-white">使用步骤</h2><ol className="mt-4 list-decimal space-y-3 pl-6 text-gray-300">{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>
     <section className="mt-8 rounded-xl border border-yellow-500/25 bg-yellow-500/10 p-5"><h2 className="font-bold text-yellow-100">注意事项</h2><p className="mt-2 text-sm leading-6 text-yellow-50/80">{guide.note}</p></section>
-    <div className="mt-10 flex flex-wrap gap-3"><Link href="/commands" className="rounded-lg bg-gray-800 px-5 py-3 font-semibold text-white hover:bg-gray-700">查看更多指令</Link><Link href="/play/quick-warmup" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-500">配置完成，开始 90 秒热身</Link></div>
+    <div className="mt-10 flex flex-wrap gap-3"><Link href="/commands" className="rounded-lg bg-gray-800 px-5 py-3 font-semibold text-white hover:bg-gray-700">查看更多指令</Link>{slug !== 'bhop-console' && <Link href="/play/quick-warmup" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-500">配置完成，开始 90 秒热身</Link>}</div>
   </main></div>;
 }
