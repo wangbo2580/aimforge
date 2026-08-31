@@ -3,8 +3,12 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
+import CopyButton from '@/components/ui/CopyButton';
 import { crosshairs } from '@/data/crosshairs';
 import DotCrosshairList from './DotCrosshairList';
+
+const tinyDotCommands = 'cl_crosshairstyle 4; cl_crosshairsize 0; cl_crosshairdot 1; cl_crosshairthickness 0.5; cl_crosshairgap -2; cl_crosshaircolor 4; cl_crosshair_drawoutline 0';
+const whiteDotCommands = 'cl_crosshairstyle 4; cl_crosshairsize 0; cl_crosshairdot 1; cl_crosshairthickness 1; cl_crosshairgap -2; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 255; cl_crosshaircolor_b 255; cl_crosshair_drawoutline 1';
 
 export const metadata: Metadata = {
   title: 'CS2 Dot Crosshair Codes — Copy / Paste (CSGO Compatible)',
@@ -183,6 +187,53 @@ export default function DotCrosshairsPage() {
                   and filter by Dot.
                 </p>
               )}
+            </section>
+
+            <section className="mb-12 rounded-xl border border-blue-500/25 bg-blue-500/10 p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+                Quick copy-paste presets
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-white">Tiny and white dot commands</h2>
+              <p className="mt-2 text-sm leading-6 text-gray-300">
+                Share codes are fastest when you want an exact saved setup. Use these console presets
+                when you only need a tiny dot or a white dot you can adjust immediately.
+              </p>
+              <div className="mt-5 grid gap-4">
+                <div className="rounded-lg bg-gray-950/55 p-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h3 className="font-bold text-white">Tiny cyan dot</h3>
+                      <p className="mt-1 text-xs text-gray-400">0.5 thickness, no outline, classic static.</p>
+                    </div>
+                    <CopyButton
+                      text={tinyDotCommands}
+                      trackingEvent="copy_command"
+                      trackingParams={{ source: 'dot_crosshairs', preset: 'tiny_cyan_dot' }}
+                    />
+                  </div>
+                  <code className="mt-3 block break-all text-xs leading-5 text-green-300">{tinyDotCommands}</code>
+                </div>
+                <div className="rounded-lg bg-gray-950/55 p-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h3 className="font-bold text-white">White dot with outline</h3>
+                      <p className="mt-1 text-xs text-gray-400">White RGB, thin black outline for mixed backgrounds.</p>
+                    </div>
+                    <CopyButton
+                      text={whiteDotCommands}
+                      trackingEvent="copy_command"
+                      trackingParams={{ source: 'dot_crosshairs', preset: 'white_dot_outline' }}
+                    />
+                  </div>
+                  <code className="mt-3 block break-all text-xs leading-5 text-green-300">{whiteDotCommands}</code>
+                </div>
+              </div>
+              <Link
+                href="/tools/crosshair-generator"
+                className="mt-5 inline-flex rounded-lg border border-blue-400/35 px-4 py-2.5 text-sm font-semibold text-blue-100 transition-colors hover:border-blue-300 hover:bg-blue-500/10"
+              >
+                Preview and customize a dot in the generator →
+              </Link>
             </section>
 
             <ContentTrainingCTA

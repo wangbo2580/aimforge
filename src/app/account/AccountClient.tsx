@@ -305,6 +305,7 @@ export default function AccountClient({ user, plan }: Props) {
           placement="account_baseline_pro_preview"
           baselineCount={cloudTotal}
           trainingCount={localCount}
+          runs={baselineRuns}
         />
       )}
 

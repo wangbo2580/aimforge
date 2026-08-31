@@ -211,6 +211,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
           placement="baseline_result_pro_preview"
           baselineCount={persistedBaselineCount}
           trainingCount={history.length}
+          runs={baselineRuns}
         />
       )}
     </div>

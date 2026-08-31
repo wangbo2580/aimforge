@@ -1,13 +1,16 @@
 'use client';
 
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import { baselineModeLabel, type BaselineRun } from '@/lib/baseline';
 import { useI18n } from '@/lib/i18n';
+import { findPreviousDayComparableRun, summarizeTrainingDays } from '@/lib/training-days';
 
 interface BaselineProPreviewProps {
   source: string;
   placement: string;
   baselineCount: number;
   trainingCount?: number;
+  runs: BaselineRun[];
 }
 
 export default function BaselineProPreview({
@@ -15,35 +18,79 @@ export default function BaselineProPreview({
   placement,
   baselineCount,
   trainingCount,
+  runs,
 }: BaselineProPreviewProps) {
   const { locale } = useI18n();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
+  const trainingDays = summarizeTrainingDays(runs);
+  const comparison = findPreviousDayComparableRun(runs);
 
-  if (baselineCount < 1) return null;
+  if (baselineCount < 1 || trainingDays.dayCount < 2) return null;
+
+  const scoreDelta = comparison ? comparison.latest.score - comparison.previous.score : null;
+  const accuracyDelta = comparison
+    ? comparison.latest.accuracy - comparison.previous.accuracy
+    : null;
+  const modeLabel = comparison
+    ? baselineModeLabel(comparison.latest.trainingType, locale)
+    : null;
 
   const trackingParams = {
     baseline_count: baselineCount,
+    training_day_count: trainingDays.dayCount,
+    days_since_first_training: trainingDays.daysSinceFirst,
+    has_cross_day_comparison: comparison !== null,
+    ...(comparison ? { comparison_mode: comparison.latest.trainingType } : {}),
     ...(typeof trainingCount === 'number' ? { training_count: trainingCount } : {}),
   };
 
   return (
     <aside className="rounded-xl border border-blue-500/35 bg-blue-500/10 p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
-        {text('Your next layer', '下一步训练价值')}
+        {text(
+          `${trainingDays.dayCount} training days recorded`,
+          `已记录 ${trainingDays.dayCount} 个训练日`,
+        )}
       </p>
       <h3 className="mt-2 text-lg font-black text-white">
-        {text('Turn a saved baseline into a longer-term training plan', '把已保存的基线变成长期训练计划')}
-      </h3>
-      <p className="mt-2 text-sm leading-6 text-gray-300">
-        {baselineCount === 1
+        {comparison
           ? text(
-              'Complete the same drill once more to form your first comparison. Pro can then use your growing history for full cross-device analysis—without inventing insights before the data exists.',
-              '再完成一次同类训练即可形成第一次对比。随着真实记录增加，Pro 才会基于完整跨设备历史进行分析，不会在数据不足时虚构结论。'
+              `Your ${modeLabel} changed across training days`,
+              `你的 ${modeLabel} 已形成跨训练日变化`,
             )
           : text(
-              'Your baseline is active. Pro keeps the complete cross-device history needed to follow long-term changes and build more focused next steps.',
-              '你的基线已经生效。Pro 会保留完整跨设备历史，用于追踪长期变化并制定更聚焦的下一步。'
+              'Your history is ready for a focused next-step plan',
+              '你的训练历史已经可以生成聚焦的下一步计划',
             )}
+      </h3>
+      {comparison && scoreDelta !== null && accuracyDelta !== null ? (
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg bg-gray-950/45 p-3">
+            <p className="text-xs text-gray-400">{text('Score change', '得分变化')}</p>
+            <p className={`mt-1 text-xl font-black ${scoreDelta >= 0 ? 'text-green-300' : 'text-yellow-300'}`}>
+              {scoreDelta >= 0 ? '+' : ''}{scoreDelta}
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-950/45 p-3">
+            <p className="text-xs text-gray-400">{text('Accuracy change', '准确率变化')}</p>
+            <p className={`mt-1 text-xl font-black ${accuracyDelta >= 0 ? 'text-green-300' : 'text-yellow-300'}`}>
+              {accuracyDelta >= 0 ? '+' : ''}{accuracyDelta.toFixed(1)} pp
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="mt-2 text-sm leading-6 text-gray-300">
+          {text(
+            'You returned on another day. Repeat the same drill once to unlock a clean cross-day comparison.',
+            '你已经在另一个训练日返回。再完成一次相同训练，即可形成可靠的跨日对比。',
+          )}
+        </p>
+      )}
+      <p className="mt-3 text-sm leading-6 text-gray-300">
+        {text(
+          'Pro keeps the complete cross-device history behind this result and turns repeated sessions into trends, weak-point analysis, and a focused 7-day routine.',
+          'Pro 会保留这次结果背后的完整跨设备历史，并把重复训练转化为趋势、弱项分析和聚焦的 7 天计划。',
+        )}
       </p>
       <ul className="mt-3 grid gap-2 text-sm text-gray-300 sm:grid-cols-2">
         <li>• {text('Complete cross-device history', '完整跨设备历史')}</li>
@@ -55,8 +102,8 @@ export default function BaselineProPreview({
         href="/upgrade"
         source={source}
         placement={placement}
-        trigger="baseline_persisted"
-        variant="full_analysis_routine"
+        trigger="cross_day_history_ready"
+        variant="history_result_preview"
         trackingParams={trackingParams}
         className="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
       >

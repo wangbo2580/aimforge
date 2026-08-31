@@ -302,6 +302,48 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         </div>
       </div>
 
+      <section className="mb-8 rounded-xl border border-blue-500/25 bg-blue-500/10 p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+          {zh ? '用工具复核这套设置' : 'Check this setup with the tools'}
+        </p>
+        <h2 className="mt-2 text-xl font-bold text-white">
+          {zh ? `从 ${player.name} 的数值建立自己的基准` : `Turn ${player.name}'s numbers into your own baseline`}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-gray-300">
+          {zh
+            ? `先核对 ${player.dpi} DPI × ${player.sensitivity} 灵敏度是否等于 ${player.edpi} eDPI，再预览和调整 Viewmodel。职业选手设置只是测试起点。`
+            : `Verify that ${player.dpi} DPI × ${player.sensitivity} sensitivity equals ${player.edpi} eDPI, then preview and adjust the viewmodel. A pro setup is a test starting point, not a guaranteed fit.`}
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/tools/edpi-calculator"
+            onClick={() =>
+              trackEvent('pro_settings_tool_click', {
+                player: player.slug,
+                destination: '/tools/edpi-calculator',
+                tool: 'edpi_calculator',
+              })
+            }
+            className="rounded-lg border border-blue-400/30 bg-gray-950/35 px-4 py-3 font-semibold text-blue-100 transition-colors hover:border-blue-300 hover:bg-blue-500/10"
+          >
+            {zh ? `核对 ${player.edpi} eDPI →` : `Check ${player.edpi} eDPI →`}
+          </Link>
+          <Link
+            href="/tools/viewmodel-generator"
+            onClick={() =>
+              trackEvent('pro_settings_tool_click', {
+                player: player.slug,
+                destination: '/tools/viewmodel-generator',
+                tool: 'viewmodel_generator',
+              })
+            }
+            className="rounded-lg border border-purple-400/30 bg-gray-950/35 px-4 py-3 font-semibold text-purple-100 transition-colors hover:border-purple-300 hover:bg-purple-500/10"
+          >
+            {zh ? '预览并调整 Viewmodel →' : 'Preview and adjust the viewmodel →'}
+          </Link>
+        </div>
+      </section>
+
       {/* Crosshair */}
       <div className="bg-gray-800 rounded-xl p-6 mb-8">
         <h2 className="text-lg font-bold mb-4 flex items-center gap-2">

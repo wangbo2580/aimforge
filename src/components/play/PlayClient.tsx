@@ -211,25 +211,40 @@ export default function PlayClient() {
                       {text('AI Coach Pro', 'AI Coach Pro')}
                     </p>
                     <h2 className="mt-2 text-2xl font-black text-white">
-                      {text('Get a personal warm-up plan after your next run', '下一轮训练后获得个性化热身计划')}
+                      {isPro
+                        ? text('Your full training history is ready', '你的完整训练历史已准备好')
+                        : text(
+                            `Turn ${trainingDays.dayCount} training days into a focused plan`,
+                            `把 ${trainingDays.dayCount} 个训练日转化为聚焦计划`,
+                          )}
                     </h2>
                     <p className="mt-2 max-w-2xl text-sm text-gray-300">
-                      {text('Get unlimited coaching follow-ups, automatic deep analysis, weekly progress reports, and a personal 7-day training plan.', '获得不限次数的教练追问、自动深度分析、每周进步报告和个性化 7 天训练计划。')}
+                      {text(
+                        'Keep the complete cross-device history behind your results, then use it for long-term trends, weak-point analysis, weekly reports, and a personal 7-day routine.',
+                        '保留成绩背后的完整跨设备历史，再用于长期趋势、弱项分析、每周报告和个性化 7 天计划。',
+                      )}
                     </p>
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <UpgradeLink
                       href={isPro ? '/account/report' : '/upgrade'}
                       source="play_hub"
+                      placement="play_hub_cross_day_pro_card"
+                      trigger="cross_day_history_ready"
+                      variant="history_plan_preview"
                       trackingParams={{
                         streak: warmupProgress.streak,
                         completions: warmupProgress.completions,
+                        training_day_count: trainingDays.dayCount,
+                        days_since_first_training: trainingDays.daysSinceFirst,
                       }}
                       onClick={() =>
                         trackEvent('pro_beta_details_click', {
                           source: 'play_hub',
                           streak: warmupProgress.streak,
                           completions: warmupProgress.completions,
+                          training_day_count: trainingDays.dayCount,
+                          days_since_first_training: trainingDays.daysSinceFirst,
                         })
                       }
                       className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
