@@ -18,6 +18,8 @@ import {
   submitFeedback,
 } from '@/lib/feedback';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
+import { areTrainingRunsComparable } from '@/lib/training-comparison';
+import { buildCoachDecision } from '@/lib/coach-decision';
 
 // 导流到已变现内容页（/pro Amazon 联盟、/crosshairs Adsterra）+ GA 事件埋点，
 // 用于衡量「训练页 → 变现内容页」导流效果（复盘实验 #2）。
@@ -39,6 +41,32 @@ function gradeFromScore(score: number): { grade: string; color: string; band: st
   if (score >= 70) return { grade: 'C', color: 'text-purple-400', band: 'Developing' };
   if (score >= 60) return { grade: 'D', color: 'text-orange-400', band: 'Unstable' };
   return { grade: 'F', color: 'text-red-400', band: 'Needs work' };
+}
+
+function IncompleteResult({ result, onRestart, onBack }: Pick<ResultScreenProps, 'result' | 'onRestart' | 'onBack'>) {
+  const { locale } = useI18n();
+  const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
+  const tracking = result.invalidReason === 'no_tracking_input';
+  return (
+    <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-gray-950/95 px-4 py-6">
+      <div className="w-full max-w-xl rounded-xl border border-yellow-500/30 bg-gray-900 p-6 shadow-2xl md:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">{text('Run not scored', '本轮不计分')}</p>
+        <h2 className="mt-3 text-3xl font-black text-white">{text('This run was incomplete', '这次训练没有形成有效成绩')}</h2>
+        <p className="mt-3 leading-7 text-gray-300">
+          {tracking
+            ? text('Tracking was active for less than half of the session. Hold the left mouse button while keeping the crosshair on the target.', '本轮有效跟枪操作不足训练时间的一半。请按住鼠标左键，并让准星持续跟随目标。')
+            : text('There were too few click attempts to produce a useful score. Complete several target attempts before the timer ends.', '本轮有效点击次数太少，无法形成可信成绩。请在倒计时结束前完成多次目标尝试。')}
+        </p>
+        <div className="mt-4 rounded-lg bg-gray-950/70 p-4 text-sm text-gray-400">
+          {text('Nothing was saved to your baseline, progress trend, or Coach history.', '本轮不会写入基线、进步趋势或 Coach 历史。')}
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <button type="button" onClick={onRestart} className="rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-500">{text('Retry this setup', '使用当前设置重试')}</button>
+          <button type="button" onClick={onBack} className="rounded-lg bg-gray-700 px-5 py-3 font-semibold text-white hover:bg-gray-600">{text('Back', '返回')}</button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 interface ResultScreenProps {
@@ -72,6 +100,7 @@ function ResultScreenContent({
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const settings = useGameStore((state) => state.settings);
+  const updateTrainingConfig = useGameStore((state) => state.updateTrainingConfig);
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
   const [quickNote, setQuickNote] = useState('');
   const [quickStatus, setQuickStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -79,11 +108,16 @@ function ResultScreenContent({
   const [retentionStatus, setRetentionStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [aiDiagnosis, setAiDiagnosis] = useState<AimCoachDiagnosis | null>(null);
   const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
+  const [coachSuggestionState, setCoachSuggestionState] = useState<'pending' | 'applied' | 'declined' | 'reverted'>('pending');
   const aiRequestedRef = useRef(false);
+
+  if (result.runValidity === 'incomplete') {
+    return <IncompleteResult result={result} onRestart={onRestart} onBack={onBack} />;
+  }
 
   const previousSameMode = trainingHistory.filter(
     (record) =>
-      record.trainingType === result.trainingType &&
+      areTrainingRunsComparable(record, result) &&
       record.timestamp !== result.timestamp
   );
   const previousBest =
@@ -91,6 +125,7 @@ function ResultScreenContent({
       ? Math.max(...previousSameMode.map((record) => record.score))
       : null;
   const bestDelta = previousBest === null ? null : result.score - previousBest;
+  const coachDecision = buildCoachDecision(result, [...previousSameMode].reverse());
 
   const getTrainingTypeLabel = (type: string) => {
     switch (type) {
@@ -121,7 +156,7 @@ function ResultScreenContent({
       : activeRatio * 100
   );
   const recentSameModeHistory = trainingHistory
-    .filter((item) => item.trainingType === result.trainingType && item.timestamp !== result.timestamp)
+    .filter((item) => areTrainingRunsComparable(item, result) && item.timestamp !== result.timestamp)
     .slice(0, 5)
     .reverse();
   const controlScore = clampScore(
@@ -173,39 +208,98 @@ function ResultScreenContent({
       ? text(`This Gridshot grade combines shot accuracy, hits per second, and expired-target control. Your weakest signal was ${weakestMetric}.`, `Gridshot 评级综合点击准确率、每秒命中数和目标超时控制。你本轮最弱的信号是${weakestMetric}。`)
       : text(`This Flicking grade combines shot accuracy, reaction speed, and expired-target control. Your weakest signal was ${weakestMetric}.`, `Flicking 评级综合点击准确率、反应速度和目标超时控制。你本轮最弱的信号是${weakestMetric}。`);
 
+  const coachHeadline = coachDecision.stage === 'change'
+    ? text('You are ready for a harder test', '你已经可以接受更高难度')
+    : coachDecision.stage === 'reduce'
+    ? text('Step back one variable and rebuild control', '降低一个变量，重新建立稳定控制')
+    : coachDecision.stage === 'challenge-ceiling'
+    ? text('You are holding the Challenge ceiling', '你正在挑战最高难度')
+    : coachDecision.reason === 'low-confidence'
+    ? text('Keep this difficulty until input confidence improves', '先保持当前难度，等待更可信的输入数据')
+    : coachDecision.stage === 'hold'
+    ? text('Hold this setup and stabilize it', '保持当前设置，先稳定表现')
+    : coachDecision.comparableRuns === 1
+    ? result.runValidity === 'valid'
+      ? text('Baseline created — repeat this exact setup', '基线已建立，请用完全相同的设置再练一次')
+      : text('Browser-practice baseline recorded — repeat before judging', '已记录浏览器练习基线，请重复训练后再判断')
+    : text('First comparison recorded — one more run before a trend', '第一次对比已记录，再练一次才能判断趋势');
+  const difficultyLabel = {
+    foundation: text('Foundation', '基础'),
+    standard: text('Standard', '标准'),
+    advanced: text('Advanced', '进阶'),
+    challenge: text('Challenge', '挑战'),
+    custom: text('Custom', '自定义'),
+  }[result.config.difficultyLevel ?? 'custom'];
+  const targetSizeLabel = coachDecision.suggestedConfig?.targetSize
+    ? {
+        micro: text('micro', '微型'),
+        small: text('small', '小型'),
+        medium: text('medium', '中型'),
+        large: text('large', '大型'),
+      }[coachDecision.suggestedConfig.targetSize]
+    : null;
+  const speedLabel = coachDecision.suggestedConfig?.speed
+    ? {
+        slow: text('slow', '慢速'),
+        medium: text('medium', '中速'),
+        fast: text('fast', '快速'),
+        extreme: text('extreme', '极速'),
+      }[coachDecision.suggestedConfig.speed]
+    : null;
+  const distanceLabel = coachDecision.suggestedConfig?.targetDistance
+    ? {
+        close: text('close', '近角度'),
+        medium: text('medium', '中角度'),
+        far: text('far', '大角度'),
+        extreme: text('extreme', '极限角度'),
+      }[coachDecision.suggestedConfig.targetDistance]
+    : null;
+  const patternLabel = coachDecision.suggestedConfig?.movePattern
+    ? {
+        linear: text('linear', '直线'),
+        strafe: text('strafe', '左右闪避'),
+        curve: text('curve', '曲线'),
+        random: text('random', '随机'),
+      }[coachDecision.suggestedConfig.movePattern]
+    : null;
+  const coachEvidence = coachDecision.reason === 'low-confidence'
+    ? text(
+        `The last ${coachDecision.comparableRuns} matching runs include browser-fallback or unstable-frame evidence, so Coach will not raise difficulty yet.`,
+        `最近 ${coachDecision.comparableRuns} 次同口径训练包含浏览器兼容输入或不稳定帧数据，Coach 暂时不会提高难度。`
+      )
+    : coachDecision.scoreDelta === null
+    ? result.runValidity === 'valid'
+      ? text(`Based on 1 valid ${difficultyLabel} run. No trend is claimed yet.`, `目前只有 1 次有效的${difficultyLabel}难度训练，暂不判断趋势。`)
+      : text(`Based on 1 lower-confidence ${difficultyLabel} browser-practice run. No trend is claimed.`, `目前只有 1 次低可信的${difficultyLabel}浏览器练习，不据此判断趋势。`)
+    : text(
+        `Based on ${coachDecision.comparableRuns} matching run(s): score ${coachDecision.scoreDelta >= 0 ? '+' : ''}${coachDecision.scoreDelta}, accuracy ${coachDecision.accuracyDelta && coachDecision.accuracyDelta >= 0 ? '+' : ''}${(coachDecision.accuracyDelta ?? 0).toFixed(1)} pp vs the previous run.`,
+        `基于 ${coachDecision.comparableRuns} 次同口径训练：分数较上次${coachDecision.scoreDelta >= 0 ? '+' : ''}${coachDecision.scoreDelta}，准确率${coachDecision.accuracyDelta && coachDecision.accuracyDelta >= 0 ? '+' : ''}${(coachDecision.accuracyDelta ?? 0).toFixed(1)} 个百分点。`
+      );
+  const isReduction = coachDecision.stage === 'reduce';
+  const suggestedChangeLabel = coachDecision.suggestedConfig?.targetSize
+    ? text(`Use ${targetSizeLabel} targets`, `目标调整为${targetSizeLabel}`)
+    : coachDecision.suggestedConfig?.speed
+    ? isReduction
+      ? text(`Reduce speed to ${speedLabel}`, `速度降低为${speedLabel}`)
+      : text(`Increase speed to ${speedLabel}`, `速度提高为${speedLabel}`)
+    : coachDecision.suggestedConfig?.movePattern
+    ? text(`Switch movement to ${patternLabel}`, `移动模式调整为${patternLabel}`)
+    : coachDecision.suggestedConfig?.targetCount
+    ? text(`Use ${coachDecision.suggestedConfig.targetCount} targets`, `调整为 ${coachDecision.suggestedConfig.targetCount} 个目标`)
+    : coachDecision.suggestedConfig?.targetDistance
+    ? text(`Use ${distanceLabel} target angles`, `目标角度调整为${distanceLabel}`)
+    : coachDecision.suggestedConfig?.targetLifetimeMs
+    ? isReduction
+      ? text(`Extend target window to ${(coachDecision.suggestedConfig.targetLifetimeMs / 1000).toFixed(1)}s`, `目标停留时间延长到 ${(coachDecision.suggestedConfig.targetLifetimeMs / 1000).toFixed(1)} 秒`)
+      : text(`Reduce target window to ${(coachDecision.suggestedConfig.targetLifetimeMs / 1000).toFixed(1)}s`, `目标停留时间缩短到 ${(coachDecision.suggestedConfig.targetLifetimeMs / 1000).toFixed(1)} 秒`)
+    : null;
+
   const getNextDrill = () => {
-    if (result.accuracy < 75) {
-      return {
-        type: result.trainingType,
-        label: getTrainingTypeLabel(result.trainingType),
-        reason: t('routine_reason_precision'),
-        isSameMode: true,
-      };
-    }
-
-    if (result.trainingType === 'tracking') {
-      return {
-        type: 'flicking',
-        label: t('mode_flicking'),
-        reason: t('routine_reason_flicking'),
-        isSameMode: false,
-      };
-    }
-
-    if (result.trainingType === 'flicking') {
-      return {
-        type: 'gridshot',
-        label: t('mode_gridshot'),
-        reason: t('routine_reason_gridshot'),
-        isSameMode: false,
-      };
-    }
-
     return {
-      type: 'tracking',
-      label: t('mode_tracking'),
-      reason: t('routine_reason_tracking'),
-      isSameMode: false,
+      type: result.trainingType,
+      label: getTrainingTypeLabel(result.trainingType),
+      reason: text('Repeat the same comparison contract before changing modes or multiple settings.', '先使用相同的比较口径再练一次，不要立即切换模式或同时改变多个设置。'),
+      isSameMode: true,
     };
   };
 
@@ -293,6 +387,10 @@ function ResultScreenContent({
       movePattern: result.config.movePattern,
       speed: result.config.speed,
       targetDistance: result.config.targetDistance,
+      targetLifetimeMs: result.config.targetLifetimeMs,
+      difficultyLevel: result.config.difficultyLevel,
+      runValidity: result.runValidity,
+      comparisonKey: result.comparisonKey,
       sessionsSaved: trainingHistory.length,
       localRuns: trainingHistory.length,
       selectedOption,
@@ -457,6 +555,96 @@ function ResultScreenContent({
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mb-6 rounded-lg border border-blue-400/35 bg-blue-500/10 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-300">{text('Coach verdict', 'Coach 本轮判断')}</p>
+            <span className={`rounded px-2 py-1 text-xs font-semibold ${result.runValidity === 'valid' ? 'bg-green-500/15 text-green-300' : 'bg-yellow-500/15 text-yellow-200'}`}>
+              {result.runValidity === 'valid' ? text('High-confidence run', '高可信训练') : text('Browser-practice confidence', '浏览器练习可信度')}
+            </span>
+          </div>
+          <h3 className="mt-3 text-xl font-black text-white">{coachHeadline}</h3>
+          <p className="mt-2 text-sm leading-6 text-blue-100">{coachEvidence}</p>
+          <div className="mt-4 rounded-lg bg-gray-950/60 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">{text('One next action', '唯一下一步')}</p>
+            <p className="mt-1 text-sm font-semibold text-white">
+              {suggestedChangeLabel ?? (coachDecision.stage === 'challenge-ceiling'
+                ? text('Stay on Challenge and try to beat your comparable personal best.', '保持挑战档，继续突破同口径个人最佳。')
+                : coachDecision.reason === 'low-confidence'
+                ? text('Repeat this setup with raw or stable pointer-lock input before changing difficulty.', '保持当前设置，使用原始输入或稳定的指针锁定再练一次。')
+                : text('Repeat this exact setup. Do not change multiple variables yet.', '使用完全相同的设置再练一次，暂时不要同时改变多个变量。'))}
+            </p>
+          </div>
+          {coachDecision.suggestedConfig && coachSuggestionState === 'pending' && (
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => {
+                  updateTrainingConfig({ ...result.config, ...coachDecision.suggestedConfig, difficultyLevel: 'custom' });
+                  setCoachSuggestionState('applied');
+                  trackEvent('coach_difficulty_change_apply', {
+                    mode: result.trainingType,
+                    comparison_runs: coachDecision.comparableRuns,
+                    direction: coachDecision.stage === 'reduce' ? 'easier' : 'harder',
+                    from_difficulty: result.config.difficultyLevel,
+                  });
+                }}
+                className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-500"
+              >
+                {coachDecision.stage === 'reduce'
+                  ? text('Apply this easier setting', '应用这项降难设置')
+                  : text('Apply this harder setting', '应用这项更高难度设置')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCoachSuggestionState('declined');
+                  trackEvent('coach_difficulty_change_decline', {
+                    mode: result.trainingType,
+                    comparison_runs: coachDecision.comparableRuns,
+                    direction: coachDecision.stage === 'reduce' ? 'easier' : 'harder',
+                    from_difficulty: result.config.difficultyLevel,
+                  });
+                }}
+                className="rounded-lg bg-gray-800 px-4 py-2.5 text-sm font-semibold text-gray-200 hover:bg-gray-700"
+              >
+                {text('Keep current setup', '保留当前设置')}
+              </button>
+            </div>
+          )}
+          {coachSuggestionState === 'applied' && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+              <p className="font-semibold text-green-300">{text('Applied for your next run. This will start a new comparison baseline.', '已应用到下一轮，并将建立新的比较基线。')}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  updateTrainingConfig({
+                    duration: result.config.duration,
+                    targetSize: result.config.targetSize,
+                    targetCount: result.config.targetCount,
+                    movePattern: result.config.movePattern,
+                    speed: result.config.speed,
+                    targetDistance: result.config.targetDistance,
+                    targetLifetimeMs: result.config.targetLifetimeMs,
+                    difficultyLevel: result.config.difficultyLevel,
+                  });
+                  setCoachSuggestionState('reverted');
+                  trackEvent('coach_difficulty_change_reverse', {
+                    mode: result.trainingType,
+                    comparison_runs: coachDecision.comparableRuns,
+                    direction: coachDecision.stage === 'reduce' ? 'easier' : 'harder',
+                    from_difficulty: result.config.difficultyLevel,
+                  });
+                }}
+                className="rounded px-3 py-1.5 font-semibold text-blue-200 hover:bg-blue-500/10 hover:text-white"
+              >
+                {text('Undo change', '撤销调整')}
+              </button>
+            </div>
+          )}
+          {coachSuggestionState === 'declined' && <p className="mt-3 text-sm font-semibold text-gray-300">{text('Keeping your current setup for the next run.', '下一轮继续使用当前设置。')}</p>}
+          {coachSuggestionState === 'reverted' && <p className="mt-3 text-sm font-semibold text-gray-300">{text('Change undone. Your current setup is restored.', '调整已撤销，当前设置已恢复。')}</p>}
         </div>
 
         <div className="mb-6">

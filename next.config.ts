@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    const feedbackInboxHeaders = [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+    ];
+
+    return [
+      { source: '/admin/feedback', headers: feedbackInboxHeaders },
+      { source: '/api/admin/feedback', headers: feedbackInboxHeaders },
+    ];
+  },
   async redirects() {
     return [
       {

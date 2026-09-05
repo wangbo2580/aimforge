@@ -8,6 +8,8 @@ import {
   randomAngularTarget,
   rotateCamera,
 } from './angular-aim';
+import { getCanvasLogicalSize } from './canvas';
+import { clampSimulationDeltaSeconds } from './runtime';
 
 export interface EngineCallbacks {
   onTargetHit?: (target: Target, reactionTime: number) => void;
@@ -140,7 +142,8 @@ export class GameEngine {
   private gameLoop(currentTime: number) {
     if (!this.isRunning) return;
 
-    const deltaTime = (currentTime - this.lastTime) / 1000; // 转换为秒
+    const rawDeltaTime = (currentTime - this.lastTime) / 1000;
+    const deltaTime = clampSimulationDeltaSeconds(rawDeltaTime);
     this.lastTime = currentTime;
 
     this.update();
@@ -154,7 +157,7 @@ export class GameEngine {
     }
 
     this.animationId = requestAnimationFrame(this.gameLoop.bind(this));
-    this.callbacks.onTick?.(deltaTime);
+    this.callbacks.onTick?.(rawDeltaTime);
   }
 
   // 更新逻辑
@@ -165,7 +168,7 @@ export class GameEngine {
     // 检查过期目标
     this.targets = this.targets.filter(target => {
       const age = now - target.createdAt;
-      if (age > 3000 && !target.isHit) {
+      if (age > (this.config.targetLifetimeMs ?? 3000) && !target.isHit) {
         // 目标存在超过3秒未命中
         this.misses++;
         this.expiredTargets++;
@@ -184,7 +187,7 @@ export class GameEngine {
 
   // 渲染
   private render() {
-    const { width, height } = this.canvas;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
     const ctx = this.ctx;
 
     // 清屏
@@ -224,8 +227,9 @@ export class GameEngine {
 
   private drawCrosshair() {
     const ctx = this.ctx;
-    const x = this.canvas.width / 2;
-    const y = this.canvas.height / 2;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
+    const x = width / 2;
+    const y = height / 2;
     const size = this.crosshairSize;
     const gap = Math.max(2, this.crosshairSize * 0.3);
 
@@ -268,10 +272,11 @@ export class GameEngine {
     ctx.fillText(`分数: ${this.score}`, 20, 40);
 
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, this.canvas.width / 2, 40);
+    const { width } = getCanvasLogicalSize(this.canvas);
+    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, width / 2, 40);
 
     ctx.textAlign = 'right';
-    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, this.canvas.width - 20, 40);
+    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, width - 20, 40);
   }
 
   // 生成新目标

@@ -1,4 +1,5 @@
 import type { BaselineRun } from '@/lib/baseline';
+import { areTrainingRunsComparable } from '@/lib/training-comparison';
 
 export interface TrainingDaySummary {
   dayCount: number;
@@ -74,7 +75,7 @@ export function findPreviousDayComparableRun(
 
   const previous = ordered.find(
     (run) =>
-      run.trainingType === latest.trainingType
+      areTrainingRunsComparable(run, latest)
       && getLocalTrainingDayKey(run.timestamp) !== latestDay,
   );
 

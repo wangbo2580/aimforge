@@ -9,6 +9,8 @@ import {
   projectTarget,
   rotateCamera,
 } from './angular-aim';
+import { getCanvasLogicalSize } from './canvas';
+import { clampSimulationDeltaSeconds, ElapsedInterval } from './runtime';
 
 export interface TrackingCallbacks {
   onTrackingUpdate?: (trackingTime: number, totalTime: number) => void;
@@ -49,6 +51,8 @@ export class TrackingEngine {
   private trackingTime: number = 0; // 追踪时间(ms)
   private totalActiveTime: number = 0; // 总激活时间
   private lastTrackingState: boolean = false;
+  private motionTime: number = 0;
+  private randomDirectionTimer = new ElapsedInterval(() => 0.35 + Math.random() * 0.65);
 
   // 回调
   private callbacks: TrackingCallbacks = {};
@@ -83,6 +87,8 @@ export class TrackingEngine {
     this.trackingTime = 0;
     this.totalActiveTime = 0;
     this.remainingTime = this.config.duration;
+    this.motionTime = 0;
+    this.randomDirectionTimer.reset();
 
     this.camera = { yaw: 0, pitch: 0 };
 
@@ -126,7 +132,8 @@ export class TrackingEngine {
   private gameLoop(currentTime: number) {
     if (!this.isRunning) return;
 
-    const deltaTime = (currentTime - this.lastTime) / 1000;
+    const rawDeltaTime = (currentTime - this.lastTime) / 1000;
+    const deltaTime = clampSimulationDeltaSeconds(rawDeltaTime);
     this.lastTime = currentTime;
 
     this.update(deltaTime);
@@ -139,11 +146,12 @@ export class TrackingEngine {
     }
 
     this.animationId = requestAnimationFrame(this.gameLoop.bind(this));
-    this.callbacks.onTick?.(deltaTime);
+    this.callbacks.onTick?.(rawDeltaTime);
   }
 
   private update(deltaTime: number) {
     if (!this.target) return;
+    this.motionTime += deltaTime;
 
     // 更新目标位置
     this.updateTargetPosition(deltaTime);
@@ -201,7 +209,7 @@ export class TrackingEngine {
   private moveCurve(deltaTime: number, speed: number) {
     if (!this.target) return;
     // 曲线移动
-    const time = performance.now() / 1000;
+    const time = this.motionTime;
     this.target.yaw = this.camera.yaw + Math.cos(time * (speed / 4)) * 10;
     this.target.pitch = this.camera.pitch + Math.sin(time * (speed / 3)) * 5;
   }
@@ -209,7 +217,7 @@ export class TrackingEngine {
   private moveRandom(deltaTime: number, speed: number) {
     if (!this.target) return;
     // 随机改变方向
-    if (Math.random() < 0.02) {
+    if (this.randomDirectionTimer.tick(deltaTime)) {
       this.target.velocityX = (Math.random() - 0.5) * speed * 2;
       this.target.velocityY = (Math.random() - 0.5) * speed;
     }
@@ -239,7 +247,7 @@ export class TrackingEngine {
   }
 
   private render() {
-    const { width, height } = this.canvas;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
     const ctx = this.ctx;
 
     // 清屏
@@ -281,8 +289,9 @@ export class TrackingEngine {
 
   private drawCrosshair() {
     const ctx = this.ctx;
-    const x = this.canvas.width / 2;
-    const y = this.canvas.height / 2;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
+    const x = width / 2;
+    const y = height / 2;
     const size = this.crosshairSize;
     const gap = Math.max(2, this.crosshairSize * 0.3);
 
@@ -315,17 +324,18 @@ export class TrackingEngine {
     ctx.fillText(`追踪: ${(this.trackingTime / 1000).toFixed(1)}s`, 20, 40);
 
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, this.canvas.width / 2, 40);
+    const { width, height } = getCanvasLogicalSize(this.canvas);
+    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, width / 2, 40);
 
     ctx.textAlign = 'right';
-    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, this.canvas.width - 20, 40);
+    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, width - 20, 40);
 
     // 提示
     if (!this.isMouseDown) {
       ctx.fillStyle = 'rgba(255,255,255,0.5)';
       ctx.font = '16px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('按住鼠标左键追踪目标', this.canvas.width / 2, this.canvas.height - 30);
+      ctx.fillText('按住鼠标左键追踪目标', width / 2, height - 30);
     }
   }
 

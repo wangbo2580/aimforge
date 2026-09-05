@@ -18,6 +18,7 @@ import {
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const DEFAULT_MODEL = 'deepseek/deepseek-v4-pro';
 const MIN_RUNS = 3;
+const MIN_COMPARABLE_RUNS = 2;
 
 function parseJsonObject(text: unknown) {
   if (typeof text !== 'string') return null;
@@ -48,7 +49,7 @@ export async function GET(request: Request) {
   // A saved report is valid only while the underlying weekly run count is unchanged.
   const { data: currentRuns } = await supabase
     .from('training_runs')
-    .select('training_type, accuracy, score, avg_reaction_time, performed_at')
+    .select('training_type, accuracy, score, avg_reaction_time, comparison_key, performed_at')
     .eq('user_id', ent.userId)
     .gte('performed_at', weekStart.toISOString());
   const currentMetrics = computeWeeklyMetrics((currentRuns ?? []) as CloudRun[], weekStart, weekEnd);
@@ -69,7 +70,7 @@ export async function GET(request: Request) {
       schemaVersion?: number;
     };
     const cachedMetrics = cached.metrics as { totalRuns?: number } | null;
-    if (planJson.locale === locale && planJson.schemaVersion === 2 && cachedMetrics?.totalRuns === currentMetrics.totalRuns) return NextResponse.json({
+    if (planJson.locale === locale && planJson.schemaVersion === 3 && cachedMetrics?.totalRuns === currentMetrics.totalRuns) return NextResponse.json({
       cached: true,
       metrics: cached.metrics,
       content: {
@@ -86,7 +87,15 @@ export async function GET(request: Request) {
   const metrics = currentMetrics;
 
   if (metrics.totalRuns < MIN_RUNS) {
-    return NextResponse.json({ notEnough: true, metrics, needed: MIN_RUNS });
+    return NextResponse.json({ notEnough: true, metrics, needed: MIN_RUNS, reason: 'volume' });
+  }
+  if (metrics.comparisonRunCount < MIN_COMPARABLE_RUNS) {
+    return NextResponse.json({
+      notEnough: true,
+      metrics,
+      needed: MIN_COMPARABLE_RUNS,
+      reason: 'comparable',
+    });
   }
 
   // 3. 生成（AI 优先，失败回退本地规则）
@@ -152,7 +161,7 @@ export async function GET(request: Request) {
       week_end: weekEnd.toISOString().slice(0, 10),
       metrics,
       report_body: content.summary,
-      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan, locale, schemaVersion: 2 },
+      plan_json: { weakFocus: content.weakFocus, nextWeekPlan: content.nextWeekPlan, locale, schemaVersion: 3 },
       model: content.source === 'ai' ? content.model : null,
       token_usage: tokenUsage,
       status: 'ready',

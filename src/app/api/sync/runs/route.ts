@@ -7,6 +7,12 @@ import { getEntitlements } from '@/lib/entitlements';
 const FREE_BASELINE_LIMIT = 3;
 const PRO_HISTORY_LIMIT = 500;
 const VALID_TRAINING_TYPES = new Set(['gridshot', 'tracking', 'flicking']);
+const VALID_TARGET_SIZES = new Set(['micro', 'small', 'medium', 'large']);
+const VALID_MOVE_PATTERNS = new Set(['linear', 'curve', 'random', 'strafe']);
+const VALID_SPEEDS = new Set(['slow', 'medium', 'fast', 'extreme']);
+const VALID_TARGET_DISTANCES = new Set(['close', 'medium', 'far', 'extreme']);
+const VALID_DIFFICULTIES = new Set(['foundation', 'standard', 'advanced', 'challenge', 'custom']);
+const VALID_RUN_VALIDITY = new Set(['valid', 'low-confidence']);
 
 interface IncomingRun {
   trainingType?: string;
@@ -29,10 +35,36 @@ interface IncomingRun {
   routineId?: string;
   routineStepId?: string;
   routineStepName?: string;
+  config?: {
+    targetSize?: string;
+    targetCount?: number;
+    movePattern?: string;
+    speed?: string;
+    targetDistance?: string;
+    targetLifetimeMs?: number;
+    difficultyLevel?: string;
+  };
+  engineVersion?: string;
+  scoringVersion?: string;
+  comparisonKey?: string;
+  frameCount?: number;
+  frameDeltaP50Ms?: number;
+  frameDeltaP95Ms?: number;
+  framesOver50Ms?: number;
+  viewportWidth?: number;
+  viewportHeight?: number;
+  devicePixelRatio?: number;
+  sensitivityFactor?: number;
+  runValidity?: string;
 }
 
 function finiteNumber(value: unknown) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function allowedString(value: unknown, allowed?: Set<string>) {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 500) return null;
+  return !allowed || allowed.has(value) ? value : null;
 }
 
 export async function GET(request: Request) {
@@ -51,7 +83,7 @@ export async function GET(request: Request) {
   const supabase = await createClient();
   const { data, error, count } = await supabase
     .from('training_runs')
-    .select('client_run_id,training_type,score,accuracy,avg_reaction_time,performed_at', { count: 'exact' })
+    .select('client_run_id,training_type,score,accuracy,avg_reaction_time,duration,input_mode,aim_engine,target_size,target_count,move_pattern,speed,target_distance,target_lifetime_ms,difficulty_level,engine_version,scoring_version,comparison_key,sensitivity_factor,run_validity,performed_at', { count: 'exact' })
     .eq('user_id', entitlements.userId)
     .order('performed_at', { ascending: false })
     .limit(limit);
@@ -125,6 +157,25 @@ export async function POST(request: Request) {
       input_mode: r.inputMode ?? null,
       calibration_multiplier: r.calibrationMultiplier ?? null,
       aim_engine: r.aimEngine ?? null,
+      target_size: allowedString(r.config?.targetSize, VALID_TARGET_SIZES),
+      target_count: finiteNumber(r.config?.targetCount),
+      move_pattern: allowedString(r.config?.movePattern, VALID_MOVE_PATTERNS),
+      speed: allowedString(r.config?.speed, VALID_SPEEDS),
+      target_distance: allowedString(r.config?.targetDistance, VALID_TARGET_DISTANCES),
+      target_lifetime_ms: finiteNumber(r.config?.targetLifetimeMs),
+      difficulty_level: allowedString(r.config?.difficultyLevel, VALID_DIFFICULTIES),
+      engine_version: allowedString(r.engineVersion),
+      scoring_version: allowedString(r.scoringVersion),
+      comparison_key: allowedString(r.comparisonKey),
+      frame_count: finiteNumber(r.frameCount),
+      frame_delta_p50_ms: finiteNumber(r.frameDeltaP50Ms),
+      frame_delta_p95_ms: finiteNumber(r.frameDeltaP95Ms),
+      frames_over_50_ms: finiteNumber(r.framesOver50Ms),
+      viewport_width: finiteNumber(r.viewportWidth),
+      viewport_height: finiteNumber(r.viewportHeight),
+      device_pixel_ratio: finiteNumber(r.devicePixelRatio),
+      sensitivity_factor: finiteNumber(r.sensitivityFactor),
+      run_validity: allowedString(r.runValidity, VALID_RUN_VALIDITY),
       performed_at: new Date(r.timestamp as number).toISOString(),
     }));
   const rows = Array.from(new Map(candidateRows.map((row) => [row.client_run_id, row])).values());

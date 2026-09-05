@@ -1,6 +1,21 @@
 import type { TrainingResult, TrainingType } from '@/types/game';
+import { areTrainingRunsComparable } from '@/lib/training-comparison';
 
-export type BaselineRun = Pick<TrainingResult, 'trainingType' | 'score' | 'accuracy' | 'timestamp'>;
+export interface BaselineRun {
+  trainingType: TrainingResult['trainingType'];
+  score: number;
+  accuracy: number;
+  timestamp: number;
+  duration?: TrainingResult['duration'];
+  config?: TrainingResult['config'];
+  inputMode?: TrainingResult['inputMode'];
+  aimEngine?: TrainingResult['aimEngine'];
+  engineVersion?: TrainingResult['engineVersion'];
+  scoringVersion?: TrainingResult['scoringVersion'];
+  comparisonKey?: TrainingResult['comparisonKey'];
+  sensitivityFactor?: TrainingResult['sensitivityFactor'];
+  runValidity?: TrainingResult['runValidity'];
+}
 
 export interface BaselineSnapshot {
   mode: TrainingType;
@@ -13,7 +28,10 @@ export interface BaselineSnapshot {
 
 export function mergeBaselineRuns(...groups: BaselineRun[][]) {
   const byTimestamp = new Map<number, BaselineRun>();
-  groups.flat().forEach((run) => byTimestamp.set(run.timestamp, run));
+  groups.flat().forEach((run) => {
+    const existing = byTimestamp.get(run.timestamp);
+    if (!existing || (!existing.config && run.config)) byTimestamp.set(run.timestamp, run);
+  });
   return [...byTimestamp.values()].sort((a, b) => b.timestamp - a.timestamp);
 }
 
@@ -22,7 +40,7 @@ export function buildBaselineSnapshot(history: BaselineRun[]): BaselineSnapshot 
   if (!latest) return null;
 
   const comparable = history
-    .filter((run) => run.trainingType === latest.trainingType)
+    .filter((run) => areTrainingRunsComparable(run, latest))
     .slice(0, 3);
   const previous = comparable.slice(1);
   const comparisonScore = previous.length > 0

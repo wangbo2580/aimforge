@@ -7,6 +7,7 @@ export type FeedbackCategory =
   | 'aim_feels_off'
   | 'lag_or_controls'
   | 'missing_feature'
+  | 'service_request'
   | 'stats_confusing'
   | 'data_issue'
   | 'positive'
@@ -30,6 +31,10 @@ export interface FeedbackContext {
   movePattern?: string;
   speed?: string;
   targetDistance?: string;
+  targetLifetimeMs?: number;
+  difficultyLevel?: string;
+  runValidity?: string;
+  comparisonKey?: string;
   sessionsSaved?: number;
   localRuns?: number;
   selectedOption?: string;
@@ -46,12 +51,17 @@ export interface FeedbackContext {
   weakMode?: string;
   role?: string;
   priceOption?: string;
+  usageFrequency?: 'once' | 'monthly' | 'weekly' | 'daily';
+  valueSignal?: 'would_try' | 'regular_need' | 'would_pay';
+  followUpConsent?: boolean;
 }
 
 export interface FeedbackPayload {
   category: FeedbackCategory;
   message: string;
   email?: string;
+  useAccountEmail?: boolean;
+  website?: string;
   context: FeedbackContext;
 }
 
@@ -111,7 +121,10 @@ export async function submitFeedback(payload: FeedbackPayload): Promise<boolean>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       type: 'feedback',
-      data: payload,
+      data: {
+        ...payload,
+        website: payload.website || undefined,
+      },
     }),
   });
 

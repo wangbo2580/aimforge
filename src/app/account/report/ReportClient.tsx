@@ -7,8 +7,8 @@ import { useI18n } from '@/lib/i18n';
 interface PlanDay { day: number; focus: string; drills: string }
 interface ModeStat { runs: number; avgAccuracy: number; bestScore: number }
 interface Content { source: 'local' | 'ai'; summary: string; weakFocus: string; nextWeekPlan: PlanDay[]; model?: string }
-interface Metrics { weekStart: string; weekEnd: string; totalRuns: number; activeDays: number; overallAvgAccuracy: number; bestAccuracy: number; firstAccuracy: number | null; latestAccuracy: number | null; accuracyDelta: number | null; byMode: Record<string, ModeStat>; weakestMode: string | null; accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient' }
-interface ApiResponse { notEnough?: boolean; needed?: number; cached?: boolean; metrics?: Metrics; content?: Content; error?: string }
+interface Metrics { weekStart: string; weekEnd: string; totalRuns: number; activeDays: number; overallAvgAccuracy: number; bestAccuracy: number; firstAccuracy: number | null; latestAccuracy: number | null; accuracyDelta: number | null; byMode: Record<string, ModeStat>; weakestMode: string | null; accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient'; comparisonRunCount?: number }
+interface ApiResponse { notEnough?: boolean; needed?: number; reason?: 'volume' | 'comparable'; cached?: boolean; metrics?: Metrics; content?: Content; error?: string }
 
 export default function ReportClient() {
   const { locale } = useI18n();
@@ -29,7 +29,9 @@ export default function ReportClient() {
   if (loading) return <div className="text-gray-400">{text('Generating your weekly report…', '正在生成你的每周训练报告…')}</div>;
   if (data?.error) return <div className="text-gray-400">{text('Could not load your report right now. Please try again later.', '暂时无法加载报告，请稍后再试。')}</div>;
   if (data?.notEnough) return <div className="rounded-xl border border-gray-800 bg-gray-900 p-6 text-center">
-    <p className="text-gray-300">{text(`Complete at least ${data.needed ?? 3} training runs this week to unlock your report.`, `本周至少完成 ${data.needed ?? 3} 次训练后，即可生成有意义的周报。`)}</p>
+    <p className="text-gray-300">{data.reason === 'comparable'
+      ? text('Repeat the same drill with the same settings and input mode once more to unlock an honest comparison.', '请使用相同设置和相同输入模式，再完成一次同类训练，以解锁可信的同口径对比。')
+      : text(`Complete at least ${data.needed ?? 3} training runs this week to unlock your report.`, `本周至少完成 ${data.needed ?? 3} 次训练后，即可生成有意义的周报。`)}</p>
     <Link href="/play/warmup" className="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-500">{text('Start a warm-up', '开始热身')}</Link>
   </div>;
 
@@ -47,7 +49,7 @@ export default function ReportClient() {
 
     <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Training volume', '训练量')}</p><p className="mt-2 text-2xl font-bold text-white">{metrics.totalRuns}</p><p className="text-xs text-gray-500">{text(`${metrics.activeDays} active day(s)`, `覆盖 ${metrics.activeDays} 天`)}</p></div>
-      <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Average accuracy', '平均准确率')}</p><p className="mt-2 text-2xl font-bold text-white">{metrics.overallAvgAccuracy}%</p><p className="text-xs text-gray-500">{text('Across all browser drills', '覆盖全部浏览器训练')}</p></div>
+      <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Comparable accuracy', '同口径平均准确率')}</p><p className="mt-2 text-2xl font-bold text-white">{metrics.overallAvgAccuracy}%</p><p className="text-xs text-gray-500">{text(`${metrics.comparisonRunCount ?? 0} runs with matching settings`, `${metrics.comparisonRunCount ?? 0} 次设置一致的训练`)}</p></div>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Accuracy trend', '准确率趋势')}</p><p className="mt-2 text-2xl font-bold text-blue-300">{trend}</p><p className="text-xs text-gray-500">{text('First half vs second half', '前半周与后半周对比')}</p></div>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4"><p className="text-xs text-gray-400">{text('Best accuracy', '本周最佳准确率')}</p><p className="mt-2 text-2xl font-bold text-green-300">{metrics.bestAccuracy}%</p><p className="text-xs text-gray-500">{metrics.accuracyDelta === null ? text('More runs needed', '需要更多训练记录') : text(`${metrics.accuracyDelta >= 0 ? '+' : ''}${metrics.accuracyDelta}% first to latest`, `首轮到最新 ${metrics.accuracyDelta >= 0 ? '+' : ''}${metrics.accuracyDelta}%`)}</p></div>
     </section>
@@ -60,7 +62,7 @@ export default function ReportClient() {
 
     <section className="rounded-xl border border-gray-800 bg-gray-900 p-5">
       <h2 className="text-lg font-semibold text-white">{text('Performance by drill', '各训练模式表现')}</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">{Object.entries(metrics.byMode).map(([mode, stat]) => <div key={mode} className={`rounded-lg border p-4 ${metrics.weakestMode === mode ? 'border-yellow-500/40 bg-yellow-500/10' : 'border-gray-700 bg-gray-800/60'}`}><p className="font-semibold text-white">{modeNames[mode] ?? mode}</p><p className="mt-2 text-sm text-gray-300">{stat.avgAccuracy}% · {stat.runs} {text('runs', '次')}</p><p className="text-xs text-gray-500">{text('Best score', '最高分')} {stat.bestScore}</p></div>)}</div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">{Object.entries(metrics.byMode).map(([mode, stat]) => <div key={mode} className={`rounded-lg border p-4 ${metrics.weakestMode === mode ? 'border-yellow-500/40 bg-yellow-500/10' : 'border-gray-700 bg-gray-800/60'}`}><p className="font-semibold text-white">{modeNames[mode] ?? mode}</p>{stat.runs > 0 ? <><p className="mt-2 text-sm text-gray-300">{stat.avgAccuracy}% · {stat.runs} {text('comparable runs', '次同口径训练')}</p><p className="text-xs text-gray-500">{text('Best score', '最高分')} {stat.bestScore}</p></> : <p className="mt-2 text-sm text-gray-500">{text('No comparable runs yet', '暂无同口径训练')}</p>}</div>)}</div>
     </section>
 
     <section className="rounded-xl border border-gray-800 bg-gray-900 p-5">

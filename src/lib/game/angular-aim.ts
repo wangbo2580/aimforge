@@ -1,4 +1,5 @@
 import { Target, TargetSize } from '@/types/game';
+import { getCanvasLogicalSize } from './canvas';
 
 export interface AngularCamera {
   yaw: number;
@@ -18,6 +19,7 @@ const HORIZONTAL_FOV_DEGREES = 90;
 export const MAX_PITCH_DEGREES = 45;
 
 const ANGULAR_TARGET_RADIUS: Record<TargetSize, number> = {
+  micro: 0.72,
   small: 1.2,
   medium: 1.8,
   large: 2.5,
@@ -54,14 +56,15 @@ export function projectTarget(
   const yaw = target.yaw ?? 0;
   const pitch = target.pitch ?? 0;
   const angularRadius = target.angularRadius ?? 1.8;
+  const { width, height } = getCanvasLogicalSize(canvas);
   const deltaYaw = yaw - camera.yaw;
   const deltaPitch = pitch - camera.pitch;
   const focalLength =
-    (canvas.width / 2) / Math.tan((HORIZONTAL_FOV_DEGREES * Math.PI) / 360);
-  const x = canvas.width / 2 + Math.tan((deltaYaw * Math.PI) / 180) * focalLength;
-  const y = canvas.height / 2 - Math.tan((deltaPitch * Math.PI) / 180) * focalLength;
+    (width / 2) / Math.tan((HORIZONTAL_FOV_DEGREES * Math.PI) / 360);
+  const x = width / 2 + Math.tan((deltaYaw * Math.PI) / 180) * focalLength;
+  const y = height / 2 - Math.tan((deltaPitch * Math.PI) / 180) * focalLength;
   const radius = Math.max(
-    10,
+    6,
     Math.min(72, Math.tan((angularRadius * Math.PI) / 180) * focalLength)
   );
 
@@ -72,7 +75,7 @@ export function projectTarget(
     visible:
       Math.abs(deltaYaw) < HORIZONTAL_FOV_DEGREES / 2 + angularRadius &&
       y > -radius &&
-      y < canvas.height + radius,
+      y < height + radius,
     deltaYaw,
     deltaPitch,
   };

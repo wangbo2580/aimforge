@@ -9,15 +9,17 @@ import { isSupabaseConfigured } from '@/lib/supabase/client';
 interface EntState {
   isPro: boolean;
   signedIn: boolean;
+  emailHint: string | null;
   loaded: boolean;
 }
 
-const Ctx = createContext<EntState>({ isPro: false, signedIn: false, loaded: false });
+const Ctx = createContext<EntState>({ isPro: false, signedIn: false, emailHint: null, loaded: false });
 
 export function EntitlementsProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<EntState>(() => ({
     isPro: false,
     signedIn: false,
+    emailHint: null,
     loaded: !isSupabaseConfigured(),
   }));
 
@@ -25,12 +27,17 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
     if (!isSupabaseConfigured()) return;
     let active = true;
     fetch('/api/me')
-      .then((r) => (r.ok ? r.json() : { isPro: false, signedIn: false }))
+      .then((r) => (r.ok ? r.json() : { isPro: false, signedIn: false, emailHint: null }))
       .then((d) => {
-        if (active) setState({ isPro: !!d.isPro, signedIn: !!d.signedIn, loaded: true });
+        if (active) setState({
+          isPro: !!d.isPro,
+          signedIn: !!d.signedIn,
+          emailHint: typeof d.emailHint === 'string' ? d.emailHint : null,
+          loaded: true,
+        });
       })
       .catch(() => {
-        if (active) setState({ isPro: false, signedIn: false, loaded: true });
+        if (active) setState({ isPro: false, signedIn: false, emailHint: null, loaded: true });
       });
     return () => {
       active = false;

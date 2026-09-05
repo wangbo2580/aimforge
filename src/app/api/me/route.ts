@@ -4,7 +4,18 @@
 import { NextResponse } from 'next/server';
 import { getEntitlements } from '@/lib/entitlements';
 
+function accountEmailHint(value: string | null): string | null {
+  if (!value) return null;
+  const [local, domain] = value.split('@');
+  if (!local || !domain) return null;
+  return `${local.slice(0, 1)}***@${domain}`;
+}
+
 export async function GET() {
   const ent = await getEntitlements();
-  return NextResponse.json({ isPro: ent.isPro, signedIn: Boolean(ent.userId) });
+  return NextResponse.json({
+    isPro: ent.isPro,
+    signedIn: Boolean(ent.userId),
+    emailHint: accountEmailHint(ent.email),
+  });
 }

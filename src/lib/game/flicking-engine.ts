@@ -7,6 +7,8 @@ import {
   projectTarget,
   rotateCamera,
 } from './angular-aim';
+import { getCanvasLogicalSize } from './canvas';
+import { clampSimulationDeltaSeconds } from './runtime';
 
 export interface FlickingCallbacks {
   onTargetHit?: (target: Target, reactionTime: number, flickDistance: number) => void;
@@ -21,6 +23,7 @@ const DISTANCE_CONFIG = {
   close: { min: 6, max: 10 },
   medium: { min: 10, max: 18 },
   far: { min: 18, max: 28 },
+  extreme: { min: 26, max: 36 },
 };
 
 export class FlickingEngine {
@@ -142,7 +145,8 @@ export class FlickingEngine {
   private gameLoop(currentTime: number) {
     if (!this.isRunning) return;
 
-    const deltaTime = (currentTime - this.lastTime) / 1000;
+    const rawDeltaTime = (currentTime - this.lastTime) / 1000;
+    const deltaTime = clampSimulationDeltaSeconds(rawDeltaTime);
     this.lastTime = currentTime;
 
     this.update();
@@ -155,7 +159,7 @@ export class FlickingEngine {
     }
 
     this.animationId = requestAnimationFrame(this.gameLoop.bind(this));
-    this.callbacks.onTick?.(deltaTime);
+    this.callbacks.onTick?.(rawDeltaTime);
   }
 
   private update() {
@@ -163,7 +167,7 @@ export class FlickingEngine {
 
     // 检查目标是否过期 (2秒)
     const age = performance.now() - this.currentTarget.createdAt;
-    if (age > 2000) {
+    if (age > (this.config.targetLifetimeMs ?? 2000)) {
       this.misses++;
       this.expiredTargets++;
       this.callbacks.onTargetExpire?.(this.currentTarget);
@@ -172,7 +176,7 @@ export class FlickingEngine {
   }
 
   private render() {
-    const { width, height } = this.canvas;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
     const ctx = this.ctx;
 
     // 清屏
@@ -199,7 +203,7 @@ export class FlickingEngine {
 
     // 计算剩余时间比例 (2秒超时)
     const age = performance.now() - target.createdAt;
-    const timeRatio = Math.max(0, 1 - age / 2000);
+    const timeRatio = Math.max(0, 1 - age / (this.config.targetLifetimeMs ?? 2000));
 
     // 外圈 - 带时间指示
     ctx.beginPath();
@@ -223,8 +227,9 @@ export class FlickingEngine {
 
   private drawCrosshair() {
     const ctx = this.ctx;
-    const x = this.canvas.width / 2;
-    const y = this.canvas.height / 2;
+    const { width, height } = getCanvasLogicalSize(this.canvas);
+    const x = width / 2;
+    const y = height / 2;
     const size = this.crosshairSize;
     const gap = Math.max(2, this.crosshairSize * 0.3);
 
@@ -257,14 +262,15 @@ export class FlickingEngine {
     ctx.fillText(`分数: ${this.score}`, 20, 40);
 
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, this.canvas.width / 2, 40);
+    const { width } = getCanvasLogicalSize(this.canvas);
+    ctx.fillText(`${Math.ceil(this.remainingTime)}s`, width / 2, 40);
 
     ctx.textAlign = 'right';
-    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, this.canvas.width - 20, 40);
+    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, width - 20, 40);
 
     // 显示平均甩枪距离
     ctx.font = '16px Inter, system-ui, sans-serif';
-    ctx.fillText(`平均距离: ${avgFlick.toFixed(0)}px`, this.canvas.width - 20, 65);
+    ctx.fillText(`平均距离: ${avgFlick.toFixed(0)}px`, width - 20, 65);
   }
 
   private spawnTarget() {

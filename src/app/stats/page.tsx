@@ -12,6 +12,7 @@ import { trackEvent } from '@/lib/analytics';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
 import { getWarmupSummary } from '@/lib/training-routines';
 import SevenDayPlan from '@/components/growth/SevenDayPlan';
+import { areTrainingRunsComparable } from '@/lib/training-comparison';
 
 function average(values: number[]) {
   if (values.length === 0) return 0;
@@ -19,9 +20,13 @@ function average(values: number[]) {
 }
 
 function getRecentTrend(history: TrainingResult[]) {
-  const recent = history.slice(0, 7);
+  const latest = history[0];
+  const comparableHistory = latest
+    ? history.filter((result) => areTrainingRunsComparable(result, latest))
+    : [];
+  const recent = comparableHistory.slice(0, 7);
   const chronological = [...recent].reverse();
-  const older = history.slice(7, 14);
+  const older = comparableHistory.slice(7, 14);
   const recentAccuracy = average(recent.map((item) => item.accuracy));
   const olderAccuracy = average(older.map((item) => item.accuracy));
   const recentScore = average(recent.map((item) => item.score));
@@ -91,8 +96,12 @@ function getDailyActivity(history: TrainingResult[]) {
 
 function getModeTrend(history: TrainingResult[], type: TrainingType) {
   const modeHistory = history.filter((result) => result.trainingType === type);
-  const recent = modeHistory.slice(0, 5);
-  const previous = modeHistory.slice(5, 10);
+  const latest = modeHistory[0];
+  const comparableHistory = latest
+    ? modeHistory.filter((result) => areTrainingRunsComparable(result, latest))
+    : [];
+  const recent = comparableHistory.slice(0, 5);
+  const previous = comparableHistory.slice(5, 10);
   const accuracyDelta =
     previous.length > 0
       ? average(recent.map((result) => result.accuracy)) -
@@ -243,7 +252,7 @@ export default function StatsPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                       Progress tracking
                     </p>
-                    <h2 className="mt-2 text-2xl font-bold text-white">Last 7 runs</h2>
+                    <h2 className="mt-2 text-2xl font-bold text-white">Last 7 comparable runs</h2>
                     <p className="mt-2 max-w-2xl text-sm text-gray-400">
                       {getProgressInsight(recentTrend)}
                     </p>

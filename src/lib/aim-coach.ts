@@ -1,4 +1,5 @@
 import { TrainingResult } from '@/types/game';
+import { areTrainingRunsComparable } from '@/lib/training-comparison';
 
 export type AimCoachHistorySource = 'current' | 'local' | 'cloud' | 'hybrid';
 
@@ -82,7 +83,10 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
   const zh = input.locale === 'zh';
   const lowInputConfidence = summary.rawInputRuns < Math.max(1, Math.ceil(results.length / 2));
   const comparableResults = [...(input.history ?? []), ...results];
-  const sameModeResults = comparableResults.filter((result) => result.trainingType === summary.weakMode);
+  const comparisonAnchor = [...results].reverse().find((result) => result.trainingType === summary.weakMode);
+  const sameModeResults = comparisonAnchor
+    ? comparableResults.filter((result) => areTrainingRunsComparable(result, comparisonAnchor))
+    : [];
   const trend = getAccuracyTrend(sameModeResults, zh);
   const latest = results.at(-1);
   const evidence = latest
@@ -129,7 +133,7 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
       ? (zh ? '本轮输入可信度有限，只能作为浏览器训练参考，不能等同于 CS2 实战手感。' : 'Input confidence was limited. Treat this as a browser practice result, not a precise CS2 hand-feel benchmark.')
       : (zh ? '本轮输入状态正常。建议保持当前灵敏度和训练设置，先积累可比较的数据。' : 'Input confidence looked acceptable. Keep the same sensitivity and settings while building comparable history.'),
     confidence: sameModeResults.length < 2 || lowInputConfidence ? 'low' : 'high',
-    analysisRunCount: comparableResults.length,
+    analysisRunCount: sameModeResults.length,
     historySource: input.historySource,
   };
 }

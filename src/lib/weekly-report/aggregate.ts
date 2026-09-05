@@ -6,6 +6,7 @@ export interface CloudRun {
   score: number | null;
   avg_reaction_time: number | null;
   performed_at: string | null;
+  comparison_key: string | null;
 }
 
 export interface ModeStat {
@@ -27,6 +28,7 @@ export interface WeeklyMetrics {
   byMode: Record<string, ModeStat>;
   weakestMode: string | null;
   accuracyTrend: 'up' | 'down' | 'flat' | 'insufficient';
+  comparisonRunCount: number;
 }
 
 // 本周一（UTC）
@@ -49,28 +51,35 @@ export function computeWeeklyMetrics(
   const days = new Set(valid.map((r) => (r.performed_at as string).slice(0, 10)));
 
   const byMode: Record<string, ModeStat> = {};
-  let accSum = 0;
-  let accCount = 0;
+  const comparableGroups = new Map<string, CloudRun[]>();
 
   for (const r of valid) {
     const mode = r.training_type ?? 'unknown';
-    if (!byMode[mode]) byMode[mode] = { runs: 0, avgAccuracy: 0, bestScore: 0 };
-    byMode[mode].runs += 1;
-    if (typeof r.accuracy === 'number') {
-      byMode[mode].avgAccuracy += r.accuracy;
-      accSum += r.accuracy;
-      accCount += 1;
-    }
-    if (typeof r.score === 'number') {
-      byMode[mode].bestScore = Math.max(byMode[mode].bestScore, r.score);
-    }
-  }
-  for (const m of Object.keys(byMode)) {
-    byMode[m].avgAccuracy =
-      byMode[m].runs > 0 ? +(byMode[m].avgAccuracy / byMode[m].runs).toFixed(1) : 0;
+    if (!r.comparison_key) continue;
+    const groupKey = `${mode}:${r.comparison_key}`;
+    comparableGroups.set(groupKey, [...(comparableGroups.get(groupKey) ?? []), r]);
   }
 
-  const overallAvgAccuracy = accCount > 0 ? +(accSum / accCount).toFixed(1) : 0;
+  for (const [mode] of Object.entries(
+    Object.fromEntries(valid.map((run) => [run.training_type ?? 'unknown', true]))
+  )) {
+    const groups = [...comparableGroups.entries()]
+      .filter(([key]) => key.startsWith(`${mode}:`))
+      .map(([, group]) => group)
+      .sort((a, b) => b.length - a.length);
+    const group = groups[0] ?? [];
+    const accuracies = group.flatMap((run) => typeof run.accuracy === 'number' ? [run.accuracy] : []);
+    const scores = group.flatMap((run) => typeof run.score === 'number' ? [run.score] : []);
+    byMode[mode] = {
+      runs: group.length,
+      avgAccuracy: accuracies.length ? +avg(accuracies).toFixed(1) : 0,
+      bestScore: scores.length ? Math.max(...scores) : 0,
+    };
+  }
+
+  const largestComparableGroup = [...comparableGroups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+  const comparableAccuracies = largestComparableGroup.flatMap((run) => typeof run.accuracy === 'number' ? [run.accuracy] : []);
+  const overallAvgAccuracy = comparableAccuracies.length ? +avg(comparableAccuracies).toFixed(1) : 0;
 
   // 最弱模式：≥2 次训练里平均准确率最低
   let weakestMode: string | null = null;
@@ -84,7 +93,7 @@ export function computeWeeklyMetrics(
 
   // 趋势：本周前半 vs 后半的准确率
   let accuracyTrend: WeeklyMetrics['accuracyTrend'] = 'insufficient';
-  const withAcc = valid
+  const withAcc = largestComparableGroup
     .filter((r) => typeof r.accuracy === 'number')
     .sort((a, b) => (a.performed_at as string).localeCompare(b.performed_at as string));
   if (withAcc.length >= 4) {
@@ -113,5 +122,6 @@ export function computeWeeklyMetrics(
     byMode,
     weakestMode,
     accuracyTrend,
+    comparisonRunCount: largestComparableGroup.length,
   };
 }

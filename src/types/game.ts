@@ -4,11 +4,13 @@ export type TrainingType = 'gridshot' | 'tracking' | 'flicking';
 
 export type GameState = 'idle' | 'countdown' | 'playing' | 'paused' | 'finished';
 
-export type TargetSize = 'small' | 'medium' | 'large';
+export type TargetSize = 'micro' | 'small' | 'medium' | 'large';
 
 export type TrackingPattern = 'linear' | 'curve' | 'random' | 'strafe';
 
-export type Speed = 'slow' | 'medium' | 'fast';
+export type Speed = 'slow' | 'medium' | 'fast' | 'extreme';
+
+export type DifficultyLevel = 'foundation' | 'standard' | 'advanced' | 'challenge' | 'custom';
 
 export type SoundPreset = 'pistol' | 'rifle' | 'smg' | 'shotgun';
 
@@ -33,6 +35,8 @@ export interface TrainingConfig {
   // 通用配置
   duration: number; // 训练时长(秒)
   targetSize: TargetSize;
+  difficultyLevel?: DifficultyLevel;
+  targetLifetimeMs?: number;
 
   // Gridshot配置
   targetCount?: number; // 同时目标数
@@ -42,7 +46,7 @@ export interface TrainingConfig {
   speed?: Speed;
 
   // Flicking配置
-  targetDistance?: 'close' | 'medium' | 'far';
+  targetDistance?: 'close' | 'medium' | 'far' | 'extreme';
 }
 
 // 训练结果
@@ -64,10 +68,23 @@ export interface TrainingResult {
   config: TrainingConfig;
   inputMode?: 'raw' | 'pointer-lock' | 'browser-fallback';
   calibrationMultiplier?: number;
+  sensitivityFactor?: number;
   aimEngine?: 'cursor' | 'angular';
   routineId?: string;
   routineStepId?: string;
   routineStepName?: string;
+  engineVersion?: string;
+  scoringVersion?: string;
+  comparisonKey?: string;
+  frameCount?: number;
+  frameDeltaP50Ms?: number;
+  frameDeltaP95Ms?: number;
+  framesOver50Ms?: number;
+  viewportWidth?: number;
+  viewportHeight?: number;
+  devicePixelRatio?: number;
+  runValidity?: 'valid' | 'low-confidence' | 'incomplete';
+  invalidReason?: 'no_tracking_input' | 'not_enough_attempts';
 }
 
 // 敏感度配置
@@ -93,6 +110,7 @@ export interface GameSettings {
 
 // 目标大小映射
 export const TARGET_SIZES: Record<TargetSize, number> = {
+  micro: 16,
   small: 25,
   medium: 40,
   large: 60,
@@ -103,12 +121,14 @@ export const SPEED_VALUES: Record<Speed, number> = {
   slow: 2,
   medium: 4,
   fast: 7,
+  extreme: 10.5,
 };
 
 // 默认训练配置
 export const DEFAULT_TRAINING_CONFIG: TrainingConfig = {
   duration: 30,
   targetSize: 'medium',
+  difficultyLevel: 'standard',
   targetCount: 3,
   movePattern: 'strafe',
   speed: 'medium',

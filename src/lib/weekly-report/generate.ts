@@ -57,7 +57,7 @@ export function buildLocalWeeklyReport(m: WeeklyMetrics, locale: 'en' | 'zh' = '
     const trend = m.accuracyTrend === 'up' ? '准确率呈上升趋势' : m.accuracyTrend === 'down' ? '后半周准确率有所下降' : m.accuracyTrend === 'flat' ? '准确率整体稳定' : '目前数据还不足以判断趋势';
     return {
       source: 'local',
-      summary: `本周你在 ${m.activeDays} 天内完成了 ${m.totalRuns} 次训练，平均准确率为 ${m.overallAvgAccuracy}%。${trend}。`,
+      summary: `本周你在 ${m.activeDays} 天内完成了 ${m.totalRuns} 次训练。其中 ${m.comparisonRunCount} 次属于同一可比口径，平均准确率为 ${m.overallAvgAccuracy}%。${trend}。`,
       weakFocus: `当前最需要优先改善的是 ${weak}。下一周先稳定准确率和动作控制，再追求更高分数。`,
       nextWeekPlan: buildLocalPlan(m.weakestMode, locale),
     };
@@ -72,7 +72,7 @@ export function buildLocalWeeklyReport(m: WeeklyMetrics, locale: 'en' | 'zh' = '
       ? 'your accuracy held steady'
       : 'there is not enough data yet to read a clear trend';
 
-  const summary = `You logged ${m.totalRuns} runs across ${m.activeDays} day(s) this week, averaging ${m.overallAvgAccuracy}% accuracy. Overall, ${trendText}.`;
+  const summary = `You logged ${m.totalRuns} runs across ${m.activeDays} day(s) this week. ${m.comparisonRunCount} run(s) shared one comparison contract and averaged ${m.overallAvgAccuracy}% accuracy. Within that cohort, ${trendText}.`;
   const weakFocus = `Your weakest area this week was ${weak}. Prioritise it in your next warm-ups before chasing score.`;
 
   return {
@@ -89,7 +89,7 @@ export function buildWeeklyReportPrompt(m: WeeklyMetrics, locale: 'en' | 'zh' = 
     'Write a short, honest weekly progress report and a 7-day next-week warm-up plan, based ONLY on the metrics provided.',
     'Do not claim to know the user real CS2 rank, match performance, or in-game skill. Base everything on the drill metrics.',
     `Write all user-facing text in ${locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
-    'Explain the change from first to latest accuracy and mention the best measured accuracy when available. Do not confuse a single run with a trend.',
+    'Only describe performance change inside the comparable cohort represented by comparisonRunCount. Do not mix modes, settings, input modes, engine versions, or scoring versions.',
     'Only recommend Gridshot, Tracking, Flicking, the 90-second warm-up, or the 5-minute warm-up. Never invent drills or unsupported settings.',
     'Return STRICT JSON with keys: summary (3-5 specific sentences with evidence), weakFocus (identify the weakest measured signal, explain why it matters, and give one measurable target), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
     '',

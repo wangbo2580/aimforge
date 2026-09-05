@@ -2,7 +2,7 @@
 
 // 游戏画布组件
 
-import { useRef, useEffect, useCallback, useState } from 'react';
+import { useRef, useEffect, useCallback, useMemo, useState } from 'react';
 import { usePointerLock } from '@/hooks/usePointerLock';
 import { useGameInput } from '@/hooks/useGameInput';
 import { useGameStore } from '@/store/game-store';
@@ -15,6 +15,11 @@ import { useTranslation } from '@/lib/i18n';
 import { soundManager } from '@/lib/sound-manager';
 import { trackEvent } from '@/lib/analytics';
 import ResultScreen from './ResultScreen';
+import { resizeCanvasToDisplaySize } from '@/lib/game/canvas';
+import { AIM_ENGINE_VERSION, FrameQualitySampler, SCORING_VERSION } from '@/lib/game/runtime';
+import { buildTrainingComparisonKey } from '@/lib/training-comparison';
+import { evaluateRunValidity } from '@/lib/run-validity';
+import { resolveTrainingConfigForMode } from '@/lib/training-difficulty';
 
 interface GameCanvasProps {
   trainingType: TrainingType;
@@ -43,6 +48,7 @@ export default function GameCanvas({
   const engineRef = useRef<AnyEngine | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const resumePendingRef = useRef(false);
+  const frameQualityRef = useRef(new FrameQualitySampler());
 
   const [gameState, setGameState] = useState<GameState>('idle');
   const [countdown, setCountdown] = useState(3);
@@ -51,6 +57,10 @@ export default function GameCanvas({
   const [showFallbackPrompt, setShowFallbackPrompt] = useState(false);
 
   const { settings, trainingConfig, addTrainingResult } = useGameStore();
+  const effectiveTrainingConfig = useMemo(
+    () => resolveTrainingConfigForMode(trainingConfig, trainingType),
+    [trainingConfig, trainingType]
+  );
   const {
     isLocked,
     lockMode,
@@ -71,21 +81,21 @@ export default function GameCanvas({
     if (!canvasRef.current) return;
 
     const canvas = canvasRef.current;
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
+    const canvasMetrics = resizeCanvasToDisplaySize(canvas);
+    frameQualityRef.current = new FrameQualitySampler();
 
     // 根据训练类型创建引擎
     let engine: AnyEngine;
     switch (trainingType) {
       case 'tracking':
-        engine = new TrackingEngine(canvas, trainingConfig);
+        engine = new TrackingEngine(canvas, effectiveTrainingConfig);
         break;
       case 'flicking':
-        engine = new FlickingEngine(canvas, trainingConfig);
+        engine = new FlickingEngine(canvas, effectiveTrainingConfig);
         break;
       case 'gridshot':
       default:
-        engine = new GameEngine(canvas, trainingConfig);
+        engine = new GameEngine(canvas, effectiveTrainingConfig);
         break;
     }
 
@@ -104,7 +114,7 @@ export default function GameCanvas({
           soundManager.play('start');
           trackEvent('start_training', {
             mode: trainingType,
-            duration: trainingConfig.duration,
+            duration: effectiveTrainingConfig.duration,
             game: settings.sensitivity.game,
             sensitivity: settings.sensitivity.sensitivity,
             dpi: settings.sensitivity.dpi,
@@ -115,27 +125,55 @@ export default function GameCanvas({
         if (state === 'finished') {
           soundManager.play('finish');
           const results = engine.getResults();
-          const trainingResult: TrainingResult = {
+          const resolvedInputMode =
+            inputMode === 'raw'
+              ? 'raw'
+              : inputMode === 'pointer-lock'
+              ? 'pointer-lock'
+              : 'browser-fallback';
+          const scoringVersion = SCORING_VERSION[trainingType];
+          const sensitivityFactor = getSensitivityFactor();
+          const comparisonKey = buildTrainingComparisonKey({
+            trainingType,
+            duration: effectiveTrainingConfig.duration,
+            config: effectiveTrainingConfig,
+            inputMode: resolvedInputMode,
+            aimEngine: 'angular',
+            engineVersion: AIM_ENGINE_VERSION,
+            scoringVersion,
+            sensitivityFactor,
+          });
+          const frameQuality = frameQualityRef.current.summarize();
+          const draftResult: TrainingResult = {
             trainingType,
             ...results,
-            duration: trainingConfig.duration,
+            duration: effectiveTrainingConfig.duration,
             timestamp: Date.now(),
-            config: trainingConfig,
-            inputMode:
-              inputMode === 'raw'
-                ? 'raw'
-                : inputMode === 'pointer-lock'
-                ? 'pointer-lock'
-                : 'browser-fallback',
+            config: effectiveTrainingConfig,
+            inputMode: resolvedInputMode,
             calibrationMultiplier: settings.sensitivity.calibrationMultiplier ?? 1,
+            sensitivityFactor,
             aimEngine: 'angular',
             routineId: routineContext?.routineId,
             routineStepId: routineContext?.stepId,
             routineStepName: routineContext?.stepName,
+            engineVersion: AIM_ENGINE_VERSION,
+            scoringVersion,
+            comparisonKey,
+            ...frameQuality,
+            viewportWidth: canvasMetrics.width,
+            viewportHeight: canvasMetrics.height,
+            devicePixelRatio: canvasMetrics.devicePixelRatio,
+          };
+          const trainingResult: TrainingResult = {
+            ...draftResult,
+            ...evaluateRunValidity(draftResult),
           };
           setResult(trainingResult);
-          addTrainingResult(trainingResult);
-          onComplete?.(trainingResult);
+          if (trainingResult.runValidity !== 'incomplete') {
+            addTrainingResult(trainingResult);
+            onComplete?.(trainingResult);
+          }
           exitLock();
           trackEvent('complete_training', {
             mode: trainingType,
@@ -144,6 +182,13 @@ export default function GameCanvas({
             input_mode: inputMode,
             calibration_multiplier: settings.sensitivity.calibrationMultiplier ?? 1,
             aim_engine: 'angular',
+            engine_version: AIM_ENGINE_VERSION,
+            scoring_version: scoringVersion,
+            comparison_key: comparisonKey,
+            frame_p95_ms: frameQuality.frameDeltaP95Ms,
+            frames_over_50_ms: frameQuality.framesOver50Ms,
+            run_validity: trainingResult.runValidity,
+            difficulty_level: effectiveTrainingConfig.difficultyLevel,
             routine_id: routineContext?.routineId,
             routine_step_id: routineContext?.stepId,
           });
@@ -158,10 +203,30 @@ export default function GameCanvas({
       onTargetExpire: () => {
         soundManager.play('miss');
       },
+      onTick: (deltaTime: number) => {
+        frameQualityRef.current.record(deltaTime);
+      },
     });
 
     engineRef.current = engine;
-  }, [trainingType, trainingConfig, getSensitivityFactor, settings, addTrainingResult, onComplete, exitLock, inputMode, routineContext]);
+  }, [trainingType, effectiveTrainingConfig, getSensitivityFactor, settings, addTrainingResult, onComplete, exitLock, inputMode, routineContext]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const resize = () => resizeCanvasToDisplaySize(canvas);
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    window.addEventListener('resize', resize);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
 
   // 开始游戏（带倒计时）
   const startGame = useCallback(() => {
@@ -304,6 +369,19 @@ export default function GameCanvas({
     document.addEventListener('keydown', handlePausedKeyDown);
     return () => document.removeEventListener('keydown', handlePausedKeyDown);
   }, [gameState, resumeTraining]);
+
+  useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (document.visibilityState !== 'hidden' || gameState !== 'playing') return;
+      resumePendingRef.current = false;
+      engineRef.current?.pause();
+      setGameState('paused');
+      exitLock();
+    };
+
+    document.addEventListener('visibilitychange', pauseWhenHidden);
+    return () => document.removeEventListener('visibilitychange', pauseWhenHidden);
+  }, [gameState, exitLock]);
 
   // 输入处理 - 始终启用（不仅仅是锁定时）
   useGameInput(

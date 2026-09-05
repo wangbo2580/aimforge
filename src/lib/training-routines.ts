@@ -261,7 +261,9 @@ export function getAdaptiveStepConfig(
   step: TrainingRoutineStep,
   previousResults: TrainingResult[]
 ): Partial<TrainingConfig> {
-  const previous = previousResults[previousResults.length - 1];
+  // A result from another mode has a different scoring contract and must not
+  // silently change this step's difficulty.
+  const previous = [...previousResults].reverse().find((result) => result.trainingType === step.type);
   if (!previous) return step.config;
 
   const nextConfig: Partial<TrainingConfig> = { ...step.config };
@@ -288,21 +290,19 @@ export function getWarmupSummary(results: TrainingResult[]) {
   const avgReaction = average(reactionResults.map((result) => result.avgReactionTime));
   const rawInputRuns = results.filter((result) => result.inputMode === 'raw').length;
 
-  const weakResult = [...results].sort((a, b) => {
-    const aScore = a.accuracy * 0.7 + Math.min(a.score / 10, 100) * 0.3;
-    const bScore = b.accuracy * 0.7 + Math.min(b.score / 10, 100) * 0.3;
-    return aScore - bScore;
-  })[0];
+  // Score units differ by mode, so the same-session observation uses only the
+  // shared percentage signal and is never presented as a longitudinal trend.
+  const weakResult = [...results].sort((a, b) => a.accuracy - b.accuracy)[0];
 
   const weakMode = weakResult?.trainingType ?? 'gridshot';
   const weakModeLabel = weakResult?.routineStepName ?? weakMode;
 
   const recommendation =
     weakMode === 'tracking'
-      ? 'Your tracking was the weakest signal today. Add one extra Tracking run before queueing.'
+      ? 'Tracking had the lowest measured accuracy in this session. Repeat the same setup once to confirm it before changing difficulty.'
       : weakMode === 'flicking'
-      ? 'Your flick finish was the weakest signal today. Repeat Flicking once with accuracy-first pacing.'
-      : 'Your click rhythm was the weakest signal today. Repeat Gridshot once before switching to CS2.';
+      ? 'Flicking had the lowest measured accuracy in this session. Repeat the same setup once with accuracy-first pacing.'
+      : 'Gridshot had the lowest measured accuracy in this session. Repeat the same setup once before changing difficulty.';
 
   return {
     avgAccuracy,

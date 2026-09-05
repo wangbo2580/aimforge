@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:game": "node --experimental-strip-types --test tests/game-runtime.test.ts tests/training-comparison.test.ts tests/weekly-report-comparison.test.ts tests/difficulty-coach.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

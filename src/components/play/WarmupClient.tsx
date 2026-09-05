@@ -194,7 +194,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   }, [routine.id, totalDuration]);
 
   useEffect(() => {
-    updateTrainingConfig(adaptiveConfig);
+    updateTrainingConfig({ ...adaptiveConfig, difficultyLevel: 'custom' });
     trackEvent('warmup_step_view', {
       routine_id: routine.id,
       step_id: activeStep.id,

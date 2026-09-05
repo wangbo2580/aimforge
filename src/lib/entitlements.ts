@@ -6,19 +6,20 @@ import { createClient } from '@/lib/supabase/server';
 // Free 每周 AI Coach 次数上限；Pro 视为无限（设一个防滥用的高上限）
 export interface Entitlements {
   userId: string | null;
+  email: string | null;
   isPro: boolean;
 }
 
 export async function getEntitlements(): Promise<Entitlements> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    return { userId: null, isPro: false };
+    return { userId: null, email: null, isPro: false };
   }
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { userId: null, isPro: false };
+  if (!user) return { userId: null, email: null, isPro: false };
 
   const { data: profile } = await supabase
     .from('profiles')
@@ -31,5 +32,5 @@ export async function getEntitlements(): Promise<Entitlements> {
     !profile?.plan_expires_at || new Date(profile.plan_expires_at).getTime() > Date.now();
   const isPro = plan === 'pro' && notExpired;
 
-  return { userId: user.id, isPro };
+  return { userId: user.id, email: user.email ?? null, isPro };
 }
