@@ -10,6 +10,43 @@ import { enrichAimCoachHistory } from '@/lib/aim-coach-history';
 const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash';
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isValidInput(value: unknown): value is AimCoachInput {
+  if (!value || typeof value !== 'object') return false;
+  const input = value as Partial<AimCoachInput>;
+  if (!Array.isArray(input.results) || input.results.length === 0 || input.results.length > 10) return false;
+  if (!input.summary || typeof input.summary !== 'object') return false;
+
+  const validSummary = isFiniteNumber(input.summary.avgAccuracy)
+    && isFiniteNumber(input.summary.avgScore)
+    && isFiniteNumber(input.summary.avgReaction)
+    && isFiniteNumber(input.summary.rawInputRuns)
+    && typeof input.summary.weakMode === 'string'
+    && typeof input.summary.weakModeLabel === 'string'
+    && typeof input.summary.recommendation === 'string';
+  if (!validSummary) return false;
+
+  return input.results.every((result) => Boolean(
+    result
+    && ['gridshot', 'tracking', 'flicking'].includes(result.trainingType)
+    && isFiniteNumber(result.score)
+    && isFiniteNumber(result.accuracy)
+    && isFiniteNumber(result.avgReactionTime)
+    && isFiniteNumber(result.bestReactionTime)
+    && isFiniteNumber(result.totalTargets)
+    && isFiniteNumber(result.hits)
+    && isFiniteNumber(result.misses)
+    && isFiniteNumber(result.duration)
+    && isFiniteNumber(result.timestamp)
+    && result.config
+    && isFiniteNumber(result.config.duration)
+    && typeof result.config.targetSize === 'string'
+  ));
+}
+
 function parseJsonObject(text: string) {
   try {
     return JSON.parse(text);
@@ -78,15 +115,19 @@ function normalizeDiagnosis(
 }
 
 export async function POST(request: NextRequest) {
-  let input: AimCoachInput;
+  let parsedInput: unknown;
 
   try {
-    input = await request.json();
+    parsedInput = await request.json();
   } catch {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  input = await enrichAimCoachHistory(input);
+  if (!isValidInput(parsedInput)) {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
+
+  const input = await enrichAimCoachHistory(parsedInput);
 
   const fallback = buildLocalAimCoachDiagnosis(input);
   const apiKey = process.env.OPENROUTER_API_KEY;
