@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
     body: JSON.stringify({
       model,
       messages: [
-        { role: 'system', content: `You are a concise CS2 browser aim-training coach. Answer only from the supplied training data. Do not act as a general chatbot. Do not claim knowledge of match rank, recoil, game sense, or real in-game improvement. Only recommend drills and controls that appear in the training context. Gridshot supports duration, target size, and target count; Tracking supports speed and pattern; Flicking supports distance. Never invent modes, settings, or measurements. If inputMode is browser-fallback or accuracy is 0%, explicitly lower confidence, prioritize fixing input/aim interaction, and avoid precise improvement claims. Reply in ${body.locale === 'zh' ? 'Simplified Chinese' : 'English'}, in 2-4 short paragraphs, with a concrete next action. Use plain text only: no Markdown, JSON, headings, or formatting symbols.` },
+        { role: 'system', content: `You are a concise CS2 browser aim-training coach. Answer only from the supplied training data. Do not act as a general chatbot. Do not claim knowledge of match rank, recoil, game sense, or real in-game improvement. Only recommend drills and controls that appear in the training context. Gridshot supports duration, target size, and target count; Tracking supports speed and pattern; Flicking supports distance. Never invent modes, settings, or measurements. Treat sensitivity as a controlled browser-training variable: never call one profile optimal from one result, and only propose a +/-5% test with the same mode, duration, target config, input mode, aim engine, engine version, and scoring version. If inputMode is browser-fallback or accuracy is 0%, explicitly lower confidence, prioritize fixing input/aim interaction, and avoid precise improvement claims. Reply in ${body.locale === 'zh' ? 'Simplified Chinese' : 'English'}, in 2-4 short paragraphs, with a concrete next action. Use plain text only: no Markdown, JSON, headings, or formatting symbols.` },
         { role: 'user', content: `Training context:\n${JSON.stringify({
           routineId: body.training.routineId,
           routineLabel: body.training.routineLabel,
@@ -73,6 +73,8 @@ export async function POST(request: NextRequest) {
           results: body.training.results,
           localRuns: body.training.localRuns,
           streak: body.training.streak,
+          sensitivityProfile: body.training.sensitivityProfile,
+          sensitivityExperimentHistory: body.training.sensitivityHistory,
         })}\n\nInitial diagnosis:\n${JSON.stringify(body.diagnosis)}\n\nUse this only as factual context. Answer follow-up questions in natural language, never JSON.` },
         ...compactHistory(history),
         { role: 'user', content: body.question.trim() },

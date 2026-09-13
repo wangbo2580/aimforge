@@ -1,6 +1,6 @@
 // 敏感度计算工具
 
-import { SensitivityConfig } from '@/types/game';
+import type { SensitivityConfig } from '../types/game';
 
 /**
  * 计算 cm/360 (转360度需要移动的厘米数)

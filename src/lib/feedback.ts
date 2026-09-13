@@ -44,6 +44,7 @@ export interface FeedbackContext {
   sensitivityGame?: string;
   sensitivity?: number;
   dpi?: number;
+  edpi?: number;
   cm360?: number;
   routineId?: string;
   routineStepId?: string;

@@ -69,6 +69,7 @@ export interface TrainingResult {
   inputMode?: 'raw' | 'pointer-lock' | 'browser-fallback';
   calibrationMultiplier?: number;
   sensitivityFactor?: number;
+  sensitivityProfile?: SensitivityProfile;
   aimEngine?: 'cursor' | 'angular';
   routineId?: string;
   routineStepId?: string;
@@ -95,6 +96,17 @@ export interface SensitivityConfig {
   mYaw?: number; // CS2专用
   cm360?: number; // 计算值
   calibrationMultiplier?: number;
+}
+
+// Immutable snapshot attached to a completed run. Coach and comparison logic
+// must use the setting that produced the run, not whatever is selected later.
+export interface SensitivityProfile {
+  game: SensitivityConfig['game'];
+  sensitivity: number;
+  dpi: number;
+  edpi?: number;
+  cm360: number;
+  calibrationMultiplier: number;
 }
 
 // 游戏设置

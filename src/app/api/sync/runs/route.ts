@@ -55,6 +55,14 @@ interface IncomingRun {
   viewportHeight?: number;
   devicePixelRatio?: number;
   sensitivityFactor?: number;
+  sensitivityProfile?: {
+    game?: string;
+    sensitivity?: number;
+    dpi?: number;
+    edpi?: number;
+    cm360?: number;
+    calibrationMultiplier?: number;
+  };
   runValidity?: string;
 }
 
@@ -83,7 +91,7 @@ export async function GET(request: Request) {
   const supabase = await createClient();
   const { data, error, count } = await supabase
     .from('training_runs')
-    .select('client_run_id,training_type,score,accuracy,avg_reaction_time,duration,input_mode,aim_engine,target_size,target_count,move_pattern,speed,target_distance,target_lifetime_ms,difficulty_level,engine_version,scoring_version,comparison_key,sensitivity_factor,run_validity,performed_at', { count: 'exact' })
+    .select('client_run_id,training_type,score,accuracy,avg_reaction_time,duration,input_mode,aim_engine,target_size,target_count,move_pattern,speed,target_distance,target_lifetime_ms,difficulty_level,engine_version,scoring_version,comparison_key,sensitivity_factor,sensitivity_game,sensitivity_value,sensitivity_dpi,sensitivity_edpi,sensitivity_cm360,calibration_multiplier,run_validity,performed_at', { count: 'exact' })
     .eq('user_id', entitlements.userId)
     .order('performed_at', { ascending: false })
     .limit(limit);
@@ -155,7 +163,6 @@ export async function POST(request: Request) {
       total_active_time: finiteNumber(r.totalActiveTime),
       duration: finiteNumber(r.duration),
       input_mode: r.inputMode ?? null,
-      calibration_multiplier: r.calibrationMultiplier ?? null,
       aim_engine: r.aimEngine ?? null,
       target_size: allowedString(r.config?.targetSize, VALID_TARGET_SIZES),
       target_count: finiteNumber(r.config?.targetCount),
@@ -175,6 +182,12 @@ export async function POST(request: Request) {
       viewport_height: finiteNumber(r.viewportHeight),
       device_pixel_ratio: finiteNumber(r.devicePixelRatio),
       sensitivity_factor: finiteNumber(r.sensitivityFactor),
+      sensitivity_game: allowedString(r.sensitivityProfile?.game, new Set(['cs2', 'valorant', 'custom'])),
+      sensitivity_value: finiteNumber(r.sensitivityProfile?.sensitivity),
+      sensitivity_dpi: finiteNumber(r.sensitivityProfile?.dpi),
+      sensitivity_edpi: finiteNumber(r.sensitivityProfile?.edpi),
+      sensitivity_cm360: finiteNumber(r.sensitivityProfile?.cm360),
+      calibration_multiplier: finiteNumber(r.sensitivityProfile?.calibrationMultiplier ?? r.calibrationMultiplier),
       run_validity: allowedString(r.runValidity, VALID_RUN_VALIDITY),
       performed_at: new Date(r.timestamp as number).toISOString(),
     }));

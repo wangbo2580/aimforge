@@ -20,6 +20,7 @@ import { AIM_ENGINE_VERSION, FrameQualitySampler, SCORING_VERSION } from '@/lib/
 import { buildTrainingComparisonKey } from '@/lib/training-comparison';
 import { evaluateRunValidity } from '@/lib/run-validity';
 import { resolveTrainingConfigForMode } from '@/lib/training-difficulty';
+import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
 
 interface GameCanvasProps {
   trainingType: TrainingType;
@@ -153,6 +154,7 @@ export default function GameCanvas({
             inputMode: resolvedInputMode,
             calibrationMultiplier: settings.sensitivity.calibrationMultiplier ?? 1,
             sensitivityFactor,
+            sensitivityProfile: buildSensitivityProfile(settings.sensitivity),
             aimEngine: 'angular',
             routineId: routineContext?.routineId,
             routineStepId: routineContext?.stepId,

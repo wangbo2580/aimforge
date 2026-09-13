@@ -45,6 +45,7 @@ interface FeedbackInfo {
     sensitivityGame?: string;
     sensitivity?: number;
     dpi?: number;
+    edpi?: number;
     cm360?: number;
     routineId?: string;
     routineStepId?: string;
@@ -94,6 +95,7 @@ export const slackTemplates = {
       info.context?.routineStepName ? `*Routine step:*\n${info.context.routineStepName}` : null,
       typeof info.context?.calibrationMultiplier === 'number' ? `*Calibration:*\n${info.context.calibrationMultiplier}x` : null,
       info.context?.sensitivityGame ? `*Sensitivity:*\n${info.context.sensitivityGame} ${info.context.sensitivity ?? '?'} @ ${info.context.dpi ?? '?'} DPI` : null,
+      typeof info.context?.edpi === 'number' ? `*eDPI:*\n${info.context.edpi}` : null,
       typeof info.context?.cm360 === 'number' ? `*cm/360:*\n${info.context.cm360} cm` : null,
       info.context?.targetSize ? `*Config:*\nsize=${info.context.targetSize}, duration=${info.context.duration ?? '?'}s` : null,
       info.context?.targetCount ? `*Targets:*\n${info.context.targetCount}` : null,

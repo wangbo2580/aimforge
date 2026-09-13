@@ -32,6 +32,9 @@ const stringContextLimits: Record<string, number> = {
   movePattern: 80,
   speed: 80,
   targetDistance: 80,
+  difficultyLevel: 40,
+  runValidity: 40,
+  comparisonKey: 500,
   selectedOption: 120,
   inputMode: 80,
   aimEngine: 80,
@@ -61,6 +64,8 @@ const numericContextKeys = new Set([
   'sensitivity',
   'dpi',
   'cm360',
+  'edpi',
+  'targetLifetimeMs',
 ]);
 
 function asRecord(value: unknown): Record<string, unknown> | null {

@@ -7,6 +7,7 @@ import GameCanvas from '@/components/game/GameCanvas';
 import SensitivityConfig from '@/components/game/SensitivityConfig';
 import AiCoachFeedback from '@/components/game/AiCoachFeedback';
 import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
+import SensitivityCoachCard from '@/components/game/SensitivityCoachCard';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import { trackEvent } from '@/lib/analytics';
@@ -27,6 +28,14 @@ import {
 import { useGameStore } from '@/store/game-store';
 import { TrainingResult, TrainingType } from '@/types/game';
 import { useEntitlements } from '@/lib/entitlements/context';
+import {
+  buildSensitivityProfile,
+  buildSensitivityRunComparisons,
+  buildSensitivityVariant,
+  countComparableSensitivityRuns,
+  type SensitivityTestDirection,
+} from '@/lib/sensitivity-coach';
+import type { SensitivityProfile } from '@/types/game';
 
 function formatDuration(seconds: number) {
   const minutes = Math.floor(seconds / 60);
@@ -143,6 +152,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const { isPro } = useEntitlements();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const updateTrainingConfig = useGameStore((state) => state.updateTrainingConfig);
+  const settings = useGameStore((state) => state.settings);
+  const updateSettings = useGameStore((state) => state.updateSettings);
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const [activeIndex, setActiveIndex] = useState(0);
   const [results, setResults] = useState<TrainingResult[]>([]);
@@ -159,10 +170,12 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const [stepReviewResult, setStepReviewResult] = useState<TrainingResult | null>(null);
   const [selectedRole, setSelectedRole] = useState<CoachRole>('rifler');
+  const [pendingSensitivityProfile, setPendingSensitivityProfile] = useState<SensitivityProfile | null>(null);
   const resultsRef = useRef<TrainingResult[]>([]);
   const finishRecordedRef = useRef(false);
   const planPreviewTrackedRef = useRef(false);
   const aiRequestedRef = useRef(false);
+  const sensitivityComparisonTrackedRef = useRef(false);
 
   const routine = useMemo(() => getRoutineById(routineId), [routineId]);
   const routineSteps = routine.steps;
@@ -179,7 +192,18 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     () => buildProPlanPreview(summary.weakMode, selectedRole),
     [selectedRole, summary.weakMode]
   );
-
+  const sensitivityProfile = useMemo(
+    () => buildSensitivityProfile(settings.sensitivity),
+    [settings.sensitivity]
+  );
+  const coachSensitivityProfile = useMemo(
+    () => results.at(-1)?.sensitivityProfile ?? sensitivityProfile,
+    [results, sensitivityProfile]
+  );
+  const coachEvidenceRun = useMemo(
+    () => [...results].reverse().find((result) => result.trainingType === summary.weakMode) ?? results.at(-1),
+    [results, summary.weakMode]
+  );
   useEffect(() => {
     const timerId = window.setTimeout(() => {
       setProgress(readWarmupProgress());
@@ -243,6 +267,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       setProgress(nextProgress);
 
       const currentSummary = getWarmupSummary(resultsRef.current);
+      const completedProfile = resultsRef.current.at(-1)?.sensitivityProfile ?? sensitivityProfile;
       setAiDiagnosis(
         buildLocalAimCoachDiagnosis({
           routineId: routine.id,
@@ -251,6 +276,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
           summary: currentSummary,
           localRuns: trainingHistory.length,
           streak: nextProgress.streak,
+          sensitivityProfile: completedProfile,
         })
       );
       trackEvent('warmup_complete', {
@@ -262,7 +288,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
         streak: nextProgress.streak,
       });
     }
-  }, [routine.id, routine.label, trainingHistory.length]);
+  }, [routine.id, routine.label, sensitivityProfile, trainingHistory.length]);
 
   const continueRoutine = useCallback(() => {
     setStepReviewResult(null);
@@ -290,6 +316,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     finishRecordedRef.current = false;
     planPreviewTrackedRef.current = false;
     aiRequestedRef.current = false;
+    sensitivityComparisonTrackedRef.current = false;
     setResults([]);
     setIsFinished(false);
     setActiveIndex(0);
@@ -298,10 +325,38 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     setInterestStatus('idle');
     setShareStatus('idle');
     setStepReviewResult(null);
+    setPendingSensitivityProfile(null);
     trackEvent('warmup_restart', {
       routine_id: routine.id,
     });
   };
+
+  const applySensitivityTest = useCallback((direction: SensitivityTestDirection) => {
+    // Always branch from the setting that produced the completed run. This keeps
+    // both buttons at a true +/-5% from the same baseline even after one variant
+    // has already been selected.
+    const baselineConfig = {
+      ...settings.sensitivity,
+      game: coachSensitivityProfile.game,
+      sensitivity: coachSensitivityProfile.sensitivity,
+      dpi: coachSensitivityProfile.dpi,
+      cm360: coachSensitivityProfile.game === 'custom' ? coachSensitivityProfile.cm360 : settings.sensitivity.cm360,
+      calibrationMultiplier: coachSensitivityProfile.calibrationMultiplier,
+    };
+    const nextConfig = buildSensitivityVariant(baselineConfig, direction);
+    const nextProfile = buildSensitivityProfile(nextConfig);
+    updateSettings({ sensitivity: nextConfig });
+    setPendingSensitivityProfile(nextProfile);
+    trackEvent('sensitivity_coach_variant_apply', {
+      direction,
+      previous_cm360: coachSensitivityProfile.cm360,
+      next_cm360: nextProfile.cm360,
+      previous_edpi: coachSensitivityProfile.edpi,
+      next_edpi: nextProfile.edpi,
+      weak_mode: summary.weakMode,
+      source: 'warmup_complete',
+    });
+  }, [coachSensitivityProfile, settings.sensitivity, summary.weakMode, updateSettings]);
 
   useEffect(() => {
     if (!isFinished || results.length === 0) return;
@@ -325,6 +380,33 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       .slice(0, 5)
       .reverse();
   }, [results, trainingHistory]);
+  const comparableSensitivityRuns = useMemo(
+    () => countComparableSensitivityRuns(results, recentCoachHistory),
+    [recentCoachHistory, results]
+  );
+  const sensitivityComparisons = useMemo(
+    () => buildSensitivityRunComparisons(results, recentCoachHistory),
+    [recentCoachHistory, results]
+  );
+
+  useEffect(() => {
+    if (!isFinished || sensitivityComparisons.length === 0 || sensitivityComparisonTrackedRef.current) return;
+    sensitivityComparisonTrackedRef.current = true;
+    trackEvent('sensitivity_comparison_view', {
+      routine_id: routine.id,
+      compared_modes: sensitivityComparisons.map((comparison) => comparison.mode).join(','),
+      comparison_count: sensitivityComparisons.length,
+      current_cm360: coachSensitivityProfile.cm360,
+      current_edpi: coachSensitivityProfile.edpi,
+    });
+    trackEvent('sensitivity_test_complete', {
+      routine_id: routine.id,
+      compared_modes: sensitivityComparisons.map((comparison) => comparison.mode).join(','),
+      comparison_count: sensitivityComparisons.length,
+      current_cm360: coachSensitivityProfile.cm360,
+      current_edpi: coachSensitivityProfile.edpi,
+    });
+  }, [coachSensitivityProfile, isFinished, routine.id, sensitivityComparisons]);
 
   const requestDeepDiagnosis = useCallback(() => {
     if (aiRequestedRef.current) return; // 一局仅一次：点过即锁，换新一局（restart）才解锁
@@ -339,13 +421,17 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       localRuns: trainingHistory.length,
       streak: progress.streak,
       history: recentCoachHistory,
+      sensitivityHistory: recentCoachHistory,
       historySource: 'local',
+      sensitivityProfile: coachSensitivityProfile,
     };
 
     trackEvent('ai_coach_deep_click', {
       routine_id: routine.id,
       weak_mode: summary.weakMode,
       local_runs: trainingHistory.length,
+      sensitivity_cm360: coachSensitivityProfile.cm360,
+      sensitivity_edpi: coachSensitivityProfile.edpi,
     });
 
     fetch('/api/aim-coach', {
@@ -371,7 +457,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       .catch(() => {
         setAiStatus('fallback');
       });
-  }, [locale, progress.streak, recentCoachHistory, results, routine.id, routine.label, summary, trainingHistory.length]);
+  }, [coachSensitivityProfile, locale, progress.streak, recentCoachHistory, results, routine.id, routine.label, summary, trainingHistory.length]);
 
   const handleRoleSelect = (role: CoachRole) => {
     setSelectedRole(role);
@@ -574,6 +660,18 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   `Raw input was active in ${summary.rawInputRuns}/${results.length} steps.`}
               </p>
 
+              <SensitivityCoachCard
+                locale={locale}
+                profile={coachSensitivityProfile}
+                weakModeLabel={summary.weakModeLabel}
+                accuracy={summary.avgAccuracy}
+                comparableRunCount={comparableSensitivityRuns}
+                comparisons={sensitivityComparisons}
+                pendingProfile={pendingSensitivityProfile}
+                onApplyVariant={applySensitivityTest}
+                onStartComparison={restartWarmup}
+              />
+
               {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}
               {aiStatus === 'idle' && (
                 <>
@@ -603,7 +701,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   {aiStatus === 'ready' && (
                     <AiCoachFollowUp
                       clientRunId={`routine-${routine.id}-${results[results.length - 1]?.timestamp ?? 'completed'}`}
-                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak, history: recentCoachHistory, historySource: 'local' }}
+                      training={{ routineId: routine.id, routineLabel: routine.label, results, summary, localRuns: trainingHistory.length, streak: progress.streak, history: recentCoachHistory, sensitivityHistory: recentCoachHistory, historySource: 'local', sensitivityProfile: coachSensitivityProfile }}
                       diagnosis={aiDiagnosis}
                     />
                   )}
@@ -618,6 +716,23 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                       accuracy: Number(summary.avgAccuracy.toFixed(1)),
                       routineId: routine.id,
                       localRuns: trainingHistory.length,
+                      inputMode: coachEvidenceRun?.inputMode,
+                      aimEngine: coachEvidenceRun?.aimEngine,
+                      targetSize: coachEvidenceRun?.config.targetSize,
+                      targetCount: coachEvidenceRun?.config.targetCount,
+                      movePattern: coachEvidenceRun?.config.movePattern,
+                      speed: coachEvidenceRun?.config.speed,
+                      targetDistance: coachEvidenceRun?.config.targetDistance,
+                      targetLifetimeMs: coachEvidenceRun?.config.targetLifetimeMs,
+                      difficultyLevel: coachEvidenceRun?.config.difficultyLevel,
+                      runValidity: coachEvidenceRun?.runValidity,
+                      comparisonKey: coachEvidenceRun?.comparisonKey ?? undefined,
+                      sensitivityGame: coachSensitivityProfile.game,
+                      sensitivity: coachSensitivityProfile.sensitivity,
+                      dpi: coachSensitivityProfile.dpi,
+                      edpi: coachSensitivityProfile.edpi,
+                      cm360: coachSensitivityProfile.cm360,
+                      calibrationMultiplier: coachSensitivityProfile.calibrationMultiplier,
                     }}
                   />
                 </>

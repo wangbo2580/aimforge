@@ -1,4 +1,4 @@
-import { TrainingResult } from '@/types/game';
+import { SensitivityProfile, TrainingResult } from '@/types/game';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 
 export type AimCoachHistorySource = 'current' | 'local' | 'cloud' | 'hybrid';
@@ -20,7 +20,9 @@ export interface AimCoachInput {
   localRuns?: number;
   streak?: number;
   history?: TrainingResult[];
+  sensitivityHistory?: TrainingResult[];
   historySource?: AimCoachHistorySource;
+  sensitivityProfile?: SensitivityProfile;
 }
 
 export interface AimCoachDiagnosis {
@@ -89,6 +91,11 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
     : [];
   const trend = getAccuracyTrend(sameModeResults, zh);
   const latest = results.at(-1);
+  const sensitivityContext = input.sensitivityProfile
+    ? (zh
+      ? `本轮灵敏度快照为 ${input.sensitivityProfile.sensitivity} @ ${input.sensitivityProfile.dpi} DPI（${input.sensitivityProfile.cm360} cm/360，浏览器校准 ${input.sensitivityProfile.calibrationMultiplier.toFixed(2)}x）。`
+      : `This run used ${input.sensitivityProfile.sensitivity} @ ${input.sensitivityProfile.dpi} DPI (${input.sensitivityProfile.cm360} cm/360, ${input.sensitivityProfile.calibrationMultiplier.toFixed(2)}x browser calibration).`)
+    : '';
   const evidence = latest
     ? (zh
       ? `本轮准确率 ${latest.accuracy.toFixed(1)}%，命中 ${latest.hits} 次，失误 ${latest.misses} 次。`
@@ -129,9 +136,9 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
     diagnosis: `${weakModeCopy.diagnosis} ${trend}${zh ? '。' : '.'}`,
     evidence,
     nextDrill: weakModeCopy.nextDrill,
-    caution: lowInputConfidence
+    caution: `${lowInputConfidence
       ? (zh ? '本轮输入可信度有限，只能作为浏览器训练参考，不能等同于 CS2 实战手感。' : 'Input confidence was limited. Treat this as a browser practice result, not a precise CS2 hand-feel benchmark.')
-      : (zh ? '本轮输入状态正常。建议保持当前灵敏度和训练设置，先积累可比较的数据。' : 'Input confidence looked acceptable. Keep the same sensitivity and settings while building comparable history.'),
+      : (zh ? '本轮输入状态正常。建议保持当前灵敏度和训练设置，先积累可比较的数据。' : 'Input confidence looked acceptable. Keep the same sensitivity and settings while building comparable history.')} ${sensitivityContext}`.trim(),
     confidence: sameModeResults.length < 2 || lowInputConfidence ? 'low' : 'high',
     analysisRunCount: sameModeResults.length,
     historySource: input.historySource,
@@ -156,6 +163,7 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     misses: result.misses,
     duration: result.duration,
     config: result.config,
+    sensitivityProfile: result.sensitivityProfile,
     inputMode: result.inputMode,
     aimEngine: result.aimEngine,
   }));
@@ -169,6 +177,22 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     misses: result.misses,
     duration: result.duration,
     timestamp: result.timestamp,
+    sensitivityProfile: result.sensitivityProfile,
+  }));
+  const compactSensitivityHistory = (input.sensitivityHistory ?? []).map((result) => ({
+    mode: result.trainingType,
+    accuracy: Number(result.accuracy.toFixed(1)),
+    avgReactionTime: result.trainingType === 'flicking' ? result.avgReactionTime : null,
+    hitsPerSecond: result.trainingType === 'gridshot' && result.duration > 0 ? Number((result.hits / result.duration).toFixed(2)) : null,
+    duration: result.duration,
+    timestamp: result.timestamp,
+    config: result.config,
+    inputMode: result.inputMode,
+    aimEngine: result.aimEngine,
+    engineVersion: result.engineVersion,
+    scoringVersion: result.scoringVersion,
+    runValidity: result.runValidity,
+    sensitivityProfile: result.sensitivityProfile,
   }));
 
   return [
@@ -180,6 +204,8 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     'Cite concrete run metrics. With only one run, never declare a long-term weakness; state that more data is needed.',
     `Analysis scope: ${compactResults.length} current run(s) plus ${compactHistory.length} recent comparable ${input.historySource ?? 'local'} run(s). State the scope honestly and do not claim a trend beyond it.`,
     'Recommend only a drill that exists in the supplied results and only settings present in its config. Never invent a mode or setting.',
+    'Use the supplied sensitivity profile only as the setting that produced these browser-training results. Never claim it is the player best CS2 sensitivity from a single routine. Recommend a sensitivity change only as a controlled ±5% comparison with otherwise identical settings.',
+    'Sensitivity experiment history may contain a different sensitivity, but it is comparable only when mode, duration, target config, input mode, aim engine, engine version, and scoring version are identical and runValidity is valid. Do not infer across unmatched records.',
     'The next drill must be immediately executable in this product and should include one measurable target.',
     'Metric definitions: Gridshot speed is hits per second; do not use its target-age reaction time. Flicking speed uses average single-target reaction time. Tracking uses on-target accuracy, active seconds, and on-target seconds.',
     'Return strict JSON with keys: headline, evidence, diagnosis, nextDrill, caution, confidence.',
@@ -194,6 +220,8 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
         streak: input.streak,
         results: compactResults,
         recentHistory: compactHistory,
+        sensitivityExperimentHistory: compactSensitivityHistory,
+        sensitivityProfile: input.sensitivityProfile,
         supportedCapabilities: {
           gridshot: ['duration', 'targetSize', 'targetCount'],
           tracking: ['duration', 'targetSize', 'movePattern', 'speed'],
