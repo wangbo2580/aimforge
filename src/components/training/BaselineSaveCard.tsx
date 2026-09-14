@@ -202,6 +202,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
       </section>
 
       {!isPro
+        && source !== 'result_screen'
         && trainingDays.dayCount >= 2
         && typeof persistedBaselineCount === 'number'
         && persistedBaselineCount > 0

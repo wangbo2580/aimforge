@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import AccountClient from './AccountClient';
 import Header from '@/components/layout/Header';
@@ -44,6 +45,7 @@ export default async function AccountPage() {
   return (<><Header />
     <div className="container mx-auto max-w-2xl px-4 py-12">
       <AccountHeading />
+      <Link href="/account/program" className="mb-6 block rounded-lg border border-blue-500/40 p-4 font-semibold text-blue-300">Personal training program / 个性化训练计划 →</Link>
       <AccountClient
         user={{
           id: user.id,

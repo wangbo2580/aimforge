@@ -59,8 +59,8 @@ export default function BaselineProPreview({
               `你的 ${modeLabel} 已形成跨训练日变化`,
             )
           : text(
-              'Your history is ready for a focused next-step plan',
-              '你的训练历史已经可以生成聚焦的下一步计划',
+              'Build matching records before choosing a plan',
+              '先积累同条件记录，再选择训练计划',
             )}
       </h3>
       {comparison && scoreDelta !== null && accuracyDelta !== null ? (
@@ -81,8 +81,8 @@ export default function BaselineProPreview({
       ) : (
         <p className="mt-2 text-sm leading-6 text-gray-300">
           {text(
-            'You returned on another day. Repeat the same drill once to unlock a clean cross-day comparison.',
-            '你已经在另一个训练日返回。再完成一次相同训练，即可形成可靠的跨日对比。',
+            'You returned on another day. Keep the same settings and input mode; legacy or incomplete records may require a fresh baseline.',
+            '你已跨日返回。继续保持配置与输入方式一致；旧记录或不完整记录可能需要重新建立基线。',
           )}
         </p>
       )}

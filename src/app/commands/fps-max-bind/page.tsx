@@ -235,8 +235,8 @@ export default async function FpsMaxBindPage() {
               <p>
                 No.{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">fps_max</code>{' '}
-                is a vanilla CS2 command. Pros use it. It works on Valve Premier matchmaking, FaceIt,
-                ESEA, every tournament. There&apos;s nothing to worry about VAC-wise.
+                changes the frame-rate cap rather than automating player input. Check your tournament
+                rules separately; this guide does not guarantee anti-cheat outcomes.
               </p>
 
               <h3 className="text-lg font-semibold text-white mt-6 mb-2">What about vsync and g-sync?</h3>

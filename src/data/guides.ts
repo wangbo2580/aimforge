@@ -2393,7 +2393,7 @@ A realistic plan:
 
 1. **Warm up for 15 minutes before queueing.** Use [Gridshot](/play/gridshot) or [tracking](/play/tracking) — pick one and stick with it for two weeks.
 2. **Lock in your sensitivity once.** Use the [sensitivity converter](/tools/sensitivity-converter) if you're coming from another game, then don't touch it for a month.
-3. **Bind a jumpthrow.** [Our jumpthrow guide](/commands/jumpthrow-bind) takes five minutes — instantly unlocks every smoke lineup tutorial on YouTube.
+3. **Practice manual jumpthrows.** [Our jumpthrow guide](/commands/jumpthrow-bind) explains input restrictions and how to remove old multi-action aliases.
 4. **Pick three smokes per side per map.** Don't try to learn every utility. Three default smokes you can do in your sleep is enough.
 5. **Watch one demo per session.** Five minutes of your own demo at the end of each session, focused on positioning, not on aim.
 
@@ -2450,7 +2450,7 @@ Valve 没公开 Premier 算法,但社区实测出两条结论:
 
 1. **排位前热身 15 分钟。** [Gridshot](/play/gridshot) 或 [tracking](/play/tracking) 选一个,坚持两周。
 2. **灵敏度定一次就别动。** 从别的游戏过来用[灵敏度换算工具](/tools/sensitivity-converter),定完一个月内不要改。
-3. **绑个跳投。** [跳投绑定指南](/commands/jumpthrow-bind) 五分钟搞定,YouTube 上所有 smoke 教程立刻能用。
+3. **练习手动跳投。** [跳投指南](/commands/jumpthrow-bind) 解释输入限制以及怎样移除旧复合绑定。
 4. **每张图每边记 3 个 smoke。** 别想学全部投掷物——能闭眼丢的 3 个 default smoke 足够。
 5. **每局后看一段自己的 demo。** 五分钟看自己的录像,看走位不看枪法。
 

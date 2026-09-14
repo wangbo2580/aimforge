@@ -81,22 +81,16 @@ export function computeWeeklyMetrics(
   const comparableAccuracies = largestComparableGroup.flatMap((run) => typeof run.accuracy === 'number' ? [run.accuracy] : []);
   const overallAvgAccuracy = comparableAccuracies.length ? +avg(comparableAccuracies).toFixed(1) : 0;
 
-  // 最弱模式：≥2 次训练里平均准确率最低
-  let weakestMode: string | null = null;
-  let lowest = Infinity;
-  for (const [m, s] of Object.entries(byMode)) {
-    if (s.runs >= 2 && s.avgAccuracy < lowest) {
-      lowest = s.avgAccuracy;
-      weakestMode = m;
-    }
-  }
+  // Accuracy has different meanings across modes. Without validated,
+  // mode-specific benchmarks, these aggregates cannot identify a weakest mode.
+  const weakestMode: string | null = null;
 
   // 趋势：本周前半 vs 后半的准确率
   let accuracyTrend: WeeklyMetrics['accuracyTrend'] = 'insufficient';
   const withAcc = largestComparableGroup
     .filter((r) => typeof r.accuracy === 'number')
     .sort((a, b) => (a.performed_at as string).localeCompare(b.performed_at as string));
-  if (withAcc.length >= 4) {
+  if (withAcc.length >= 4 && new Set(withAcc.map((r) => r.performed_at!.slice(0, 10))).size >= 2) {
     const mid = Math.floor(withAcc.length / 2);
     const firstAvg = avg(withAcc.slice(0, mid).map((r) => r.accuracy as number));
     const lastAvg = avg(withAcc.slice(mid).map((r) => r.accuracy as number));

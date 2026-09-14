@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { computeWeeklyMetrics } from '../src/lib/weekly-report/aggregate.ts';
+import { buildLocalWeeklyReport, buildLocalPlan, buildWeeklyReportPrompt } from '../src/lib/weekly-report/generate.ts';
 
 test('weekly trend only uses the largest matching comparison cohort', () => {
   const start = new Date('2026-08-31T00:00:00.000Z');
@@ -20,4 +21,16 @@ test('weekly trend only uses the largest matching comparison cohort', () => {
   assert.equal(metrics.accuracyTrend, 'up');
   assert.equal(metrics.firstAccuracy, 50);
   assert.equal(metrics.latestAccuracy, 61);
+  assert.equal(metrics.weakestMode, null);
+  assert.match(buildLocalWeeklyReport(metrics).weakFocus, /cannot identify/);
+  assert.match(buildLocalWeeklyReport(metrics, 'zh').weakFocus, /不能判断/);
+  assert.match(buildWeeklyReportPrompt(metrics), /Do not choose one/);
+});
+
+test('missing weakness produces a baseline plan, not a default Flicking diagnosis', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const plan = buildLocalPlan(null, locale);
+    assert.equal(plan.length, 7);
+    assert.ok(plan.every(day => !day.focus.includes('Flicking')));
+  }
 });

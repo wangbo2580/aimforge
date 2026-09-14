@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import AuthButton from '@/components/auth/AuthButton';
 import { useI18n } from '@/lib/i18n';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, trackEventAwaitable } from '@/lib/analytics';
+import { paypalApprovalUrl } from '@/lib/checkout-response';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
 
 export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; isPro: boolean }) {
@@ -12,6 +13,7 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
   const zh = locale === 'zh';
   const [loading, setLoading] = useState<string | null>(null);
   const [err, setErr] = useState('');
+  const pending = useRef(false);
 
   useEffect(() => {
     trackEvent('upgrade_view', {
@@ -23,6 +25,8 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
   }, [isPro, signedIn]);
 
   const subscribe = async (plan: 'monthly' | 'annual') => {
+    if (pending.current) return;
+    pending.current = true;
     trackEvent('plan_select', {
       plan,
       source: 'upgrade_page',
@@ -31,40 +35,51 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
     });
     setErr('');
     setLoading(plan);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
+    let redirecting = false;
     try {
       const res = await fetch('/api/paypal/create-subscription', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ plan }),
+        signal: controller.signal,
       });
       const data = await res.json();
-      if (data.approveUrl) {
-        trackEvent('checkout_start', {
+      const approvalUrl = res.ok ? paypalApprovalUrl(data?.approveUrl) : null;
+      if (approvalUrl) {
+        await trackEventAwaitable('checkout_start', {
           plan,
           source: 'upgrade_page',
           provider: 'paypal',
           ...getCommunityAttributionParams(),
         });
-        window.location.href = data.approveUrl;
+        window.location.assign(approvalUrl);
+        redirecting = true;
         return;
       }
       trackEvent('checkout_error', {
         plan,
         source: 'upgrade_page',
-        error_code: data.error ?? `http_${res.status}`,
+        error_code: res.ok ? 'invalid_approval_response' : `http_${res.status}`,
         ...getCommunityAttributionParams(),
       });
-      setErr(data.error === 'plan_not_configured' ? (zh ? '当前暂时无法发起支付。' : 'Checkout is not available yet.') : (zh ? '暂时无法发起支付。' : 'Could not start checkout.'));
+      setErr(data?.error === 'plan_not_configured' ? (zh ? '当前暂时无法发起支付。' : 'Checkout is not available yet.') : (zh ? '暂时无法发起支付。' : 'Could not start checkout.'));
     } catch {
       trackEvent('checkout_error', {
         plan,
         source: 'upgrade_page',
-        error_code: 'network_error',
+        error_code: controller.signal.aborted ? 'request_timeout' : 'network_or_response_error',
         ...getCommunityAttributionParams(),
       });
       setErr(zh ? '暂时无法发起支付。' : 'Could not start checkout.');
+    } finally {
+      window.clearTimeout(timeout);
+      if (!redirecting) {
+        pending.current = false;
+        setLoading(null);
+      }
     }
-    setLoading(null);
   };
 
   if (isPro) {

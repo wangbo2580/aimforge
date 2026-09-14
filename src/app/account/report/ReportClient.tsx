@@ -41,6 +41,7 @@ export default function ReportClient() {
   const trend = metrics.accuracyTrend === 'up' ? text('Improving', '上升') : metrics.accuracyTrend === 'down' ? text('Needs recovery', '需要恢复') : metrics.accuracyTrend === 'flat' ? text('Stable', '稳定') : text('More data needed', '需要更多数据');
 
   return <div className="space-y-6">
+    <Link href="/account/program" className="block rounded-xl border border-blue-500/40 bg-blue-500/10 p-4 font-semibold text-blue-300">{text('Open your executable personal training program →', '打开可执行的个性化训练计划 →')}</Link>
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">{text('Pro performance review', 'Pro 训练复盘')}</p>
       <h1 className="mt-2 text-3xl font-black text-white">{text('Your weekly improvement report', '你的每周进步报告')}</h1>

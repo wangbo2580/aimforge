@@ -18,6 +18,7 @@ import {
   submitFeedback,
 } from '@/lib/feedback';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
+import PersonalProgramPreview from '@/components/training/PersonalProgramPreview';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 import { buildCoachDecision } from '@/lib/coach-decision';
 
@@ -648,6 +649,7 @@ function ResultScreenContent({
         </div>
 
         <div className="mb-6">
+          <PersonalProgramPreview result={result} />
           <BaselineSaveCard source="result_screen" />
         </div>
 

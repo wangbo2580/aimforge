@@ -281,6 +281,11 @@ export async function DELETE() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
 
+  // Program baselines contain copies of training metrics and must be cleared too.
+  const { error: programDeleteError } = await supabase.from('personal_training_programs').delete().eq('user_id', user.id);
+  if (programDeleteError && programDeleteError.code !== '42P01' && programDeleteError.code !== 'PGRST205') {
+    return NextResponse.json({ error: 'program_history_delete_failed' }, { status: 500 });
+  }
   const { error } = await supabase.from('training_runs').delete().eq('user_id', user.id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ deleted: true });

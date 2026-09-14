@@ -52,9 +52,8 @@ export default function ViewmodelGeneratorPage() {
           { href: '/commands', title: 'CS2 Commands', description: 'Find binds, practice commands and configuration guides.', accent: 'blue' },
           { href: '/pro', title: 'Pro Settings', description: 'Compare viewmodel, sensitivity, crosshair and gear profiles.', accent: 'purple' },
         ]}
-        cta={{ title: 'Check the setting while aiming', description: 'The preview only shows direction. Test visibility during targets, movement and weapon transitions before saving the setup.', primaryHref: '/play/gridshot', primaryLabel: 'Test in Gridshot', secondaryHref: '/crosshairs', secondaryLabel: 'Compare crosshairs' }}
+        cta={{ title: 'Verify in CS2, then warm up separately', description: 'Apply and check your viewmodel inside CS2. Our browser drills do not render or test your in-game viewmodel; they offer a separate clicking warm-up.', primaryHref: '/play/gridshot', primaryLabel: 'Open clicking warm-up', secondaryHref: '/crosshairs', secondaryLabel: 'Compare crosshairs' }}
       />
     </>
   );
 }
-

@@ -39,17 +39,15 @@ export default async function TrackingPage() {
           <header>
             <h2 className="text-3xl font-bold text-white mb-3">About Tracking</h2>
             <p className="text-gray-400">
-              The boring twin of flicking. Nobody puts tracking clips in highlight reels. Wins
-              you actual rounds though.
+              Practice continuous mouse control against a moving target, with clear limits on
+              what a browser result can tell you about CS2.
             </p>
           </header>
 
           <section>
             <p>
-              Tracking is the boring twin of flicking. Nobody puts tracking clips in highlight
-              reels. But it&apos;s what wins you actual rounds: holding aim on someone who&apos;s
-              strafing while you spray, transferring to the second guy after the first one drops,
-              keeping the crosshair on a Jett who just dashed.
+              Tracking asks you to maintain aim on a moving target. This isolates mouse control;
+              it does not simulate recoil, movement accuracy, map angles or character abilities.
             </p>
             <p className="mt-3">
               The mechanic is different from gridshot. Gridshot is one decisive click. Tracking
@@ -63,7 +61,8 @@ export default async function TrackingPage() {
             <h3 className="text-xl font-semibold text-white mb-3">Using this trainer</h3>
             <p>
               Set your in-game sensitivity in the side panel. Click the canvas to start. The
-              target moves and you score by keeping your crosshair on it. Four movement patterns:
+              target moves; hold the primary mouse button while keeping the crosshair on it.
+              Only held-input time contributes to tracking accuracy. Four movement patterns:
             </p>
             <ul className="list-disc list-inside space-y-2 mt-3">
               <li>
@@ -77,7 +76,7 @@ export default async function TrackingPage() {
                 <strong>Curve</strong> &ndash; smooth direction changes, harder
               </li>
               <li>
-                <strong>Random</strong> &ndash; unpredictable, closest to actual jiggle-peekers
+                <strong>Random</strong> &ndash; changing direction unpredictably; not a simulation of a player peeking
               </li>
             </ul>
             <p className="mt-3">
@@ -91,10 +90,11 @@ export default async function TrackingPage() {
               Sensitivity matters more here than for clicks
             </h3>
             <p>
-              If your sensitivity is too high, you can&apos;t track. You&apos;ll constantly
-              overshoot. Most people with bad tracking think they need more practice. They
-              don&apos;t. They need a lower sens. Try dropping DPI by a third before you blame
-              your hand.
+              Overshooting alone does not prove that your sensitivity is too high.
+              First repeat the same drill with unchanged settings and input mode.
+              If you test a sensitivity change, change only one variable in a small step,
+              keep a baseline, and compare repeated runs across days. Browser results do
+              not by themselves establish your ideal in-game sensitivity.
             </p>
             <p className="mt-3">
               Anticipation beats reaction. If you wait until the target moves to react,
@@ -113,8 +113,8 @@ export default async function TrackingPage() {
               <Link href="/play/flicking" className="text-blue-400 hover:underline">
                 flicking
               </Link>{' '}
-              for snap aim. None of these alone is enough. Most pros do all three for 60-90
-              seconds before queueing.
+              for snap aim. You can combine them in a short routine, but the drill scores
+              are not directly comparable and do not establish match readiness.
             </p>
           </section>
         </div>

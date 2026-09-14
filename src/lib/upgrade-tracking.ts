@@ -1,5 +1,6 @@
 import { trackEvent, type TrackEventParams } from '@/lib/analytics';
 import { getCommunityAttributionParams } from '@/lib/community-attribution';
+import { isQualifiedHistoryOffer } from '@/lib/qualified-offer';
 
 export function isUpgradeDestination(destination: string): boolean {
   try {
@@ -22,6 +23,9 @@ export function trackUpgradeCtaClick(
     ...params,
     ...getCommunityAttributionParams(),
   });
+  if (isQualifiedHistoryOffer(params)) {
+    trackEvent('qualified_pro_offer_click', { ...params, source, measurement_version: 'activity_v2' });
+  }
 }
 
 export function trackUpgradeCtaView(
@@ -37,4 +41,7 @@ export function trackUpgradeCtaView(
     page_path: window.location.pathname,
     ...getCommunityAttributionParams(),
   });
+  if (isQualifiedHistoryOffer(params)) {
+    trackEvent('qualified_pro_offer_view', { ...params, source, measurement_version: 'activity_v2' });
+  }
 }

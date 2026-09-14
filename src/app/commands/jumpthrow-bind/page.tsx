@@ -1,322 +1,39 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
-import { cookies } from 'next/headers';
-import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
-import CopyButton from '@/components/ui/CopyButton';
-import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 
-export const metadata: Metadata = {
-  title: 'CS2 Jumpthrow Bind: One-Key Setup for Consistent Throws',
-  description:
-    'The jumpthrow bind every pro uses for pixel-consistent smoke and grenade lineups in CS2. Single-key version, two-key version, autoexec setup, and what to do when it stops working.',
-  keywords: [
-    'cs2 jumpthrow bind',
-    'jumpthrow bind cs2',
-    'cs2 jump throw bind',
-    'how to bind jumpthrow cs2',
-    'w how to bind jumpthrow cs2',
-    'jump throw bind alias cs2',
-    'cs2 nade bind',
-  ],
-  alternates: { canonical: '/commands/jumpthrow-bind' },
-  openGraph: {
-    title: 'CS2 Jumpthrow Bind — One-Key Pro Setup',
-    description:
-      'Get pixel-consistent grenade lineups in CS2. The alias + bind setup every pro uses, plus the two-key version and the autoexec file path so it survives a restart.',
-    url: '/commands/jumpthrow-bind',
-    type: 'article',
-  },
-};
-
-const ONE_KEY_BIND = `alias "+jumpthrow" "+jump;-attack;-attack2"
-alias "-jumpthrow" "-jump"
-bind "MOUSE3" "+jumpthrow"`;
-
-const TWO_KEY_BIND = `alias "+jumpaction" "+jump"
-alias "-jumpaction" "-jump"
-bind "MOUSE3" "+jumpaction"`;
-
-const AUTOEXEC_FULL = `// Jumpthrow bind — one-key version
-alias "+jumpthrow" "+jump;-attack;-attack2"
-alias "-jumpthrow" "-jump"
-bind "MOUSE3" "+jumpthrow"
-
-// Optional: bind a second key for safety
-bind "v" "+jumpthrow"`;
-
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline: 'CS2 Jumpthrow Bind: One-Key Setup for Consistent Throws',
-  description:
-    'Step-by-step guide for setting up a jumpthrow bind in CS2. Covers the one-key and two-key alias methods, autoexec.cfg for permanent use, and matchmaking legality.',
-  datePublished: '2026-05-15',
-  dateModified: '2026-05-15',
-  author: {
-    '@type': 'Organization',
-    name: 'CS2 Practice',
-    url: 'https://www.cs2practice.com',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'CS2 Practice',
-    url: 'https://www.cs2practice.com',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://www.cs2practice.com/logo-512.png',
-    },
-  },
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': 'https://www.cs2practice.com/commands/jumpthrow-bind',
-  },
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.cs2practice.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Commands', item: 'https://www.cs2practice.com/commands' },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Jumpthrow Bind',
-      item: 'https://www.cs2practice.com/commands/jumpthrow-bind',
-    },
-  ],
-};
-
-function CodeBlock({ code, label }: { code: string; label?: string }) {
-  return (
-    <div className="bg-gray-900 rounded-lg p-4 my-4 border border-gray-800">
-      {label && <div className="text-xs text-gray-500 mb-2 uppercase tracking-wide">{label}</div>}
-      <div className="flex items-start justify-between gap-3">
-        <pre className="text-green-400 text-sm overflow-x-auto flex-1 whitespace-pre-wrap break-all font-mono">
-          {code}
-        </pre>
-        <CopyButton
-          text={code}
-          trackingEvent="copy_command"
-          trackingParams={{ command: 'jumpthrow-bind' }}
-        />
-      </div>
-    </div>
-  );
-}
+const title = 'CS2 Jumpthrow Bind Not Working? Manual Throws & Input Rules';
+const description = 'Why old multi-action jumpthrow aliases are restricted, how to practice manual throws, and how to remove conflicting binds.';
+export const metadata: Metadata = { title, description, alternates: { canonical: '/commands/jumpthrow-bind' }, openGraph: { title, description, type: 'article', url: '/commands/jumpthrow-bind' } };
 
 export default async function JumpthrowBindPage() {
-  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="jumpthrow-bind" />;
-  return (
-    <div className="min-h-screen flex flex-col">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <Header />
-
-      <main className="flex-1 py-12 px-4">
-        <article className="container mx-auto max-w-3xl">
-          <nav className="mb-6 text-sm">
-            <Link href="/commands" className="text-gray-400 hover:text-white">
-              Commands
-            </Link>
-            <span className="text-gray-600 mx-2">/</span>
-            <span className="text-white">Jumpthrow Bind</span>
-          </nav>
-
-          <header className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              CS2 Jumpthrow Bind: One-Key Setup for Consistent Throws
-            </h1>
-            <p className="text-gray-400 text-lg">
-              The bind every pro uses to make smoke and grenade lineups land in the exact same spot
-              every time.
-            </p>
-          </header>
-
-          <div className="prose-invert text-gray-300 space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">One-key version (copy this)</h2>
-              <CodeBlock code={ONE_KEY_BIND} label="Paste into console or autoexec.cfg" />
-              <p>
-                That hooks MOUSE3 (the scroll wheel click) to a jumpthrow. To use it: pull the
-                grenade pin by holding left-click, then press MOUSE3. The bind jumps and releases the
-                grenade for you at the exact same point in the jump every single time. Which is the
-                whole point — your timing as a human is not consistent enough to land smoke lineups
-                without it.
-              </p>
-              <p className="mt-3">
-                MOUSE3 is the most common key for this. If your mouse doesn&apos;t have a scroll
-                click, use <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">v</code>,
-                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">alt</code>, or any
-                key that isn&apos;t already mapped to something. Don&apos;t use spacebar — you want
-                normal jumping to stay normal.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">Why this version (and what the alias does)</h2>
-              <p>
-                The <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">alias</code>{' '}
-                command creates a custom name for a sequence of commands. So{' '}
-                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">+jumpthrow</code>{' '}
-                becomes shorthand for &ldquo;jump and release both attack buttons&rdquo;.
-              </p>
-              <ul className="list-disc pl-6 space-y-2 mt-3">
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">+jump</code> —
-                  press the jump key
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">-attack</code> —
-                  release left-click (the grenade flies)
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">-attack2</code> —
-                  release right-click (for the alternative throws like the under-arm short toss)
-                </li>
-              </ul>
-              <p className="mt-4">
-                The matching <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">-jumpthrow</code>{' '}
-                runs when you release the key and resets the jump state. Both lines are required —
-                skip the release and the bind only fires correctly every other press.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">Two-key version (the pro variant)</h2>
-              <CodeBlock code={TWO_KEY_BIND} label="Jump-only, you release attack manually" />
-              <p>
-                Some pros prefer a version where the bind only handles the jump, and you release
-                left-click yourself. The argument is that your manual timing on the release lets you
-                control short-throws vs. long-throws on the same lineup.
-              </p>
-              <p className="mt-3">
-                In practice, the one-key version is more forgiving and works for 95% of lineups. The
-                two-key version is for people who already learned grenade timing back in CS:GO and
-                want the muscle memory back. If you&apos;re starting fresh, use the one-key.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">Put it in autoexec.cfg</h2>
-              <p>
-                A bind typed into the console only lasts that session. To make it permanent, drop the
-                alias and bind into your{' '}
-                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">autoexec.cfg</code>:
-              </p>
-              <CodeBlock
-                code={`Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg`}
-                label="File path"
-              />
-              <CodeBlock code={AUTOEXEC_FULL} label="autoexec.cfg contents" />
-              <p>
-                If you don&apos;t already have one,{' '}
-                <Link href="/commands/bind-say-message#permanent" className="text-blue-400 hover:underline">
-                  here&apos;s how to make autoexec.cfg
-                </Link>
-                . Save, restart CS2 once, and the jumpthrow is live forever after.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">How to actually use it on a smoke lineup</h2>
-              <ol className="list-decimal pl-6 space-y-2 mt-3">
-                <li>Stand at the lineup&apos;s starting position.</li>
-                <li>Pull out the smoke (or HE / flash / molotov) with the appropriate key.</li>
-                <li>Aim at the lineup target — usually a corner of a roof or a specific pixel.</li>
-                <li>
-                  <strong className="text-white">Hold left-click to pull the pin.</strong> Don&apos;t
-                  release yet.
-                </li>
-                <li>
-                  While still holding left-click, press your jumpthrow key (MOUSE3). The bind
-                  releases the grenade at the apex.
-                </li>
-              </ol>
-              <p className="mt-4">
-                Most lineup guides assume you have this bind set up. If you watch a pro demo doing a
-                Mirage Window smoke and they hold for a beat then click a button, that&apos;s the
-                jumpthrow.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">When it doesn&apos;t work</h2>
-              <ol className="list-decimal pl-6 space-y-3 mt-3">
-                <li>
-                  <strong className="text-white">Aliases not loading.</strong> Valve removed the old
-                  in-game <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">alias</code> command from
-                  the console at one point, then put a version back. If a console-typed alias doesn&apos;t
-                  stick, drop it into autoexec.cfg instead and restart — autoexec aliases still work.
-                </li>
-                <li>
-                  <strong className="text-white">Bind fires on the wrong key.</strong> Make sure
-                  MOUSE3 (or whatever you chose) isn&apos;t bound to something else in the in-game
-                  settings menu. The settings menu binds override your autoexec on load.
-                </li>
-                <li>
-                  <strong className="text-white">Throws inconsistent anyway.</strong> Check
-                  you&apos;re actually standing still when you press it. A jumpthrow during a
-                  strafe-jump lands somewhere completely different — that&apos;s a separate bind
-                  technique called a &ldquo;running jumpthrow&rdquo;.
-                </li>
-                <li>
-                  <strong className="text-white">Worried about VAC.</strong> Don&apos;t be. The
-                  jumpthrow bind uses vanilla CS2 commands. It&apos;s legal on Premier, Valve
-                  matchmaking, FaceIt, ESEA, and every pro tournament. Most pro configs include it.
-                </li>
-              </ol>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">What to bind next</h2>
-              <p>
-                Two other binds most CS2 players set up after their jumpthrow:{' '}
-                <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">
-                  scroll wheel jump
-                </Link>{' '}
-                (for bunny-hopping and consistent surf-style jumps) and{' '}
-                <Link href="/commands/plant-bomb-bind" className="text-blue-400 hover:underline">
-                  plant bomb on a wheel-down
-                </Link>{' '}
-                (so you never miss the plant in a 1v1 retake). Both pages have copy-paste configs.
-              </p>
-              <p className="mt-3">
-                Want to see the full bind setup pros use? Their{' '}
-                <Link href="/pro" className="text-blue-400 hover:underline">
-                  complete configs are over in the pro database
-                </Link>
-                , including jumpthrow keys and full autoexec contents for 30 players.
-              </p>
-            </section>
-          </div>
-
-          <ContentTrainingCTA
-            sourcePage="jumpthrow_bind"
-            title="Test your setup, then sharpen your first duel"
-            description="Once the bind works, run a 90-second aim warm-up so utility practice does not replace your mechanical preparation."
-          />
-
-          <aside className="mt-16 pt-8 border-t border-gray-800">
-            <h2 className="text-lg font-bold text-white mb-4">Related commands</h2>
-            <div className="grid md:grid-cols-3 gap-4">
-              <Link href="/commands/plant-bomb-bind" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
-                <h3 className="font-bold text-white mb-1">Plant bomb bind</h3>
-                <p className="text-sm text-gray-400">Never miss the plant click in a clutch.</p>
-              </Link>
-              <Link href="/commands/scroll-wheel-jump-bind" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
-                <h3 className="font-bold text-white mb-1">Scroll wheel jump bind</h3>
-                <p className="text-sm text-gray-400">Bunny hop and consistent strafe jumps.</p>
-              </Link>
-              <Link href="/commands/bind-say-message" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
-                <h3 className="font-bold text-white mb-1">Bind a chat message</h3>
-                <p className="text-sm text-gray-400">Tactical callouts on a single key.</p>
-              </Link>
-            </div>
-          </aside>
-        </article>
-      </main>
-    </div>
-  );
+  const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
+  return <div className="min-h-screen"><Header /><main className="mx-auto max-w-3xl px-4 py-12">
+    <nav className="mb-6 text-sm text-gray-400"><Link href="/commands">{zh ? 'CS2 指令' : 'Commands'}</Link> / Jumpthrow</nav>
+    <h1 className="text-3xl font-bold text-white md:text-4xl">{zh ? 'CS2 跳投绑定失效：手动跳投与输入规则' : title}</h1>
+    <p className="mt-4 text-lg text-gray-300">{zh ? '旧的单键跳跃加释放脚本，不是官方匹配的推荐设置。CS2 支持不依赖此类自动化的手动跳投。' : 'An old one-key jump-and-release alias is not a recommended official-match setup. CS2 supports manual jumpthrows without that automation.'}</p>
+    <section className="mt-8 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-5">
+      <h2 className="text-xl font-bold text-white">{zh ? '为什么旧绑定不工作？' : 'Why does the old bind stop working?'}</h2>
+      <p className="mt-3 text-gray-300">{zh ? 'Valve 在 2024 年 8 月 19 日说明：将多个移动或攻击动作合并为一次输入的绑定受到限制。把脚本搬到 autoexec 或改 alias 名称，不能改变这条规则。' : 'Valve’s August 19, 2024 input policy restricts binds combining multiple movement or attack actions. Moving an alias into autoexec or renaming it does not change that restriction.'}</p>
+      <a className="mt-3 inline-block text-blue-400 underline" href="https://store.steampowered.com/news/app/730/view/6500469346429600836">{zh ? 'Valve 官方说明' : 'Valve’s official explanation'}</a>
+      <p className="mt-3 text-sm text-gray-300">{zh ? '不保证脚本适用于 Faceit、赛事或所有服务器。不提供规避输入限制的方法；参赛前核对主办方现行规则。' : 'We do not certify scripts for FACEIT, tournaments, or every server. Do not work around input restrictions; check the current rules of your competition.'}</p>
+    </section>
+    <section className="mt-8"><h2 className="text-2xl font-bold text-white">{zh ? '练习手动跳投' : 'Practice a manual jumpthrow'}</h2>
+      <ol className="mt-4 list-decimal space-y-3 pl-6 text-gray-300">
+        <li>{zh ? '在私人练习地图确认站位、瞄准点和投掷物。' : 'Establish the lineup position, aim point, and grenade on a private practice map.'}</li>
+        <li>{zh ? '按住投掷按钮，用正常跳跃键起跳，然后迅速手动松开投掷按钮。' : 'Hold the throw button, jump with your normal jump key, then promptly release the throw button yourself.'}</li>
+        <li>{zh ? '保持站位和移动条件不变，重复检查落点；跑跳投与静止跳投分别练习。' : 'Repeat under the same position and movement conditions. Practice running and stationary throws separately.'}</li>
+      </ol>
+      <p className="mt-4 text-gray-400">{zh ? '下面只绑定跳跃，不会自动释放投掷物。先查询并记录按键原值。' : 'The example binds jumping only, not grenade release. Inspect and record the previous key action first.'}</p>
+      <CommandCodeBlock code={'bind "space"\n// Optional jump-only binding; replaces the current Space action\nbind "space" "+jump"'} label={zh ? '先查询，再按需设置' : 'Inspect first; apply only if needed'} commandSlug="jumpthrow-manual" />
+    </section>
+    <section className="mt-8"><h2 className="text-2xl font-bold text-white">{zh ? '移除旧脚本并恢复个人设置' : 'Remove old aliases and restore your settings'}</h2>
+      <p className="mt-3 text-gray-300">{zh ? '备份 autoexec，删除旧跳投 alias 及引用它的 bind 行，再通过游戏设置恢复对应按键。下面只解除 MOUSE3，不能找回旧绑定。' : 'Back up autoexec, remove the old jumpthrow alias and the binds referencing it, then restore your intended key action in game settings. This example clears MOUSE3; it cannot recover the previous binding.'}</p>
+      <CommandCodeBlock code={'// Only if MOUSE3 calls your old jumpthrow alias\nunbind "MOUSE3"'} label={zh ? '先确认实际按键' : 'Check the actual key first'} commandSlug="jumpthrow-remove" />
+      <p className="mt-3 text-gray-400">{zh ? '重启并复查绑定。检查配置扩展名、文件是否加载及其他文件的重复绑定；不要改用宏或硬件自动化。' : 'Restart and inspect the binding. Check the file extension, whether the config executes, and conflicting binds in other files. Do not substitute macros or hardware automation.'}</p>
+    </section>
+    <div className="mt-10 flex flex-wrap gap-4 text-blue-400"><Link href="/commands">{zh ? '私人训练配置' : 'Private practice config'}</Link><Link href="/commands/scroll-wheel-jump-bind">{zh ? '滚轮跳' : 'Scroll-wheel jump'}</Link><Link href="/play/quick-warmup">{zh ? '90 秒瞄准热身（不测跳投）' : '90-second aim warmup (not a jumpthrow test)'}</Link></div>
+  </main></div>;
 }

@@ -268,10 +268,8 @@ export default async function BindSayMessagePage() {
                 </li>
               </ol>
               <p className="mt-4">
-                The bind itself is a vanilla CS2 feature. It works on Valve official matchmaking,
-                FaceIt, ESEA, every community server. You don&apos;t need{' '}
-                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                and it&apos;s never going to get you VAC-banned.
+                A chat bind does not automate movement or attacks. Server chat permissions, moderation,
+                and competition rules still apply. Avoid spam; we do not guarantee enforcement outcomes.
               </p>
             </section>
 

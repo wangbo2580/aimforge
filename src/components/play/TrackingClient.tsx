@@ -6,6 +6,7 @@ import GameCanvas from '@/components/game/GameCanvas';
 import TrainingConfig from '@/components/training/TrainingConfig';
 import SensitivityConfig from '@/components/game/SensitivityConfig';
 import { useTranslation } from '@/lib/i18n';
+import PracticeMethod from '@/components/training/PracticeMethod';
 
 export default function TrackingClient() {
   const [showSettings, setShowSettings] = useState(false);
@@ -14,7 +15,7 @@ export default function TrackingClient() {
   return (
     <div className="h-screen flex flex-col bg-gray-950">
       {/* Header */}
-      <header className="flex items-center justify-between px-4 py-3 bg-gray-900 border-b border-gray-800">
+      <header className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800">
         <div className="flex items-center gap-4">
           <Link
             href="/play"
@@ -27,6 +28,9 @@ export default function TrackingClient() {
           </h1>
         </div>
         <button
+          type="button"
+          aria-expanded={showSettings}
+          aria-controls="tracking-settings"
           onClick={() => setShowSettings(!showSettings)}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             showSettings
@@ -37,9 +41,10 @@ export default function TrackingClient() {
           {showSettings ? t('play_hide_settings') : t('play_show_settings')}
         </button>
       </header>
+      <PracticeMethod mode="tracking" />
 
       {/* Main Content */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="relative min-h-0 flex-1 flex overflow-hidden">
         {/* Game Area */}
         <div className="flex-1 relative">
           <GameCanvas trainingType="tracking" />
@@ -47,7 +52,7 @@ export default function TrackingClient() {
 
         {/* Settings Panel */}
         {showSettings && (
-          <div className="w-80 bg-gray-900 border-l border-gray-800 overflow-y-auto p-4 space-y-4">
+          <div id="tracking-settings" className="absolute inset-y-0 right-0 z-20 w-full max-w-80 bg-gray-900 border-l border-gray-800 overflow-y-auto p-4 space-y-4 md:static md:shrink-0">
             <TrainingConfig trainingType="tracking" />
             <SensitivityConfig />
           </div>

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=(file:string)=>readFileSync(new URL(`../${file}`,import.meta.url),'utf8');
+test('personal offer is opt-in and incomplete records get a free baseline path',()=>{
+ assert.match(read('src/lib/program-release.ts'),/NEXT_PUBLIC_PERSONAL_PROGRAM_OFFER_ENABLED === 'true'/);
+ const card=read('src/components/training/PersonalProgramPreview.tsx');
+ assert.match(card,/buildProgramPreview/);assert.match(card,/PERSONAL_PROGRAM_OFFER_ENABLED/);assert.match(card,/no upgrade is needed/);
+ assert.doesNotMatch(card,/fetch\(/);
+});
+test('new task pages remain discoverable internally but not indexable before gates',()=>{
+ for(const file of ['src/app/crosshairs/funny/page.tsx','src/app/commands/config-troubleshooter/page.tsx'])assert.match(read(file),/index:false,follow:true/);
+ const sitemap=read('src/app/sitemap.ts');assert.doesNotMatch(sitemap,/crosshairs\/funny|commands\/config-troubleshooter/);
+ assert.match(read('src/app/crosshairs/page.tsx'),/\/crosshairs\/funny/);
+ assert.match(read('src/app/commands/page.tsx'),/\/commands\/config-troubleshooter/);
+});
+test('program saves require authenticated Pro, same origin and server-selected seed',()=>{
+ const route=read('src/app/api/personal-program/route.ts');
+ assert.match(route,/!ent.userId/);assert.match(route,/!ent.isPro/);assert.match(route,/origin !== new URL\(request.url\).origin/);
+ assert.match(route,/seed:program.baselineRuns/);assert.doesNotMatch(route,/request.json\(/);
+});

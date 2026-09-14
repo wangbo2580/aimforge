@@ -235,8 +235,8 @@ export default async function ScrollWheelJumpBindPage() {
                 spacebar timing.
               </p>
               <p className="mt-3">
-                Pros usually have both binds: a dedicated jumpthrow on a side mouse button (for the
-                pin-release combo) and a scroll wheel jump (for the elevation start).
+                Use a normal jump action and release the grenade yourself. Old multi-action jumpthrow
+                aliases are restricted by Valve; a different key does not remove that restriction.
               </p>
             </section>
 
@@ -256,13 +256,9 @@ export default async function ScrollWheelJumpBindPage() {
                   the bind. Watch a kz_ tutorial.
                 </li>
                 <li>
-                  <strong className="text-white">Worried about VAC.</strong> Don&apos;t be. Scroll
-                  wheel jump is a vanilla CS2 keybind. Pros use it. It works on Valve official
-                  matchmaking, Premier, FaceIt, every server. Anti-cheat systems target the{' '}
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_autobunnyhopping 1</code>{' '}
-                  cheat command (which only works with{' '}
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                  on private servers), not standard binds.
+                  <strong className="text-white">Check server rules.</strong> A single jump action
+                  differs from automatic jumping or a combined movement/attack macro. Keep private
+                  practice settings separate and check the current rules of your competition.
                 </li>
               </ol>
             </section>

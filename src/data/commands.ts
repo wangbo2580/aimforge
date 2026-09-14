@@ -28,7 +28,7 @@ export const commands: CommandMeta[] = [
   {
     slug: 'jumpthrow-bind',
     title: 'CS2 Jumpthrow Bind: Consistent Smoke and Grenade Throws',
-    description: 'The jumpthrow bind every pro uses. Get pixel-consistent grenade lineups in CS2. Single-key version, two-key version, and what to do when it stops working.',
+    description: 'Why old multi-action jumpthrow aliases are restricted, how to practice manual throws, and how to remove conflicting binds.',
     category: 'bind',
     difficulty: 'beginner',
     primaryKeyword: 'cs2 jumpthrow bind',
@@ -38,7 +38,7 @@ export const commands: CommandMeta[] = [
   {
     slug: 'plant-bomb-bind',
     title: 'CS2 Plant Bomb Bind: Copy-Paste Command',
-    description: 'Bind bomb planting to MOUSE5, V, C, or another key. Includes the simple command, safer alias, autoexec setup, and common fixes.',
+    description: 'Understand the use-key bind, manual planting, conflicting inputs and restoring your own controls without multi-action scripts.',
     category: 'bind',
     difficulty: 'beginner',
     primaryKeyword: 'plant bomb bind on cs2',
@@ -79,7 +79,7 @@ export const commands: CommandMeta[] = [
   {
     slug: 'noclip-bind',
     title: 'CS2 Noclip Bind: Fly Through Maps for Lineup Practice',
-    description: 'Bind noclip to a key in CS2 for free-fly practice. Pair with grenade trajectory and rethrow commands to learn lineups 5x faster. Requires sv_cheats 1.',
+    description: 'Bind noclip to a key in CS2 for free-fly practice. Pair with grenade trajectory and rethrow commands to inspect lineup landing positions. Requires sv_cheats 1.',
     category: 'bind',
     difficulty: 'intermediate',
     primaryKeyword: 'cs2 noclip bind',

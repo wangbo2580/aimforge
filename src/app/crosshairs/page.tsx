@@ -141,6 +141,7 @@ export default function CrosshairsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
       <CrosshairsClient />
+      <div className="container mx-auto px-4 py-6"><Link href="/crosshairs/funny" className="block rounded-xl border border-purple-500/40 p-5 font-semibold text-purple-300">Original funny crosshair experiments / 原创趣味准星 →</Link></div>
       <AdsterraAdSlot />
 
       {/* SEO Article — server-rendered for crawlers */}

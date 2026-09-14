@@ -20,6 +20,7 @@ import { AIM_ENGINE_VERSION, FrameQualitySampler, SCORING_VERSION } from '@/lib/
 import { buildTrainingComparisonKey } from '@/lib/training-comparison';
 import { evaluateRunValidity } from '@/lib/run-validity';
 import { resolveTrainingConfigForMode } from '@/lib/training-difficulty';
+import { observeActivity, trainingOutcomeEvent } from '@/lib/activity-measurement';
 import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
 
 interface GameCanvasProps {
@@ -49,6 +50,7 @@ export default function GameCanvas({
   const engineRef = useRef<AnyEngine | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const resumePendingRef = useRef(false);
+  const lockRequestPendingRef = useRef(false);
   const frameQualityRef = useRef(new FrameQualitySampler());
 
   const [gameState, setGameState] = useState<GameState>('idle');
@@ -56,6 +58,7 @@ export default function GameCanvas({
   const [result, setResult] = useState<TrainingResult | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('unknown');
   const [showFallbackPrompt, setShowFallbackPrompt] = useState(false);
+  const [resumeError, setResumeError] = useState<string | null>(null);
 
   const { settings, trainingConfig, addTrainingResult } = useGameStore();
   const effectiveTrainingConfig = useMemo(
@@ -69,6 +72,7 @@ export default function GameCanvas({
     requestLock,
     exitLock,
     error: pointerLockError,
+    failureReason,
   } = usePointerLock(canvasRef);
   const { t } = useTranslation();
 
@@ -175,9 +179,15 @@ export default function GameCanvas({
           if (trainingResult.runValidity !== 'incomplete') {
             addTrainingResult(trainingResult);
             onComplete?.(trainingResult);
+            try {
+              for (const event of observeActivity(window.localStorage, 'training', trainingResult.timestamp)) {
+                trackEvent(event.name, { ...event.params, mode: trainingType, run_validity: trainingResult.runValidity });
+              }
+            } catch { /* Measurement must never interrupt a completed run. */ }
           }
           exitLock();
-          trackEvent('complete_training', {
+          trackEvent(trainingOutcomeEvent(trainingResult.runValidity), {
+            measurement_version: 'activity_v2',
             mode: trainingType,
             score: results.score,
             accuracy: results.accuracy,
@@ -260,14 +270,20 @@ export default function GameCanvas({
   // 处理点击开始
   const handleStart = useCallback(async (force = false) => {
     if (!force && gameState !== 'idle') return;
+    if (lockRequestPendingRef.current) return;
+    lockRequestPendingRef.current = true;
 
     setShowFallbackPrompt(false);
     const mode = await requestLock();
+    lockRequestPendingRef.current = false;
+    if (failureReason.current === 'cancelled') return;
 
     trackEvent('pointer_lock_request', {
       mode,
       raw_input_supported: mode === 'raw',
       training_mode: trainingType,
+      source: 'start',
+      measurement_version: 'pointer_lock_v2',
     });
 
     if (mode === 'raw') {
@@ -279,9 +295,12 @@ export default function GameCanvas({
       setShowFallbackPrompt(true);
       trackEvent('pointer_lock_failed', {
         training_mode: trainingType,
+        failure_reason: failureReason.current,
+        source: 'start',
+        measurement_version: 'pointer_lock_v2',
       });
     }
-  }, [gameState, requestLock, trainingType]);
+  }, [gameState, requestLock, trainingType, failureReason]);
 
   const handleFallbackStart = useCallback(() => {
     if (gameState !== 'idle') return;
@@ -304,12 +323,6 @@ export default function GameCanvas({
         setInputMode(lockMode === 'raw' ? 'raw' : 'pointer-lock');
         startGame();
       }, 0);
-    } else if (isLocked && gameState === 'paused' && resumePendingRef.current) {
-      resumePendingRef.current = false;
-      engineRef.current?.resume();
-      transitionTimer = setTimeout(() => {
-        setGameState('playing');
-      }, 0);
     } else if (!isLocked && gameState === 'playing' && inputMode !== 'browser-fallback') {
       engineRef.current?.pause();
       transitionTimer = setTimeout(() => {
@@ -324,6 +337,7 @@ export default function GameCanvas({
 
   const resumeTraining = useCallback(async () => {
     if (gameState !== 'paused') return;
+    if (lockRequestPendingRef.current) return;
 
     if (inputMode === 'browser-fallback') {
       engineRef.current?.resume();
@@ -332,7 +346,26 @@ export default function GameCanvas({
     }
 
     resumePendingRef.current = true;
+    setResumeError(null);
+    lockRequestPendingRef.current = true;
     const mode = await requestLock();
+    lockRequestPendingRef.current = false;
+    if (failureReason.current === 'cancelled') return;
+    trackEvent('pointer_lock_request', { mode, training_mode: trainingType, source: 'resume', measurement_version: 'pointer_lock_v2' });
+
+    // A run must keep its original input contract; never silently downgrade mid-run.
+    const resumedInput = mode === 'raw' ? 'raw' : mode === 'standard' ? 'pointer-lock' : null;
+    if (resumedInput !== inputMode) {
+      resumePendingRef.current = false;
+      setResumeError('Mouse capture could not resume with the original input mode. Click to retry, or leave and start a new run. This run remains paused to keep its results comparable.');
+      if (mode !== 'none') exitLock();
+      trackEvent('pointer_lock_failed', {
+        training_mode: trainingType, source: 'resume',
+        failure_reason: mode === 'none' ? failureReason.current : 'input_mode_changed',
+        measurement_version: 'pointer_lock_v2',
+      });
+      return;
+    }
 
     if (mode === 'raw') {
       setInputMode('raw');
@@ -345,6 +378,8 @@ export default function GameCanvas({
       trackEvent('pointer_lock_failed', {
         training_mode: trainingType,
         source: 'resume',
+        failure_reason: failureReason.current,
+        measurement_version: 'pointer_lock_v2',
       });
       engineRef.current?.resume();
       setGameState('playing');
@@ -356,7 +391,7 @@ export default function GameCanvas({
       engineRef.current?.resume();
       setGameState('playing');
     }
-  }, [gameState, inputMode, requestLock, trainingType]);
+  }, [gameState, inputMode, requestLock, trainingType, failureReason, exitLock]);
 
   useEffect(() => {
     if (gameState !== 'paused') return;
@@ -602,6 +637,7 @@ export default function GameCanvas({
           <div className="text-center text-white pointer-events-none">
             <h2 className="text-4xl font-bold mb-4">{t('game_paused')}</h2>
             <p className="text-gray-300">{t('game_click_continue')}</p>
+            {resumeError && <p role="status" className="mx-auto mt-4 max-w-md px-4 text-sm text-amber-300">{resumeError}</p>}
           </div>
         </div>
       )}

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ComponentProps, type MouseEvent } from 'react';
 import type { TrackEventParams } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
+import { isQualifiedHistoryOffer } from '@/lib/qualified-offer';
 import {
   isUpgradeDestination,
   trackUpgradeCtaClick,
@@ -52,7 +53,9 @@ export default function UpgradeLink({
   const pagePath = usePathname() ?? '';
   const linkRef = useRef<HTMLAnchorElement>(null);
   const trackingParamsRef = useRef(trackingParams);
-  const trackedView = useRef(false);
+  const trackedView = useRef<string | null>(null);
+  const qualified = isQualifiedHistoryOffer({ ...trackingParams, trigger });
+  const viewKey = `${pagePath}:${placement}:${trigger}:${variant}:${qualified}`;
   const destination = typeof href === 'string' ? href : href.pathname ?? '';
 
   useEffect(() => {
@@ -62,8 +65,8 @@ export default function UpgradeLink({
   useEffect(() => {
     if (
       !loaded
-      || trackedView.current
-      || hasViewedPlacement(pagePath, placement)
+      || trackedView.current === viewKey
+      || hasViewedPlacement(pagePath, viewKey)
       || !isUpgradeDestination(destination)
       || typeof IntersectionObserver === 'undefined'
     ) {
@@ -81,21 +84,25 @@ export default function UpgradeLink({
     };
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry || entry.intersectionRatio < 0.5) {
+        if (!entry || entry.intersectionRatio < 0.5 || document.visibilityState !== 'visible') {
           clearViewTimer();
           return;
         }
         if (timerId !== null) return;
 
         timerId = window.setTimeout(() => {
-          if (hasViewedPlacement(pagePath, placement)) {
-            trackedView.current = true;
+          if (document.visibilityState !== 'visible') {
+            timerId = null;
+            return;
+          }
+          if (hasViewedPlacement(pagePath, viewKey)) {
+            trackedView.current = viewKey;
             timerId = null;
             observer.disconnect();
             return;
           }
-          markPlacementViewed(pagePath, placement);
-          trackedView.current = true;
+          markPlacementViewed(pagePath, viewKey);
+          trackedView.current = viewKey;
           timerId = null;
           observer.disconnect();
           trackUpgradeCtaView(source, destination, {
@@ -111,11 +118,19 @@ export default function UpgradeLink({
     );
 
     observer.observe(element);
+    const visibilityChanged = () => {
+      clearViewTimer();
+      if (trackedView.current === viewKey) return;
+      observer.unobserve(element);
+      if (document.visibilityState === 'visible') observer.observe(element);
+    };
+    document.addEventListener('visibilitychange', visibilityChanged);
     return () => {
       clearViewTimer();
       observer.disconnect();
+      document.removeEventListener('visibilitychange', visibilityChanged);
     };
-  }, [destination, loaded, pagePath, placement, signedIn, source, trigger, variant]);
+  }, [destination, loaded, pagePath, placement, signedIn, source, trigger, variant, viewKey]);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     trackUpgradeCtaClick(source, destination, {

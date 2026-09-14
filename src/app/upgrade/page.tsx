@@ -3,16 +3,18 @@ import { getEntitlements } from '@/lib/entitlements';
 import UpgradeClient from './UpgradeClient';
 import Header from '@/components/layout/Header';
 import { cookies } from 'next/headers';
+import Link from 'next/link';
+import { PERSONAL_PROGRAM_OFFER_ENABLED } from '@/lib/program-release';
 
 export const metadata: Metadata = {
-  title: 'CS2 Practice Pro — Weekly AI Coaching & Ad-Free',
+  title: 'CS2 Practice Pro — Training History, Plans & Reassessment',
   description:
-    'Go Pro for a weekly progress report, a personalised next-week warm-up plan, unlimited AI Coach, cloud-synced history, and an ad-free CS2 Practice.',
+    'Compare free and Pro training support. See baseline requirements, weekly reports, cloud history and what personalized practice can and cannot tell you.',
 };
 
 const PRO_FEATURES = [
   ['Weekly progress report from your real training history', '基于真实训练记录的每周进步报告'],
-  ['Personalised 7-day next-week warm-up plan', '个性化的未来 7 天训练计划'],
+  [PERSONAL_PROGRAM_OFFER_ENABLED ? 'Saved 7-day personal program with guided drills and same-condition retests' : 'Next-week guidance in your weekly report', PERSONAL_PROGRAM_OFFER_ENABLED ? '保存的 7 日个性化计划、可加载练习和同条件复测' : '每周报告中的下周训练建议'],
   ['Unlimited AI Coach follow-ups', '围绕每次训练持续追问 AI 教练'],
   ['Cloud-synced history across devices', '训练历史跨设备云端同步'],
   ['7 / 30 / 90-day trends', '7 / 30 / 90 天长期趋势'],
@@ -40,6 +42,19 @@ export default async function UpgradePage() {
           {text('Keep the core trainer free forever. Pro turns isolated runs into a measurable weekly improvement loop.', '核心训练永久免费。Pro 将零散训练变成可以持续追踪的每周进步闭环。')}
         </p>
       </div>
+
+      <section id="personal-program" className="mb-10 space-y-4 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+        <h2 className="text-2xl font-bold text-white">{text('Know what to practice—and whether it changed','知道该练什么，并核对是否真的改变')}</h2>
+        <p className="text-gray-300">{PERSONAL_PROGRAM_OFFER_ENABLED?text('Personalized Pro connects your valid baseline to a saved 7-day schedule, one-click drill setup and same-condition reassessment.','个性化 Pro 将有效基线连接到保存的 7 日安排、一键加载练习和同条件复测。'):text('Personalized program preview: the saved service is awaiting release verification and is not yet included as a purchase promise. Existing Pro benefits are listed below.','个性化计划预览：可保存服务仍待发布验收，暂不作为购买承诺。现有 Pro 权益见下方。')}</p>
+        <ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300">
+          <li>{text('Build your baseline free: at least 3 valid same-setting runs across 2 UTC dates. Raw or standard pointer lock is required; tracking needs at least 60% active input.','免费建立基线：跨 2 个 UTC 日期完成至少 3 次同配置有效训练。需要 raw 或普通鼠标锁定，Tracking 有效输入至少占 60%。')}</li>
+          <li>{text('Use measured missed clicks, expired targets or sustained tracking coverage to select a focused exercise. Change one parameter, not everything at once.','根据实际空枪、目标过期或持续跟枪覆盖选择专项练习。一次只改一个参数。')}</li>
+          <li>{text('Retest on days 6–7 using the original settings. At least 3 matching retests across both days are needed for a review. Mixed evidence does not trigger automatic progression.','第 6–7 天恢复原配置复测。至少跨这两天完成 3 次同条件复测才形成评估；证据混合时不自动加难。')}</li>
+        </ol>
+        <details className="rounded-lg bg-gray-950 p-4 text-sm text-gray-300"><summary className="cursor-pointer font-semibold text-white">{text('Illustrative example—not a customer result','说明样例，不是真实客户成绩')}</summary><p className="mt-3">{text('If three matching multi-day runs have 30% missed clicks with few expired targets, a practice task can use a larger target. The retest keeps the original size. If the target is already at its largest, the plan keeps the configuration rather than inventing an adjustment.','假设跨日三次同条件训练的空枪占比为 30%、目标过期较少，可使用更大目标练习；复测仍用原尺寸。若已是最大目标，则保持配置，不编造调整。')}</p></details>
+        <p className="text-xs leading-6 text-gray-400">{text('These are transparent coaching heuristics for browser drills, not validated skill norms, demo analysis, human coaching or a promise of higher rank. No baseline? Keep training free first. Local previews never upload your history; saving and following a cloud program requires account sync.','这是浏览器练习的透明规则建议，不是经验证的水平标准、Demo 分析、人工陪练或上分保证。没有基线就先免费训练。本地预览不会上传历史，保存和执行云计划需要账户同步。')}</p>
+        <Link href={ent.isPro?'/account/program':'/play/flicking'} className="inline-flex rounded-lg border border-blue-500 px-4 py-2 font-semibold text-blue-300">{ent.isPro?text('Open personal program','打开个性化计划'):text('Build a free baseline first','先免费建立基线')}</Link>
+      </section>
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Free */}

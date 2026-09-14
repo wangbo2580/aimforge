@@ -76,9 +76,9 @@ export default async function FlickingPage() {
               to do badly.
             </p>
             <p className="mt-3">
-              The trick is committing. Half-flicks always undershoot. You decide where the target
-              is, you move there, you shoot when you arrive. Three decisions, made fast. If any
-              of them are mushy, the flick fails.
+              Treat target acquisition, the stopping point and the click as separate things to observe.
+              An early click, an overshoot and an expired target call for different adjustments;
+              a summary score alone cannot identify which happened.
             </p>
           </section>
 
@@ -87,25 +87,24 @@ export default async function FlickingPage() {
             <p>
               Targets spawn at random spots around the screen. You have a short window to get
               there and click. Calibrate your sensitivity in the side panel before you start,
-              because flicks live and die by muscle memory tied to a specific cm/360°. Changing
-              sens mid-session destroys the muscle memory you&apos;ve built.
+              so your starting setup is recorded. Changing sensitivity creates a different
+              comparison condition; it does not mean previous practice has been destroyed.
             </p>
             <p className="mt-3">
-              This is where committing to a sens for a few weeks actually matters. You can&apos;t
-              flick well at a sensitivity you swap every other day.
+              Keep the baseline configuration available. If you explore another sensitivity,
+              compare repeated runs under each condition rather than choosing from one high score.
             </p>
           </section>
 
           <section>
             <h3 className="text-xl font-semibold text-white mb-3">Things that help</h3>
             <p>
-              Use your shoulder for big flicks, not just the wrist. Wrist-only caps out around
-              90 degrees and forces you to constantly reposition the mouse on the pad. For
-              anything bigger, your forearm does the work.
+              Use a comfortable range of movement and enough mouse-pad space. Do not force
+              a particular wrist or arm technique from a browser score. Rest if movement becomes uncomfortable.
             </p>
             <p className="mt-3">
-              Practice both directions. Most people have a strong side, usually right-to-left for
-              right-handed players, and have to drill the weak side specifically.
+              Practice both directions. If one direction feels harder, treat that as an observation
+              to test, not a weakness already established by this report.
             </p>
             <p className="mt-3">
               After you hit the flick, hold the crosshair on target for a beat. This is
@@ -113,9 +112,8 @@ export default async function FlickingPage() {
               movement was right.
             </p>
             <p className="mt-3">
-              If you&apos;re an AWPer, drop the target size to small. The smaller hitbox forces
-              you to be precise. Operator players in Valorant: medium is fine, head hitbox is a
-              bit wider in that game.
+              A smaller target increases precision demands in this drill. It does not reproduce
+              the AWP scope, weapon timing or another game&apos;s hitboxes. Change target size separately from target angle.
             </p>
           </section>
 
@@ -134,7 +132,7 @@ export default async function FlickingPage() {
               <Link href="/pro" className="text-blue-400 hover:underline">
                 pro database
               </Link>{' '}
-              has every Major-winning setup.
+              contains selected player-setting snapshots, not a complete or live record of every champion.
             </p>
             <TrackedLink
               href="/play/quick-warmup"

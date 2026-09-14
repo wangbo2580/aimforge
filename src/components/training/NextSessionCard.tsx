@@ -108,15 +108,15 @@ export default function NextSessionCard({ runs, source }: NextSessionCardProps) 
               <div className="rounded-lg bg-gray-950/50 p-3">
                 <div className="text-xs text-gray-400">{text('Accuracy change', '跨日准确率变化')}</div>
                 <div className={`mt-1 text-xl font-black ${accuracyDelta >= 0 ? 'text-green-300' : 'text-amber-200'}`}>
-                  {accuracyDelta >= 0 ? '+' : ''}{accuracyDelta.toFixed(1)}%
+                  {accuracyDelta >= 0 ? '+' : ''}{accuracyDelta.toFixed(1)} {text('pp', '个百分点')}
                 </div>
               </div>
             </div>
           ) : (
             <p className="mt-2 text-sm leading-6 text-gray-300">
               {text(
-                `Your latest run was ${modeLabel}. Repeat it next so score and accuracy are directly comparable.`,
-                `你最近练的是 ${modeLabel}。下一次继续同类训练，得分和准确率才能直接对比。`,
+                `Your latest run was ${modeLabel}. Use the same duration, difficulty, sensitivity and input mode for a comparable result.`,
+                `你最近练的是 ${modeLabel}。需保持相同时长、难度、灵敏度和输入模式，成绩才可直接对比。`,
               )}
             </p>
           )}

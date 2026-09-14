@@ -23,6 +23,15 @@ const MODE_LABEL: Record<string, string> = {
 };
 
 export function buildLocalPlan(weakMode: string | null, locale: 'en' | 'zh' = 'en'): WeeklyPlanDay[] {
+  if (!weakMode || !MODE_LABEL[weakMode]) {
+    return Array.from({ length: 7 }, (_, index) => ({
+      day: index + 1,
+      focus: locale === 'zh' ? '建立可比基线（非弱项诊断）' : 'Build a comparable baseline (not a weakness diagnosis)',
+      drills: locale === 'zh'
+        ? '选择一个想改善的模式，保持相同难度、时长、灵敏度与输入方式，完成 2 轮；跨日复测，疲劳时休息。不要跨模式比较准确率。'
+        : 'Choose one mode you want to improve. Keep difficulty, duration, sensitivity and input mode unchanged for 2 runs. Retest on another day; rest when tired. Do not compare accuracy across modes.',
+    }));
+  }
   if (locale === 'zh') {
     const label: Record<string, string> = { gridshot: 'Gridshot 点击', tracking: 'Tracking 跟枪', flicking: 'Flicking 甩枪' };
     const weak = (weakMode && label[weakMode]) || 'Flicking 甩枪';
@@ -58,7 +67,7 @@ export function buildLocalWeeklyReport(m: WeeklyMetrics, locale: 'en' | 'zh' = '
     return {
       source: 'local',
       summary: `本周你在 ${m.activeDays} 天内完成了 ${m.totalRuns} 次训练。其中 ${m.comparisonRunCount} 次属于同一可比口径，平均准确率为 ${m.overallAvgAccuracy}%。${trend}。`,
-      weakFocus: `当前最需要优先改善的是 ${weak}。下一周先稳定准确率和动作控制，再追求更高分数。`,
+      weakFocus: m.weakestMode ? `本周记录的关注模式是 ${weak}；这不代表实战弱项。` : '现有数据不能判断你的最弱模式。不同模式的准确率不能直接比较；下一周先建立同条件、跨日的训练基线。',
       nextWeekPlan: buildLocalPlan(m.weakestMode, locale),
     };
   }
@@ -73,7 +82,9 @@ export function buildLocalWeeklyReport(m: WeeklyMetrics, locale: 'en' | 'zh' = '
       : 'there is not enough data yet to read a clear trend';
 
   const summary = `You logged ${m.totalRuns} runs across ${m.activeDays} day(s) this week. ${m.comparisonRunCount} run(s) shared one comparison contract and averaged ${m.overallAvgAccuracy}% accuracy. Within that cohort, ${trendText}.`;
-  const weakFocus = `Your weakest area this week was ${weak}. Prioritise it in your next warm-ups before chasing score.`;
+  const weakFocus = m.weakestMode
+    ? `The recorded focus mode is ${weak}; this is not a diagnosis of your match performance.`
+    : 'These metrics cannot identify your weakest mode. Accuracy is not comparable across different modes. Build a same-settings baseline across days before choosing a measured focus.';
 
   return {
     source: 'local',
@@ -90,6 +101,7 @@ export function buildWeeklyReportPrompt(m: WeeklyMetrics, locale: 'en' | 'zh' = 
     'Do not claim to know the user real CS2 rank, match performance, or in-game skill. Base everything on the drill metrics.',
     `Write all user-facing text in ${locale === 'zh' ? 'Simplified Chinese' : 'English'}.`,
     'Only describe performance change inside the comparable cohort represented by comparisonRunCount. Do not mix modes, settings, input modes, engine versions, or scoring versions.',
+    'When weakestMode is null, explicitly say no weakest mode has been established. Do not choose one from byMode accuracy or default to Flicking. Offer a baseline-building plan, not a diagnosis. When comparisonRunCount is zero, accuracy is unavailable, not measured zero.',
     'Only recommend Gridshot, Tracking, Flicking, the 90-second warm-up, or the 5-minute warm-up. Never invent drills or unsupported settings.',
     'Return STRICT JSON with keys: summary (3-5 specific sentences with evidence), weakFocus (identify the weakest measured signal, explain why it matters, and give one measurable target), nextWeekPlan (array of exactly 7 objects, each { day: number 1-7, focus: string, drills: string }).',
     '',
