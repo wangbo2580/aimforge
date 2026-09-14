@@ -51,6 +51,7 @@ export interface TrainingConfig {
 
 // 训练结果
 export interface TrainingResult {
+  aimEvidence?: import('../lib/game/aim-evidence').AimEvidence;
   trainingType: TrainingType;
   score: number;
   accuracy: number;

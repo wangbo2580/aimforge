@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { buildPracticeConfig, PRACTICE_PRESETS, type PracticePreset } from '@/lib/practice-config';
 import { trackEvent } from '@/lib/analytics';
+import Link from 'next/link';
 
 export default function PracticeConfigWorkbench({ zh }: { zh: boolean }) {
   const [preset, setPreset] = useState<PracticePreset>('combined');
@@ -33,6 +34,7 @@ export default function PracticeConfigWorkbench({ zh }: { zh: boolean }) {
   }
   const button = 'rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
   return <div className="mt-5 space-y-5">
+    <section id="smoke-practice-workflow" className="scroll-mt-24 rounded-lg border border-gray-700 p-4 space-y-3"><h3 className="font-bold text-white">{zh?'烟雾练习：先确认配置生效，再练一个落点':'Smoke practice: verify the setup, then repeat one landing'}</h3><ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300"><li>{zh?'进入你控制的私人练习环境，选择下方“投掷物练习”，保留原配置备份。':'Open a private practice environment you control, select Grenade practice below, and keep a backup of your original settings.'}</li><li>{zh?'应用后先投掷一次，检查预览是否出现；指令报错时先核对原始错误，不要把复制成功当成游戏内生效。':'After applying, throw once and check the preview. If a command errors, inspect that exact error; a successful copy is not in-game verification.'}</li><li>{zh?'固定起点和一个目标落点，重复五次，记录自己观察到的结果；不要把练习辅助带进官方匹配。':'Fix one starting point and landing goal, repeat five throws, and note what you observed. Do not use practice-only helpers in official matchmaking.'}</li><li>{zh?'结束后使用关闭辅助代码，恢复个人配置请用备份。此工具不提供经过实测的烟雾点位，也不自动验证命中。':'Finish with the disable block; restore personal values from your backup. This tool does not supply game-tested lineups or automatically verify landings.'}</li></ol><Link className="text-blue-400 underline text-sm" href="/commands/config-troubleshooter">{zh?'autoexec 没生效？按文件、指令、覆盖三层排查':'Autoexec not working? Separate file loading, command errors and later overrides'}</Link></section>
     <label className="block text-sm text-gray-200">{zh ? '选择练习目的' : 'Choose your practice task'}
       <select value={preset} onChange={event => { setPreset(event.target.value as PracticePreset); setStatus(''); }} className="mt-2 block w-full rounded-lg border border-gray-700 bg-gray-950 p-3 text-white">
         {PRACTICE_PRESETS.map(item => <option key={item} value={item}>{labels[item]}</option>)}

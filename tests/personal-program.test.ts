@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {buildPersonalProgram,eligibleProgramRun,restoreProgramSensitivity,type ProgramRun} from '../src/lib/personal-program.ts';
+import {buildPersonalProgram,eligibleProgramRun,restoreProgramSensitivity,nextProgramSeed,resumeProgramSchedule,type ProgramRun} from '../src/lib/personal-program.ts';
 import {sensitivityToAngularDegrees} from '../src/lib/sensitivity.ts';
 import {buildTrainingComparisonKey} from '../src/lib/training-comparison.ts';
 const now=Date.parse('2026-09-14T12:00:00Z');
@@ -10,6 +10,37 @@ function run(id:number,patch:Partial<ProgramRun>={}):ProgramRun{
   value.comparisonKey=buildTrainingComparisonKey({...value,engineVersion:value.engineVersion!,scoringVersion:value.scoringVersion!});return value;
 }
 const seed=[run(1),run(2),run(3)];
+test('measured endpoint evidence changes v2 prescription but never rewrites saved v1',()=>{
+ const measured=seed.map(r=>({...r,hits:19,clickMisses:1,accuracy:95,aimEvidence:{version:'endpoint-v1' as const,samples:20,over:12,under:0,lateral:0,centered:8,pathSamples:20,efficiencySum:15}}));
+ const preview=buildPersonalProgram(measured,'flicking',now);
+ assert.equal(preview.signal,'click-control');assert.equal(preview.tasks[1].config.targetSize,'large');
+ const pinned={runs:measured,start:'2026-09-14'};
+ assert.equal(buildPersonalProgram(measured,'flicking',now,pinned).tasks[1].config.targetSize,'small');
+ assert.equal(buildPersonalProgram(measured,'flicking',now,{...pinned,version:'personal-v2'}).tasks[1].config.targetSize,'large');
+});
+test('next-cycle strategy distinguishes incomplete, stable, mixed, declined and improved',()=>{
+ const previous=buildPersonalProgram(seed,'flicking',now);
+ assert.equal(nextProgramSeed(previous,seed,now+8*86400000).continuity.strategy,'rebuild');
+ for(const [outcome,strategy] of [['stable','repeat'],['mixed','repeat'],['declined','recover'],['improved','advance']] as const){
+  const p={...previous,tasks:previous.tasks.map(t=>({...t,completed:t.required})),review:{...previous.review!,state:outcome}};
+  assert.equal(nextProgramSeed(p,seed,now+8*86400000).continuity.strategy,strategy);
+ }
+});
+test('incomplete next cycle holds a controlled baseline rather than raising difficulty',()=>{
+ const controlled=seed.map(r=>({...r,hits:19,clickMisses:1,accuracy:95}));
+ const first=buildPersonalProgram(controlled,'flicking',now);
+ const next=buildPersonalProgram(controlled,'flicking',now+8*86400000,nextProgramSeed(first,controlled,now+8*86400000));
+ assert.equal(next.continuity?.cycle,2);assert.equal(next.adjustment,null);assert.equal(next.baseline?.id,first.baseline?.id);
+});
+test('reschedule moves incomplete rows without fabricating credit or altering baseline',()=>{
+ const p=buildPersonalProgram(seed,'flicking',now);p.tasks[0].completed=2;
+ const schedule=resumeProgramSchedule(p,now+2*86400000)!;
+ assert.equal(schedule[0],'2026-09-14');assert.equal(schedule[1],'2026-09-16');
+ const restored=buildPersonalProgram(seed,'flicking',now+2*86400000,{runs:seed,start:'2026-09-14',schedule});
+ assert.equal(restored.tasks[1].completed,0);assert.equal(restored.baseline?.id,p.baseline?.id);
+ p.tasks[2].completed=1;assert.equal(resumeProgramSchedule(p,now+3*86400000),null);
+ assert.equal(resumeProgramSchedule(buildPersonalProgram(seed,'flicking',now),now+40*86400000),null);
+});
 test('all supported sensitivity profiles restore the exact factor despite rounded snapshots',()=>{
  for(const game of ['cs2','valorant','custom'] as const){
   const r=run(1,{sensitivityFactor:0.034567891,sensitivityProfile:{game,sensitivity:1.234,dpi:800,cm360:38.2,calibrationMultiplier:1.03}});

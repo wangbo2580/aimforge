@@ -29,7 +29,7 @@ export default function MapFeedback({zh,mapSlug,workshopId}:{zh:boolean;mapSlug?
   }
   return <details className="rounded-xl border border-blue-500/30 bg-blue-950/15 p-4">
     <summary className="cursor-pointer py-1 font-semibold text-blue-300">{zh?'帮我们纠错／报告测试结果':'Report an issue or your test result'}</summary>
-    <p className="mt-3 text-sm">{zh?'免费社区测试：游戏内兼容性尚未由本站实测。请报告实际观察，不用登录；是否留下邮箱由你决定。':'Free community testing: we have not playtested current-client compatibility. Share what you actually observed. No sign-in required; leaving an email is optional.'}</p>
+    <p className="mt-3 text-sm">{zh?'分享遇到的问题或测试结果，帮助我们完善地图资料。不用登录；是否留下邮箱由你决定。':'Share an issue or test result to help improve these map resources. No sign-in required; leaving an email is optional.'}</p>
     <p className="mt-2 text-sm text-gray-400">{item?.name||map?.name} {workshopId?`· Workshop ${workshopId}`:''}</p>
     {status==='saved'?<p role="status" className="mt-4 rounded-lg bg-green-950 p-3 text-green-200">{zh?'已保存到反馈收件箱。我们会核对；这不等于地图已获兼容认证，也不保证改动一定上线。':'Saved to our feedback inbox for review. This is not compatibility certification or a promise that a change will ship.'}</p>:<form onSubmit={send} className="mt-4 space-y-4">
       <fieldset disabled={status==='sending'} className="space-y-4 disabled:opacity-60">

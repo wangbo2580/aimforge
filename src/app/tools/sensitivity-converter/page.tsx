@@ -3,7 +3,7 @@ import SensitivityConverterClient from './SensitivityConverterClient';
 
 export const metadata: Metadata = {
   title: 'Sensitivity Converter - CS2, Valorant, Apex, OW2 | CS2 Practice',
-  description: 'Free mouse sensitivity converter for CS2, Valorant, Apex Legends, Overwatch 2, Fortnite, R6 Siege and more. Convert your sensitivity between FPS games using cm/360. Keep your muscle memory across games.',
+  description: 'Free CS2 sensitivity converter and cm/360 calculator for Valorant, Apex, Overwatch 2 and more. Match physical turn distance, check DPI, and understand what conversion cannot preserve.',
   keywords: ['sensitivity converter', 'cs2 sensitivity converter', 'valorant sensitivity converter', 'mouse sensitivity calculator', 'cm/360 calculator', 'fps sensitivity converter', 'cs2 to valorant sensitivity'],
   alternates: {
     canonical: '/tools/sensitivity-converter',

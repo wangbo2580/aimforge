@@ -2,6 +2,7 @@ import type { TrainingConfig, TrainingResult, TrainingType, SensitivityConfig } 
 import { buildTrainingComparisonKey } from './training-comparison.ts';
 import { getSingleStepChallenge } from './training-difficulty.ts';
 import { AIM_ENGINE_VERSION, SCORING_VERSION } from './game/runtime.ts';
+import { aimEvidenceCue } from './game/aim-evidence.ts';
 
 export type ProgramRun = TrainingResult & { id: string };
 export type ProgramSignal = 'baseline' | 'click-control' | 'target-window' | 'tracking-control' | 'consolidate';
@@ -10,7 +11,9 @@ export interface ProgramTask {
   config: TrainingConfig; comparisonKey: string; completed: number; required: number;
 }
 export interface PersonalProgram {
-  version: 'personal-v1'; id: string; mode: TrainingType; signal: ProgramSignal;
+  continuity?: {cycle:number; previousId:string; outcome:'improved'|'stable'|'declined'|'mixed'|'incomplete'; completed:number; required:number; strategy:'advance'|'repeat'|'recover'|'rebuild'};
+  schedule?: string[];
+  version: 'personal-v1'|'personal-v2'; id: string; mode: TrainingType; signal: ProgramSignal;
   baseline: ProgramRun | null; baselineCount: number; baselineDays: number;
   baselineRuns: ProgramRun[];
   evidence: { accuracy: number; missedClickRate: number | null; expiryRate: number | null; activeFraction: number | null } | null;
@@ -55,7 +58,7 @@ export function eligibleProgramRun(run: ProgramRun, now: number, oldestTimestamp
   return buildTrainingComparisonKey({ ...run, engineVersion: run.engineVersion, scoringVersion: run.scoringVersion }) === run.comparisonKey;
 }
 
-export function buildPersonalProgram(input: ProgramRun[], mode: TrainingType, now = Date.now(), pinned?: { runs: ProgramRun[]; start: string }): PersonalProgram {
+export function buildPersonalProgram(input: ProgramRun[], mode: TrainingType, now = Date.now(), pinned?: { runs: ProgramRun[]; start: string; continuity?: PersonalProgram['continuity']; schedule?:string[]; version?:PersonalProgram['version'] }): PersonalProgram {
   const unique = [...new Map(input.filter(run => run.trainingType === mode).map(run => [run.id, run])).values()];
   const valid = unique.filter(run => eligibleProgramRun(run, now)).sort((a,b) => a.timestamp-b.timestamp || a.id.localeCompare(b.id));
   const today = new Date(now); const weekday = (today.getUTCDay()+6)%7;
@@ -80,6 +83,8 @@ export function buildPersonalProgram(input: ProgramRun[], mode: TrainingType, no
   const days = new Set(seed.map(run => date(run.timestamp))).size;
   const result: PersonalProgram = { version:'personal-v1', id:`${pinned?.start ?? date(now)}:${mode}:${baseline?.id ?? 'new'}`, mode, signal:'baseline', baseline, baselineRuns:seed, baselineCount:seed.length, baselineDays:days, evidence:null, adjustment:null, tasks:[], acceptedRuns:valid.length, excludedRuns:unique.length-valid.length, review:null };
   if (!baseline || seed.length < 3 || days < 2) return result;
+  result.version=pinned ? pinned.version??'personal-v1' : 'personal-v2';
+  result.continuity=pinned?.continuity;
   const accuracy = mean(seed.map(run => run.accuracy));
   const missed = mode === 'tracking' ? null : mean(seed.map(run => run.clickMisses!/(run.hits+run.clickMisses!)));
   const expired = mode === 'tracking' ? null : mean(seed.map(run => run.expiredTargets!/Math.max(1,run.hits+run.expiredTargets!)));
@@ -113,12 +118,28 @@ export function buildPersonalProgram(input: ProgramRun[], mode: TrainingType, no
       if(entry){result.adjustment={field:entry[0],from:String(config[entry[0] as keyof TrainingConfig]??''),to:entry[1] as string|number};config={...config,...step};}
     }
   }
+  // Detailed endpoint evidence influences the prescription without changing sensitivity.
+  // Legacy saved cycles retain their original v1 prescription.
+  const cue=aimEvidenceCue(seed.map(run=>run.aimEvidence));
+  if(result.version==='personal-v2' && mode==='flicking' && ['over','under','lateral'].includes(cue.kind) && result.signal==='consolidate') {
+    config={...baseline.config,difficultyLevel:'custom'};result.adjustment=null;
+    result.signal='click-control';
+    if(cue.kind==='under')change('targetLifetimeMs',Math.min(4000,config.targetLifetimeMs!+300));
+    else {const sizes=['large','medium','small','micro'];const index=sizes.indexOf(config.targetSize);if(index>0)change('targetSize',sizes[index-1]);}
+  }
+  if(result.continuity && result.continuity.strategy!=='advance' && result.signal==='consolidate') {
+    config={...baseline.config,difficultyLevel:'custom'};result.adjustment=null;
+    if(result.continuity.strategy==='recover') {
+      if(mode==='tracking'){const speeds=['slow','medium','fast','extreme'];const index=speeds.indexOf(config.speed!);if(index>0)change('speed',speeds[index-1]);}
+      else change('targetLifetimeMs',Math.min(4000,config.targetLifetimeMs!+300));
+    }
+  }
   const start = Date.parse(pinned?.start ?? date(now));
   const kinds: ProgramTask['kind'][] = ['baseline','practice','practice','rest','practice','retest','retest'];
   result.tasks = kinds.map((kind,index) => {
     const taskConfig = kind === 'practice' ? config : { ...baseline.config, difficultyLevel:'custom' as const };
     const key = buildTrainingComparisonKey({ ...baseline, config:taskConfig, engineVersion:baseline.engineVersion!, scoringVersion:baseline.scoringVersion! });
-    const taskDate = date(start+index*DAY);
+    const taskDate = pinned?.schedule?.[index] ?? date(start+index*DAY);
     const completed = kind === 'rest' ? 0 : valid.filter(run => run.timestamp > baseline.timestamp && date(run.timestamp)===taskDate && run.comparisonKey===key).length;
     return { id:`${result.id}:${index+1}`,day:index+1,date:taskDate,kind,config:taskConfig,comparisonKey:key,completed:Math.min(2,completed),required:kind==='rest'?0:2 };
   });
@@ -130,4 +151,35 @@ export function buildPersonalProgram(input: ProgramRun[], mode: TrainingType, no
   const delta = nextAccuracy===null ? null : nextAccuracy-accuracy;
   result.review = { state:delta===null?'awaiting-retest':delta>=3 && scoreChange!==null && scoreChange>=0?'improved':delta<=-3 && scoreChange!==null && scoreChange<0?'declined':Math.abs(delta)<3 && scoreChange!==null && Math.abs(scoreChange)<5?'stable':'mixed',baselineAccuracy:accuracy,retestAccuracy:nextAccuracy,scoreChangePercent:scoreChange,runs:retests.length };
   return result;
+}
+
+/** A new cycle must explain the previous cycle, not silently re-diagnose all history. */
+export function nextProgramSeed(previous:PersonalProgram,input:ProgramRun[],now:number) {
+  const completed=previous.tasks.reduce((n,t)=>n+t.completed,0);
+  const required=previous.tasks.reduce((n,t)=>n+t.required,0);
+  const outcome=previous.review?.state && previous.review.state!=='awaiting-retest' ? previous.review.state : 'incomplete';
+  const strategy=outcome==='incomplete'?'rebuild':outcome==='declined'?'recover':outcome==='improved'&&completed>=required*0.75?'advance':'repeat';
+  const continuity:NonNullable<PersonalProgram['continuity']>={cycle:(previous.continuity?.cycle??1)+1,previousId:previous.id,outcome,completed,required,strategy};
+  const dates=new Set(previous.tasks.filter(t=>t.kind==='retest').map(t=>t.date));
+  const seen=new Set<string>();
+  const retests=input.filter(r=>!seen.has(r.id)&&Boolean(seen.add(r.id))&&eligibleProgramRun(r,now)&&r.trainingType===previous.mode&&r.comparisonKey===previous.baseline?.comparisonKey&&dates.has(date(r.timestamp))).sort((a,b)=>a.timestamp-b.timestamp);
+  // Preserve the last known baseline when evidence is incomplete; never label it fresh.
+  let runs=outcome==='incomplete'?previous.baselineRuns:retests.slice(-6);
+  if(outcome!=='incomplete'&&runs.length>=3&&new Set(runs.map(r=>date(r.timestamp))).size<2){
+    const other=retests.find(r=>date(r.timestamp)!==date(runs[0].timestamp));
+    if(other)runs=[other,...runs.slice(-5)];
+  }
+  return {runs,start:date(now),continuity,version:'personal-v2' as const};
+}
+
+/** Move only unfinished tasks; historical partial counts remain historical, not credit. */
+export function resumeProgramSchedule(program:PersonalProgram,now:number):string[]|null {
+  const today=date(now);
+  const first=program.tasks.findIndex(t=>t.date<today&&t.required>t.completed);
+  if(first<0)return null;
+  // Never move completed future rows or steal another day's already credited runs.
+  if(program.tasks.slice(first+1).some(t=>t.completed>0))return null;
+  const shift=Date.parse(today)-Date.parse(program.tasks[first].date);
+  const schedule=program.tasks.map((t,i)=>i<first?t.date:date(Date.parse(t.date)+shift));
+  return Date.parse(schedule.at(-1)!)-Date.parse(program.tasks[0].date)<=28*DAY?schedule:null;
 }

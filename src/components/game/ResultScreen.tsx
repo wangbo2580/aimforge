@@ -19,6 +19,7 @@ import {
 } from '@/lib/feedback';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import PersonalProgramPreview from '@/components/training/PersonalProgramPreview';
+import AimEvidenceCard from '@/components/training/AimEvidenceCard';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 import { buildCoachDecision } from '@/lib/coach-decision';
 
@@ -565,6 +566,7 @@ function ResultScreenContent({
               {result.runValidity === 'valid' ? text('High-confidence run', '高可信训练') : text('Browser-practice confidence', '浏览器练习可信度')}
             </span>
           </div>
+          <AimEvidenceCard values={result.runValidity==='valid'?[result.aimEvidence]:[]}/>
           <h3 className="mt-3 text-xl font-black text-white">{coachHeadline}</h3>
           <p className="mt-2 text-sm leading-6 text-blue-100">{coachEvidence}</p>
           <div className="mt-4 rounded-lg bg-gray-950/60 p-4">

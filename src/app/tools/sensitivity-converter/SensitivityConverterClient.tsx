@@ -6,9 +6,12 @@ import { games, calculateCm360, convertSensitivity, getGameList } from '@/lib/se
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import Link from 'next/link';
+import {useI18n} from '@/lib/i18n';
 
 export default function SensitivityConverterClient() {
   const { t } = useTranslation();
+  const {locale}=useI18n();const zh=locale==='zh';
   const gameList = getGameList();
 
   const [fromGame, setFromGame] = useState('cs2');
@@ -189,6 +192,12 @@ export default function SensitivityConverterClient() {
           </div>
 
           {/* Info Section */}
+          <section className="mb-8 space-y-3 rounded-2xl border border-blue-500/30 bg-gray-800 p-6 md:p-8">
+            <h2 className="text-xl font-bold text-white">{zh?'cm/360 换算不是灵敏度诊断':'A cm/360 conversion is not a sensitivity diagnosis'}</h2>
+            <p className="text-gray-300">{zh?'cm/360 表示鼠标完成一次完整转身的物理距离。换算可对齐转身距离，但无法保证不同 FOV、开镜倍率、加速度或输入实现下的画面体验一致。输入实际鼠标 DPI，不是屏幕分辨率；浏览器不能自动读取真实 DPI。':'cm/360 is the physical mouse distance for one full turn. Matching it does not guarantee the same visual feel across field of view, zoom multipliers, acceleration or input implementations. Enter your actual mouse DPI, not screen resolution; a browser cannot read your real DPI automatically.'}</p>
+            <ol className="list-decimal space-y-2 pl-5 text-gray-300"><li>{zh?'记录当前游戏、DPI 和灵敏度，先完成换算。':'Record the source game, DPI and sensitivity before converting.'}</li><li>{zh?'在目标游戏中验证转身距离；先检查输入和开镜设置，不要一次修改多个变量。':'Verify the turn distance in the destination game; check input and zoom settings before changing multiple variables.'}</li><li>{zh?'需要比较设置是否适合自己？固定训练条件，跨天对照准确率和速度，而不是只挑最高分。':'To compare personal fit, fix the drill conditions and compare accuracy and pace across days, not just your highest score.'}</li></ol>
+            <div className="flex flex-wrap gap-4"><Link href="/play/flicking" className="text-blue-400 underline">{zh?'免费建立训练基线':'Build a free training baseline'}</Link><Link href="/account/experiments" className="text-blue-400 underline">{zh?'Pro Beta：跨日 A/B 对照实验':'Pro Beta: cross-day A/B experiment'}</Link></div>
+          </section>
           <div className="bg-gray-800 rounded-2xl p-6 md:p-8">
             <h2 className="text-lg font-bold mb-4">{t('sens_how_it_works')}</h2>
             <div className="prose prose-invert prose-sm max-w-none">

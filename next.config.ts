@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/admin/feedback', headers: feedbackInboxHeaders },
       { source: '/api/admin/feedback', headers: feedbackInboxHeaders },
+      { source: '/account/experiments', headers: feedbackInboxHeaders },
+      { source: '/api/sensitivity-experiment', headers: feedbackInboxHeaders },
     ];
   },
   async redirects() {

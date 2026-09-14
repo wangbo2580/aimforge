@@ -3,6 +3,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { getEntitlements } from '@/lib/entitlements';
+import { readAimEvidence } from '@/lib/game/aim-evidence';
 
 const FREE_BASELINE_LIMIT = 3;
 const PRO_HISTORY_LIMIT = 500;
@@ -15,6 +16,7 @@ const VALID_DIFFICULTIES = new Set(['foundation', 'standard', 'advanced', 'chall
 const VALID_RUN_VALIDITY = new Set(['valid', 'low-confidence']);
 
 interface IncomingRun {
+  aimEvidence?: unknown;
   trainingType?: string;
   score?: number;
   accuracy?: number;
@@ -151,6 +153,7 @@ export async function POST(request: Request) {
       routine_step_id: r.routineStepId ?? null,
       routine_step_name: r.routineStepName ?? null,
       score: finiteNumber(r.score),
+      aim_evidence: r.trainingType==='flicking' ? readAimEvidence(r.aimEvidence) : null,
       accuracy: finiteNumber(r.accuracy),
       avg_reaction_time: finiteNumber(r.avgReactionTime),
       best_reaction_time: finiteNumber(r.bestReactionTime),
@@ -282,6 +285,10 @@ export async function DELETE() {
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
 
   // Program baselines contain copies of training metrics and must be cleared too.
+  const { error: experimentDeleteError } = await supabase.from('sensitivity_experiments').delete().eq('user_id', user.id);
+  if (experimentDeleteError && experimentDeleteError.code !== '42P01' && experimentDeleteError.code !== 'PGRST205') {
+    return NextResponse.json({ error: 'experiment_history_delete_failed' }, { status: 500 });
+  }
   const { error: programDeleteError } = await supabase.from('personal_training_programs').delete().eq('user_id', user.id);
   if (programDeleteError && programDeleteError.code !== '42P01' && programDeleteError.code !== 'PGRST205') {
     return NextResponse.json({ error: 'program_history_delete_failed' }, { status: 500 });

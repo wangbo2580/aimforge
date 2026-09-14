@@ -9,6 +9,7 @@ import {
 } from './angular-aim';
 import { getCanvasLogicalSize } from './canvas';
 import { clampSimulationDeltaSeconds } from './runtime';
+import { AimEvidenceSampler } from './aim-evidence';
 
 export interface FlickingCallbacks {
   onTargetHit?: (target: Target, reactionTime: number, flickDistance: number) => void;
@@ -60,6 +61,7 @@ export class FlickingEngine {
   private totalTargets: number = 0;
   private reactionTimes: number[] = [];
   private flickDistances: number[] = [];
+  private aimEvidence = new AimEvidenceSampler();
 
   // 回调
   private callbacks: FlickingCallbacks = {};
@@ -99,6 +101,7 @@ export class FlickingEngine {
     this.totalTargets = 0;
     this.reactionTimes = [];
     this.flickDistances = [];
+    this.aimEvidence = new AimEvidenceSampler();
     this.remainingTime = this.config.duration;
     this.currentTarget = null;
     this.lastTargetAngle = null;
@@ -113,6 +116,8 @@ export class FlickingEngine {
   }
 
   pause() {
+    // A pause interrupts the path and timing contract for the current target.
+    this.aimEvidence.abandon();
     this.isRunning = false;
     this.gameState = 'paused';
     if (this.animationId) {
@@ -301,14 +306,18 @@ export class FlickingEngine {
     };
 
     this.totalTargets++;
+    this.aimEvidence.begin(this.camera, {yaw:this.currentTarget.yaw!,pitch:this.currentTarget.pitch!}, this.currentTarget.angularRadius!);
   }
 
   onMouseMove(movementX: number, movementY: number) {
+    if(this.gameState !== 'playing')return;
     this.camera = rotateCamera(this.camera, movementX, movementY, this.sensitivityFactor);
+    this.aimEvidence.move(this.camera);
   }
 
   onClick(): boolean {
     if (this.gameState !== 'playing' || !this.currentTarget) return false;
+    this.aimEvidence.firstClick(this.camera);
 
     if (isTargetCentered(this.currentTarget, this.camera)) {
       // 命中
@@ -358,6 +367,7 @@ export class FlickingEngine {
       : 0;
 
     return {
+      aimEvidence: this.aimEvidence.summary(),
       score: this.score,
       accuracy: this.hits + this.clickMisses > 0 ? (this.hits / (this.hits + this.clickMisses)) * 100 : 0,
       avgReactionTime: Math.round(avgReactionTime),
