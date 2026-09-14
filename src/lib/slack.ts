@@ -50,6 +50,10 @@ interface FeedbackInfo {
     routineId?: string;
     routineStepId?: string;
     routineStepName?: string;
+    mapSlug?: string;
+    workshopId?: string;
+    calloutId?: string;
+    mapIssue?: string;
   };
 }
 
@@ -84,6 +88,10 @@ export const slackTemplates = {
     const contextFields = [
       info.category ? `*Category:*\n${info.category}` : null,
       info.context?.source ? `*Source:*\n${info.context.source}` : null,
+      info.context?.mapSlug ? `*Map:*\n${info.context.mapSlug}` : null,
+      info.context?.workshopId ? `*Workshop ID:*\n${info.context.workshopId}` : null,
+      info.context?.calloutId ? `*Callout:*\n${info.context.calloutId}` : null,
+      info.context?.mapIssue ? `*Map report (unverified):*\n${info.context.mapIssue}` : null,
       info.context?.page ? `*Page:*\n${info.context.page}` : null,
       info.context?.sessionId ? `*Session:*\n${info.context.sessionId}` : null,
       info.context?.runId ? `*Run:*\n${info.context.runId}` : null,
