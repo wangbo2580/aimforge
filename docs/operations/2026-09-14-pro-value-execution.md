@@ -1,5 +1,18 @@
 # Pro value expansion — execution ledger
 
+## Current release follow-through (supersedes earlier local-only status)
+
+User authorized the next release step after reviewing the map-only scope. Code commit `7a8fb21` includes Pro endpoint evidence, cycle continuity/rescheduling, sensitivity experiment as Pro Beta, acquisition-tool entry links, privacy disclosure, and calmer map compatibility copy. Unrelated advertising/package-manager work remains excluded.
+
+- Clean worktree `D:\AILHJH\_release\aimforge-pro-20260914`: 84 tests, lint, TypeScript and production build passed; isolated PostgreSQL policy tests passed.
+- Additional fix: the experiment pins its first actual trial's canvas dimensions and device-pixel ratio, then rejects changed/missing dimensions. The setup run may originate in the full-page trainer, so its canvas size is not incorrectly imposed on the embedded experiment trainer. The eight actual trials remain comparable. Added regression coverage. API body is stream-capped at 4096 bytes, with malformed input rejected.
+- Production migration `personal_program_continuity` applied successfully to verified project `tpwprczizgpntathvnkb`; remote version `20260914123312` corresponds to local `20260914094620_personal_program_continuity.sql`. Do not repeat it because of timestamp differences. Existing v1 plans remain supported; no old run receives fabricated endpoint evidence.
+- `tests/pro-production-rls-rollback.sql` passed against the target database: own Pro insert/update, immutable seeds/settings, free/expired write denial, cross-user isolation, anonymous denial and own deletion after expiry. All generated fixtures rolled back. Afterwards: 77 training runs, zero programs/experiments and zero release-rollback test users. This is real database-policy verification, NOT real login, measured training or a paid conversion.
+- Security advisors introduced no new notice: five existing INFO server-only RLS-without-policy findings and the existing leaked-password-protection WARN remain. Password protection reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection. No auth settings or payments changed.
+- Local browser: map copy, converter-to-Pro-Beta link and anonymous experiment page passed desktop/mobile checks; all six map route/canonical/sitemap/Chinese SSR checks passed.
+- Real authenticated cloud round-trip, measured cross-day experiment and mature cycle outcome remain NOT_VERIFIED. Production secret export is disabled; no protection was bypassed or alternate admin endpoint added. User was asked non-blockingly to log in with a dedicated Pro test account. These gates must not be described as passed by the rollback SQL test.
+- Git push, Vercel READY and post-deployment checks are recorded below after completion. No daily automation, payment/price change, CS2 installation or external backlink submission.
+
 User approved sequential implementation on 2026-09-14. Existing production release 796a7b1 remains the baseline. No price/payment changes, external posting, daily automation or deployment is implied by this implementation batch. Preserve unrelated advertising edits.
 
 ## Ordered scope
