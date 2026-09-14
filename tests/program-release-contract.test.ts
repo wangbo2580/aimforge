@@ -8,9 +8,9 @@ test('personal offer is opt-in and incomplete records get a free baseline path',
  assert.match(card,/buildProgramPreview/);assert.match(card,/PERSONAL_PROGRAM_OFFER_ENABLED/);assert.match(card,/no upgrade is needed/);
  assert.doesNotMatch(card,/fetch\(/);
 });
-test('new task pages remain discoverable internally but not indexable before gates',()=>{
- for(const file of ['src/app/crosshairs/funny/page.tsx','src/app/commands/config-troubleshooter/page.tsx'])assert.match(read(file),/index:false,follow:true/);
- const sitemap=read('src/app/sitemap.ts');assert.doesNotMatch(sitemap,/crosshairs\/funny|commands\/config-troubleshooter/);
+test('owner-approved task pages are indexable and linked in the sitemap and parent pages',()=>{
+ for(const file of ['src/app/crosshairs/funny/page.tsx','src/app/commands/config-troubleshooter/page.tsx'])assert.match(read(file),/index:true,follow:true/);
+ const sitemap=read('src/app/sitemap.ts');assert.match(sitemap,/crosshairs\/funny/);assert.match(sitemap,/commands\/config-troubleshooter/);
  assert.match(read('src/app/crosshairs/page.tsx'),/\/crosshairs\/funny/);
  assert.match(read('src/app/commands/page.tsx'),/\/commands\/config-troubleshooter/);
 });

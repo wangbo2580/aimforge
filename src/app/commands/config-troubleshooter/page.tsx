@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import ConfigTroubleshooter from './ConfigTroubleshooter';
 import ConfigValidationGuide from '@/components/commands/ConfigValidationGuide';
-export const metadata:Metadata={title:'CS2 Config Not Working? Troubleshoot exec, Files & Key Conflicts',description:'Separate cfg loading errors from unsupported commands. Check filenames, use a minimal diagnostic and recover overwritten keys.',alternates:{canonical:'/commands/config-troubleshooter'},robots:{index:false,follow:true}};
+export const metadata:Metadata={title:'CS2 Config Not Working? Troubleshoot exec, Files & Key Conflicts',description:'Separate cfg loading errors from unsupported commands. Check filenames, use a minimal diagnostic and recover overwritten keys.',alternates:{canonical:'/commands/config-troubleshooter'},robots:{index:true,follow:true}};
 export default async function Page(){
   const zh=(await cookies()).get('aimforge-locale')?.value==='zh';
   return <><Header/><main className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-gray-300">
