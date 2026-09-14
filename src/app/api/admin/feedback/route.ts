@@ -111,6 +111,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  const origin=request.headers.get('origin');
+  if(origin && origin !== new URL(request.url).origin) return noStoreJson({error:'Invalid origin'},403);
   const preview = process.env.NODE_ENV === 'development' && request.nextUrl.searchParams.get('preview') === '1';
   let body: unknown;
   try { body = await request.json(); } catch { return noStoreJson({ error: 'Invalid request.' }, 400); }

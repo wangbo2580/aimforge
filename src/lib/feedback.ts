@@ -55,6 +55,13 @@ export interface FeedbackContext {
   usageFrequency?: 'once' | 'monthly' | 'weekly' | 'daily';
   valueSignal?: 'would_try' | 'regular_need' | 'would_pay';
   followUpConsent?: boolean;
+  mapSlug?: string;
+  workshopId?: string;
+  calloutId?: string;
+  mapIssue?: string;
+  gameBuild?: string;
+  gamePlatform?: string;
+  evidenceStatus?: 'user_report_unverified';
 }
 
 export interface FeedbackPayload {

@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 const categories = [
   {
+    title: 'Map knowledge and game practice',
+    description: 'Learn positions, check recall and choose creator-linked maps with explicit compatibility limits.',
+    tools: [
+      {href:'/maps',title:'CS2 Callouts & Map Lab',description:'Mirage and Dust 2 learning routes, alias search and missed-answer quizzes.',icon:'⌖',tag:'Map knowledge'},
+      {href:'/maps/aim-training',title:'Aim Training Maps',description:'Compare Workshop practice tasks and use a repeatable warmup.',icon:'◎',tag:'In-game practice'},
+      {href:'/maps/prefire',title:'Prefire Maps',description:'Map-specific angle clearing, bot variation and creator-linked downloads.',icon:'↗',tag:'Positioning'},
+      {href:'/maps/workshop-troubleshooting',title:'Workshop Compatibility Check',description:'Diagnose downloads and launch failures; copy your own client test record.',icon:'✓',tag:'Compatibility'},
+    ],
+  },
+  {
     title: 'Input and hardware diagnostics',
     description: 'Repeatable browser tests with explicit measurement limits. Use the results to isolate a setup problem before replacing hardware.',
     tools: [

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPlayerSlugs } from '@/data/pro-players';
 import { getAllGuideSlugs } from '@/data/guides';
 import { getAllCommandSlugs } from '@/data/commands';
+import { mapRoutes, MAP_REVIEW_DATE } from '@/data/map-practice';
 
 const BASE_URL = 'https://www.cs2practice.com';
 
@@ -69,5 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...proPlayerRoutes, ...guideRoutes, ...commandRoutes];
+  const mapPages: MetadataRoute.Sitemap = mapRoutes.map(path => ({url:`${BASE_URL}${path}`,lastModified:new Date(MAP_REVIEW_DATE),changeFrequency:'monthly',priority:0.75}));
+  return [...staticRoutes, ...proPlayerRoutes, ...guideRoutes, ...commandRoutes, ...mapPages];
 }

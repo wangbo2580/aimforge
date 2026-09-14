@@ -3,6 +3,8 @@ import { createHmac } from 'node:crypto';
 import { sendSlackNotification, slackTemplates } from '@/lib/slack';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getEntitlements } from '@/lib/entitlements';
+import { cleanMapFeedback } from '@/lib/map-feedback';
+import { readFeedbackJson } from '@/lib/feedback-request';
 
 const MAX_REQUEST_BYTES = 16_000;
 const MAX_FEEDBACKS_PER_HOUR = 8;
@@ -124,7 +126,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Feedback is too large' }, { status: 413 });
     }
 
-    const body = asRecord(await request.json());
+    const origin=request.headers.get('origin');
+    if(origin && origin !== new URL(request.url).origin) return NextResponse.json({error:'Invalid origin'},{status:403});
+    const parsed=await readFeedbackJson(request,MAX_REQUEST_BYTES);
+    if(!parsed.ok) return NextResponse.json({error:parsed.status===413?'Feedback is too large':'Invalid JSON'},{status:parsed.status});
+    const body = asRecord(parsed.value);
     const type = body?.type;
     const data = asRecord(body?.data);
 
@@ -138,6 +144,8 @@ export async function POST(request: NextRequest) {
       const message = typeof data?.message === 'string' ? data.message.trim() : '';
       const email = typeof data?.email === 'string' ? data.email.trim() : '';
       const contextInput = asRecord(data?.context);
+      const mapContext = contextInput?.source === 'map_lab' ? cleanMapFeedback(contextInput) : undefined;
+      if (mapContext === null) return NextResponse.json({ error: 'Invalid map report' }, { status: 400 });
       const followUpConsent = contextInput?.followUpConsent === true;
       const useAccountEmail = data?.useAccountEmail === true;
       if (
@@ -164,6 +172,7 @@ export async function POST(request: NextRequest) {
       }
       const admin = createAdminClient();
       const abuseKey = feedbackAbuseKey(request);
+      if(mapContext && abuseKey==='unavailable') return NextResponse.json({error:'Feedback protection is unavailable. Try again later.'},{status:503});
       if (abuseKey !== 'unavailable') {
         const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
         const previousAbuseKey = feedbackAbuseKey(request, new Date(Date.now() - 60 * 60 * 1000));
@@ -175,6 +184,7 @@ export async function POST(request: NextRequest) {
 
         if (rateLimitError) {
           console.error('Feedback rate-limit lookup error:', rateLimitError);
+          if(mapContext) return NextResponse.json({error:'Feedback protection is unavailable. Try again later.'},{status:503});
         } else if ((count ?? 0) >= MAX_FEEDBACKS_PER_HOUR) {
           return NextResponse.json(
             { error: 'Too many feedback submissions. Please try again later.' },
@@ -185,6 +195,7 @@ export async function POST(request: NextRequest) {
 
       const context = {
         ...cleanContext(data?.context),
+        ...(mapContext ?? {}),
         plan: entitlements.isPro ? 'pro' : entitlements.userId ? 'free' : 'anonymous',
         replyEmailSource: followUpConsent ? (useAccountEmail ? 'account' : 'provided') : 'none',
         ...(abuseKey !== 'unavailable' ? { abuseKey } : {}),
@@ -193,7 +204,7 @@ export async function POST(request: NextRequest) {
         category,
         message: message.slice(0, 2_500),
         email: followUpConsent ? replyEmail : undefined,
-        context: cleanContext(data?.context),
+        context: { ...cleanContext(data?.context), ...(mapContext ?? {}) },
       };
       const { error: persistenceError } = await admin.from('feedback_submissions').insert({
         user_id: entitlements.userId ?? null,

@@ -29,7 +29,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   lag_or_controls: '延迟与控制', stats_confusing: '数据难懂', data_issue: '数据问题', positive: '正向反馈', other: '其他',
 };
 const FILTERS = [
-  ['all', '全部'], ['new', '新反馈'], ['ideas', '功能建议'], ['services', '服务建议'], ['problems', '问题反馈'],
+  ['all', '全部'], ['new', '新反馈'], ['ideas', '功能建议'], ['services', '服务建议'], ['problems', '问题反馈'], ['maps', '地图测试'],
 ] as const;
 
 function formatDate(value: string) {
@@ -37,6 +37,7 @@ function formatDate(value: string) {
 }
 
 function matchesFilter(item: FeedbackItem, filter: string) {
+  if (filter === 'maps') return item.source === 'map_lab';
   if (filter === 'new') return item.status === 'new';
   if (filter === 'ideas') return item.category === 'missing_feature';
   if (filter === 'services') return item.category === 'service_request';
@@ -69,7 +70,7 @@ export default function FeedbackInbox() {
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return items.filter((item) => matchesFilter(item, filter) && (!needle || [item.message, item.email, item.category, item.pagePath, item.reason]
+    return items.filter((item) => matchesFilter(item, filter) && (!needle || [item.message, item.email, item.category, item.pagePath, item.reason, ...['mapSlug','workshopId','calloutId','mapIssue','gameBuild'].map(key=>typeof item.context[key]==='string'?item.context[key] as string:null)]
       .some((value) => value?.toLowerCase().includes(needle))));
   }, [filter, items, query]);
 
@@ -151,6 +152,7 @@ export default function FeedbackInbox() {
                 </select>
               </div>
               <p className="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-gray-100">{item.message || '（无文字说明）'}</p>
+              {item.source==='map_lab'?<div className="mt-3 rounded-lg border border-amber-500/30 p-3 text-sm text-amber-100"><p>用户报告 · 未核验（标记已解决不等于地图兼容认证）</p><dl className="mt-2 grid gap-2 sm:grid-cols-2">{['mapSlug','workshopId','calloutId','mapIssue','gameBuild','gamePlatform'].map(key=>typeof item.context[key]==='string'?<div key={key}><dt className="text-xs text-gray-400">{key}</dt><dd className="break-words">{item.context[key] as string}</dd></div>:null)}</dl></div>:null}
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-800 pt-3 text-xs text-gray-500">
                 <span>{formatDate(item.createdAt)}</span><span>{item.pagePath || '未知页面'}</span><span>{item.source}</span>{item.plan ? <span>{item.plan}</span> : null}
                 {item.reason ? <span>原因 · {item.reason}</span> : null}
