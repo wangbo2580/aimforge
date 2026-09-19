@@ -19,7 +19,7 @@ import NextSessionCard from '@/components/training/NextSessionCard';
 import { summarizeTrainingDays } from '@/lib/training-days';
 import { trackTrainingDayMilestones } from '@/lib/training-retention';
 
-export default function BaselineSaveCard({ source }: { source: 'result_screen' | 'warmup_complete' }) {
+export default function BaselineSaveCard({ source, onResume, resumeMode }: { source: 'result_screen' | 'warmup_complete'; onResume?: () => void; resumeMode?: 'gridshot' | 'flicking' | 'tracking' }) {
   const { locale } = useI18n();
   const { signedIn, isPro, loaded } = useEntitlements();
   const { user } = useAuthSession();
@@ -120,7 +120,7 @@ export default function BaselineSaveCard({ source }: { source: 'result_screen' |
 
   return (
     <div className="space-y-4">
-      <NextSessionCard runs={baselineRuns} source={`${source}_training_history`} />
+      <NextSessionCard runs={baselineRuns} source={`${source}_training_history`} onResume={onResume} resumeMode={resumeMode} />
 
       <section className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-300">

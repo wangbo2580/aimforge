@@ -521,6 +521,9 @@ function ResultScreenContent({
           </div>
         </div>
 
+        {/* Put the actionable next step before the detailed score breakdown. */}
+        <PersonalProgramPreview result={result} onRepeat={!routineAction ? onRestart : undefined} />
+
         {/* 评级 */}
         <div className="mb-6 rounded-lg border border-gray-800 bg-gray-950/60 p-5 text-center">
           <div className={`text-7xl font-black ${color}`}>{grade}</div>
@@ -651,8 +654,7 @@ function ResultScreenContent({
         </div>
 
         <div className="mb-6">
-          <PersonalProgramPreview result={result} />
-          <BaselineSaveCard source="result_screen" />
+          <BaselineSaveCard source="result_screen" onResume={!routineAction ? onRestart : undefined} resumeMode={result.trainingType} />
         </div>
 
         {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}

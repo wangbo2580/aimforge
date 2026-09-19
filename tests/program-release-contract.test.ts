@@ -5,7 +5,8 @@ const read=(file:string)=>readFileSync(new URL(`../${file}`,import.meta.url),'ut
 test('personal offer is opt-in and incomplete records get a free baseline path',()=>{
  assert.match(read('src/lib/program-release.ts'),/NEXT_PUBLIC_PERSONAL_PROGRAM_OFFER_ENABLED === 'true'/);
  const card=read('src/components/training/PersonalProgramPreview.tsx');
- assert.match(card,/buildProgramPreview/);assert.match(card,/PERSONAL_PROGRAM_OFFER_ENABLED/);assert.match(card,/no upgrade is needed/);
+ assert.match(card,/buildProgramPreview/);assert.match(card,/PERSONAL_PROGRAM_OFFER_ENABLED/);assert.match(card,/FirstSessionAction/);
+ assert.match(read('src/components/training/FirstSessionAction.tsx'),/no upgrade needed/);
  assert.doesNotMatch(card,/fetch\(/);
 });
 test('owner-approved task pages are indexable and linked in the sitemap and parent pages',()=>{

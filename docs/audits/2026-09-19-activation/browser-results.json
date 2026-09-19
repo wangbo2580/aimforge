@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-09-19T15:24:47.079Z",
+  "scope": "LOCAL_BROWSER; synthetic local history; external calls and API writes blocked; not production auth/payment",
+  "checks": [
+    "home renders",
+    "viewmodel clipboard failure and success; no false success",
+    "viewmodel config workflow navigation",
+    "valid first run → focused cue → same-setup repeat; countdown release cancels start",
+    "synthetic cross-day eligible offer generates visible-view and click events",
+    "play hub continuation restores original duration and exact sensitivity after settings were changed",
+    "map family reciprocal navigation",
+    "390px touch-only gate, capability event once, zero false failures or training starts"
+  ],
+  "errors": [],
+  "status": "PASS"
+}

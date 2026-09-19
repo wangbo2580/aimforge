@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import { baselineModeLabel, type BaselineRun } from '@/lib/baseline';
 import { useI18n } from '@/lib/i18n';
+import { useGameStore } from '@/store/game-store';
+import { buildResumeSetup } from '@/lib/resume-training';
 import {
   findPreviousDayComparableRun,
   summarizeTrainingDays,
@@ -13,10 +15,13 @@ import {
 interface NextSessionCardProps {
   runs: BaselineRun[];
   source: string;
+  onResume?: () => void;
+  resumeMode?: BaselineRun['trainingType'];
 }
 
-export default function NextSessionCard({ runs, source }: NextSessionCardProps) {
+export default function NextSessionCard({ runs, source, onResume, resumeMode }: NextSessionCardProps) {
   const { locale } = useI18n();
+  const localRuns = useGameStore(state => state.trainingHistory);
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const summary = useMemo(() => summarizeTrainingDays(runs), [runs]);
   const comparison = useMemo(() => findPreviousDayComparableRun(runs), [runs]);
@@ -47,6 +52,9 @@ export default function NextSessionCard({ runs, source }: NextSessionCardProps) 
   if (!latest || summary.dayCount < 1) return null;
 
   const modeLabel = baselineModeLabel(latest.trainingType, locale);
+  // Cloud summary rows may omit the immutable sensitivity snapshot. Never invent it.
+  const fullRun = localRuns.find(run => run.timestamp === latest.timestamp && run.trainingType === latest.trainingType) ?? latest;
+  const resumeSetup = buildResumeSetup(fullRun);
   const nextHref = `/play/${latest.trainingType}`;
   const scoreDelta = comparison ? comparison.latest.score - comparison.previous.score : null;
   const accuracyDelta = comparison
@@ -54,14 +62,25 @@ export default function NextSessionCard({ runs, source }: NextSessionCardProps) 
     : null;
   const isFirstDay = summary.dayCount === 1;
 
-  const trackClick = () => {
+  const trackClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (resumeSetup) {
+      const store = useGameStore.getState();
+      store.updateSettings({ sensitivity: resumeSetup.sensitivity });
+      store.updateTrainingConfig(resumeSetup.config);
+    }
     trackEvent('next_session_cta_click', {
       source,
       prompt_state: state,
       training_day_number: summary.dayCount,
       mode: latest.trainingType,
       destination: nextHref,
+      setup_restored: Boolean(resumeSetup),
+      measurement_version: 'activation_v1',
     });
+    if (resumeSetup && onResume && resumeMode === latest.trainingType && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      onResume();
+    }
   };
 
   return (
@@ -93,8 +112,8 @@ export default function NextSessionCard({ runs, source }: NextSessionCardProps) 
           {isFirstDay ? (
             <p className="mt-2 text-sm leading-6 text-gray-300">
               {text(
-                `Next time, repeat ${modeLabel}. Try to match or beat ${latest.score} points while keeping accuracy at ${Math.floor(latest.accuracy)}% or higher.`,
-                `下次继续练 ${modeLabel}：目标是达到或超过 ${latest.score} 分，同时把准确率保持在 ${Math.floor(latest.accuracy)}% 以上。`,
+                `Your recorded ${modeLabel} run: ${latest.score} points, ${latest.accuracy.toFixed(1)}% accuracy. Repeat under matching conditions and check accuracy alongside pace; this is a starting point, not a target you must beat.`,
+                `已记录的 ${modeLabel}：${latest.score} 分，准确率 ${latest.accuracy.toFixed(1)}%。请在同条件下复练，同时查看准确率与节奏；这是起点，不是必须超过的目标。`,
               )}
             </p>
           ) : comparison && scoreDelta !== null && accuracyDelta !== null ? (
@@ -127,12 +146,11 @@ export default function NextSessionCard({ runs, source }: NextSessionCardProps) 
           onClick={trackClick}
           className="shrink-0 rounded-lg bg-amber-300 px-4 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
         >
-          {isFirstDay
-            ? text(`Repeat ${modeLabel} next session`, `下次继续 ${modeLabel}`)
-            : text(`Build the next ${modeLabel} comparison`, `继续积累 ${modeLabel} 对比`)}
+          {resumeSetup ? text(`Load last setup · ${modeLabel}`, `恢复上次设置 · ${modeLabel}`) : text(`Open ${modeLabel} & check settings`, `打开 ${modeLabel} 并检查设置`)}
         </Link>
       </div>
       <p className="mt-3 text-xs leading-5 text-gray-400">
+        {resumeSetup ? text(`Duration, drill settings and sensitivity will be restored. Use ${resumeSetup.expectedInput} input again; a different input mode starts a separate comparison. `, `将恢复时长、训练设置和灵敏度。请继续使用 ${resumeSetup.expectedInput} 输入；输入方式不同会单独比较。`) : text('This record has no restorable setup. Check duration, difficulty and sensitivity manually before comparing. ', '这条记录没有可恢复的完整设置。比较前请手动核对时长、难度和灵敏度。')}
         {text(
           'A training day is counted only when you train on a different local calendar day—not when you repeat several runs today.',
           '只有在不同的本地自然日训练才会增加训练日；同一天连续练多次不会被误算成回访。',

@@ -5,7 +5,7 @@ import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
 import { buildCommunityDesktopLink } from '@/lib/community-attribution';
 
-const DEVICE_QUERY = '(max-width: 767px) and (pointer: coarse)';
+const DEVICE_QUERY = '(any-pointer: coarse)';
 const DISMISSED_SESSION_KEY = 'cs2practice:training-device-notice-dismissed:v1';
 const DEVICE_FORMAT = 'mobile_coarse';
 
@@ -22,6 +22,7 @@ export default function TrainingDeviceNotice({ routineId }: TrainingDeviceNotice
 
   useEffect(() => {
     const media = window.matchMedia(DEVICE_QUERY);
+    const fine = window.matchMedia('(any-pointer: fine)');
     const updateVisibility = () => {
       let dismissed = false;
       try {
@@ -29,14 +30,16 @@ export default function TrainingDeviceNotice({ routineId }: TrainingDeviceNotice
       } catch {
         // A blocked session store should not block access to training.
       }
-      setIsVisible(media.matches && !dismissed);
+      setIsVisible(media.matches && !fine.matches && !dismissed);
     };
     const timerId = window.setTimeout(updateVisibility, 0);
     media.addEventListener('change', updateVisibility);
+    fine.addEventListener('change', updateVisibility);
 
     return () => {
       window.clearTimeout(timerId);
       media.removeEventListener('change', updateVisibility);
+      fine.removeEventListener('change', updateVisibility);
     };
   }, []);
 
@@ -100,10 +103,10 @@ export default function TrainingDeviceNotice({ routineId }: TrainingDeviceNotice
             {text('Desktop recommended', '建议使用桌面端')}
           </p>
           <h2 id="training-device-notice-title" className="mt-1 text-lg font-bold text-white">
-            {text('This aim check works best with a mouse and desktop browser.', '这项瞄准检测使用鼠标和桌面浏览器效果最佳。')}
+            {text('Mouse drills require a mouse and browser capture support.', '鼠标训练需要鼠标和浏览器锁定支持。')}
           </h2>
           <p className="mt-1 text-sm text-gray-300">
-            {text('You can copy this routine link for later or continue here without losing access.', '你可以复制训练链接稍后在电脑上打开，也可以继续在当前设备上体验。')}
+            {text('Copy this routine for your desktop. You can still browse the setup here; touch-only input cannot start a mouse drill.', '复制训练链接，在桌面端打开。当前设备仍可浏览配置，但仅触控输入不能开始鼠标训练。')}
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-2 sm:items-end">
@@ -120,7 +123,7 @@ export default function TrainingDeviceNotice({ routineId }: TrainingDeviceNotice
               onClick={continueTraining}
               className="rounded-lg bg-amber-400 px-4 py-2 text-sm font-black text-gray-950 transition-colors hover:bg-amber-300"
             >
-              {text('Continue anyway', '仍然继续')}
+              {text('Browse the setup', '继续浏览配置')}
             </button>
           </div>
           <p

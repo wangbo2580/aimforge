@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { RangeField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
 import { trackToolComplete, trackToolCopy, trackToolStart } from '@/lib/tool-analytics';
+import TrackedLink from '@/components/ui/TrackedLink';
 
 interface ViewmodelSettings {
   fov: number;
@@ -24,6 +25,7 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
   const [settings, setSettings] = useState<ViewmodelSettings>(DEFAULT_SETTINGS);
   const [selectedPreset, setSelectedPreset] = useState<string>('custom');
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const startedRef = useRef(false);
 
   const commands = [
@@ -54,11 +56,14 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
   };
 
   const copyCommands = async () => {
-    await navigator.clipboard.writeText(commands);
-    setCopied(true);
-    trackToolCopy('viewmodel-generator', 'console_commands');
-    trackToolComplete('viewmodel-generator', 'clear');
-    window.setTimeout(() => setCopied(false), 1600);
+    setCopyError(false);
+    try {
+      await navigator.clipboard.writeText(commands);
+      setCopied(true);
+      trackToolCopy('viewmodel-generator', 'console_commands');
+      trackToolComplete('viewmodel-generator', 'clear');
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch { setCopied(false); setCopyError(true); }
   };
 
   const previewX = 55 + (settings.offsetX / 2.5) * 18;
@@ -132,6 +137,7 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
               <button onClick={copyCommands} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-500">{copied ? 'Copied' : 'Copy'}</button>
             </div>
             <code className="mt-3 block break-words font-mono text-xs leading-6 text-green-400">{commands}</code>
+            <p role="status" className="mt-2 text-sm text-amber-200">{copyError ? 'Clipboard access was blocked. Select and copy the command text above instead.' : copied ? 'Copied. Apply and verify these values inside CS2.' : ''}</p>
             <p className="mt-3 text-xs leading-5 text-gray-500">Open the developer console with ~, paste, and press Enter. <code>viewmodel_presetpos 0</code> prevents a preset from overwriting custom offsets; <code>host_writeconfig</code> saves the active config.</p>
           </div>
 
@@ -141,7 +147,15 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
           </div>
         </div>
       </div>
+      <section className="mt-7 space-y-4 border-t border-gray-700 pt-6">
+        <h2 className="text-xl font-bold text-white">After copying: apply, verify, then practice</h2>
+        <p className="text-sm leading-6 text-gray-300">Keep your old values before applying changes. Check visibility with a rifle, pistol and grenade in CS2. A copied command is not proof that it loaded, and this browser preview cannot test your in-game viewmodel.</p>
+        <div className="grid gap-3 sm:grid-cols-3">{[
+          ['/commands/config-troubleshooter', 'Values reset or do not load?', 'Check file loading and later config overrides.'],
+          ['/maps/aim-training', 'Check visibility on a practice map', 'Use a fixed weapon and position before judging the change.'],
+          ['/maps/workshop-troubleshooting', 'Practice map will not launch?', 'Separate download, launch and map-feature problems.'],
+        ].map(([href,title,description]) => <TrackedLink key={href} href={href} eventName="tool_workflow_click" eventParams={{tool_slug:'viewmodel-generator',destination:href}} className="rounded-lg border border-gray-700 p-4 hover:border-blue-400"><h3 className="font-semibold text-blue-300">{title}</h3><p className="mt-2 text-sm text-gray-400">{description}</p></TrackedLink>)}</div>
+      </section>
     </ToolPanel>
   );
 }
-

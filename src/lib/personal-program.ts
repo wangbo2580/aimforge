@@ -25,7 +25,7 @@ const DAY = 86400000;
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 const date = (time: number) => new Date(time).toISOString().slice(0, 10);
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
-export function restoreProgramSensitivity(run: ProgramRun): SensitivityConfig | null {
+export function restoreProgramSensitivity(run: Pick<TrainingResult, 'sensitivityProfile' | 'sensitivityFactor'>): SensitivityConfig | null {
   const p=run.sensitivityProfile; const factor=run.sensitivityFactor;
   if(!p || !finite(factor) || factor<=0 || !finite(p.calibrationMultiplier) || p.calibrationMultiplier<=0 || !finite(p.sensitivity) || p.sensitivity<=0)return null;
   const base={game:p.game,sensitivity:p.sensitivity,dpi:p.dpi,cm360:p.cm360,calibrationMultiplier:p.calibrationMultiplier};

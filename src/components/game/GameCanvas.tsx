@@ -22,6 +22,8 @@ import { evaluateRunValidity } from '@/lib/run-validity';
 import { resolveTrainingConfigForMode } from '@/lib/training-difficulty';
 import { observeActivity, trainingOutcomeEvent } from '@/lib/activity-measurement';
 import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
+import TrainingInputGate from '@/components/training/TrainingInputGate';
+import { readTrainingCapability, pointerLockOutcomeEvent } from '@/lib/training-capability';
 
 interface GameCanvasProps {
   trainingType: TrainingType;
@@ -51,6 +53,7 @@ export default function GameCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const resumePendingRef = useRef(false);
   const lockRequestPendingRef = useRef(false);
+  const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const frameQualityRef = useRef(new FrameQualitySampler());
 
   const [gameState, setGameState] = useState<GameState>('idle');
@@ -242,6 +245,7 @@ export default function GameCanvas({
 
   // 开始游戏（带倒计时）
   const startGame = useCallback(() => {
+    if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
     setResult(null);
     setGameState('countdown');
     setCountdown(3);
@@ -253,14 +257,15 @@ export default function GameCanvas({
     soundManager.play('countdown');
 
     let count = 3;
-    const countdownInterval = setInterval(() => {
+    countdownTimerRef.current = setInterval(() => {
       count--;
       setCountdown(count);
       if (count > 0) {
         soundManager.play('countdown');
       }
       if (count <= 0) {
-        clearInterval(countdownInterval);
+        if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
+        countdownTimerRef.current = null;
         initEngine();
         engineRef.current?.start();
       }
@@ -271,6 +276,7 @@ export default function GameCanvas({
   const handleStart = useCallback(async (force = false) => {
     if (!force && gameState !== 'idle') return;
     if (lockRequestPendingRef.current) return;
+    if (readTrainingCapability() !== 'mouse-ready') return;
     lockRequestPendingRef.current = true;
 
     setShowFallbackPrompt(false);
@@ -283,7 +289,7 @@ export default function GameCanvas({
       raw_input_supported: mode === 'raw',
       training_mode: trainingType,
       source: 'start',
-      measurement_version: 'pointer_lock_v2',
+      measurement_version: 'pointer_lock_v3',
     });
 
     if (mode === 'raw') {
@@ -293,11 +299,11 @@ export default function GameCanvas({
     } else {
       setInputMode('browser-fallback');
       setShowFallbackPrompt(true);
-      trackEvent('pointer_lock_failed', {
+      trackEvent(pointerLockOutcomeEvent(failureReason.current), {
         training_mode: trainingType,
         failure_reason: failureReason.current,
         source: 'start',
-        measurement_version: 'pointer_lock_v2',
+        measurement_version: 'pointer_lock_v3',
       });
     }
   }, [gameState, requestLock, trainingType, failureReason]);
@@ -323,8 +329,16 @@ export default function GameCanvas({
         setInputMode(lockMode === 'raw' ? 'raw' : 'pointer-lock');
         startGame();
       }, 0);
+    } else if (!isLocked && gameState === 'countdown' && inputMode !== 'browser-fallback') {
+      if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
+      countdownTimerRef.current = null;
+      transitionTimer = setTimeout(() => {
+        setGameState('idle');
+        trackEvent('training_countdown_cancelled', { mode: trainingType, pause_reason: 'capture_released', measurement_version: 'pointer_lock_v3' });
+      }, 0);
     } else if (!isLocked && gameState === 'playing' && inputMode !== 'browser-fallback') {
       engineRef.current?.pause();
+      trackEvent('training_paused', { mode: trainingType, pause_reason: document.visibilityState === 'hidden' ? 'tab_hidden' : 'capture_released', measurement_version: 'pointer_lock_v3' });
       transitionTimer = setTimeout(() => {
         setGameState('paused');
       }, 0);
@@ -333,7 +347,7 @@ export default function GameCanvas({
     return () => {
       if (transitionTimer) clearTimeout(transitionTimer);
     };
-  }, [isLocked, lockMode, gameState, startGame, inputMode]);
+  }, [isLocked, lockMode, gameState, startGame, inputMode, trainingType]);
 
   const resumeTraining = useCallback(async () => {
     if (gameState !== 'paused') return;
@@ -350,8 +364,8 @@ export default function GameCanvas({
     lockRequestPendingRef.current = true;
     const mode = await requestLock();
     lockRequestPendingRef.current = false;
-    if (failureReason.current === 'cancelled') return;
-    trackEvent('pointer_lock_request', { mode, training_mode: trainingType, source: 'resume', measurement_version: 'pointer_lock_v2' });
+    if (failureReason.current === 'cancelled') { resumePendingRef.current = false; return; }
+    trackEvent('pointer_lock_request', { mode, training_mode: trainingType, source: 'resume', measurement_version: 'pointer_lock_v3' });
 
     // A run must keep its original input contract; never silently downgrade mid-run.
     const resumedInput = mode === 'raw' ? 'raw' : mode === 'standard' ? 'pointer-lock' : null;
@@ -359,10 +373,10 @@ export default function GameCanvas({
       resumePendingRef.current = false;
       setResumeError('Mouse capture could not resume with the original input mode. Click to retry, or leave and start a new run. This run remains paused to keep its results comparable.');
       if (mode !== 'none') exitLock();
-      trackEvent('pointer_lock_failed', {
+      trackEvent(pointerLockOutcomeEvent(mode === 'none' ? failureReason.current : 'input_mode_changed'), {
         training_mode: trainingType, source: 'resume',
         failure_reason: mode === 'none' ? failureReason.current : 'input_mode_changed',
-        measurement_version: 'pointer_lock_v2',
+        measurement_version: 'pointer_lock_v3',
       });
       return;
     }
@@ -379,7 +393,7 @@ export default function GameCanvas({
         training_mode: trainingType,
         source: 'resume',
         failure_reason: failureReason.current,
-        measurement_version: 'pointer_lock_v2',
+        measurement_version: 'pointer_lock_v3',
       });
       engineRef.current?.resume();
       setGameState('playing');
@@ -466,6 +480,7 @@ export default function GameCanvas({
   // 清理
   useEffect(() => {
     return () => {
+      if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
       engineRef.current?.destroy();
     };
   }, []);
@@ -476,7 +491,8 @@ export default function GameCanvas({
     setInputMode('unknown');
     setShowFallbackPrompt(false);
     setGameState('idle');
-    setTimeout(() => handleStart(true), 100);
+    // Keep the pointer-lock request inside the real user activation, not a timer.
+    void handleStart(true);
   };
 
   // 返回
@@ -535,6 +551,7 @@ export default function GameCanvas({
 
   return (
     <div ref={containerRef} className="relative w-full h-full bg-gray-900">
+      {gameState === 'idle' && !result && <TrainingInputGate mode={trainingType} />}
       <div
         className={`pointer-events-none absolute z-10 border text-xs shadow-lg backdrop-blur ${
           showCompactInputStatus
@@ -566,6 +583,12 @@ export default function GameCanvas({
       {gameState === 'idle' && !result && !showFallbackPrompt && (
         <div
           className="absolute inset-0 flex items-center justify-center bg-black/50 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label={t('game_click_to_start')}
+          onKeyDown={event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); void handleStart(); }
+          }}
           onClick={() => handleStart()}
         >
           <div className="text-center text-white pointer-events-none">

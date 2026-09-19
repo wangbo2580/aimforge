@@ -6,6 +6,8 @@ export default function MapShell({ title, intro, zh, children }: { title: string
   return <><Header /><main className="mx-auto max-w-6xl space-y-8 px-4 py-10 text-gray-300">
     <nav aria-label={zh ? '地图学习导航' : 'Map learning navigation'} className="flex flex-wrap gap-4 text-sm text-blue-300">
       <Link href="/maps">{zh ? '地图学习中心' : 'Map learning hub'}</Link>
+      <Link href="/maps/mirage/callouts">{zh ? 'Mirage 报点' : 'Mirage callouts'}</Link>
+      <Link href="/maps/dust2/callouts">{zh ? 'Dust 2 报点' : 'Dust 2 callouts'}</Link>
       <Link href="/maps/aim-training">{zh ? '瞄准训练地图' : 'Aim training maps'}</Link>
       <Link href="/maps/prefire">{zh ? '预瞄地图' : 'Prefire maps'}</Link>
       <Link href="/maps/workshop-troubleshooting">{zh ? '安装与兼容性' : 'Install & compatibility'}</Link>
