@@ -1,5 +1,5 @@
-import { SensitivityProfile, TrainingResult } from '@/types/game';
-import { areTrainingRunsComparable } from '@/lib/training-comparison';
+import type { SensitivityProfile, TrainingResult } from '../types/game';
+import { areTrainingRunsComparable } from './training-comparison.ts';
 
 export type AimCoachHistorySource = 'current' | 'local' | 'cloud' | 'hybrid';
 
@@ -84,13 +84,33 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
   const { summary, results } = input;
   const zh = input.locale === 'zh';
   const lowInputConfidence = summary.rawInputRuns < Math.max(1, Math.ceil(results.length / 2));
-  const comparableResults = [...(input.history ?? []), ...results];
+  const isReliable = (run: TrainingResult) => run.runValidity === 'valid'
+    && run.inputMode === 'raw' && run.duration > 0
+    && Number.isFinite(run.accuracy) && run.accuracy >= 0 && run.accuracy <= 100;
+  // History enrichment may include the current run. Count each observation once.
+  const comparableResults = [...new Map([...(input.history ?? []), ...results]
+    .filter(isReliable).map(run => [`${run.trainingType}:${run.timestamp}`, run])).values()]
+    .sort((a, b) => a.timestamp - b.timestamp);
   const comparisonAnchor = [...results].reverse().find((result) => result.trainingType === summary.weakMode);
   const sameModeResults = comparisonAnchor
     ? comparableResults.filter((result) => areTrainingRunsComparable(result, comparisonAnchor))
     : [];
   const trend = getAccuracyTrend(sameModeResults, zh);
   const latest = results.at(-1);
+  const unreliableCurrent = results.length === 0 || results.some(run => !isReliable(run));
+  if (unreliableCurrent || sameModeResults.length < 2 || lowInputConfidence) {
+    return {
+      source: 'local', confidence: 'low', analysisRunCount: sameModeResults.length,
+      historySource: input.historySource,
+      headline: zh ? '先建立可信的训练基线' : 'Build a reliable baseline first',
+      diagnosis: unreliableCurrent
+        ? (zh ? '本次训练的有效性或输入条件不足，不能据此判断你的瞄准弱点。' : 'This run lacks reliable input or validity evidence. It cannot establish an aim weakness.')
+        : (zh ? '同条件有效记录还不足两轮，暂时不能判断趋势或长期弱点。' : 'There are fewer than two reliable, matching runs. A trend or lasting weakness cannot be established yet.'),
+      evidence: latest ? (zh ? `记录到 ${latest.hits} 次命中、${latest.misses} 次失误；这些是本轮观察，不是技能评级。` : `${latest.hits} hits and ${latest.misses} misses were recorded; these are observations, not a skill rating.`) : '',
+      nextDrill: zh ? '先确认鼠标锁定与输入正常，保持本轮模式、时长和灵敏度再完成一轮；不要为追分改变难度。' : 'Check mouse lock and input, then repeat this drill with the same duration and sensitivity. Keep difficulty unchanged.',
+      caution: zh ? '仅供浏览器训练参考，不推断 CS2 实战水平或最佳灵敏度。' : 'Browser practice only; this does not establish CS2 match skill or an optimal sensitivity.',
+    };
+  }
   const sensitivityContext = input.sensitivityProfile
     ? (zh
       ? `本轮灵敏度快照为 ${input.sensitivityProfile.sensitivity} @ ${input.sensitivityProfile.dpi} DPI（${input.sensitivityProfile.cm360} cm/360，浏览器校准 ${input.sensitivityProfile.calibrationMultiplier.toFixed(2)}x）。`
@@ -111,22 +131,22 @@ export function buildLocalAimCoachDiagnosis(input: AimCoachInput): AimCoachDiagn
     :
     summary.weakMode === 'tracking'
       ? {
-          headline: 'Tracking control needs the most attention today',
+          headline: 'Review your matching Tracking runs',
           diagnosis:
-            'Your click timing is usable, but the weakest signal was smooth target control. That usually means your hand is warm enough to click, but not settled enough for spray transfers or moving targets.',
-          nextDrill: 'Repeat Tracking once at medium speed. Aim for stable contact before chasing score.',
+            'Compare on-target accuracy across these matching browser runs. These measurements do not diagnose spray transfers or match performance.',
+          nextDrill: 'Repeat Tracking with the same speed and settings. Compare on-target accuracy before chasing score.',
         }
       : summary.weakMode === 'flicking'
       ? {
-          headline: 'Flick confidence is the weak point today',
+          headline: 'Review accuracy and pace together',
           diagnosis:
-            'Your routine points to unstable snap aim. The likely issue is moving too quickly before the crosshair has settled on target.',
+            'Compare accuracy alongside reaction time in matching Flicking runs. A faster score alone does not establish better control or explain the cause of misses.',
           nextDrill: 'Repeat Flicking once with accuracy-first pacing. Slow the first half down, then speed up only if accuracy stays above 80%.',
         }
       : {
-          headline: 'Click rhythm is the weak point today',
+          headline: 'Compare clean hits before adding speed',
           diagnosis:
-            'Your warm-up suggests the basic see-target-click-target rhythm is not fully stable yet. This should be fixed before adding harder movement.',
+            'Review accuracy and misses across matching Gridshot runs. These observations do not establish click rhythm as a lasting weakness.',
           nextDrill: 'Repeat Gridshot once with clean timing. Do not rush misses; make the next click deliberate.',
         };
 
@@ -167,7 +187,13 @@ export function buildAimCoachPrompt(input: AimCoachInput) {
     inputMode: result.inputMode,
     aimEngine: result.aimEngine,
   }));
-  const compactHistory = (input.history ?? []).map((result) => ({
+  const reliableHistory = [...new Map((input.history ?? [])
+    .filter(result => result.runValidity === 'valid' && result.inputMode === 'raw'
+      && !input.results.some(current => current.timestamp === result.timestamp && current.trainingType === result.trainingType)
+      && input.results.some(current => areTrainingRunsComparable(result, current)))
+    .map(result => [`${result.trainingType}:${result.timestamp}`, result])).values()]
+    .sort((a, b) => a.timestamp - b.timestamp);
+  const compactHistory = reliableHistory.map((result) => ({
     mode: result.trainingType,
     score: result.score,
     accuracy: Number(result.accuracy.toFixed(1)),

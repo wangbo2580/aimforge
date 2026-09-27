@@ -130,6 +130,10 @@ export async function POST(request: NextRequest) {
   const input = await enrichAimCoachHistory(parsedInput);
 
   const fallback = buildLocalAimCoachDiagnosis(input);
+  // Do not spend tokens or let model wording override an evidence gate.
+  if (fallback.confidence === 'low') {
+    return NextResponse.json({ diagnosis: fallback, usedFallback: true, reason: 'insufficient_reliable_evidence' });
+  }
   const apiKey = process.env.OPENROUTER_API_KEY;
   const model = process.env.AI_COACH_MODEL || DEFAULT_MODEL;
 

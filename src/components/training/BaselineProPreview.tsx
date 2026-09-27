@@ -4,6 +4,7 @@ import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import { baselineModeLabel, type BaselineRun } from '@/lib/baseline';
 import { useI18n } from '@/lib/i18n';
 import { findPreviousDayComparableRun, summarizeTrainingDays } from '@/lib/training-days';
+import { interpretProgress } from '@/lib/progress-interpretation';
 
 interface BaselineProPreviewProps {
   source: string;
@@ -86,6 +87,7 @@ export default function BaselineProPreview({
           )}
         </p>
       )}
+      {comparison && scoreDelta !== null && accuracyDelta !== null ? <p className="mt-3 text-sm leading-6 text-gray-300">{interpretProgress(scoreDelta, accuracyDelta, locale === 'zh')}</p> : null}
       <p className="mt-3 text-sm leading-6 text-gray-300">
         {text(
           'Pro keeps the complete cross-device history behind this result and turns repeated sessions into trends, weak-point analysis, and a focused 7-day routine.',

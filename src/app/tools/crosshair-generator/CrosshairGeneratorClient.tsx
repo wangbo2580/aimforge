@@ -17,6 +17,7 @@ import {
 import { proPlayers, featuredPlayers } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import CurrentCrosshairEditor from '@/components/tools/CurrentCrosshairEditor';
 
 const PRESET_COLORS: { label: string; value: number; hex: string }[] = [
   { label: 'Green', value: 1, hex: '#00FF00' },
@@ -94,8 +95,8 @@ export default function CrosshairGeneratorClient() {
       setC(rest);
       setImportError('');
       trackEvent('crosshair_import', { source: 'generator' });
-    } catch {
-      setImportError('That does not look like a valid CSGO- crosshair code.');
+    } catch (error) {
+      setImportError(error instanceof Error ? error.message : 'Could not read this legacy code.');
     }
   };
 
@@ -125,8 +126,8 @@ export default function CrosshairGeneratorClient() {
             </nav>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">CS2 Crosshair Generator</h1>
             <p className="text-gray-400 max-w-2xl">
-              Build a custom Counter-Strike 2 crosshair with live preview, then copy a share code that imports
-              straight into the game — or grab the raw console commands. Start from a pro player&apos;s setup or from scratch.
+              Edit current V4 pixel settings, import V3/V4 share codes, and copy an export for CS2.
+              Historical pro presets remain available in the separate legacy inspector.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
@@ -168,6 +169,10 @@ export default function CrosshairGeneratorClient() {
             </div>
           </div>
 
+          <CurrentCrosshairEditor />
+          <details className="mb-8">
+          <summary className="mb-4 cursor-pointer text-lg font-semibold text-gray-300">Legacy V1 inspector and historical pro presets</summary>
+          <p className="mb-4 text-sm text-amber-200">Historical units and preview only. This section exports V1, not a current V4 code. Do not copy legacy pixel values one-for-one into the new system.</p>
           <div className="grid lg:grid-cols-[280px_1fr] gap-6 mb-10">
             {/* Preview + output */}
             <div className="space-y-4">
@@ -309,6 +314,7 @@ export default function CrosshairGeneratorClient() {
             </div>
           </div>
 
+          </details>
           <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
 
           {/* SEO content */}
@@ -316,12 +322,12 @@ export default function CrosshairGeneratorClient() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">How to use the crosshair generator</h2>
               <ol className="list-decimal list-inside space-y-1 text-gray-300">
-                <li>Pick a pro preset or set color, length, thickness and gap until the preview looks right.</li>
-                <li>Copy the share code at the top-left.</li>
-                <li>In CS2, open Settings → Crosshair → Share or Import → paste the code and apply.</li>
+                <li>Import a current V3/V4 code, or edit the V4 pixel settings above.</li>
+                <li>Keep a backup of your existing in-game code, then copy the V4 export.</li>
+                <li>In CS2, open Settings → Crosshair/Scopes → Share or Import. Check the result at your playing resolution.</li>
               </ol>
               <p className="mt-3 text-gray-400 text-sm">
-                Prefer console? Copy the raw <code>cl_crosshair*</code> commands instead and paste them into the developer console (~).
+                Use the current editor&apos;s console output for current parameters. The legacy inspector retains historical commands for reference, not a guaranteed migration.
               </p>
             </section>
 
@@ -330,19 +336,19 @@ export default function CrosshairGeneratorClient() {
               <div className="space-y-4">
                 <div>
                   <h3 className="font-semibold text-white">What is a CS2 crosshair code?</h3>
-                  <p className="text-sm text-gray-400">A <code>CSGO-</code> share code is a compact encoding of every crosshair setting (style, size, thickness, gap, color, dot and outline). Anyone can paste it into CS2 to instantly load the exact same crosshair.</p>
+                  <p className="text-sm text-gray-400">A CSGO- code stores crosshair settings. The prefix does not identify its version: current V4 and historical V1 use different layouts and units.</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">How do I import a crosshair code in CS2?</h3>
-                  <p className="text-sm text-gray-400">Open Settings → Crosshair, click Share or Import, paste the code, and press Import. The crosshair applies immediately.</p>
+                  <p className="text-sm text-gray-400">Back up your current code. Open Settings → Crosshair/Scopes → Share or Import, paste a current code, then check its appearance at your playing resolution.</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">Are the codes generated here valid?</h3>
-                  <p className="text-sm text-gray-400">Yes. Codes are built with the same checksummed algorithm CS2 uses, and the generator has been verified to round-trip real pro crosshair codes exactly.</p>
+                  <p className="text-sm text-gray-400">The current editor exports checksummed V4 codes; V3 imports are upgraded without changing pixel settings. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">Can I copy a pro player&apos;s crosshair?</h3>
-                  <p className="text-sm text-gray-400">Use the &quot;Load a Pro Crosshair&quot; buttons, then tweak and copy. See the full list on the <Link href="/crosshairs" className="text-blue-400 hover:underline">crosshairs page</Link> and <Link href="/pro" className="text-blue-400 hover:underline">pro settings</Link>.</p>
+                  <p className="text-sm text-gray-400">Historical pro presets are retained in the legacy inspector, not automatically converted. For current editing, import a V3/V4 code. Browse the <Link href="/crosshairs" className="text-blue-400 hover:underline">crosshair collection</Link> for style ideas.</p>
                 </div>
               </div>
             </section>
@@ -350,10 +356,10 @@ export default function CrosshairGeneratorClient() {
 
           <ContentTrainingCTA
             sourcePage="crosshair_generator"
-            title="Test the crosshair you just built"
-            description="A preview is not enough. Run a short Gridshot session to check visibility, target coverage, and click accuracy."
+            title="Next: establish a clicking baseline"
+            description="After checking your crosshair in CS2, try a short browser drill. This does not import the CS2 crosshair or reproduce in-game visuals. Keep sensitivity and difficulty fixed for a useful repeat comparison."
             primaryHref="/play/gridshot"
-            primaryLabel="Test this crosshair in Gridshot"
+            primaryLabel="Start a Gridshot baseline"
           />
         </div>
       </main>

@@ -51,7 +51,12 @@ interface StoredLandingTaskAttribution extends LandingTaskAttribution {
 
 const LANDING_TASK_ATTRIBUTION_KEY = 'cs2_landing_task_attribution_v1';
 const LANDING_TASK_ATTRIBUTION_TTL_MS = 30 * 60 * 1000;
-const ATTRIBUTED_TRAINING_EVENTS = new Set(['start_training', 'complete_training']);
+const ATTRIBUTED_TRAINING_EVENTS = new Set([
+  'start_training', 'complete_training', 'valid_training_completed',
+  'next_session_cta_click', 'personal_program_task_start',
+  'personal_program_run_saved', 'personal_program_retest_saved',
+  'matching_retest_completed',
+]);
 
 // Plausible defines a bounce as a visit with neither a second pageview nor an
 // interactive custom event. Keep this intentionally narrow: these are actions
@@ -61,6 +66,9 @@ const PLAUSIBLE_INTERACTIVE_EVENTS = new Set([
   'copy_crosshair',
   'start_training',
   'complete_training',
+  'valid_training_completed',
+  'matching_retest_completed',
+  'personal_program_retest_saved',
   'warmup_step_complete',
   'warmup_complete',
   'warmup_cta_click',
@@ -85,6 +93,12 @@ const PLAUSIBLE_PROPERTY_KEYS = new Set([
   'source_page',
   'tool_slug',
   'ui_source',
+  'run_validity',
+  'input_mode',
+  'kind',
+  'matching',
+  'cross_day',
+  'comparison_scope',
 ]);
 
 const ACQUISITION_PARAM_ALIASES = {
@@ -132,7 +146,7 @@ function readLandingTaskAttribution(): LandingTaskAttribution | null {
       return null;
     }
 
-    if (Date.now() - captured_at > LANDING_TASK_ATTRIBUTION_TTL_MS) {
+    if (!Number.isFinite(captured_at) || captured_at > Date.now() || Date.now() - captured_at > LANDING_TASK_ATTRIBUTION_TTL_MS) {
       window.sessionStorage.removeItem(LANDING_TASK_ATTRIBUTION_KEY);
       return null;
     }

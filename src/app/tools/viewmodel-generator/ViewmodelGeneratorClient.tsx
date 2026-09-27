@@ -26,6 +26,7 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
   const [selectedPreset, setSelectedPreset] = useState<string>('custom');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [baseline, setBaseline] = useState<ViewmodelSettings | null>(null);
   const startedRef = useRef(false);
 
   const commands = [
@@ -101,6 +102,16 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
             <RangeField label="Depth offset (Y)" value={settings.offsetY} onChange={(value) => update({ offsetY: value })} min={-2} max={2} step={0.1} valueLabel={settings.offsetY.toFixed(1)} />
             <RangeField label="Vertical offset (Z)" value={settings.offsetZ} onChange={(value) => update({ offsetZ: value })} min={-2} max={2} step={0.1} valueLabel={settings.offsetZ.toFixed(1)} />
           </div>
+          <section className="space-y-3 rounded-xl border border-blue-500/30 p-4">
+            <h3 className="font-semibold text-white">Compare visibility without losing setup A</h3>
+            <p className="text-sm leading-6 text-gray-400">Set these controls to your existing CS2 values, then save A here. Change one control for B and compare both in the same offline location with the same weapon and resolution. This page cannot read your game settings.</p>
+            <div className="flex flex-wrap gap-3">
+              <button onClick={()=>setBaseline({...settings})} className="rounded bg-blue-600 px-3 py-2 text-sm text-white">Save current controls as A</button>
+              <button disabled={!baseline} onClick={()=>{if(baseline)update(baseline);}} className="rounded bg-gray-800 px-3 py-2 text-sm text-white disabled:opacity-40">Restore A to controls</button>
+            </div>
+            {baseline&&<p className="text-sm text-blue-200">Saved A: FOV {baseline.fov}, X {baseline.offsetX}, Y {baseline.offsetY}, Z {baseline.offsetZ}. Kept only while this page stays open. Restoring controls does not change CS2 until you copy and run the commands.</p>}
+            <p className="text-xs leading-5 text-gray-400">Check whether the weapon blocks a useful angle and whether the placement feels comfortable. A viewmodel comparison does not establish better aim; browser training does not reproduce this viewmodel.</p>
+          </section>
         </div>
 
         <div>

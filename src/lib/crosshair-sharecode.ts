@@ -118,6 +118,9 @@ export function decodeShareCode(shareCode: string): DecodedCrosshair {
     throw new Error(`Invalid crosshair share code format: ${shareCode}`);
   }
   const b = shareCodeToBytes(shareCode);
+  if (b[1] !== 1) {
+    throw new Error('This is not a legacy V1 crosshair. Use the current-format editor for V3/V4 codes.');
+  }
   const checksum = (b.slice(1).reduce((a, x) => a + x, 0)) & 0xff;
   return {
     valid: checksum === b[0],

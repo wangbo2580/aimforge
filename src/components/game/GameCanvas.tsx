@@ -22,6 +22,7 @@ import { evaluateRunValidity } from '@/lib/run-validity';
 import { resolveTrainingConfigForMode } from '@/lib/training-difficulty';
 import { observeActivity, trainingOutcomeEvent } from '@/lib/activity-measurement';
 import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
+import { matchingRetestContext } from '@/lib/retest-measurement';
 import TrainingInputGate from '@/components/training/TrainingInputGate';
 import { readTrainingCapability, pointerLockOutcomeEvent } from '@/lib/training-capability';
 
@@ -189,6 +190,17 @@ export default function GameCanvas({
             } catch { /* Measurement must never interrupt a completed run. */ }
           }
           exitLock();
+          if (trainingResult.runValidity === 'valid') {
+            trackEvent('valid_training_completed', {
+              measurement_version: 'valid_training_v1', mode: trainingType,
+              run_validity: 'valid', input_mode: inputMode,
+            });
+            const retest=matchingRetestContext(trainingResult,useGameStore.getState().trainingHistory);
+            if(retest)trackEvent('matching_retest_completed',{
+              ...retest,measurement_version:'valid_training_v1',mode:trainingType,
+              run_validity:'valid',input_mode:inputMode,
+            });
+          }
           trackEvent(trainingOutcomeEvent(trainingResult.runValidity), {
             measurement_version: 'activity_v2',
             mode: trainingType,

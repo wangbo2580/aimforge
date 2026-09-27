@@ -11,7 +11,8 @@ import { AIM_ENGINE_VERSION, SCORING_VERSION } from '@/lib/game/runtime';
 import { sensitivityToAngularDegrees } from '@/lib/sensitivity';
 import { trackEvent } from '@/lib/analytics';
 import type { PersonalProgram, ProgramTask } from '@/lib/personal-program';
-import { restoreProgramSensitivity } from '@/lib/personal-program';
+import { eligibleProgramRun, restoreProgramSensitivity } from '@/lib/personal-program';
+import { programNextAction } from '@/lib/program-next-action';
 import type { TrainingType, TrainingResult, GameSettings, TrainingConfig } from '@/types/game';
 
 type ResponseData = { program?:PersonalProgram; saved?:boolean; finished?:boolean; truncated?:boolean; error?:string; history?:{id:string;start:string;review:PersonalProgram['review'];completed:number|null;required:number}[] };
@@ -39,12 +40,14 @@ export default function ProgramClient() {
   useEffect(()=>{const counter=requestId;void refresh();return()=>{counter.current++;};},[refresh]);
   useEffect(()=>()=>{if(original.current){useGameStore.getState().updateSettings(original.current.settings);useGameStore.getState().updateTrainingConfig(original.current.config);}},[]);
   const program=data?.program;
+  const nextAction=program ? programNextAction(program.tasks,Boolean(data?.finished)) : null;
   function leave() {
     setRunning(null);
     if(original.current){useGameStore.getState().updateSettings(original.current.settings);useGameStore.getState().updateTrainingConfig(original.current.config);original.current=null;}
     void refresh();
   }
   function launch(task:ProgramTask) {
+    if(task.date!==new Date().toISOString().slice(0,10)||data?.truncated)return;
     if(!syncConsent){setError(text('Agree to program-only cloud sync before starting.','开始前请同意仅同步本计划内的训练。'));return;}
     const base=program?.baseline; const profile=base?.sensitivityProfile;
     if(!base||!profile)return;
@@ -54,7 +57,7 @@ export default function ProgramClient() {
     if(key!==task.comparisonKey){setError('engine_or_calibration_changed: create a new matching baseline');return;}
     const store=useGameStore.getState();original.current={settings:store.settings,config:store.trainingConfig};
     store.updateSettings({sensitivity});store.updateTrainingConfig({...task.config,difficultyLevel:'custom'});
-    setStatus('');setRunning(task);trackEvent('personal_program_task_start',{mode,day:task.day,kind:task.kind,version:'personal-v1'});
+    setStatus('');setRunning(task);trackEvent('personal_program_task_start',{mode,day:task.day,kind:task.kind,version:program?.version??'unknown'});
   }
   const complete=useCallback(async(result:TrainingResult)=>{
     try {
@@ -62,12 +65,16 @@ export default function ProgramClient() {
       if(!res.ok)throw new Error('sync_failed');
       const receipt=await res.json() as {synced?:number;existing?:number;failed?:number};
       if(receipt.failed!==0 || (receipt.synced??0)+(receipt.existing??0)<1)throw new Error('run_not_saved');
-      setStatus(result.comparisonKey===running?.comparisonKey && result.runValidity==='valid'
+      const matching=result.comparisonKey===running?.comparisonKey
+        && eligibleProgramRun({...result,id:'local-receipt'},Date.now())
+        && new Date(result.timestamp).toISOString().slice(0,10)===running?.date;
+      setStatus(matching
         ? (locale==='zh'?'已同步，返回计划核对任务计数。':'Synced. Return to the plan to verify task credit.')
         : (locale==='zh'?'记录已同步，但输入或有效性不符合任务条件，不计为完成。':'Synced, but input/validity differs from the task; it will not count as completion.'));
-      trackEvent('personal_program_run_saved',{mode:result.trainingType,matching:result.comparisonKey===running?.comparisonKey,version:'personal-v1'});
+      trackEvent('personal_program_run_saved',{mode:result.trainingType,matching,run_validity:result.runValidity,kind:running?.kind,version:program?.version??'unknown'});
+      if(matching && running?.kind==='retest' && (receipt.synced??0)>0)trackEvent('personal_program_retest_saved',{mode:result.trainingType,matching:true,kind:'retest',run_validity:'valid',version:program?.version??'unknown'});
     }catch{setStatus(locale==='zh'?'云同步失败，本地记录仍保留。请在账户同步后刷新计划；暂不计为完成。':'Cloud sync failed; the local record remains. Sync from Account and reload before counting completion.');}
-  },[running,locale]);
+  },[running,locale,program?.version]);
   const signalNames={baseline:text('Build a baseline','建立基线'),'click-control':text('Missed-click control','空枪控制'),'target-window':text('Target expiry pressure','目标过期压力'),'tracking-control':text('Sustained target coverage','持续目标覆盖'),consolidate:text('Consolidate your current setup','巩固当前配置')};
   const instruction = program?.signal==='click-control' ? text('Use the larger target to practice landing before clicking. Keep the same pace and return to the original target size for the retest.','用较大的目标练习落点确认后点击，保持节奏；复测回到原目标大小。')
     : program?.signal==='target-window' ? text('The extra target time gives you room to complete acquisition. Try to reduce expirations without adding missed clicks; retest with the original window.','额外停留时间给目标获取留出空间；练习减少过期目标而不增加空枪，复测恢复原停留时间。')
@@ -81,6 +88,15 @@ export default function ProgramClient() {
       {error&&<p role="alert" className="rounded border border-amber-500 p-4">{text('Program unavailable. No missing data is treated as zero.','计划暂不可用，不会把缺失数据当成零。')} {error}</p>}
       {busy&&<p role="status">{text('Loading…','正在加载…')}</p>}
       {!busy&&program&&<>
+        {data.saved&&nextAction&&<section className="rounded-xl border border-green-400/40 bg-green-400/5 p-5 space-y-3">
+          <h2 className="text-xl font-bold text-white">{text('Your next action','你的下一步')}</h2>
+          {data.truncated?<p>{text('Cloud history is incomplete. Reload or resolve the history limit before relying on task counts.','云端历史不完整，请先刷新或处理历史上限，再依据任务计数行动。')}</p>:nextAction.state==='train'&&nextAction.task?<>
+            <p>{nextAction.task.date} UTC · {nextAction.task.kind} · {text('Remaining valid runs','还需有效训练')}: {nextAction.task.required-nextAction.task.completed}</p>
+            <p>{nextAction.task.kind==='retest'?text('Return to the original baseline settings. Today contributes to your reassessment; one good run alone does not establish improvement.','恢复原始基线配置。今天的记录用于复测，单轮高分不能证明改善。'):instruction}</p>
+            <button disabled={!syncConsent} className="rounded bg-green-500 px-4 py-2 font-bold text-gray-950 disabled:bg-gray-700 disabled:text-gray-400" onClick={()=>launch(nextAction.task!)}>{text('Load today’s exact setup','加载今日完整配置')}</button>
+            {!syncConsent&&<p className="text-sm">{text('Enable program-only sync below to start.','请先在下方同意仅同步本计划训练。')}</p>}
+          </>:<p>{nextAction.state==='review'?text('This cycle has ended. Review the comparison below, then build the next cycle from that evidence.','本周期结束，请先查看下方复测，再依据证据建立下一周期。'):nextAction.state==='missed'?text('An earlier day is unfinished. Use the reschedule section below; missed runs are never marked complete automatically.','此前有未完成训练日，请使用下方重排功能；缺席不会自动记作完成。'):nextAction.state==='scheduled'?text(`Today is complete or a rest day. Your next task is ${nextAction.task?.date} UTC. Keep your baseline settings for the retest.`,`今天已完成或为休息日。下次任务是 ${nextAction.task?.date} UTC，复测仍需保持基线配置。`):text('All scheduled runs are complete. Keep the results and review when the cycle closes.','全部安排已完成，保留结果并在周期结束后复盘。')}</p>}
+        </section>}
         {program.continuity&&<section className="rounded-xl border border-blue-500/30 p-5 space-y-2"><h2 className="text-xl font-bold text-white">{text('Cycle','周期')} {program.continuity.cycle} · {program.continuity.strategy}</h2><p>{text('Previous cycle','上一周期')}: {program.continuity.outcome} · {program.continuity.completed}/{program.continuity.required}</p><p>{program.continuity.strategy==='advance'?text('The retest improved and at least 75% of scheduled runs were completed. A one-step challenge still requires controlled baseline performance.','复测改善且至少完成 75% 计划训练；只有基线表现受控时才单步加难。'):program.continuity.strategy==='recover'?text('Both accuracy and score declined. Ease one parameter where possible, recover control and retest the original conditions.','准确率和分数均下降；在可行时降低一个参数的压力，恢复控制后按原条件复测。'):program.continuity.strategy==='rebuild'?text('The previous cycle lacks a complete retest. This reuses its last known baseline, not a fresh improvement claim. Rebuild consistent practice first.','上一周期缺少完整复测，沿用上次已知基线，不宣称获得新改善；先恢复稳定练习。'):text('Stable, mixed or low-adherence evidence does not justify harder tasks. Keep the baseline and practice controlled execution.','稳定、混合或执行不足的证据不支持自动加难；保持基线，练习受控动作。')}</p></section>}
         <AimEvidenceCard values={program.baselineRuns.map(r=>r.aimEvidence)}/>
         <PracticeBridge signal={program.signal}/>

@@ -7,6 +7,7 @@ import { baselineModeLabel, type BaselineRun } from '@/lib/baseline';
 import { useI18n } from '@/lib/i18n';
 import { useGameStore } from '@/store/game-store';
 import { buildResumeSetup } from '@/lib/resume-training';
+import { interpretProgress } from '@/lib/progress-interpretation';
 import {
   findPreviousDayComparableRun,
   summarizeTrainingDays,
@@ -149,6 +150,7 @@ export default function NextSessionCard({ runs, source, onResume, resumeMode }: 
           {resumeSetup ? text(`Load last setup · ${modeLabel}`, `恢复上次设置 · ${modeLabel}`) : text(`Open ${modeLabel} & check settings`, `打开 ${modeLabel} 并检查设置`)}
         </Link>
       </div>
+      {comparison && scoreDelta !== null && accuracyDelta !== null ? <p className="mt-3 text-sm leading-6 text-gray-300">{interpretProgress(scoreDelta, accuracyDelta, locale === 'zh')}</p> : null}
       <p className="mt-3 text-xs leading-5 text-gray-400">
         {resumeSetup ? text(`Duration, drill settings and sensitivity will be restored. Use ${resumeSetup.expectedInput} input again; a different input mode starts a separate comparison. `, `将恢复时长、训练设置和灵敏度。请继续使用 ${resumeSetup.expectedInput} 输入；输入方式不同会单独比较。`) : text('This record has no restorable setup. Check duration, difficulty and sensitivity manually before comparing. ', '这条记录没有可恢复的完整设置。比较前请手动核对时长、难度和灵敏度。')}
         {text(

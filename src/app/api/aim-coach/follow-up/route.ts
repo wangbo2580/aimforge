@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getEntitlements } from '@/lib/entitlements';
-import { AimCoachFollowUpInput, AimCoachMessage, shouldUseDeepCoach } from '@/lib/aim-coach';
+import { AimCoachFollowUpInput, AimCoachMessage, shouldUseDeepCoach, buildLocalAimCoachDiagnosis } from '@/lib/aim-coach';
 import { enrichAimCoachHistory } from '@/lib/aim-coach-history';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
@@ -9,7 +9,16 @@ const FLASH_MODEL = 'deepseek/deepseek-v4-flash';
 const PRO_MODEL = 'deepseek/deepseek-v4-pro';
 
 function isValidBody(body: Partial<AimCoachFollowUpInput>): body is AimCoachFollowUpInput {
-  return Boolean(body.clientRunId && body.question?.trim() && body.training?.results?.length && body.diagnosis?.diagnosis && (body.locale === 'en' || body.locale === 'zh'));
+  if (!body || typeof body !== 'object' || typeof body.clientRunId !== 'string'
+    || typeof body.question !== 'string' || !body.question.trim()
+    || !body.training?.summary || !Array.isArray(body.training.results)
+    || body.training.results.length < 1 || body.training.results.length > 10) return false;
+  return Boolean(body.clientRunId && body.diagnosis?.diagnosis
+    && (body.locale === 'en' || body.locale === 'zh')
+    && body.training.results.every(run => run && Number.isFinite(run.timestamp)
+      && Number.isFinite(run.accuracy) && Number.isFinite(run.hits) && Number.isFinite(run.misses)
+      && Number.isFinite(run.duration) && run.config
+      && ['gridshot', 'tracking', 'flicking'].includes(run.trainingType)));
 }
 
 function compactHistory(messages: AimCoachMessage[]) {
@@ -34,6 +43,8 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'invalid_request' }, { status: 400 }); }
   if (!isValidBody(body) || body.question.trim().length > 500) return NextResponse.json({ error: 'invalid_request' }, { status: 400 });
   body.training = await enrichAimCoachHistory(body.training);
+  const evidenceDiagnosis = buildLocalAimCoachDiagnosis({ ...body.training, locale: body.locale });
+  if (evidenceDiagnosis.confidence === 'low') body.diagnosis = evidenceDiagnosis;
 
   const admin = createAdminClient();
   const { data: conversation, error: conversationError } = await admin.from('ai_coach_conversations').upsert({
@@ -51,6 +62,14 @@ export async function POST(request: NextRequest) {
   const { data: storedMessages } = await admin.from('ai_coach_messages').select('role,content,created_at').eq('conversation_id', conversation.id).order('created_at', { ascending: true }).limit(30);
   const history = (storedMessages ?? []).map(({ role, content }) => ({ role: role as 'user' | 'assistant', content: String(content) }));
   if (!entitlements.isPro && history.some((message) => message.role === 'user')) return NextResponse.json({ error: 'free_follow_up_used', upgradeRequired: true }, { status: 403 });
+
+  if (evidenceDiagnosis.confidence === 'low') {
+    return NextResponse.json({
+      answer: `${evidenceDiagnosis.diagnosis}\n\n${evidenceDiagnosis.nextDrill}\n\n${evidenceDiagnosis.caution}`,
+      modelTier: 'local', remainingFollowUps: entitlements.isPro ? null : 1,
+      isPro: entitlements.isPro, reason: 'insufficient_reliable_evidence',
+    });
+  }
 
   const lastCreatedAt = storedMessages?.at(-1)?.created_at;
   const rapidRepeat = entitlements.isPro && Boolean(lastCreatedAt) && Date.now() - new Date(lastCreatedAt!).getTime() < 2500;
