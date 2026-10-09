@@ -35,7 +35,6 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
     `viewmodel_offset_x "${settings.offsetX}"`,
     `viewmodel_offset_y "${settings.offsetY}"`,
     `viewmodel_offset_z "${settings.offsetZ}"`,
-    'host_writeconfig',
   ].join('; ');
 
   const update = (patch: Partial<ViewmodelSettings>) => {
@@ -149,12 +148,12 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
             </div>
             <code className="mt-3 block break-words font-mono text-xs leading-6 text-green-400">{commands}</code>
             <p role="status" className="mt-2 text-sm text-amber-200">{copyError ? 'Clipboard access was blocked. Select and copy the command text above instead.' : copied ? 'Copied. Apply and verify these values inside CS2.' : ''}</p>
-            <p className="mt-3 text-xs leading-5 text-gray-500">Open the developer console with ~, paste, and press Enter. <code>viewmodel_presetpos 0</code> prevents a preset from overwriting custom offsets; <code>host_writeconfig</code> saves the active config.</p>
+            <p className="mt-3 text-xs leading-5 text-gray-500">Open the developer console with ~, paste, and press Enter. This output does not run host_writeconfig. Test first and back up your config; deliberately add chosen values to your own autoexec if you want persistence.</p>
           </div>
 
           <div className="mt-4 rounded-xl border border-gray-800 bg-gray-950/70 p-4 text-sm text-gray-400">
             <p className="font-semibold text-white">Undo the custom viewmodel</p>
-            <p className="mt-1">Paste <code className="text-green-400">viewmodel_presetpos 1; host_writeconfig</code> to return to the first built-in preset.</p>
+            <p className="mt-1">Paste <code className="text-green-400">viewmodel_presetpos 1</code> to select the first built-in preset. This is not your previous custom setup; use your saved A values to recover that.</p>
           </div>
         </div>
       </div>

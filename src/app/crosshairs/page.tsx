@@ -5,8 +5,8 @@ import CrosshairsClient from './CrosshairsClient';
 import { crosshairs } from '@/data/crosshairs';
 
 export const metadata: Metadata = {
-  title: 'CS2 Crosshair Codes: Copy-Paste & 90-Second Test',
-  description: 'Copy-paste CS2 crosshair codes, check visibility on bright and dark map angles, and run a 90-second target test. Dot codes and the generator keep their own focused pages.',
+  title: 'CS2 Crosshair Codes — Current Presets, Editor & Player References',
+  description: 'Copy original current-format CS2 crosshairs, edit pixel settings and inspect historical player codes. Check visibility in CS2; browser warmups are separate.',
   keywords: [
     'cs2 crosshair codes',
     'cs2 crosshair code',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     canonical: '/crosshairs',
   },
   openGraph: {
-    title: 'CS2 Crosshair Codes — Copy, Check Visibility, Test',
-    description: 'Copy a CS2 crosshair code, verify it on bright and dark map angles, then run a 90-second target test.',
+    title: 'CS2 Crosshair Codes — Current Presets & Historical References',
+    description: 'Choose a current site preset or inspect a dated player reference. Edit settings and check the result in CS2.',
     type: 'website',
   },
 };
@@ -35,7 +35,7 @@ const faqSchema = {
       name: 'How do I copy and paste a crosshair code in CS2?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Click the "Copy Code" button next to any crosshair. Then open CS2, go to Settings → Game → Crosshair → Share or Import, paste the code, and click Import. You can also open the console (~) and type cl_crosshair_sharecode "YOUR_CODE".',
+        text: 'Choose a current CS code, save your existing settings, then open CS2 Settings → Game → Crosshair → Share or Import. Historical CSGO- references require a separate format check.',
       },
     },
     {
@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'Do CSGO crosshair codes work in CS2?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. CS2 uses the same crosshair share code format as CS:GO. Any CSGO crosshair code starting with "CSGO-" will work in CS2. Simply import it the same way through Settings or the console.',
+        text: 'Current CS codes and historical CSGO- codes use different containers. Inspect legacy codes in the editor; do not assume current-game compatibility.',
       },
     },
     {
@@ -78,7 +78,7 @@ const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to import a CS2 crosshair code',
-  description: 'Copy a share code from this page and paste it into CS2 to get the same crosshair as a pro player.',
+  description: 'Back up your settings and import a current CS preset. Historical player snapshots require a format check.',
   totalTime: 'PT1M',
   step: [
     {
@@ -142,60 +142,25 @@ export default function CrosshairsPage() {
       />
       <CrosshairsClient />
       <div className="container mx-auto px-4 py-6"><Link href="/crosshairs/funny" className="block rounded-xl border border-purple-500/40 p-5 font-semibold text-purple-300">Original funny crosshair experiments / 原创趣味准星 →</Link></div>
-      <AdsterraAdSlot />
+      <AdsterraAdSlot slotId="crosshairs_after_directory" />
 
       {/* SEO Article — server-rendered for crawlers */}
       <article className="container mx-auto max-w-3xl px-4 py-16 border-t border-gray-800 text-gray-300 space-y-8">
         <section>
           <h2 className="text-2xl font-bold text-white mb-3">How crosshair share codes work in CS2</h2>
-          <p>
-            A CS2 crosshair share code is a string like{' '}
-            <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400 text-sm">CSGO-xxx-xxx-xxx-xxx-xxx</code>{' '}
-            that encodes every setting in your crosshair into 25 characters: size, thickness, gap,
-            outline width, color (including custom RGB), dot toggle, dynamic-vs-static behavior, and
-            the alpha. Pasting the string into CS2 replaces all of those at once. No need to copy a
-            screenshot and eyeball it.
-          </p>
-          <p className="mt-3">
-            Valve kept the format identical between CS:GO and CS2 — both engines decode the same
-            code into the same crosshair. That means any code you see on an old CS:GO video, an
-            old-school crosshair generator, or a pro&apos;s 2018 stream still works today. Just
-            import and go.
-          </p>
+          <p>Current CS codes serialize pixel dimensions, color, outline and other supported settings. Historical CSGO- codes use older containers. Our editor identifies the format and exports current CS codes; legacy V1 stays in a separate inspector because its units differ.</p>
+          <p className="mt-3">The library distinguishes original site presets from dated player snapshots. Decoding a snapshot does not prove that the player still uses it. Save your own settings before testing and compare in CS2 at the same resolution.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-white mb-3">Three ways to import a code</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">Import without losing your own setup</h2>
           <ol className="list-decimal pl-6 space-y-3 mt-3">
-            <li>
-              <strong className="text-white">Settings menu (easiest).</strong> Launch CS2 → Settings
-              → Game → Crosshair. Hit the Share / Import button at the top, paste your code,
-              import. The preview window updates immediately.
-            </li>
-            <li>
-              <strong className="text-white">Console one-liner.</strong> Open console with the{' '}
-              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">~</code> key and
-              type{' '}
-              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">cl_crosshair_sharecode &quot;YOUR_CODE&quot;</code>.
-              Don&apos;t forget the quotes around the code itself.
-            </li>
-            <li>
-              <strong className="text-white">Autoexec.cfg (permanent).</strong> Put the console
-              command into your{' '}
-              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">autoexec.cfg</code>{' '}
-              file. The crosshair loads on every game start. Useful if you have multiple machines
-              syncing via cloud and want the same crosshair everywhere. The{' '}
-              <Link href="/commands/bind-say-message#permanent" className="text-blue-400 hover:underline">
-                autoexec setup guide
-              </Link>{' '}
-              covers where the file lives and how to create one if you don&apos;t already have it.
-            </li>
+            <li>Export your current code from the game and keep a backup.</li>
+            <li>Choose a current site preset or inspect the format of an old snapshot in the editor.</li>
+            <li>Use CS2 Settings → Game → Crosshair → Share or Import. Paste the complete current CS code.</li>
+            <li>Check bright and dark backgrounds, movement and reference height. Our schematic is enlarged and cannot reproduce dynamic game behavior.</li>
           </ol>
-          <p className="mt-4">
-            If you don&apos;t see the Share / Import button in your settings menu, check that
-            you&apos;re running the current CS2 client — the button was added in a 2024 update and
-            old installs without recent patches don&apos;t have it.
-          </p>
+          <p className="mt-4">A greyed-out import button can indicate a truncated or unsupported code. Do not rename the prefix or reset unrelated settings to force an import.</p>
         </section>
 
         <section>

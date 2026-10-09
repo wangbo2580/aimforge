@@ -11,17 +11,17 @@ import type { TrainingResult } from '../src/types/game';
 const run: TrainingResult = { trainingType:'gridshot',score:100,accuracy:80,avgReactionTime:400,bestReactionTime:200,totalTargets:25,hits:20,misses:5,duration:30,timestamp:1,config:{duration:30,targetSize:'medium'},inputMode:'raw',runValidity:'valid',comparisonKey:'same-contract' };
 const input: AimCoachInput = { results:[run],summary:{avgAccuracy:80,avgScore:100,avgReaction:400,rawInputRuns:1,weakMode:'gridshot',weakModeLabel:'Gridshot',recommendation:''} };
 
-test('published V4 example is decoded and exported without loss',()=>{
-  const sample='CSGO-sP6xU-TSyN9-sZcO5-2D48M-UppkP';
+test('published current CS example is decoded and exported without loss',()=>{
+  const sample='CSvbPubOq37zTGqtsPTP5QTrp5CB4xFXiKRLfzJsm49ZRe';
   const c=readCurrentCrosshair(sample);
-  assert.equal(c.screenHeight,768);assert.equal(c.length,5);assert.equal(c.version,4);
+  assert.equal(c.screenHeight,768);assert.equal(c.length,5);assert.equal(c.format,'cs2-v1');
   assert.equal(writeCurrentCrosshair(c),sample);
-  assert.throws(()=>decodeShareCode(sample),/current-format editor/);
+  assert.throws(()=>decodeShareCode('CSGO-sP6xU-TSyN9-sZcO5-2D48M-UppkP'),/current-format editor/);
 });
 test('V3 import upgrades outline and retains dimensions',()=>{
   const { outlineMode: _outlineMode,...c }=CURRENT_CROSSHAIR;void _outlineMode;
-  const result=readCurrentCrosshair(encodeCrosshair({...c,version:3,outlineEnabled:true,screenHeight:1440}));
-  assert.equal(result.version,4);assert.equal(result.outlineMode,1);assert.equal(result.screenHeight,1440);assert.equal(result.gap,c.gap);
+  const result=readCurrentCrosshair(encodeCrosshair({...c,format:'legacy-v3',outlineEnabled:true,screenHeight:1440}));
+  assert.equal(result.format,'cs2-v1');assert.equal(result.outlineMode,1);assert.equal(result.screenHeight,1440);assert.equal(result.gap,c.gap);
 });
 test('old codes are preserved, not silently converted to pixel settings',()=>{
   const code=encodeShareCode(DEFAULT_CROSSHAIR);
@@ -31,7 +31,7 @@ test('old codes are preserved, not silently converted to pixel settings',()=>{
 test('current editor rejects corrupt and out-of-range inputs',()=>{
   assert.throws(()=>readCurrentCrosshair('invalid'));
   assert.throws(()=>writeCurrentCrosshair({...CURRENT_CROSSHAIR,screenHeight:0}));
-  assert.throws(()=>writeCurrentCrosshair({...CURRENT_CROSSHAIR,thickness:32}));
+  assert.throws(()=>writeCurrentCrosshair({...CURRENT_CROSSHAIR,thickness:33}));
   assert.deepEqual(readCurrentCrosshair(writeCurrentCrosshair({...CURRENT_CROSSHAIR,style:8,outlineMode:2})),{...CURRENT_CROSSHAIR,style:8,outlineMode:2});
 });
 test('one run and duplicate current history cannot establish a trend',()=>{

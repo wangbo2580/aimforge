@@ -2,6 +2,7 @@
 
 import { proPlayers } from './pro-players';
 import { decodeShareCode, crosshairColorHex, describeCrosshair } from '@/lib/crosshair-sharecode';
+import { CURRENT_CROSSHAIR, writeCurrentCrosshair, crosshairFormat } from '../lib/current-crosshair.ts';
 
 export interface Crosshair {
   id: string;
@@ -44,7 +45,7 @@ const proCrosshairs: Crosshair[] = proPlayers.map((p) => {
   };
 });
 
-export const crosshairs: Crosshair[] = [
+const archivedCrosshairs: Crosshair[] = [
   // ========== Pro Player Crosshairs (从 pro-players 派生) ==========
   ...proCrosshairs,
 
@@ -82,6 +83,19 @@ export const crosshairs: Crosshair[] = [
   { id: 'average-pro', name: 'Average Pro Crosshair', code: 'CSGO-noVpo-yVxWJ-5LKnW-NPScs-K5nQD', category: 'classic', description: 'Statistically average pro setup: green, size 2, gap -3, no dot', color: '#00FF00', style: 'static', size: 'small' },
 ];
 
+// Retain the source archive, but never offer its unverified community codes.
+// These are new site-authored CS presets, NOT automatic legacy conversions.
+export const crosshairs: Crosshair[] = archivedCrosshairs.map(c => {
+  if(c.category==='pro') return c;
+  const dot=c.category==='dot'||c.id==='yellow-dot-outline';
+  const current={...CURRENT_CROSSHAIR,
+    red:parseInt(c.color.slice(1,3),16),green:parseInt(c.color.slice(3,5),16),blue:parseInt(c.color.slice(5,7),16),
+    style:dot?6:c.style==='dynamic'?0:4,length:dot?0:c.category==='minimal'?2:4,
+    thickness:c.id==='green-square-dot'?3:c.id==='green-dot'?1:dot?2:1,gap:2,outlineMode:c.category==='outline'?1:0,tStyleEnabled:c.category==='tstyle',
+  };
+  return {...c,name:c.id==='average-pro'?'Compact Green':c.name,code:writeCurrentCrosshair(current),description:'Original CS2 Practice preset · current CS format at 1080 reference height. Not a pro attribution or legacy conversion.'};
+}).filter(c=>crosshairFormat(c.code)!=='invalid').sort((a,b)=>Number(a.category==='pro')-Number(b.category==='pro'));
+
 // 按分类获取准星
 export function getCrosshairsByCategory(category: Crosshair['category']): Crosshair[] {
   return crosshairs.filter(c => c.category === category);
@@ -89,8 +103,8 @@ export function getCrosshairsByCategory(category: Crosshair['category']): Crossh
 
 // 获取所有分类
 export const categories: { id: Crosshair['category']; name: string; icon: string }[] = [
-  { id: 'pro', name: 'Pro Players', icon: '⭐' },
-  { id: 'popular', name: 'Popular', icon: '🔥' },
+  { id: 'pro', name: 'Player References', icon: '⭐' },
+  { id: 'popular', name: 'Site Presets', icon: '🔥' },
   { id: 'tstyle', name: 'T-Style', icon: '⊤' },
   { id: 'dot', name: 'Dot Only', icon: '•' },
   { id: 'outline', name: 'Outline', icon: '◻' },

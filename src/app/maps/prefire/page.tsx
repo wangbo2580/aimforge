@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import MapShell from '@/components/maps/MapShell';
 import TrainingMapCards from '@/components/maps/TrainingMapCards';
+import PracticeWorksheet from '@/components/maps/PracticeWorksheet';
 export const metadata:Metadata={title:'CS2 Prefire Maps — Mirage, Dust 2 & Angle-Clearing Routine',description:'Find creator-linked Mirage and Dust 2 prefire maps, check compatibility and practice angle clearing without merely memorizing bot spawns.',alternates:{canonical:'/maps/prefire'}};
 export default async function Page(){
   const zh=(await cookies()).get('aimforge-locale')?.value==='zh';
   return <MapShell zh={zh} title={zh?'CS2 预瞄地图与清角练习':'CS2 Prefire Maps & Angle-Clearing Practice'} intro={zh?'预瞄练习的目标是认出下一个可能出现敌人的位置，并提前放好准星，而不是背熟固定机器人后刷速度。先看报点，再选择对应地图。':'The task is to recognize the next possible enemy position and prepare your crosshair—not memorize fixed bots for a faster score. Learn the callouts, then choose the matching map.'}>
     <TrainingMapCards kind="prefire" zh={zh}/>
+    <PracticeWorksheet kind="prefire" zh={zh}/>
     <section className="space-y-4"><h2 className="text-2xl font-bold text-white">{zh?'三轮练习，比一次计时更有用':'Three passes with different purposes'}</h2><div className="grid gap-4 md:grid-cols-3">{[
       [zh?'1 · 找到位置':'1 · Find the position',zh?'用最低可控难度慢走一小段。每次停下，说出正在检查的地标，不为速度跳过角落。':'Walk a short section at a manageable difficulty. Pause and name the landmark you are checking; do not skip corners for speed.'],
       [zh?'2 · 保持顺序':'2 · Keep the sequence',zh?'同一武器、同一路线再练一轮。记录漏查、准星高度和多角度同时暴露三个问题，不只记击杀数。':'Repeat the same route and weapon. Track skipped checks, crosshair height and exposure to multiple angles, not just kills.'],

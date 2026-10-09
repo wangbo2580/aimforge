@@ -2,6 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { CS2Crosshair, crosshairColorHex, decodeShareCode } from '@/lib/crosshair-sharecode';
+import { crosshairFormat, readCurrentCrosshair } from '@/lib/current-crosshair';
+import CurrentCrosshairPreview from './CurrentCrosshairPreview';
 
 interface CrosshairPreviewProps {
   crosshair: CS2Crosshair;
@@ -86,6 +88,7 @@ interface CrosshairCodePreviewProps {
  * 从分享码解码后渲染真实准星预览；解码失败时渲染 fallback。
  */
 export function CrosshairCodePreview({ code, fallback = null, ...rest }: CrosshairCodePreviewProps) {
+  if (crosshairFormat(code) === 'cs2-v1') return <CurrentCrosshairPreview crosshair={readCurrentCrosshair(code)} size={rest.size} background={rest.background}/>;
   let crosshair: CS2Crosshair | null = null;
   try {
     const d = decodeShareCode(code);

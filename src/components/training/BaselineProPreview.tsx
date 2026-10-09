@@ -5,6 +5,7 @@ import { baselineModeLabel, type BaselineRun } from '@/lib/baseline';
 import { useI18n } from '@/lib/i18n';
 import { findPreviousDayComparableRun, summarizeTrainingDays } from '@/lib/training-days';
 import { interpretProgress } from '@/lib/progress-interpretation';
+import { PERSONAL_PROGRAM_OFFER_ENABLED } from '@/lib/program-release';
 
 interface BaselineProPreviewProps {
   source: string;
@@ -26,7 +27,7 @@ export default function BaselineProPreview({
   const trainingDays = summarizeTrainingDays(runs);
   const comparison = findPreviousDayComparableRun(runs);
 
-  if (baselineCount < 1 || trainingDays.dayCount < 2) return null;
+  if (baselineCount < 1 || trainingDays.dayCount < 2 || !comparison) return null;
 
   const scoreDelta = comparison ? comparison.latest.score - comparison.previous.score : null;
   const accuracyDelta = comparison
@@ -89,19 +90,19 @@ export default function BaselineProPreview({
       )}
       {comparison && scoreDelta !== null && accuracyDelta !== null ? <p className="mt-3 text-sm leading-6 text-gray-300">{interpretProgress(scoreDelta, accuracyDelta, locale === 'zh')}</p> : null}
       <p className="mt-3 text-sm leading-6 text-gray-300">
-        {text(
-          'Pro keeps the complete cross-device history behind this result and turns repeated sessions into trends, weak-point analysis, and a focused 7-day routine.',
-          'Pro 会保留这次结果背后的完整跨设备历史，并把重复训练转化为趋势、弱项分析和聚焦的 7 天计划。',
-        )}
+        {PERSONAL_PROGRAM_OFFER_ENABLED ? text(
+          'This comparison remains free. Pro adds a saved practice schedule, guided sessions and an original-condition retest. Review the service and its evidence requirements before paying; a subscription does not guarantee better CS2 results.',
+          '这份对比继续免费。Pro 增加可保存的训练安排、引导训练和原条件复测。付费前先查看实际服务及证据要求；订阅不保证 CS2 成绩提升。',
+        ) : text('This comparison remains free. Pro adds cloud history and weekly reports. Saved personalized programs are not included until release verification is complete.', '这份对比继续免费。Pro 增加云端历史和周报；个性化保存计划完成发布验收前不属于购买承诺。')}
       </p>
       <ul className="mt-3 grid gap-2 text-sm text-gray-300 sm:grid-cols-2">
         <li>• {text('Complete cross-device history', '完整跨设备历史')}</li>
         <li>• {text('Long-term trends', '长期趋势')}</li>
-        <li>• {text('Weak-point analysis', '弱项分析')}</li>
-        <li>• {text('Personalised 7-day routine', '个性化 7 天训练计划')}</li>
+        <li>• {text('Evidence-limited practice focus', '有证据边界的练习重点')}</li>
+        <li>• {PERSONAL_PROGRAM_OFFER_ENABLED ? text('Saved schedule and retest', '保存训练安排与复测') : text('Weekly report', '每周报告')}</li>
       </ul>
       <UpgradeLink
-        href="/upgrade"
+        href="/upgrade#personal-program"
         source={source}
         placement={placement}
         trigger="cross_day_history_ready"
@@ -109,7 +110,7 @@ export default function BaselineProPreview({
         trackingParams={trackingParams}
         className="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
       >
-        {text('Unlock full analysis & routine', '解锁完整分析和个性化计划')}
+        {PERSONAL_PROGRAM_OFFER_ENABLED ? text('See the saved-plan service', '查看可保存的计划服务') : text('See current Pro benefits', '查看现有 Pro 权益')}
       </UpgradeLink>
     </aside>
   );

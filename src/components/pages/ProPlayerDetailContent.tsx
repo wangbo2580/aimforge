@@ -5,6 +5,7 @@ import { useI18n, useTranslation } from '@/lib/i18n';
 import { ProPlayer, countryToFlag, getPlayerConfig, getPlayerFaqs, getPlayerCrosshairDescription } from '@/data/pro-players';
 import CopyButton from '@/components/ui/CopyButton';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
+import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
@@ -345,10 +346,14 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       </section>
 
       {/* Crosshair */}
+      {player.settingsSource && <aside className="mb-4 rounded-lg border border-blue-800 bg-blue-950/30 p-4 text-sm text-gray-300">
+        <a href={player.settingsSource.url} target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">Settings source</a> · Checked {player.settingsSource.checkedAt}. {player.settingsSource.note}
+      </aside>}
       <div className="bg-gray-800 rounded-xl p-6 mb-8">
         <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
           <span>🎯</span> {t('pro_crosshair')}
         </h2>
+        <CrosshairCodeNotice code={player.crosshairCode} />
         <div className="flex items-center gap-4 mb-4">
           <div className="w-20 h-20 shrink-0 bg-gray-900 rounded-lg flex items-center justify-center overflow-hidden">
             <CrosshairCodePreview code={player.crosshairCode} size={76} background="transparent" />

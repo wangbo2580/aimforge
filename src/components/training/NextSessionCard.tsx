@@ -30,6 +30,7 @@ export default function NextSessionCard({ runs, source, onResume, resumeMode }: 
     () => [...runs].sort((a, b) => b.timestamp - a.timestamp)[0] ?? null,
     [runs],
   );
+  const validRunCount = runs.filter(run => run.runValidity === 'valid').length;
   const trackedView = useRef<string | null>(null);
 
   const state = summary.dayCount >= 2
@@ -147,9 +148,13 @@ export default function NextSessionCard({ runs, source, onResume, resumeMode }: 
           onClick={trackClick}
           className="shrink-0 rounded-lg bg-amber-300 px-4 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
         >
-          {resumeSetup ? text(`Load last setup · ${modeLabel}`, `恢复上次设置 · ${modeLabel}`) : text(`Open ${modeLabel} & check settings`, `打开 ${modeLabel} 并检查设置`)}
+          {resumeSetup ? text(`Repeat ${latest.duration}s · ${modeLabel}`, `同条件复练 ${latest.duration} 秒 · ${modeLabel}`) : text(`Open ${modeLabel} & check settings`, `打开 ${modeLabel} 并检查设置`)}
         </Link>
       </div>
+      <p className="mt-3 text-xs leading-5 text-gray-400">
+        {text(`${validRunCount} valid runs among ${runs.length} saved records. Training-day counts include recorded activity, not proof of comparable improvement.`, `${runs.length} 条已保存记录中，${validRunCount} 条标记为有效。训练日统计表示记录过活动，不代表已经取得可比进步。`)}
+        {comparison ? text(` Compared: ${new Date(comparison.previous.timestamp).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')} → ${new Date(comparison.latest.timestamp).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')}, ${baselineModeLabel(comparison.latest.trainingType, locale)}, ${comparison.latest.duration}s.`, ` 对比：${new Date(comparison.previous.timestamp).toLocaleDateString('zh-CN')} → ${new Date(comparison.latest.timestamp).toLocaleDateString('zh-CN')}，${baselineModeLabel(comparison.latest.trainingType, locale)}，${comparison.latest.duration} 秒。`) : null}
+      </p>
       {comparison && scoreDelta !== null && accuracyDelta !== null ? <p className="mt-3 text-sm leading-6 text-gray-300">{interpretProgress(scoreDelta, accuracyDelta, locale === 'zh')}</p> : null}
       <p className="mt-3 text-xs leading-5 text-gray-400">
         {resumeSetup ? text(`Duration, drill settings and sensitivity will be restored. Use ${resumeSetup.expectedInput} input again; a different input mode starts a separate comparison. `, `将恢复时长、训练设置和灵敏度。请继续使用 ${resumeSetup.expectedInput} 输入；输入方式不同会单独比较。`) : text('This record has no restorable setup. Check duration, difficulty and sensitivity manually before comparing. ', '这条记录没有可恢复的完整设置。比较前请手动核对时长、难度和灵敏度。')}

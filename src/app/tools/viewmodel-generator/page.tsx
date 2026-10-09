@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 const schemaFaqs = [
   { question: 'What commands change the CS2 viewmodel?', answer: 'The main position controls are viewmodel_fov and viewmodel_offset_x, viewmodel_offset_y, and viewmodel_offset_z. Set viewmodel_presetpos to 0 before custom offsets so a built-in preset does not replace them.' },
   { question: 'Does changing the viewmodel change aim or recoil?', answer: 'No. It changes the local visual position of the hands and weapon. It does not alter bullet spread, recoil mechanics, sensitivity, or what other players see.' },
-  { question: 'How do I save a custom viewmodel?', answer: 'After applying the commands, run host_writeconfig or place the commands in an autoexec configuration. This generator includes host_writeconfig in the copied output.' },
-  { question: 'How do I reset the CS2 viewmodel?', answer: 'Run viewmodel_presetpos 1 and host_writeconfig to return to the first built-in preset. Other built-in preset numbers can also be selected in CS2.' },
+  { question: 'How do I save a custom viewmodel?', answer: 'Test first and back up your config, then deliberately add chosen commands to your autoexec. The generator does not automatically include host_writeconfig or overwrite a saved file.' },
+  { question: 'How do I reset the CS2 viewmodel?', answer: 'Run viewmodel_presetpos 1 to select the first built-in preset. This does not recover previous custom values; save those before experimenting.' },
 ];
 const schemas = buildToolSchemas({ name: 'CS2 Viewmodel Generator', slug: 'viewmodel-generator', description, faqs: schemaFaqs });
 

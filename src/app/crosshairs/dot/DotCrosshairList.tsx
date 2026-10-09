@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { Crosshair } from '@/data/crosshairs';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import { trackEvent } from '@/lib/analytics';
+import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
 
 interface Props {
   items: Crosshair[];
@@ -62,6 +63,7 @@ export default function DotCrosshairList({ items }: Props) {
             <p className="text-sm text-gray-400 mb-3">{c.description}</p>
           )}
 
+          <CrosshairCodeNotice code={c.code}/>
           <div className="bg-gray-900 rounded-lg p-3 mb-3">
             <code className="text-xs text-green-400 break-all">{c.code}</code>
           </div>

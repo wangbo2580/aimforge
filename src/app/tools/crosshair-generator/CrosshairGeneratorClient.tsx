@@ -42,7 +42,7 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
 
 const presetPlayers = featuredPlayers
   .map((slug) => proPlayers.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+    .filter((p): p is NonNullable<typeof p> => Boolean(p?.crosshairCode.startsWith('CSGO-')));
 
 export default function CrosshairGeneratorClient() {
   const [c, setC] = useState<CS2Crosshair>({ ...DEFAULT_CROSSHAIR });
@@ -126,7 +126,7 @@ export default function CrosshairGeneratorClient() {
             </nav>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">CS2 Crosshair Generator</h1>
             <p className="text-gray-400 max-w-2xl">
-              Edit current V4 pixel settings, import V3/V4 share codes, and copy an export for CS2.
+              Edit current CS pixel settings, import CS codes or legacy V3/V4, and export the September 30 format.
               Historical pro presets remain available in the separate legacy inspector.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -170,9 +170,9 @@ export default function CrosshairGeneratorClient() {
           </div>
 
           <CurrentCrosshairEditor />
-          <details className="mb-8">
+          <details id="legacy-inspector" className="mb-8">
           <summary className="mb-4 cursor-pointer text-lg font-semibold text-gray-300">Legacy V1 inspector and historical pro presets</summary>
-          <p className="mb-4 text-sm text-amber-200">Historical units and preview only. This section exports V1, not a current V4 code. Do not copy legacy pixel values one-for-one into the new system.</p>
+          <p className="mb-4 text-sm text-amber-200">Historical units and preview only. This section exports historical V1, not a current CS code. Do not copy legacy pixel values one-for-one into the new system.</p>
           <div className="grid lg:grid-cols-[280px_1fr] gap-6 mb-10">
             {/* Preview + output */}
             <div className="space-y-4">
@@ -322,8 +322,8 @@ export default function CrosshairGeneratorClient() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">How to use the crosshair generator</h2>
               <ol className="list-decimal list-inside space-y-1 text-gray-300">
-                <li>Import a current V3/V4 code, or edit the V4 pixel settings above.</li>
-                <li>Keep a backup of your existing in-game code, then copy the V4 export.</li>
+                <li>Import a current CS code or supported legacy V3/V4, then edit pixel settings above.</li>
+                <li>Keep a backup of your existing in-game code, then copy the current CS export.</li>
                 <li>In CS2, open Settings → Crosshair/Scopes → Share or Import. Check the result at your playing resolution.</li>
               </ol>
               <p className="mt-3 text-gray-400 text-sm">
@@ -336,7 +336,7 @@ export default function CrosshairGeneratorClient() {
               <div className="space-y-4">
                 <div>
                   <h3 className="font-semibold text-white">What is a CS2 crosshair code?</h3>
-                  <p className="text-sm text-gray-400">A CSGO- code stores crosshair settings. The prefix does not identify its version: current V4 and historical V1 use different layouts and units.</p>
+                  <p className="text-sm text-gray-400">Current CS codes use the September 30 container. CSGO- codes are historical; old V1 settings use different units.</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">How do I import a crosshair code in CS2?</h3>
@@ -344,11 +344,11 @@ export default function CrosshairGeneratorClient() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">Are the codes generated here valid?</h3>
-                  <p className="text-sm text-gray-400">The current editor exports checksummed V4 codes; V3 imports are upgraded without changing pixel settings. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.</p>
+                  <p className="text-sm text-gray-400">The current editor exports checksummed CS codes. Legacy V3/V4 pixel settings can migrate when within current bounds; new fields use explicit defaults. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-white">Can I copy a pro player&apos;s crosshair?</h3>
-                  <p className="text-sm text-gray-400">Historical pro presets are retained in the legacy inspector, not automatically converted. For current editing, import a V3/V4 code. Browse the <Link href="/crosshairs" className="text-blue-400 hover:underline">crosshair collection</Link> for style ideas.</p>
+                  <p className="text-sm text-gray-400">Historical pro presets are retained in the legacy inspector, not automatically converted. Import a current CS code, or inspect a historical code separately. Browse the <Link href="/crosshairs" className="text-blue-400 hover:underline">crosshair collection</Link> for style ideas.</p>
                 </div>
               </div>
             </section>

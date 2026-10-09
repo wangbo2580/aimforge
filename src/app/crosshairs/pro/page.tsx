@@ -85,8 +85,7 @@ export default function ProCrosshairsPage() {
                 CS2 pro player crosshair codes
               </h1>
               <p className="text-lg text-gray-400">
-                {proCrosshairs.length} pro crosshairs you can copy in one click. CSGO codes work
-                in CS2 — same format. Click through any name to see that player&apos;s full
+                {proCrosshairs.length} player references, including historical snapshots. Check format and source before importing. Click any name for dated
                 settings (sens, DPI, mouse, monitor).
               </p>
             </header>
@@ -95,11 +94,7 @@ export default function ProCrosshairsPage() {
             <section className="space-y-4 mb-12 text-gray-300">
               <h2 className="text-2xl font-bold text-white">Should you copy a pro crosshair?</h2>
               <p>
-                Short answer: yes, as a starting point. The pros didn&apos;t arrive at their
-                crosshair through pure preference — most landed on something close to a small
-                static cross with a tiny gap because that&apos;s what works best across the maps
-                they actually play. Starting from one of those is a faster path than building
-                yours from scratch.
+                A sourced player setup can be a starting point, but the codes below are not all current. Open the player page to check the date and source. For immediate experimentation, the main library offers original site presets in the current CS format.
               </p>
               <p>
                 Long answer: don&apos;t worship the exact code. Color and size matter much more
@@ -117,7 +112,7 @@ export default function ProCrosshairsPage() {
               <ProCrosshairList items={proCrosshairs} />
             </section>
 
-            <AdsterraAdSlot />
+            <AdsterraAdSlot slotId="pro_crosshairs_after_list" />
 
             {/* Common patterns */}
             <section className="space-y-4 mb-12 text-gray-300">
@@ -126,23 +121,13 @@ export default function ProCrosshairsPage() {
                 If you scroll through the codes above, a few patterns jump out.
               </p>
               <p>
-                <strong className="text-white">Static beats dynamic, every time.</strong> Almost
-                every pro disabled dynamic crosshair styles years ago. Dynamic crosshairs move
-                during recoil and movement, which gives you false feedback about where your
-                bullets actually go in CS2&apos;s netcode. Style 4 (Classic Static) is the
-                default move.
+                <strong className="text-white">Separate static and dynamic styles.</strong> A static cross stays visually stable; dynamic and follow-recoil options change behavior. Our static schematic does not simulate those effects. Compare in game.
               </p>
               <p>
-                <strong className="text-white">Small over large.</strong> Most pro crosshairs are
-                noticeably smaller than the CS2 default. The reasoning: a small crosshair forces
-                better crosshair placement because you can see if it&apos;s on the head or off it,
-                with no in-between &quot;close enough&quot;.
+                <strong className="text-white">Balance visibility and occlusion.</strong> A smaller cross obscures less of a target but may be harder to locate. Test both distant targets and fast turns.
               </p>
               <p>
-                <strong className="text-white">Cyan, green, and pink dominate.</strong> Red gets
-                eaten by Inferno and Mirage. White disappears against bright walls. Cyan and green
-                contrast well across most maps. Pink works for players who want something different
-                without sacrificing visibility (m0NESY is the obvious example).
+                <strong className="text-white">Test contrast on your maps.</strong> No single color is best on every background. Check bright walls and dark angles with your usual resolution and display settings.
               </p>
               <p>
                 <strong className="text-white">No outline, no center dot.</strong> Most run a clean
@@ -218,10 +203,7 @@ export default function ProCrosshairsPage() {
                 <li>Click <strong className="text-white">Share or Import</strong> at the top of the panel.</li>
                 <li>Paste (Ctrl+V) and hit Import. The preview updates instantly.</li>
               </ol>
-              <p className="text-sm text-gray-400">
-                Faster path: open the console with <kbd className="px-1.5 py-0.5 bg-gray-700 rounded text-xs">~</kbd> and run{' '}
-                <code className="text-green-400">cl_crosshair_sharecode &quot;CSGO-XXXXX-...&quot;</code>.
-              </p>
+              <p className="text-sm text-gray-400">Use the game Share or Import panel with a current CS code. Historical snapshots are for inspection, not a current-player guarantee.</p>
             </section>
 
             {/* Internal links */}

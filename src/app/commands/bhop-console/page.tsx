@@ -9,7 +9,7 @@ import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 export const metadata: Metadata = {
   title: 'CS2 Bhop Console Commands: Full Bunny Hop Setup (2026)',
   description:
-    'The complete sv_cheats command block for bunny-hopping in CS2 — sv_enablebunnyhopping, sv_staminajumpcost, sv_airaccelerate, sv_autobunnyhopping. Default-speed and unrestricted-speed presets, plus what works on matchmaking.',
+    'The complete sv_cheats command block for bunny-hopping in CS2 — sv_enablebunnyhopping, sv_staminajumpcost, sv_airaccelerate, sv_autobunnyhopping. Assisted private-server presets and separate jump binds; not matchmaking-equivalent.',
   keywords: [
     'cs2 bhop commands',
     'cs2 bunny hop commands',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'CS2 Bhop Commands — Console Setup for Bunny Hopping',
     description:
-      'Two copy-paste presets: matchmaking-speed (12 air accel) and unrestricted-speed (2000 air accel). Plus the scroll-wheel jump bind that makes any of it actually work.',
+      'Two assisted private-server presets with different air acceleration, plus a separate scroll-wheel jump bind. Neither preset reproduces competitive movement.',
     url: '/commands/bhop-console',
     type: 'article',
   },
@@ -59,9 +59,9 @@ const articleSchema = {
   '@type': 'TechArticle',
   headline: 'CS2 Bhop Console Commands: Full Bunny Hop Setup',
   description:
-    'Console commands for bunny-hopping practice in CS2. Two preset blocks — matchmaking-equivalent and unrestricted-speed — with explanations of every flag.',
+    'Console commands for assisted bunny-hopping on private CS2 servers. Includes limits, jump binds and a safe reset workflow.',
   datePublished: '2026-05-18',
-  dateModified: '2026-05-18',
+  dateModified: '2026-10-09',
   author: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -138,26 +138,25 @@ export default async function BhopConsolePage() {
               CS2 Bhop Console Commands: Full Bunny Hop Setup
             </h1>
             <p className="text-gray-400 text-lg">
-              Two console blocks: one that mimics matchmaking physics so practice matches reality,
-              one that unlocks the old-school speed for surf and bhop maps.
+              Two assisted private-server presets, plus a separate jump bind. Neither preset
+              reproduces matchmaking: auto-jump and modified stamina settings change the task.
             </p>
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
             <section>
-              <h2 className="text-2xl font-bold text-white mb-3">Default-speed practice (matchmaking equivalent)</h2>
+              <h2 className="text-2xl font-bold text-white mb-3">Assisted private practice (air acceleration 12)</h2>
               <CodeBlock code={DEFAULT_SPEED_BLOCK} label="Paste into console on a private server" />
               <p>
-                This is the one you actually want most of the time. It enables bhop and removes the
-                stamina hard-cap, but keeps the air acceleration at matchmaking-default (12). The
-                result: bhopping works, but the timing windows match real games — so the muscle
-                memory you build actually transfers.
+                This enables auto-jump and changes stamina and weapon-speed behavior. The air
+                acceleration value alone does not make it equivalent to competitive play.
+                Use it to explore air steering, not to measure manual landing timing.
               </p>
               <p className="mt-3">
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_autobunnyhopping 1</code>{' '}
                 is the forgiving flag. It lets the game auto-jump as long as you hold spacebar (or
-                your jump key) instead of needing pixel-perfect tap timing. Most players use
-                auto-bhop because in CS2&apos;s subtick system, manual tap-timing is unreliable.
+                your jump key). It removes the manual jump-timing task; do not treat assisted
+                streaks as evidence of ranked movement skill.
               </p>
             </section>
 
@@ -166,15 +165,13 @@ export default async function BhopConsolePage() {
               <CodeBlock code={UNLIMITED_SPEED_BLOCK} label="For workshop bhop maps or fun mode" />
               <p>
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_airaccelerate 2000</code>{' '}
-                is the old CS:GO scoot mode — strafing in mid-air gives you nearly unlimited speed
-                gain. This is the setting workshop bhop and surf maps use. Speed builds quickly,
-                you&apos;ll fly across maps in a few hops.
+                increases air acceleration for private movement experiments. Workshop maps can
+                supply their own settings; follow the map author&apos;s requirements instead of
+                assuming this preset fits every surf or bhop map.
               </p>
               <p className="mt-3">
-                Fun, but useless for practicing &ldquo;in-game&rdquo; bhop because matchmaking caps air
-                acceleration at 12 and the speed differential is roughly 200x. Bhop muscle memory
-                built at 2000 doesn&apos;t transfer to ranked play. Use this preset for entertainment
-                or for surf maps that explicitly require it.
+                This changes movement substantially. The acceleration ratio is not a speed
+                multiplier, and success here does not establish transfer to competitive matches.
               </p>
             </section>
 
@@ -182,15 +179,13 @@ export default async function BhopConsolePage() {
               <h2 className="text-2xl font-bold text-white mb-3">Bind jump to scroll wheel (the real upgrade)</h2>
               <CodeBlock code={SCROLL_BIND} label="One bind both ways" />
               <p>
-                Spacebar can&apos;t hit the multiple-frame timing window for bhop reliably even with
-                auto-bhop. A scroll wheel can. One flick of the wheel pumps the jump key something
-                like 4-8 times in 100ms, which guarantees at least one input lands in the right
-                frame.
+                Scrolling can send repeated jump inputs, but it does not guarantee a successful
+                landing. With auto-jump enabled, holding the jump key already handles repeat jumps.
+                Back up your wheel bindings before replacing them.
               </p>
               <p className="mt-3">
-                Every CS player who consistently bhops has this bind. There&apos;s a separate page
-                covering the trade-off with normal jumping (you lose spacebar-jump consistency in a
-                gunfight):{' '}
+                This is optional and may replace weapon cycling on the wheel. Keep spacebar bound
+                if you still want it for normal jumps. More on the trade-offs:{' '}
                 <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">
                   scroll wheel jump bind
                 </Link>
@@ -220,12 +215,11 @@ export default async function BhopConsolePage() {
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminajumpcost 0</code>{' '}
-                  — sets the stamina penalty for jumping. 0 means a jump costs nothing, 0.08 is the
-                  matchmaking default. Leave at default if you want realistic practice.
+                  — sets the stamina penalty for jumping. 0 removes this cost and changes the movement task. Query the active server value before changing it.
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminalandcost 0</code>{' '}
-                  — same idea but for landing. 0.05 is matchmaking default.
+                  — controls landing stamina cost. Zero removes that cost; it is not a competitive-server preset.
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminamax 0</code>{' '}
@@ -233,13 +227,11 @@ export default async function BhopConsolePage() {
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_airaccelerate 12</code>{' '}
-                  — how much sideways acceleration you get mid-jump. 12 is matchmaking. Higher means
-                  faster strafe speed-up.
+                  — controls air acceleration. Our lower preset uses 12; server rules can differ.
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_maxvelocity</code>{' '}
-                  — hard cap on player velocity. 3500 = matchmaking limit. 7000 = effectively
-                  uncapped for normal maps.
+                  — caps player velocity. Raising the cap does not guarantee a particular speed.
                 </li>
                 <li>
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
@@ -259,17 +251,12 @@ export default async function BhopConsolePage() {
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats</code> is
                 locked to 0 on every Valve matchmaking server — Premier, Competitive, Casual,
                 Deathmatch, Wingman. The commands silently fail. What CS2 does allow in matchmaking
-                is the natural form of bhop: tap jump on landing without using any commands. With
-                the matchmaking-default air acceleration of 12 and the stamina cost of jumping,
-                that&apos;s rate-limited to maybe 20% extra speed for a few hops before you stamina
-                out. Useful for crossing open areas like Mirage palace catwalk, not for the
-                cross-map flying that surf maps allow.
-              </p>
+                is the natural form of bhop: tap jump on landing without using any commands. Success depends on the active server rules and your inputs, not on these private-server presets.</p>
               <p className="mt-3">
                 Faceit, ESEA, and pro tournament servers also keep the matchmaking physics — they
                 don&apos;t enable sv_cheats either. So everything here is for{' '}
                 <strong className="text-white">private practice servers and workshop bhop maps only</strong>.
-                Practice on default-speed values and the skill transfers.
+                Do not assume the assisted presets reproduce those servers or prove skill transfer.
               </p>
             </section>
 
@@ -337,7 +324,7 @@ export default async function BhopConsolePage() {
               </p>
               <p className="mt-3">
                 If you&apos;re practicing movement for matchmaking specifically — not for fun surf —
-                pair the default-speed preset above with{' '}
+                use an unmodified server and, optionally,{' '}
                 <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">
                   the scroll wheel jump bind
                 </Link>
@@ -346,12 +333,16 @@ export default async function BhopConsolePage() {
             </section>
           </div>
 
+          <section className="mt-8 space-y-3 rounded-xl border border-amber-500/30 p-5">
+            <h2 className="text-xl font-bold text-white">Restore your own settings</h2>
+            <p>Back up your bindings and original server values before experimenting. Turning cheats off alone is not a full reset. End the private session, start a fresh standard session and verify its settings. Restore your wheel binds from your own backup; do not overwrite your whole config with a guessed reset.</p>
+          </section>
           <aside className="mt-16 pt-8 border-t border-gray-800">
             <h2 className="text-lg font-bold text-white mb-4">Related commands</h2>
             <div className="grid md:grid-cols-3 gap-4">
               <Link href="/commands/scroll-wheel-jump-bind" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
                 <h3 className="font-bold text-white mb-1">Scroll wheel jump bind</h3>
-                <p className="text-sm text-gray-400">The bind that makes bhop actually work.</p>
+                <p className="text-sm text-gray-400">Optional repeated jump input and binding trade-offs.</p>
               </Link>
               <Link href="/commands/noclip-bind" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
                 <h3 className="font-bold text-white mb-1">Noclip bind</h3>

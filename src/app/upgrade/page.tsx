@@ -39,7 +39,7 @@ export default async function UpgradePage() {
       <div className="mb-10 text-center">
         <h1 className="mb-3 text-3xl font-bold text-white">CS2 Practice Pro</h1>
         <p className="text-gray-400">
-          {text('Keep the core trainer free forever. Pro turns isolated runs into a measurable weekly improvement loop.', '核心训练永久免费。Pro 将零散训练变成可以持续追踪的每周进步闭环。')}
+          {text('Core drills stay free. Pro organizes saved training and reassessment; progress is measured, not promised.', '核心训练保持免费。Pro 帮你组织保存的训练与复测；记录变化，不承诺进步。')}
         </p>
       </div>
 
@@ -51,6 +51,12 @@ export default async function UpgradePage() {
           <li>{text('Use measured missed clicks, expired targets or sustained tracking coverage to select a focused exercise. Change one parameter, not everything at once.','根据实际空枪、目标过期或持续跟枪覆盖选择专项练习。一次只改一个参数。')}</li>
           <li>{text('Retest on days 6–7 using the original settings. At least 3 matching retests across both days are needed for a review. Mixed evidence does not trigger automatic progression.','第 6–7 天恢复原配置复测。至少跨这两天完成 3 次同条件复测才形成评估；证据混合时不自动加难。')}</li>
         </ol>
+        {PERSONAL_PROGRAM_OFFER_ENABLED && <div className="space-y-3 border-t border-gray-700 pt-4 text-sm text-gray-300">
+          <h3 className="font-bold text-white">{text('What you pay for after the free preview', '免费预览之后，付费得到什么')}</h3>
+          <p>{text('Free: inspect your baseline and the suggested practice focus. Pro: save the dated schedule, load exact drill settings, track valid task completion, and compare original-condition retests in your account.', '免费：查看基线及建议的练习重点。Pro：保存带日期的安排、加载完整训练设置、跟踪有效任务完成情况，并在账户中比较原条件复测。')}</p>
+          <p>{text('After a cycle ends, review its evidence and choose to create the next cycle. The service may advance, repeat, recover or rebuild the baseline; missing or mixed evidence is not labeled improvement. This is software guidance, not a human coach or automatic game-demo analysis.', '周期结束后，先查看证据，再选择建立下一周期。服务会据此加难、重复、恢复或重建基线；缺失或混合证据不标成进步。这是软件指导，不是人工教练或自动游戏 Demo 分析。')}</p>
+          <p>{text('Included in the existing Pro subscription: $4.99/month or $39.99/year. No separate program fee. You can keep using free drills and local comparisons without subscribing.', '包含在现有 Pro 订阅中：每月 $4.99 或每年 $39.99，不另收计划费用。不订阅也可继续免费练习和本地对比。')}</p>
+        </div>}
         <details className="rounded-lg bg-gray-950 p-4 text-sm text-gray-300"><summary className="cursor-pointer font-semibold text-white">{text('Illustrative example—not a customer result','说明样例，不是真实客户成绩')}</summary><p className="mt-3">{text('If three matching multi-day runs have 30% missed clicks with few expired targets, a practice task can use a larger target. The retest keeps the original size. If the target is already at its largest, the plan keeps the configuration rather than inventing an adjustment.','假设跨日三次同条件训练的空枪占比为 30%、目标过期较少，可使用更大目标练习；复测仍用原尺寸。若已是最大目标，则保持配置，不编造调整。')}</p></details>
         <p className="text-xs leading-6 text-gray-400">{text('These are transparent coaching heuristics for browser drills, not validated skill norms, demo analysis, human coaching or a promise of higher rank. No baseline? Keep training free first. Local previews never upload your history; saving and following a cloud program requires account sync.','这是浏览器练习的透明规则建议，不是经验证的水平标准、Demo 分析、人工陪练或上分保证。没有基线就先免费训练。本地预览不会上传历史，保存和执行云计划需要账户同步。')}</p>
         <Link href={ent.isPro?'/account/program':'/play/flicking'} className="inline-flex rounded-lg border border-blue-500 px-4 py-2 font-semibold text-blue-300">{ent.isPro?text('Open personal program','打开个性化计划'):text('Build a free baseline first','先免费建立基线')}</Link>

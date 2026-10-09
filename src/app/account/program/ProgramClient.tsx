@@ -37,7 +37,7 @@ export default function ProgramClient() {
     } catch {if(id===requestId.current)setError('network_error');}
     finally {if(id===requestId.current)setBusy(false);}
   },[mode]);
-  useEffect(()=>{const counter=requestId;void refresh();return()=>{counter.current++;};},[refresh]);
+  useEffect(()=>{const counter=requestId;const timer=window.setTimeout(()=>{void refresh();},0);return()=>{window.clearTimeout(timer);counter.current++;};},[refresh]);
   useEffect(()=>()=>{if(original.current){useGameStore.getState().updateSettings(original.current.settings);useGameStore.getState().updateTrainingConfig(original.current.config);}},[]);
   const program=data?.program;
   const nextAction=program ? programNextAction(program.tasks,Boolean(data?.finished)) : null;
@@ -74,7 +74,7 @@ export default function ProgramClient() {
       trackEvent('personal_program_run_saved',{mode:result.trainingType,matching,run_validity:result.runValidity,kind:running?.kind,version:program?.version??'unknown'});
       if(matching && running?.kind==='retest' && (receipt.synced??0)>0)trackEvent('personal_program_retest_saved',{mode:result.trainingType,matching:true,kind:'retest',run_validity:'valid',version:program?.version??'unknown'});
     }catch{setStatus(locale==='zh'?'云同步失败，本地记录仍保留。请在账户同步后刷新计划；暂不计为完成。':'Cloud sync failed; the local record remains. Sync from Account and reload before counting completion.');}
-  },[running,locale,program?.version]);
+  },[running,locale,program]);
   const signalNames={baseline:text('Build a baseline','建立基线'),'click-control':text('Missed-click control','空枪控制'),'target-window':text('Target expiry pressure','目标过期压力'),'tracking-control':text('Sustained target coverage','持续目标覆盖'),consolidate:text('Consolidate your current setup','巩固当前配置')};
   const instruction = program?.signal==='click-control' ? text('Use the larger target to practice landing before clicking. Keep the same pace and return to the original target size for the retest.','用较大的目标练习落点确认后点击，保持节奏；复测回到原目标大小。')
     : program?.signal==='target-window' ? text('The extra target time gives you room to complete acquisition. Try to reduce expirations without adding missed clicks; retest with the original window.','额外停留时间给目标获取留出空间；练习减少过期目标而不增加空枪，复测恢复原停留时间。')

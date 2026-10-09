@@ -14,7 +14,7 @@ export default function ExperimentClient(){
  const original=useRef<{settings:GameSettings;config:TrainingConfig}|null>(null);const credited=useRef(false);
  const active=experiments[0];const index=active?.trials.length??0;const summary=active?experimentSummary(active):null;
  const refresh=useCallback(async()=>{setBusy(true);try{const r=await fetch('/api/sensitivity-experiment',{cache:'no-store'});const b=await r.json();if(!r.ok)throw Error(b.error);setExperiments(b.experiments);setError('');}catch(e){setError(e instanceof Error?e.message:'unavailable');}finally{setBusy(false);}},[]);
- useEffect(()=>{void refresh();},[refresh]);
+ useEffect(()=>{const timer=window.setTimeout(()=>{void refresh();},0);return()=>window.clearTimeout(timer);},[refresh]);
  const restore=useCallback(()=>{if(original.current){useGameStore.getState().updateSettings(original.current.settings);useGameStore.getState().updateTrainingConfig(original.current.config);original.current=null;}},[]);
  useEffect(()=>restore,[restore]);
  async function mutate(body:unknown){const r=await fetch('/api/sensitivity-experiment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const b=await r.json();if(!r.ok)throw Error(b.error);}

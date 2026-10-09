@@ -1,6 +1,7 @@
 // 职业选手设置数据
 
 import { decodeShareCode, describeCrosshair } from '@/lib/crosshair-sharecode';
+import { CURRENT_CROSSHAIR, writeCurrentCrosshair, crosshairFormat } from '../lib/current-crosshair';
 
 export interface ProPlayer {
   slug: string;
@@ -55,6 +56,7 @@ export interface ProPlayer {
 
   // 数据最后核对月份（可选）— 新鲜度信号，如 '2026-05'
   lastUpdated?: string;
+  settingsSource?: { url: string; checkedAt: string; note: string };
 
   // 成就（简短）
   achievements: string[];
@@ -199,8 +201,9 @@ export const proPlayers: ProPlayer[] = [
     edpi: 1000,
     cm360: 41.56,
     zoomSensitivity: 1.0,
-    crosshairCode: 'CSGO-O36iX-6VGeQ-pnJLm-UWkab-osuWK',
-    crosshairDescription: 'Green classic static crosshair, no dot',
+    crosshairCode: writeCurrentCrosshair({ ...CURRENT_CROSSHAIR, red: 161, green: 255, blue: 201, length: 3, thickness: 2, gap: 1, screenHeight: 960, splitDistance: 3, innerSplitAlpha: 0, outerSplitAlpha: 1, splitSizeRatio: 1, dynamicSpreadLimit: 227 }),
+    crosshairDescription: 'Current-format reconstruction of published parameters, not a captured personal share code',
+    settingsSource: { url: 'https://prosettings.net/players/donk/', checkedAt: '2026-10-09', note: 'Settings and gear snapshot dated October 8. We reconstructed the crosshair from published parameters; this is not a live capture or an in-game verification.' },
     resolution: '1280x960',
     aspectRatio: '4:3',
     scalingMode: 'Stretched',
@@ -213,23 +216,22 @@ export const proPlayers: ProPlayer[] = [
     },
     // donk 不使用任何启动项（CS2 设置已基本菜单化）
     mouse: 'ZOWIE x donk (Unreleased)',
-    mousepad: 'SteelSeries QcK+',
-    keyboard: 'Logitech G Pro X (GX Blue Clicky)',
+    mousepad: 'SteelSeries QcK Large',
+    keyboard: 'Wooting 80HE+ Frost',
     monitor: 'ZOWIE XL2586X+',
-    headset: 'HyperX Cloud II',
+    headset: 'HyperX Cloud III',
     gearNotes: {
-      mouse: 'His upcoming ZOWIE signature mouse — he has been playing on pre-release versions at LAN events.',
-      keyboard: 'Clicky blue mechanical switches: tactile and loud, the opposite of the silent linears most pros pick. Pure personal preference, not a performance edge.',
-      monitor: 'A 600Hz panel — about as fast as monitors currently get. At his reaction speed the extra frames over a 240/360Hz screen are a real edge on first-shot duels.',
+      mouse: 'Listed as unreleased by the linked settings source; availability is not confirmed here.',
+      keyboard: 'The linked source now lists Wooting 80HE+ Frost, replacing our older keyboard snapshot.',
     },
     twitter: 'donabornak',
     twitch: 'donk',
-    lastUpdated: '2026-06',
-    achievements: ['HLTV #1 2024', 'PGL Major Copenhagen Champion', 'IEM Cologne Champion'],
+    lastUpdated: '2026-10-09',
+    achievements: [],
     analysis: {
       playstyle: "donk is the rawest aim talent to enter CS in a decade. He was 17 when he became HLTV's #1 player of 2024, which wasn't just the youngest ever — it wasn't particularly close. What makes him special is he does things mechanically that most pros simply can't replicate. One-taps through smokes with the AK, pre-fires through walls based on audio alone, 1v3s on retakes that he shouldn't win. He plays entry for Team Spirit and opens up sites where most entry fraggers can't even get an opening duel.",
-      settingsContext: "1.25 sensitivity at 800 DPI gives him an eDPI of 1000. The 800 DPI choice is interesting — most pros use 400 DPI to reduce jitter, but donk runs 800 and counters it with a lower in-game sensitivity. Mathematically it's the same eDPI zone, but the raw input feels subtly different. His crosshair is a tiny green classic-static with no dot and a negative gap, so the four lines almost meet in the center — minimal, doesn't obscure the target. He plays a clicky-switch Logitech G Pro X keyboard, which is a personal-feel choice rather than a competitive edge.",
-      suitableFor: "At eDPI 1000 this is moderate-high for a rifler. Good for players who play aggressive roles and need fast 180s. If you're a support player or IGL, you'll want to be slower. Fair warning: this is donk's sensitivity, not his aim — copying the numbers won't give you his raw mechanics."
+      settingsContext: "800 DPI × 1.25 sensitivity gives 1000 eDPI, or about 41.56 cm/360 at the default 0.022 yaw. The source snapshot lists a static cross with length 3, thickness 2 and gap 1 at reference height 960. These pixel dimensions are not interchangeable with old CS:GO units. Our code reconstructs those parameters in the current container.",
+      suitableFor: "Use this as a starting point, not a role-based prescription. Keep your DPI and sensitivity fixed, test visibility in CS2, and compare repeated sessions under the same conditions. Copying equipment or settings does not establish an improvement in aim."
     }
   },
   {
@@ -1282,7 +1284,6 @@ export function getPlayerConfig(player: ProPlayer): string {
     ``,
     `sensitivity "${player.sensitivity}"`,
     `zoom_sensitivity_ratio_mouse "${player.zoomSensitivity}"`,
-    `m_rawinput "1"`,
   ];
   if (player.viewmodel) {
     lines.push(``);
@@ -1298,9 +1299,8 @@ export function getPlayerConfig(player: ProPlayer): string {
   }
   lines.push(
     ``,
-    `// Crosshair can't be set by a cvar — import the share code on the page above:`,
+    `// Crosshair reference (${crosshairFormat(player.crosshairCode)}): inspect the source and compatibility notice before importing.`,
     `// ${player.crosshairCode}`,
-    `host_writeconfig`,
   );
   return lines.join('\n');
 }
@@ -1314,7 +1314,7 @@ export function getPlayerFaqs(player: ProPlayer): { q: string; a: string }[] {
     },
     {
       q: `What crosshair code does ${player.name} use?`,
-      a: `${player.name}'s CS2 crosshair code is ${player.crosshairCode} — ${getPlayerCrosshairDescription(player).toLowerCase()}. Copy it and import it under Settings → Crosshair → Import.`,
+      a: `Our reference for ${player.name} is ${player.crosshairCode}. ${player.settingsSource ? player.settingsSource.note : 'This is a historical snapshot, not confirmation of the player’s current setup.'} ${crosshairFormat(player.crosshairCode) === 'cs2-v1' ? 'It uses the current CS container; check appearance in game.' : 'The legacy container is for reference, not a current-game import promise.'}`,
     },
     {
       q: `What mouse does ${player.name} use?`,

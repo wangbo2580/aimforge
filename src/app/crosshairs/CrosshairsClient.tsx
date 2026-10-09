@@ -8,6 +8,8 @@ import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
+import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
+import { crosshairFormat } from '@/lib/current-crosshair';
 
 export default function CrosshairsClient() {
   const { t } = useTranslation();
@@ -50,6 +52,7 @@ export default function CrosshairsClient() {
         crosshair_id: crosshair.id,
         crosshair_name: crosshair.name,
         category: crosshair.category,
+        format_version: crosshairFormat(crosshair.code),
       });
       setTimeout(() => setCopiedId(null), 2000);
     } catch (err) {
@@ -74,18 +77,18 @@ export default function CrosshairsClient() {
                 : 'Copy-paste a code, check it against bright and dark angles on the maps you play, then run a 90-second target test before you queue.'}
             </p>
             <p className="text-sm text-gray-500 mt-2">
-              {crosshairs.length} crosshairs &middot; {crosshairs.filter(c => c.category === 'pro').length} pro players &middot; copy-paste ready
+              {crosshairs.length} presets & snapshots &middot; current CS codes and labelled historical references
             </p>
 
             <LandingTaskCTA
               sourcePage="/crosshairs"
               queryCluster="cs2_crosshair_codes"
-              title={zh ? '复制代码，再验证能否快速重新捕捉目标' : 'Copy the code, then verify you can reacquire targets'}
-              description={zh ? '90 秒浏览器测试用于检查高速目标捕捉。决定长期使用前，还要在 CS2 中导入代码，并在 Mirage、Nuke、Vertigo 或你的主图上检查明暗点位。' : 'The 90-second browser check tests target pickup at speed. Before committing, also import the code in CS2 and inspect it on bright and dark angles in Mirage, Nuke, Vertigo, or your main maps.'}
+              title={zh ? '先在游戏里验证准星，再单独热身' : 'Check the crosshair in CS2; warm up separately'}
+              description={zh ? '浏览器热身不会导入你复制的准星，也不能验证它的游戏内效果。请在 CS2 中检查明暗背景、分辨率及移动时的表现。' : 'The browser warmup does not import your copied crosshair or validate its in-game performance. Check bright and dark backgrounds, resolution and movement inside CS2.'}
               actions={[
                 {
                   href: '/play/quick-warmup',
-                  label: zh ? '进行 90 秒可见性测试' : 'Test visibility for 90 seconds',
+                  label: zh ? '另做 90 秒瞄准热身' : 'Separate 90-second aim warmup',
                   uiSource: 'crosshairs_hero_test',
                   variant: 'primary',
                 },
@@ -235,6 +238,7 @@ export default function CrosshairsClient() {
                 )}
 
                 {/* Code */}
+                <CrosshairCodeNotice code={crosshair.code}/>
                 <div className="bg-gray-900 rounded-lg p-3 mb-3">
                   <code className="text-xs text-green-400 break-all">{crosshair.code}</code>
                 </div>
@@ -248,7 +252,7 @@ export default function CrosshairsClient() {
                       : 'bg-blue-600 hover:bg-blue-500 text-white'
                   }`}
                 >
-                  {copiedId === crosshair.id ? `✓ ${t('crosshair_copied')}` : t('crosshair_copy')}
+                  {copiedId === crosshair.id ? `✓ ${t('crosshair_copied')}` : crosshairFormat(crosshair.code)==='cs2-v1' ? 'Copy current code' : 'Copy historical reference'}
                 </button>
               </div>
             ))}
@@ -270,7 +274,7 @@ export default function CrosshairsClient() {
               <li>{t('crosshair_step5')} <strong className="text-white">Import</strong></li>
             </ol>
             <p className="mt-4 text-sm text-gray-500">
-              {t('crosshair_tip')} <code className="text-green-400">cl_crosshair_sharecode &quot;CODE&quot;</code>
+              Back up your existing code. Browser drills do not use the copied crosshair; check a current CS code in the game menu.
             </p>
           </div>
 
@@ -281,7 +285,7 @@ export default function CrosshairsClient() {
               <div>
                 <h3 className="font-semibold text-white mb-2">How do I copy and paste a crosshair code in CS2?</h3>
                 <p className="text-gray-400 text-sm">
-                  Click the &quot;Copy Code&quot; button next to any crosshair above. Then open CS2, go to Settings &rarr; Game &rarr; Crosshair &rarr; Share or Import, paste the code, and click Import. You can also open the console (~) and type <code className="text-green-400">cl_crosshair_sharecode &quot;YOUR_CODE&quot;</code>.
+                  Choose a preset labelled current CS format. Back up your own code, then open CS2 Settings → Crosshair/Scopes → Share or Import. Historical references are not current imports.
                 </p>
               </div>
               <div>
@@ -293,7 +297,7 @@ export default function CrosshairsClient() {
               <div>
                 <h3 className="font-semibold text-white mb-2">Do CSGO crosshair codes work in CS2?</h3>
                 <p className="text-gray-400 text-sm">
-                  Yes. CS2 uses the same crosshair share code format as CS:GO. Any CSGO crosshair code starting with &quot;CSGO-&quot; will work in CS2. Simply import it the same way through Settings or the console.
+                  Current codes begin with CS and have no dash groups. CSGO- codes are historical containers; inspect them in the generator instead of assuming the current game accepts them. Old V1 units need separate interpretation.
                 </p>
               </div>
               <div>
@@ -427,29 +431,20 @@ export default function CrosshairsClient() {
                 <li>Paste your code (Ctrl+V) and hit <strong className="text-white">Import</strong>. The preview should update immediately.</li>
               </ol>
 
-              <h3 className="text-lg font-semibold text-white mt-5 mb-2">Through the console (faster)</h3>
-              <ol className="list-decimal list-inside space-y-2 text-gray-300">
-                <li>Make sure the developer console is enabled: Settings → Game → Enable Developer Console → Yes.</li>
-                <li>In game or in the menu, press <kbd className="px-1.5 py-0.5 bg-gray-700 rounded text-xs">~</kbd> to open the console.</li>
-                <li>Type <code className="text-green-400">cl_crosshair_sharecode &quot;CSGO-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX&quot;</code>, replacing the X&apos;s with your code.</li>
-                <li>Hit Enter. Your crosshair changes immediately.</li>
-              </ol>
+              <p>Use the game&apos;s Share or Import panel for share codes. Save your existing settings first; a browser preview is only a schematic.</p>
 
               <h3 className="text-lg font-semibold text-white mt-5 mb-2">If it doesn&apos;t work</h3>
               <p className="mb-3">
                 <strong className="text-white">&quot;Import&quot; button is greyed out.</strong> The
-                code on your clipboard is malformed. Re-copy it from above — sometimes a paste
-                strips characters if you went through a chat program.
+                code may be incomplete or use a historical container. Check its format in the editor, and copy the entire current CS code without adding dashes.
               </p>
               <p className="mb-3">
                 <strong className="text-white">Code starts with CSGO-, will it work in CS2?</strong>
-                {' '}Yes. Same format. Don&apos;t change the prefix.
+                {' '}That prefix identifies a historical container. Do not just rename the prefix; inspect it and create a current code.
               </p>
               <p className="mb-3">
                 <strong className="text-white">Crosshair imported but looks different from the
-                preview.</strong> Most likely your <code className="text-green-400">crosshair_recoil
-                </code>{' '}or{' '}<code className="text-green-400">cl_crosshairstyle</code>{' '}
-                value is overriding part of the import. Reset both to defaults and re-import.
+                preview.</strong> The preview is enlarged and static. Check reference height, resolution, follow recoil and dynamic style in game before changing any settings.
               </p>
             </section>
 
@@ -457,12 +452,8 @@ export default function CrosshairsClient() {
             <section>
               <h2 className="text-2xl font-bold text-white mb-4">CSGO crosshair codes in CS2</h2>
               <p className="mb-3">
-                Every code on this page starts with <code className="text-green-400">CSGO-</code>.
-                That&apos;s not a typo — Valve kept the same share code format in CS2, so any code
-                you saved from CS:GO still imports cleanly. The only differences live in the new
-                CS2 settings (like the recoil-aware crosshair toggle), which the share code
-                doesn&apos;t carry. If you want full parity with how a pro&apos;s crosshair looks
-                in their stream, copy the share code, then check their{' '}
+                Historical snapshots use <code className="text-green-400">CSGO-</code>; current site presets use the new CS container.
+                A decodable code is not proof of a current import or current pro setup. Check the date and source on the{' '}
                 <Link href="/pro" className="text-blue-400 hover:underline">full settings page</Link>{' '}
                 for any extra console commands they run on top.
               </p>

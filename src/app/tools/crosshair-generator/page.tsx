@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import CrosshairGeneratorClient from './CrosshairGeneratorClient';
 
 export const metadata: Metadata = {
-  title: 'CS2 Crosshair Generator - V4 Codes & Pixel Settings | CS2 Practice',
+  title: 'CS2 Crosshair Generator - Current CS Codes & Pixel Settings | CS2 Practice',
   description:
-    'Edit current CS2 V4 crosshair codes and pixel settings. Import V3/V4, customize style, color and outline, and inspect historical V1 presets separately.',
+    'Edit current CS2 current-format crosshair codes and pixel settings. Import current CS or legacy V3/V4, customize style, color and outline, and inspect historical V1 presets separately.',
   keywords: [
     'cs2 crosshair generator',
     'crosshair generator',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     canonical: '/tools/crosshair-generator',
   },
   openGraph: {
-    title: 'CS2 Crosshair Generator — V4 Codes & Pixel Settings',
-    description: 'Import V3/V4 crosshair codes, edit pixel settings and export V4. Historical presets are kept in a separate legacy inspector.',
+    title: 'CS2 Crosshair Generator — Current CS Codes & Pixel Settings',
+    description: 'Import V3/current-format crosshair codes, edit pixel settings and export current CS codes. Historical presets are kept in a separate legacy inspector.',
     type: 'website',
     url: 'https://www.cs2practice.com/tools/crosshair-generator',
   },
@@ -33,7 +33,7 @@ const webAppSchema = {
   operatingSystem: 'Web',
   url: 'https://www.cs2practice.com/tools/crosshair-generator',
   description:
-    'Free in-browser CS2 V4 crosshair editor with pixel settings and a separate legacy inspector.',
+    'Free in-browser CS2 current-format crosshair editor with pixel settings and a separate legacy inspector.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 
@@ -46,7 +46,7 @@ const faqSchema = {
       name: 'What is a CS2 crosshair code?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A CSGO- code stores crosshair settings. The prefix does not identify its version: current V4 and historical V1 use different layouts and units.',
+        text: 'Current CS codes use the September 30 container. CSGO- codes are historical; old V1 settings use different units.',
       },
     },
     {
@@ -62,7 +62,7 @@ const faqSchema = {
       name: 'Are the codes generated here valid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The current editor exports checksummed V4 codes; V3 imports are upgraded without changing pixel settings. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.',
+        text: 'The current editor exports checksummed CS codes. Legacy V3/V4 pixel settings can migrate when within current bounds; new fields use explicit defaults. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.',
       },
     },
     {
@@ -70,7 +70,7 @@ const faqSchema = {
       name: 'Can I copy a pro player crosshair?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Historical pro presets are retained in the legacy inspector, not automatically converted. For current editing, import a V3/V4 code.',
+        text: 'Historical pro presets are retained in the legacy inspector, not automatically converted. Import a current CS code, or inspect a historical code separately.',
       },
     },
   ],

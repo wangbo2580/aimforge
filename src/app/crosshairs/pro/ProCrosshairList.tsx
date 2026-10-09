@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import type { Crosshair } from '@/data/crosshairs';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
+import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
+import { crosshairFormat } from '@/lib/current-crosshair';
 
 interface Props {
   items: Crosshair[];
@@ -55,6 +57,7 @@ export default function ProCrosshairList({ items }: Props) {
             <p className="text-sm text-gray-400 mb-3">{c.description}</p>
           )}
 
+          <CrosshairCodeNotice code={c.code}/>
           <div className="bg-gray-900 rounded-lg p-3 mb-3">
             <code className="text-xs text-green-400 break-all">{c.code}</code>
           </div>
@@ -67,7 +70,7 @@ export default function ProCrosshairList({ items }: Props) {
                 : 'bg-blue-600 hover:bg-blue-500 text-white'
             }`}
           >
-            {copiedId === c.id ? '✓ Copied' : 'Copy code'}
+            {copiedId === c.id ? '✓ Copied' : crosshairFormat(c.code)==='cs2-v1' ? 'Copy current code' : 'Copy historical reference'}
           </button>
         </div>
       ))}
