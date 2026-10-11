@@ -17,6 +17,7 @@ export default function CrosshairsClient() {
   const zh = locale === 'zh';
   const [selectedCategory, setSelectedCategory] = useState<Crosshair['category'] | 'all'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
 
   const filteredCrosshairs = useMemo(() => {
@@ -48,6 +49,7 @@ export default function CrosshairsClient() {
     try {
       await navigator.clipboard.writeText(crosshair.code);
       setCopiedId(crosshair.id);
+      setCopyFailedId(null);
       trackEvent('copy_crosshair', {
         crosshair_id: crosshair.id,
         crosshair_name: crosshair.name,
@@ -57,6 +59,8 @@ export default function CrosshairsClient() {
       setTimeout(() => setCopiedId(null), 2000);
     } catch (err) {
       console.error('Failed to copy:', err);
+      setCopyFailedId(crosshair.id);
+      trackEvent('copy_crosshair_failed', { source: 'crosshairs_list', format_version: crosshairFormat(crosshair.code) });
     }
   };
 
@@ -117,6 +121,10 @@ export default function CrosshairsClient() {
               <span className="text-gray-600">·</span>
               <Link href="/crosshairs/pro" className="text-blue-400 hover:underline">
                 Pro player crosshairs
+              </Link>
+              <span className="text-gray-600">·</span>
+              <Link href="/tools/crosshair-generator#legacy-inspector" className="text-blue-400 hover:underline">
+                Check an old CSGO- code
               </Link>
             </nav>
           </div>
@@ -254,6 +262,11 @@ export default function CrosshairsClient() {
                 >
                   {copiedId === crosshair.id ? `✓ ${t('crosshair_copied')}` : crosshairFormat(crosshair.code)==='cs2-v1' ? 'Copy current code' : 'Copy historical reference'}
                 </button>
+                {copyFailedId === crosshair.id && (
+                  <p role="alert" className="mt-2 text-xs leading-5 text-amber-200">
+                    {zh ? '浏览器未允许复制。请长按或选中上方代码手动复制；此处没有修改你的游戏设置。' : 'Clipboard access was denied. Select the code above and copy it manually; this page has not changed your game settings.'}
+                  </p>
+                )}
               </div>
             ))}
           </div>

@@ -63,6 +63,7 @@ export default function NextSessionCard({ runs, source, onResume, resumeMode }: 
     ? comparison.latest.accuracy - comparison.previous.accuracy
     : null;
   const isFirstDay = summary.dayCount === 1;
+  const latestIsValid = latest.runValidity === 'valid';
 
   const trackClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (resumeSetup) {
@@ -111,7 +112,14 @@ export default function NextSessionCard({ runs, source, onResume, resumeMode }: 
                 )}
           </h3>
 
-          {isFirstDay ? (
+          {!latestIsValid ? (
+            <p className="mt-2 text-sm leading-6 text-amber-100" role="status">
+              {text(
+                'Your latest run was recorded but is not valid for progress comparison. Repeat this drill with matching settings and input; no improvement claim is made from this run.',
+                '最近一次训练已有记录，但不符合进步对比条件。请保持设置和输入方式一致后重练；本站不会据此宣称已有进步。',
+              )}
+            </p>
+          ) : isFirstDay ? (
             <p className="mt-2 text-sm leading-6 text-gray-300">
               {text(
                 `Your recorded ${modeLabel} run: ${latest.score} points, ${latest.accuracy.toFixed(1)}% accuracy. Repeat under matching conditions and check accuracy alongside pace; this is a starting point, not a target you must beat.`,

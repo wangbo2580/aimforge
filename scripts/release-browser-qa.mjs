@@ -65,6 +65,12 @@ try {
     assert.ok(article.includes('Save your own settings before testing'));
     const unsupported = article.match(/Most CS2 pros use|share code.*doesn.t encode.*cl_crosshairstyle|known-good baseline/i);
     assert.equal(unsupported?.[0], undefined, `Unsupported claim: ${unsupported?.[0]}`);
+    assert.ok(await page.locator('a[href="/tools/crosshair-generator#legacy-inspector"]').count() > 0);
+  });
+  await check('Crosshair hub copy failure has a manual recovery path', async () => {
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw Error('blocked'); } } }));
+    await page.getByRole('button', { name: /Copy current code/ }).first().click();
+    await page.getByRole('alert').filter({ hasText: 'Select the code above and copy it manually' }).waitFor();
   });
   await check('Mobile pages do not overflow horizontally', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
