@@ -68,9 +68,19 @@ try {
     assert.ok(await page.locator('a[href="/tools/crosshair-generator#legacy-inspector"]').count() > 0);
   });
   await check('Crosshair hub copy failure has a manual recovery path', async () => {
+    await page.waitForLoadState('load');
+    let filtered = false;
+    for (let attempt = 0; attempt < 5 && !filtered; attempt++) {
+      await page.locator('#crosshair-search').fill('no-such-crosshair-qa');
+      await page.waitForTimeout(600);
+      filtered = await page.getByText('No crosshair matches this search.', { exact: false }).first().isVisible();
+    }
+    assert.ok(filtered, `Search did not filter after hydration. Input: ${await page.locator('#crosshair-search').inputValue()}; summary: ${JSON.stringify(await page.getByText(/Showing .* of .* crosshairs/).allTextContents())}`);
+    await page.locator('#crosshair-search').fill('');
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw Error('blocked'); } } }));
     await page.getByRole('button', { name: /Copy current code/ }).first().click();
-    await page.getByRole('alert').filter({ hasText: 'Select the code above and copy it manually' }).waitFor();
+    const alert = await page.getByRole('alert').filter({ hasText: 'Select the code above and copy it manually' }).first().textContent({ timeout: 5000 }).catch(() => null);
+    assert.ok(alert, `No manual-copy alert. Visible alerts: ${JSON.stringify(await page.getByRole('alert').allTextContents())}; copy buttons: ${JSON.stringify(await page.getByRole('button', { name: /Copy current code|Copied/ }).allTextContents())}`);
   });
   await check('Mobile pages do not overflow horizontally', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
