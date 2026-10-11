@@ -26,45 +26,6 @@ export const metadata: Metadata = {
   },
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How do I copy and paste a crosshair code in CS2?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Choose a current CS code, save your existing settings, then open CS2 Settings → Game → Crosshair → Share or Import. Historical CSGO- references require a separate format check.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What crosshair do most CS2 pros use?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most CS2 professionals use small, static crosshairs in green or cyan. The most common style is a thin cross with a small gap and no dot. Players like s1mple, donk, and ZywOo all use variations of this classic setup.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do CSGO crosshair codes work in CS2?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Current CS codes and historical CSGO- codes use different containers. Inspect legacy codes in the editor; do not assume current-game compatibility.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the best crosshair for beginners?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'For beginners, a small static green crosshair with a center dot is a good starting point. It provides clear visibility without being distracting. Try the "Classic Static" or "Simple Dot" options from our community collection, then adjust from there as you develop your preference.',
-      },
-    },
-  ],
-};
-
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -79,13 +40,12 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'How to import a CS2 crosshair code',
   description: 'Back up your settings and import a current CS preset. Historical player snapshots require a format check.',
-  totalTime: 'PT1M',
   step: [
     {
       '@type': 'HowToStep',
       position: 1,
       name: 'Copy the code',
-      text: 'Click the green Copy button next to any crosshair on this page. The share code is now on your clipboard.',
+      text: 'Choose an original current-format CS preset, back up your existing game code, and copy the preset code. Historical CSGO references need a separate format check.',
     },
     {
       '@type': 'HowToStep',
@@ -103,7 +63,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 4,
       name: 'Paste and import',
-      text: 'Paste the code with Ctrl+V and click Import. The crosshair preview updates immediately.',
+      text: 'Paste the complete current CS code and import it if the game accepts the format. Check the result inside CS2 before using it.',
     },
   ],
 };
@@ -117,17 +77,13 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: i + 1,
     name: c.player ? `${c.player} crosshair code (${c.team ?? 'CS2'})` : `${c.name} crosshair code`,
-    description: c.description ?? `${c.name} CS2 crosshair share code, copy / paste ready.`,
+    description: c.description ?? `${c.name} crosshair reference; check its format before importing.`,
   })),
 };
 
 export default function CrosshairsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -166,36 +122,25 @@ export default function CrosshairsPage() {
         <section>
           <h2 className="text-2xl font-bold text-white mb-3">What makes a crosshair work for you</h2>
           <p>
-            Most CS2 pros use{' '}
-            <strong className="text-white">small, static, thin crosshairs in green or cyan</strong>
-            . The reasoning is consistent across players: the smaller the crosshair, the less it
-            obscures the pixel you&apos;re trying to shoot; static means no animation distracts you
-            on recoil; green/cyan stays visible against every map&apos;s color palette (de_inferno
-            wood, de_mirage stone, de_ancient green-jungle).
+            Choose a preset you can actually see at your resolution, then check it on both bright
+            and dark parts of a map. A small shape can obscure less of a target but may be harder
+            to find quickly; color, outline and gap are visibility choices, not a universal ranking.
           </p>
           <p className="mt-3">
-            There are exceptions, and they reveal what each player optimizes for:
+            The collection gives you several distinct starting points:
           </p>
           <ul className="list-disc pl-6 space-y-2 mt-3">
             <li>
-              <strong className="text-white">Pure dot crosshairs</strong> — favored by AWPers
-              because the unscoped peek-shot relies on a single-pixel anchor point. The cross lines
-              are just clutter for them.
+              <strong className="text-white">Dot</strong> — a compact center reference; inspect
+              whether it covers distant targets at your actual display scale.
             </li>
             <li>
-              <strong className="text-white">Red or yellow crosshairs</strong> — chosen by a small
-              minority who play with high monitor brightness and find that green washes out on
-              specific maps. Not a recommendation, just a calibration choice.
+              <strong className="text-white">Cross with a gap</strong> — leaves the center open;
+              adjust size and gap together so it remains legible.
             </li>
             <li>
-              <strong className="text-white">Crosshairs with an outline</strong> — slightly heavier
-              visually, but visible against any color background. Useful for streamers who play in
-              brighter lighting than typical tournament booths.
-            </li>
-            <li>
-              <strong className="text-white">Slightly thicker crosshairs</strong> (thickness 1 vs
-              0.5) — used by players who fight at longer ranges (AWPers, lurkers) where the
-              thinnest pixel-perfect crosshair vanishes against terrain detail.
+              <strong className="text-white">Outline and color variants</strong> — compare
+              contrast across map surfaces rather than assuming one color always wins.
             </li>
           </ul>
         </section>
@@ -203,23 +148,19 @@ export default function CrosshairsPage() {
         <section>
           <h2 className="text-2xl font-bold text-white mb-3">Copying a pro crosshair vs building your own</h2>
           <p>
-            Copying a pro&apos;s exact code is the fastest way to land on a competitive crosshair
-            without weeks of tuning. That&apos;s most of the value of this page: you skip the
-            crosshair generators that give you 200 sliders and start from a known-good baseline.
+            A player page is a dated reference, not a verified current setup or a shortcut to
+            better aim. Check the source date and code format first. If a historical code is not
+            accepted by CS2, do not rename its prefix or assume its old units convert exactly.
           </p>
           <p className="mt-3">
-            But after a week of using a pro crosshair, most players adjust one or two things. The
-            tweaks that come up most often: opening or closing the center gap (depends on whether
-            you prefer to see the muzzle of the gun or the pixel beneath), turning the center dot
-            on or off, and shifting size up or down by one increment. Make one change at a time and
-            give it 10-20 ranked rounds before judging — the brain takes a while to adjust to a new
-            crosshair before its &ldquo;feel&rdquo; settles.
+            For a current code, use the{' '}
+            <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">crosshair editor</Link>{' '}
+            to change one property at a time, then export and inspect the result in game. Keep your
+            previous code so a comparison is reversible.
           </p>
           <p className="mt-3">
-            If you&apos;re not sure where to start, try one of the small static green ones from a
-            CT-side specialist (NiKo, ZywOo) for general use, or a pure dot from an AWPer (s1mple,
-            m0NESY) if you mainly play AWP. The full pro list, including their sensitivities, gear
-            and analysis, is on the{' '}
+            Player sensitivity and gear references are separate from the crosshair decision. Browse
+            them with their limitations on the{' '}
             <Link href="/pro" className="text-blue-400 hover:underline">
               pro settings page
             </Link>
@@ -228,28 +169,24 @@ export default function CrosshairsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-white mb-3">What to do once your crosshair is dialed in</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">Compare one change without confusing the result</h2>
           <p>
-            A good crosshair removes a distraction. It doesn&apos;t add aim. Once it&apos;s set,
-            the next things to look at:
+            Record the old and new code, game resolution and the situation where visibility felt
+            better or worse. Crosshair appearance is best checked inside CS2; our browser drills
+            do not load your game settings and cannot prove a crosshair improved match play.
           </p>
           <ul className="list-disc pl-6 space-y-2 mt-3">
             <li>
-              <strong className="text-white">Sensitivity.</strong> If your wrist or arm is doing
-              extra work to track an enemy after the crosshair change, the sens is fighting you.
-              Use the{' '}
+              <strong className="text-white">Sensitivity is separate.</strong> If you also change
+              sensitivity, you will not know which change affected your experience. Use the{' '}
               <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
                 sensitivity converter
-              </Link>{' '}
-              to match cm/360° if you switched from another game, or read what a pro at your
-              playstyle uses on the{' '}
-              <Link href="/pro" className="text-blue-400 hover:underline">
-                pro settings page
               </Link>
-              .
+              {' '}only when you actually need to compare cm/360°.
             </li>
             <li>
-              <strong className="text-white">Aim trainer benchmark.</strong> Run a session of{' '}
+              <strong className="text-white">Browser drills are a separate practice task.</strong>{' '}
+              You can run{' '}
               <Link href="/play/gridshot" className="text-blue-400 hover:underline">
                 gridshot
               </Link>
@@ -261,17 +198,15 @@ export default function CrosshairsPage() {
               <Link href="/play/flicking" className="text-blue-400 hover:underline">
                 flicking
               </Link>{' '}
-              right after you change crosshair, and another a week later. If your numbers dropped
-              and stayed dropped, the crosshair isn&apos;t for you — revert.
+              with comparable input conditions; their scores do not test the imported CS2 crosshair.
             </li>
             <li>
-              <strong className="text-white">Core binds.</strong> A jumpthrow bind and a plant
-              bind do more for rank progress than spending another week on crosshair tuning. Setup
-              guides in the{' '}
+              <strong className="text-white">Other configuration lives elsewhere.</strong> For
+              binds and viewmodel commands, use the{' '}
               <Link href="/commands" className="text-blue-400 hover:underline">
                 commands hub
               </Link>
-              .
+              {' '}without treating those changes as a crosshair test.
             </li>
           </ul>
         </section>
@@ -279,7 +214,8 @@ export default function CrosshairsPage() {
         <section>
           <h2 className="text-2xl font-bold text-white mb-3">Crosshair settings the share code does and doesn&apos;t cover</h2>
           <p>
-            The share code encodes the crosshair itself. It doesn&apos;t encode:
+            A current crosshair share code carries supported crosshair properties, including its
+            style. It does not encode unrelated game configuration such as:
           </p>
           <ul className="list-disc pl-6 space-y-2 mt-3">
             <li>
@@ -289,22 +225,12 @@ export default function CrosshairsPage() {
               console commands and need a separate setup.
             </li>
             <li>
-              Crosshair behavior on weapon switch (the{' '}
-              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">cl_crosshairstyle</code>{' '}
-              command). Most pros use 4 (static, no recoil bloom) or 5 (static, with bloom). 4 is
-              the modern default.
-            </li>
-            <li>
               The HUD color and HUD scale — those are in the Game settings menu, separate from the
               crosshair.
             </li>
           </ul>
-          <p className="mt-3">
-            If your pasted crosshair looks correct but behavior feels off (e.g. it expands when you
-            shoot), check{' '}
-            <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">cl_crosshairstyle</code>{' '}
-            in console — that one isn&apos;t part of the share code.
-          </p>
+          <p className="mt-3">If the imported result differs from the browser preview, compare the
+            game&apos;s crosshair settings one by one. The preview is schematic, not a game renderer.</p>
         </section>
       </article>
     </>

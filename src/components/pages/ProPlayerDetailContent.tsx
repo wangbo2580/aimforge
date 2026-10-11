@@ -588,7 +588,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             {faqs.map((faq, i) => (
               <div key={i}>
                 <h3 className="text-base font-semibold text-white mb-1.5">{faq.q}</h3>
-                <p className="text-gray-300 leading-relaxed text-sm">{faq.a}</p>
+                <p className="break-all text-gray-300 leading-relaxed text-sm">{faq.a}</p>
               </div>
             ))}
           </div>

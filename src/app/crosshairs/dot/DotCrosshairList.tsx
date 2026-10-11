@@ -13,8 +13,10 @@ interface Props {
 
 export default function DotCrosshairList({ items }: Props) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
 
   const handleCopy = async (c: Crosshair) => {
+    setCopyErrorId(null);
     try {
       await navigator.clipboard.writeText(c.code);
       trackEvent('copy_crosshair', {
@@ -24,6 +26,7 @@ export default function DotCrosshairList({ items }: Props) {
       setCopiedId(c.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch (err) {
+      setCopyErrorId(c.id);
       console.error('Failed to copy:', err);
     }
   };
@@ -69,6 +72,7 @@ export default function DotCrosshairList({ items }: Props) {
           </div>
 
           <button
+            type="button"
             onClick={() => handleCopy(c)}
             className={`w-full py-2 rounded-lg font-medium transition-colors ${
               copiedId === c.id
@@ -78,6 +82,7 @@ export default function DotCrosshairList({ items }: Props) {
           >
             {copiedId === c.id ? '✓ Copied' : 'Copy code'}
           </button>
+          {copyErrorId === c.id && <p role="alert" className="mt-2 text-sm text-amber-200">Clipboard access was blocked. Select and copy the code shown above.</p>}
         </div>
       ))}
     </div>

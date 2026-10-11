@@ -6,9 +6,9 @@ import ProPlayersContent from '@/components/pages/ProPlayersContent';
 import { proPlayers, featuredPlayers } from '@/data/pro-players';
 
 export const metadata: Metadata = {
-  title: 'CS2 Pro Settings 2026: Sensitivity, DPI, Crosshair Codes & Gear',
+  title: 'CS2 Pro Settings 2026: Sensitivity, DPI & Dated Gear Snapshots',
   description:
-    'Copy CS2 pro settings for s1mple, donk, ZywOo, NiKo, m0NESY and 25+ players. Compare sensitivity, DPI, eDPI, cm/360, crosshair codes, gear, and train with the setup.',
+    'Compare dated CS2 player settings snapshots for s1mple, donk, ZywOo, NiKo, m0NESY and others. Check sensitivity, DPI, eDPI, cm/360, gear sources and crosshair format before use.',
   keywords: [
     'cs2 pro settings',
     'pro settings cs2',
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/pro' },
   openGraph: {
-    title: 'CS2 Pro Settings 2026 — Sens, DPI, Crosshair & Gear',
-    description: 'Copy and test pro setups for s1mple, donk, ZywOo, NiKo, m0NESY and more — sensitivity, DPI, crosshair code, full gear, and training links.',
+    title: 'CS2 Pro Settings 2026 — Sensitivity, DPI & Dated Snapshots',
+    description: 'Compare player settings snapshots with source dates and crosshair compatibility notes. Browser drills do not test an imported CS2 setup.',
     type: 'website',
   },
 };
@@ -43,29 +43,6 @@ const itemListSchema = {
   })),
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What eDPI do most CS2 pros use?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most professional CS2 players use roughly 600 to 1200 eDPI. AWPers often sit toward the lower or middle end, while aggressive riflers and entry players may use faster settings.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Should I copy a CS2 pro player sensitivity exactly?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Use a pro setup as a starting point, then compare cm/360 and test it for several sessions. Desk space, role, grip, and existing muscle memory affect whether the same setting works for you.',
-      },
-    },
-  ],
-};
-
 export default function ProPlayersPage() {
   const featured = proPlayers.filter(p => featuredPlayers.includes(p.slug));
   const others = proPlayers.filter(p => !featuredPlayers.includes(p.slug));
@@ -73,7 +50,6 @@ export default function ProPlayersPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Header />
       <main className="flex-1 py-12 px-4">
         <ProPlayersContent featured={featured} others={others} />
@@ -91,11 +67,10 @@ export default function ProPlayersPage() {
               single number you can compare across players, mice, and games.
             </p>
             <p className="mt-3">
-              s1mple plays around 35-37 cm/360° in CS2 — that&apos;s a low-sensitivity AWP setup
-              built around large arm motions. donk and many recent stars sit closer to 18-25 cm/360°,
-              a faster wrist-driven style suited to riflers and entry fraggers. The right number for
-              you depends on role (AWPer vs rifler), arm clearance on your desk, and what felt good in
-              your existing muscle memory — not on copying a top-1 player blind.
+              For example, the dated donk snapshot lists 800 DPI × 1.25 sensitivity = 1,000 eDPI,
+              about 41.56 cm/360° with default CS2 yaw. That is a configuration reference, not a
+              recommendation for a role or proof that copying it will improve your aim. Check each
+              player page&apos;s date and source before treating its values as current.
             </p>
             <p className="mt-3">
               If you&apos;re coming from Valorant, Apex, Fortnite or another game, plug the
@@ -117,11 +92,9 @@ export default function ProPlayersPage() {
               aim style. Higher eDPI means a faster, more reactive style.
             </p>
             <p className="mt-3">
-              Most CS2 pros land between 600 and 1200 eDPI. AWPers cluster at the lower end (s1mple
-              ~640, ZywOo ~528). Riflers and entries cluster higher (donk ~800, m0NESY ~1100). The
-              outliers in either direction are usually players with specific gun-style preferences —
-              for example, NiKo&apos;s relatively low eDPI even as a rifler reflects his preference
-              for deliberate one-tap setups over spray transfers.
+              The table above lets you compare this site&apos;s dated player snapshots. It is not a
+              representative survey of all active professionals, and eDPI alone says nothing about
+              why a player selected a setup or whether that setup will suit your mouse and desk.
             </p>
             <p className="mt-3">
               For benchmarking your own sensitivity, run a session of{' '}
@@ -142,39 +115,36 @@ export default function ProPlayersPage() {
             <h2 className="text-2xl font-bold text-white mb-3">Why each pro&apos;s page has a 4-section breakdown</h2>
             <p>
               The clickable detail page for every player splits the analysis into four sections:
-              playstyle, settings context, who the setup suits, and recent results. The reason
-              isn&apos;t to bulk up the page — it&apos;s to give you the{' '}
-              <strong className="text-white">why</strong> behind a number rather than just the number.
+              playstyle context, settings, limitations and background. Use these explanations as
+              hypotheses to check, not privileged knowledge of why a player chose each number.
             </p>
             <ul className="list-disc pl-6 space-y-2 mt-3">
               <li>
                 <strong className="text-white">Playstyle</strong> — AWPer, lurker, entry, support.
-                A 35 cm/360° AWP sens is a different beast than a 35 cm/360° rifler sens; the same
-                number serves a different purpose.
+                The same sensitivity can be used for different roles; the role does not prescribe a range.
               </li>
               <li>
-                <strong className="text-white">Settings context</strong> — why the player picked
-                this DPI / sens / monitor combo. Often the choice traces back to a specific habit
-                from CS:GO, an arm injury, or a desk geometry constraint.
+                <strong className="text-white">Settings context</strong> — what the recorded DPI,
+                sensitivity and equipment mean. We cannot infer private reasons for the choice.
               </li>
               <li>
-                <strong className="text-white">Who the setup suits</strong> — a copy of a pro&apos;s
-                settings only works if your role and physical setup matches theirs. The page calls
-                out where the setup transfers and where it doesn&apos;t.
+                <strong className="text-white">Limitations</strong> — copying a value is a starting
+                point for your own test, not evidence that it transfers to your play.
               </li>
               <li>
-                <strong className="text-white">Recent results</strong> — context that ages over
-                time. Settings change with rosters and patches; the page tracks the major moves.
+                <strong className="text-white">Freshness</strong> — snapshots age as settings,
+                equipment and game formats change; check the date and any linked source.
               </li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-white mb-3">Crosshair codes — paste and go</h2>
+            <h2 className="text-2xl font-bold text-white mb-3">Crosshair codes — check the format first</h2>
             <p>
-              Every player page lists the player&apos;s CS2 crosshair share code. Copy it, open CS2,
-              go to Settings → Game → Crosshair → Share / Import Crosshair, paste, and it&apos;s
-              applied. No need to manually translate size, thickness, gap and color values one by one.
+              Most player codes in this archive use an older CSGO- container. These are historical
+              references, not a promise that the current game will import them. A current-format
+              reconstruction is marked separately with its source and date. Back up your own code,
+              check the format notice, and verify any imported result inside CS2.
             </p>
             <p className="mt-3">
               If you want to browse crosshairs without committing to a single player&apos;s full
@@ -190,20 +160,13 @@ export default function ProPlayersPage() {
           <section>
             <h2 className="text-2xl font-bold text-white mb-3">Mouse, mousepad, monitor — what changes vs what doesn&apos;t</h2>
             <p>
-              The peripherals list on each player page is informational. Hardware choices are mostly
-              about what feels good in your hand, not about what wins games. A pro using a
-              Logitech G Pro X Superlight is doing it because of weight and shape preference, not
-              because the mouse is faster than an alternative — every modern competitive mouse polls
-              fast enough that the difference is below human reaction.
+              The peripherals list is a dated reference, not a buying recommendation. It does not
+              tell us why a particular player chose a device or quantify the effect on results.
             </p>
             <p className="mt-3">
-              What does matter in the peripherals list:{' '}
-              <strong className="text-white">monitor refresh rate</strong> (240Hz minimum for
-              competitive play, 360Hz now common on tournament setups) and{' '}
-              <strong className="text-white">mousepad surface</strong> (smooth glass-style pads for
-              fast wrist players, cloth pads for arm players who want more stop friction). DPI itself
-              is almost a non-factor at the 400-1600 range most pros use — pick a value that gives
-              you whole-number sens settings, then never touch it again.
+              If comparing setups, record your own DPI, in-game sensitivity, resolution and mousepad
+              so that a later result has context. Do not buy equipment solely because it appears
+              next to a player&apos;s name in an older snapshot.
             </p>
             <p className="mt-3">
               For the in-game side that you actually have control over without buying anything, the{' '}
@@ -214,25 +177,22 @@ export default function ProPlayersPage() {
               <Link href="/commands" className="text-blue-400 hover:underline">
                 commands hub
               </Link>{' '}
-              are higher-leverage than any peripheral upgrade.
+              are separate configuration tasks you can evaluate without buying hardware.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-white mb-3">How current are these settings</h2>
             <p>
-              The settings here reflect the most recent confirmed source for each player — usually
-              a 2025-2026 tournament setup interview, the player&apos;s own stream, or HLTV /
-              ProSettings.net cross-referenced to the player&apos;s social. CS2&apos;s subtick
-              system changed how some pros tune sensitivity from their CS:GO defaults, so settings
-              from before October 2023 are treated as superseded.
+              This collection contains dated snapshots, many last recorded in June 2026, plus a
+              newer sourced donk update. An update date records when this site last reviewed a
+              snapshot; it is not proof of a player&apos;s live tournament configuration. Where a
+              page lacks a direct settings source, treat it as unverified until checked.
             </p>
             <p className="mt-3">
-              If you&apos;re reading a stale config from another site that lists CS:GO sensitivity
-              for a CS2 player, the conversion isn&apos;t direct. A pro who played 1.6 sens in
-              CS:GO is most likely playing the same in-game value in CS2 because Valve preserved
-              the sensitivity scaling. But many pros adjusted slightly when subtick rolled out — so
-              double-check against a recent tournament VOD if the number you see looks wrong.
+              The September 2026 crosshair updates changed share-code formats and pixel settings;
+              they do not let us infer that every player&apos;s sensitivity changed. Compare a
+              player&apos;s latest independently sourced values with the snapshot here before copying.
             </p>
           </section>
         </article>

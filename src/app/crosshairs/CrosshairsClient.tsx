@@ -127,9 +127,9 @@ export default function CrosshairsClient() {
               onClick={() => trackEvent('hub_path_click', { hub: 'crosshairs', path: 'pro' })}
               className="rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-5 hover:border-yellow-400"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-yellow-300">Copy a player</span>
-              <h2 className="mt-2 text-xl font-bold text-white">Pro crosshair codes</h2>
-              <p className="mt-2 text-sm text-gray-400">s1mple, donk, ZywOo, NiKo, m0NESY, and the full player list.</p>
+              <span className="text-xs font-semibold uppercase tracking-wide text-yellow-300">Player references</span>
+              <h2 className="mt-2 text-xl font-bold text-white">Dated pro crosshair codes</h2>
+              <p className="mt-2 text-sm text-gray-400">Check each player code&apos;s source, date and format before using it in CS2.</p>
             </Link>
             <Link
               href="/crosshairs/dot"
@@ -138,7 +138,7 @@ export default function CrosshairsClient() {
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-green-300">Minimal</span>
               <h2 className="mt-2 text-xl font-bold text-white">Dot crosshair codes</h2>
-              <p className="mt-2 text-sm text-gray-400">Pure dots and center-dot variants with copy-paste codes.</p>
+              <p className="mt-2 text-sm text-gray-400">Original current-format dots and center-dot variants; verify their appearance in game.</p>
             </Link>
             <Link
               href="/tools/crosshair-generator"
@@ -147,7 +147,7 @@ export default function CrosshairsClient() {
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-blue-300">Customize</span>
               <h2 className="mt-2 text-xl font-bold text-white">Crosshair generator</h2>
-              <p className="mt-2 text-sm text-gray-400">Start from a pro preset, change size, gap, color, and export a code.</p>
+              <p className="mt-2 text-sm text-gray-400">Edit a current CS code, change size, gap or color, then export a new code.</p>
             </Link>
           </section>
 
