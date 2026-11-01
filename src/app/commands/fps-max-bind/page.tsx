@@ -270,7 +270,11 @@ export default async function FpsMaxBindPage() {
                 <Link href="/pro" className="text-blue-400 hover:underline">
                   pro player database
                 </Link>
-                .
+                . A frame cap changes how smooth the game looks. It is separate from the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  aim trainer
+                </Link>
+                , which checks the click in the browser.
               </p>
             </section>
           </div>

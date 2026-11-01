@@ -282,7 +282,12 @@ export default async function ScrollWheelJumpBindPage() {
                 <Link href="/pro" className="text-blue-400 hover:underline">
                   30 pro player configs
                 </Link>{' '}
-                for the full bind setups people actually use in tier-1 matches.
+                for the full bind setups people actually use in tier-1 matches. A jump bind does
+                not train aim. For the clicking side, use{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  aim practice
+                </Link>
+                .
               </p>
             </section>
           </div>

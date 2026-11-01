@@ -209,6 +209,24 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           <strong className="text-white">{player.mouse}</strong> and a <strong className="text-white">{player.keyboard}</strong>.
           The crosshair code, a copy-paste config and full gear are below.
         </p>
+        <p className="mt-3 text-sm text-gray-400">
+          {zh ? (
+            <>
+              复制这组数值不会自动检验瞄准。可以先用{' '}
+              <Link href="/" className="text-blue-400 hover:underline">免费 CS2 aim trainer</Link>{' '}
+              做一次浏览器练习，或在{' '}
+              <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim map</Link>{' '}
+              里用同一灵敏度打机器人。
+            </>
+          ) : (
+            <>
+              Copying the snapshot does not test your aim. Check it in the{' '}
+              <Link href="/" className="text-blue-400 hover:underline">free CS2 aim trainer</Link>, or
+              take the same sensitivity onto a{' '}
+              <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim map</Link>.
+            </>
+          )}
+        </p>
       </div>
 
       {isDonk && (

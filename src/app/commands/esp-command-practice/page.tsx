@@ -361,7 +361,15 @@ export default async function EspCommandPracticePage() {
                 <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
                   your matched CS2 sensitivity
                 </Link>{' '}
-                so the muscle memory transfers cleanly.
+                so the muscle memory transfers cleanly. The individual drills sit inside the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  CS2 aim trainer
+                </Link>
+                . The in-game version of the same idea is on{' '}
+                <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                  workshop aim training maps
+                </Link>
+                .
               </p>
             </section>
           </div>

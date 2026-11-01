@@ -78,6 +78,7 @@ const PLAUSIBLE_INTERACTIVE_EVENTS = new Set([
   'tool_test_complete',
   'tool_result_copy',
   'crosshair_import',
+  'crosshair_import_failed',
   'crosshair_preset',
 ]);
 
@@ -99,6 +100,9 @@ const PLAUSIBLE_PROPERTY_KEYS = new Set([
   'matching',
   'cross_day',
   'comparison_scope',
+  // Closed enums from crosshair import. Never add the pasted code or command text.
+  'format',
+  'reason',
 ]);
 
 const ACQUISITION_PARAM_ALIASES = {
@@ -122,7 +126,24 @@ function normalizeEventParams(params: TrackEventParams): TrackEventParams {
     delete normalized[reservedName];
   }
 
-  return normalized;
+  return stripCrosshairSecrets(normalized);
+}
+
+// Share codes and crosshair command text are user content. Drop them even if a
+// caller attaches the paste to an event by mistake.
+const CROSSHAIR_SECRET = /CSGO-|cl_crosshair|cl_ironsight_|cl_fixedcrosshairgap/i;
+const CURRENT_SHARE_CODE = /^CS[ABCDEFGHJKLMNOPQRSTUVWXYZabcdefhijkmnopqrstuvwxyz23456789]{30,}$/;
+
+function stripCrosshairSecrets(params: TrackEventParams): TrackEventParams {
+  const clean: TrackEventParams = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === 'string') {
+      const compact = value.replace(/\s+/g, '');
+      if (CROSSHAIR_SECRET.test(value) || CURRENT_SHARE_CODE.test(compact)) continue;
+    }
+    clean[key] = value;
+  }
+  return clean;
 }
 
 function readLandingTaskAttribution(): LandingTaskAttribution | null {

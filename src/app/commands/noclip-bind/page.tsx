@@ -312,7 +312,16 @@ export default async function NoclipBindPage() {
                   flick training
                 </Link>{' '}
                 sessions on the same sensitivity you actually queue with — there&apos;s a sensitivity
-                converter on the site if you don&apos;t have a number for CS2 yet.
+                converter on the site if you don&apos;t have a number for CS2 yet. Reaching a spot
+                with noclip is not the same job as the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  aim practice
+                </Link>{' '}
+                tool, or as running that angle on{' '}
+                <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                  workshop aim maps
+                </Link>
+                .
               </p>
             </section>
           </div>

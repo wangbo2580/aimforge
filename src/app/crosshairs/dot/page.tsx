@@ -28,6 +28,7 @@ export default function DotCrosshairsPage() {
       <section className="space-y-3">
         <h2 className="text-2xl font-bold text-white">Choose a dot for your screen</h2>
         <p>A small dot leaves more of the target visible but may be harder to locate during motion. A larger dot is easier to find and can cover a distant head. Neither option guarantees better aim.</p>
+        <p>A dot changes what you can see, not how consistently you click. Practice that click in the <Link href="/" className="text-blue-300 underline">free CS2 aim trainer</Link>, and check the same dot against bots on a <Link href="/maps/aim-training" className="text-blue-300 underline">workshop aim map</Link>. The browser drill does not import this crosshair.</p>
         <div className="overflow-x-auto"><table className="w-full text-left text-sm">
           <caption className="mb-2 text-left text-gray-400">Change one variable at a time; compare in CS2 at your usual resolution.</caption>
           <thead><tr><th scope="col" className="p-3">Problem</th><th scope="col" className="p-3">Try</th><th scope="col" className="p-3">Check</th></tr></thead>

@@ -18,8 +18,8 @@ export const translations = {
     nav_settings: 'Settings',
 
     // Home
-    home_title: '90-Second Pre-Queue CS2 Aim Check',
-    home_subtitle: 'Check click rhythm, tracking control, and flick confidence before you queue. Continue with the 5-minute warm-up if one signal feels cold. Best with a mouse and desktop browser.',
+    home_title: 'CS2 Aim Trainer',
+    home_subtitle: 'Free online aim practice for Counter-Strike 2. Check click timing, tracking, and flicks in the browser, then warm up before you queue. Best with a mouse and desktop browser.',
     home_start: 'Start Training',
     home_primary_cta: 'Start the 90-Second Check',
     home_secondary_cta: 'Continue with the 5-Minute Warm-Up',
@@ -355,8 +355,8 @@ export const translations = {
     nav_settings: '设置',
 
     // Home
-    home_title: '排位前 90 秒 CS2 瞄准检测',
-    home_subtitle: '排队前快速检测点击节奏、追踪控制和甩枪状态；发现薄弱项后再进入 5 分钟热身。使用鼠标和桌面浏览器效果最佳。',
+    home_title: 'CS2 瞄准训练器',
+    home_subtitle: '免费的在线瞄准练习工具。在浏览器里检查点击时机、追踪和甩枪，再排队前热身。使用鼠标和桌面浏览器效果最佳。',
     home_start: '开始训练',
     home_primary_cta: '开始 90 秒检测',
     home_secondary_cta: '继续 5 分钟热身',
