@@ -347,7 +347,16 @@ export default async function CheatsCommandsListPage() {
                 <Link href="/commands/jumpthrow-bind" className="text-blue-400 hover:underline">
                   jumpthrow bind
                 </Link>{' '}
-                (consistent grenade lineups, this one works in matchmaking too).
+                (consistent grenade lineups, this one works in matchmaking too). None of these
+                commands replace a click drill. Use the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  CS2 aim trainer
+                </Link>{' '}
+                in the browser, or move the same setup onto{' '}
+                <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                  workshop aim maps
+                </Link>
+                .
               </p>
             </section>
           </div>

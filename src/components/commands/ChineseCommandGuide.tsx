@@ -25,6 +25,7 @@ export default function ChineseCommandGuide({ slug }: { slug: string }) {
     {slug === 'bhop-console' && <ContentTrainingCTA className="mt-8" sourcePage="command_bhop_console" title="配置好了？用 90 秒热身检查手感" description="复制完训练服参数后，先完成一轮短热身，再回到私人服务器练习连跳节奏。" />}
     <section className="mt-8"><h2 className="text-xl font-bold text-white">使用步骤</h2><ol className="mt-4 list-decimal space-y-3 pl-6 text-gray-300">{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>
     <section className="mt-8 rounded-xl border border-yellow-500/25 bg-yellow-500/10 p-5"><h2 className="font-bold text-yellow-100">注意事项</h2><p className="mt-2 text-sm leading-6 text-yellow-50/80">{guide.note}</p></section>
+    <p className="mt-8 text-gray-300">这些指令只改私人服务器，不代替点击练习。浏览器里的 <Link href="/" className="text-blue-400 underline">CS2 aim trainer</Link> 用来单独练瞄准。{(slug === 'esp-command-practice' || slug === 'noclip-bind' || slug === 'cheats-commands-list') && <> 在创意工坊打机器人，用 <Link href="/maps/aim-training" className="text-blue-400 underline">workshop aim maps</Link>。</>}</p>
     <div className="mt-10 flex flex-wrap gap-3"><Link href="/commands" className="rounded-lg bg-gray-800 px-5 py-3 font-semibold text-white hover:bg-gray-700">查看更多指令</Link>{slug !== 'bhop-console' && <Link href="/play/quick-warmup" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-500">配置完成，开始 90 秒热身</Link>}</div>
   </main></div>;
 }

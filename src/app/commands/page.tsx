@@ -210,7 +210,7 @@ export default async function CommandsHubPage() {
           </section>
 
           {/* SEO Content */}
-          {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。单动作绑定与复合输入脚本不同：旧跳投脚本受 Valve 输入规则限制。不能把所有绑定视为官方匹配或第三方平台通用安全；请核对服务器和赛事规则。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和透视练习需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们用于学习地图、投掷物和预瞄位置，在匹配服务器中会被服务端禁用。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先理解手动跳投与单动作滚轮跳的区别，备份原有绑定。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
+          {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。单动作绑定与复合输入脚本不同：旧跳投脚本受 Valve 输入规则限制。不能把所有绑定视为官方匹配或第三方平台通用安全；请核对服务器和赛事规则。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和透视练习需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们用于学习地图、投掷物和预瞄位置，在匹配服务器中会被服务端禁用。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先理解手动跳投与单动作滚轮跳的区别，备份原有绑定。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。浏览器里用 <Link href="/" className="text-blue-400 hover:underline">CS2 aim trainer</Link>，创意工坊机器人练习看 <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim maps</Link>。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Settings, restricted automation, and private practice</h2>
               <p>
@@ -375,10 +375,14 @@ export default async function CommandsHubPage() {
               <p className="mt-3">
                 And once you have the binds and the sensitivity dialed in, the gap left is raw
                 mechanics. The{' '}
-                <Link href="/play" className="text-blue-400 hover:underline">
-                  aim trainer
+                <Link href="/" className="text-blue-400 hover:underline">
+                  CS2 aim trainer
                 </Link>{' '}
-                covers that side.
+                covers that side in the browser. In-game bot drills belong on{' '}
+                <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                  workshop aim maps
+                </Link>
+                .
               </p>
             </section>
           </article>}

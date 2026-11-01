@@ -293,7 +293,12 @@ export default async function BindSayMessagePage() {
                 <Link href="/pro" className="text-blue-400 hover:underline">
                   full settings and binds
                 </Link>{' '}
-                are over in the pro database.
+                are over in the pro database. A chat bind does not change your crosshair or your
+                click. Aim practice stays on the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  CS2 aim trainer
+                </Link>
+                .
               </p>
             </section>
           </div>

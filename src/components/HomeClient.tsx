@@ -52,6 +52,7 @@ export default function HomeClient() {
         {/* Hero Section */}
         <section className="py-20 px-4">
           <div className="container mx-auto text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">CS2 Practice</p>
             <h1 className="text-4xl font-black mb-6 sm:text-5xl md:text-6xl">
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                 {t('home_title')}
@@ -106,6 +107,25 @@ export default function HomeClient() {
             >
               {t('home_drills_cta')}
             </Link>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-gray-500">
+              {zh ? (
+                <>
+                  想在创意工坊地图里打机器人，而不是用浏览器练习？查看{' '}
+                  <Link href="/maps/aim-training" className="text-blue-300 hover:underline">
+                    CS2 workshop aim maps
+                  </Link>
+                  。
+                </>
+              ) : (
+                <>
+                  Want in-game bot maps instead of this browser trainer? See the{' '}
+                  <Link href="/maps/aim-training" className="text-blue-300 hover:underline">
+                    CS2 workshop aim maps
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </div>
         </section>
 
@@ -318,9 +338,14 @@ export default function HomeClient() {
             <div>
               <h2 className="text-2xl font-bold text-white mb-4">Why this exists</h2>
               <p>
-                Full desktop aim trainers are built for deep scenario libraries and longer practice
-                sessions. This browser flow serves a narrower job: check your current mechanics
-                quickly before queueing, without an install or required account.
+                CS2 Practice is a browser aim trainer for a short aim practice session before you
+                queue. Desktop trainers are built for deep scenario libraries and longer sessions.
+                This one checks your current mechanics without an install or a required account.
+                In-game bot routines are separate: use the{' '}
+                <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                  CS2 workshop aim maps
+                </Link>
+                .
               </p>
               <p className="mt-3">
                 Start with the 90-second check, set your sensitivity, and review the weakest signal.

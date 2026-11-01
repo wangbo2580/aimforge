@@ -323,6 +323,15 @@ export default async function BhopConsolePage() {
                 for impact markers and visual debug while you&apos;re testing movement.
               </p>
               <p className="mt-3">
+                These server values change movement speed, not the first bullet. For clicking on its
+                own, use the{' '}
+                <Link href="/" className="text-blue-400 hover:underline">
+                  online aim practice
+                </Link>{' '}
+                tool. <Link href="/maps/aim-training" className="text-blue-400 hover:underline">Workshop aim maps</Link>{' '}
+                are a different drill and do not teach bunny-hop timing.
+              </p>
+              <p className="mt-3">
                 If you&apos;re practicing movement for matchmaking specifically — not for fun surf —
                 use an unmodified server and, optionally,{' '}
                 <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">

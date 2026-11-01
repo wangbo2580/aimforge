@@ -14,6 +14,7 @@ import {
   crosshairToConVars,
   crosshairColorHex,
 } from '@/lib/crosshair-sharecode';
+import { crosshairImportEventParams, crosshairImportHint, importCrosshair } from '@/lib/crosshair-import';
 import { proPlayers, featuredPlayers } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
@@ -50,21 +51,27 @@ export default function CrosshairGeneratorClient() {
   const [importError, setImportError] = useState('');
 
   // 支持 ?code=CSGO-... 预加载（如从选手页"Edit this crosshair"跳转）
+  const reportLegacyImport = (raw: string, track: boolean) => {
+    const result = importCrosshair(raw, 'generator');
+    const params = { source: 'generator' as const, ...crosshairImportEventParams(result) };
+    if (result.ok && result.entry === 'generator') {
+      setC(result.crosshair);
+      setImportError('');
+      if (track) trackEvent('crosshair_import', params);
+      return;
+    }
+    // A ?code= link is also read by the current editor. Don't count that as a failed paste.
+    if (!track) return;
+    setImportError(result.ok ? 'Could not read this legacy code.' : result.message);
+    trackEvent('crosshair_import_failed', params);
+  };
+
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('code');
     if (!code) return;
-    try {
-      const decoded = decodeShareCode(code);
-      if (decoded.valid) {
-        const { valid: _valid, ...rest } = decoded;
-        void _valid;
-        // 一次性从 URL 初始化（window 仅客户端可用，故放 effect 而非 lazy init）
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setC(rest);
-      }
-    } catch {
-      /* ignore */
-    }
+    // 一次性从 URL 初始化（window 仅客户端可用，故放 effect 而非 lazy init）
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    reportLegacyImport(code, false);
   }, []);
 
   const shareCode = useMemo(() => {
@@ -80,25 +87,7 @@ export default function CrosshairGeneratorClient() {
 
   const set = (patch: Partial<CS2Crosshair>) => setC((prev) => ({ ...prev, ...patch }));
 
-  const handleImport = () => {
-    const code = importValue.trim();
-    if (!code) return;
-    try {
-      const decoded = decodeShareCode(code);
-      if (!decoded.valid) {
-        setImportError('Code checksum is invalid — double-check you copied the whole code.');
-        return;
-      }
-      // 去掉 valid 字段
-      const { valid: _valid, ...rest } = decoded;
-      void _valid;
-      setC(rest);
-      setImportError('');
-      trackEvent('crosshair_import', { source: 'generator' });
-    } catch (error) {
-      setImportError(error instanceof Error ? error.message : 'Could not read this legacy code.');
-    }
-  };
+  const handleImport = () => reportLegacyImport(importValue, true);
 
   const loadPreset = (slug: string, code: string) => {
     try {
@@ -309,7 +298,8 @@ export default function CrosshairGeneratorClient() {
                     Load
                   </button>
                 </div>
-                {importError && <p className="text-red-400 text-xs mt-2">{importError}</p>}
+                <p className="mt-2 text-xs text-gray-400">{crosshairImportHint('generator')}</p>
+                {importError && <p role="status" className="text-red-400 text-xs mt-2">{importError}</p>}
               </div>
             </div>
           </div>

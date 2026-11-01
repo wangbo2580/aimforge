@@ -34,6 +34,6 @@ export default async function JumpthrowBindPage() {
       <CommandCodeBlock code={'// Only if MOUSE3 calls your old jumpthrow alias\nunbind "MOUSE3"'} label={zh ? '先确认实际按键' : 'Check the actual key first'} commandSlug="jumpthrow-remove" />
       <p className="mt-3 text-gray-400">{zh ? '重启并复查绑定。检查配置扩展名、文件是否加载及其他文件的重复绑定；不要改用宏或硬件自动化。' : 'Restart and inspect the binding. Check the file extension, whether the config executes, and conflicting binds in other files. Do not substitute macros or hardware automation.'}</p>
     </section>
-    <div className="mt-10 flex flex-wrap gap-4 text-blue-400"><Link href="/commands">{zh ? '私人训练配置' : 'Private practice config'}</Link><Link href="/commands/scroll-wheel-jump-bind">{zh ? '滚轮跳' : 'Scroll-wheel jump'}</Link><Link href="/play/quick-warmup">{zh ? '90 秒瞄准热身（不测跳投）' : '90-second aim warmup (not a jumpthrow test)'}</Link></div>
+    <div className="mt-10 flex flex-wrap gap-4 text-blue-400"><Link href="/commands">{zh ? '私人训练配置' : 'Private practice config'}</Link><Link href="/commands/scroll-wheel-jump-bind">{zh ? '滚轮跳' : 'Scroll-wheel jump'}</Link><Link href="/">CS2 aim trainer</Link><Link href="/play/quick-warmup">{zh ? '90 秒瞄准热身（不测跳投）' : '90-second aim warmup (not a jumpthrow test)'}</Link></div>
   </main></div>;
 }

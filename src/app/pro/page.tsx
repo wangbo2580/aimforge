@@ -107,7 +107,15 @@ export default function ProPlayersPage() {
               </Link>{' '}
               at your current eDPI, then try ±10% and ±20%. If your scores rise on the lower setting,
               your existing sensitivity is too fast. If they rise on the higher, too slow. Stop
-              adjusting once two consecutive sessions don&apos;t improve.
+              adjusting once two consecutive sessions don&apos;t improve. Those drills live in the{' '}
+              <Link href="/" className="text-blue-400 hover:underline">
+                CS2 aim trainer
+              </Link>
+              . They are separate from in-game bot work on{' '}
+              <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
+                workshop aim maps
+              </Link>
+              .
             </p>
           </section>
 

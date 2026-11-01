@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { crosshairToConVars } from 'csgo-sharecode';
-import { CURRENT_CROSSHAIR, readCurrentCrosshair, writeCurrentCrosshair } from '@/lib/current-crosshair';
+import { CURRENT_CROSSHAIR, writeCurrentCrosshair } from '@/lib/current-crosshair';
+import { crosshairImportEventParams, crosshairImportHint, importCrosshair } from '@/lib/crosshair-import';
 import CopyButton from '@/components/ui/CopyButton';
 import { trackEvent } from '@/lib/analytics';
 import CurrentCrosshairPreview from '@/components/ui/CurrentCrosshairPreview';
@@ -13,26 +14,29 @@ export default function CurrentCrosshairEditor() {
   const [crosshair, setCrosshair] = useState({ ...CURRENT_CROSSHAIR });
   const [input, setInput] = useState('');
   const [message, setMessage] = useState('');
+  const reportImport = (raw: string, track: boolean) => {
+    const result = importCrosshair(raw, 'current_editor');
+    const params = { source: 'current_editor' as const, ...crosshairImportEventParams(result) };
+    if (result.ok && result.entry === 'current_editor') {
+      setCrosshair(result.crosshair);
+      setMessage('Imported. Export uses the current CS format. Legacy V3/V4 pixel settings are retained; new outline/scope fields start with defaults. Check the result in CS2.');
+      if (track) trackEvent('crosshair_import', params);
+      return;
+    }
+    setMessage(result.ok ? 'Could not read this code.' : result.message);
+    // Deep links are shared across both editors. Only a button import is a user attempt.
+    if (track) trackEvent('crosshair_import_failed', params);
+  };
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('code');
     if (!code) return;
-    try {
-      // One-time URL import. Do not persist or silently overwrite a saved setup.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCrosshair(readCurrentCrosshair(code));
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Could not read this code.');
-    }
+    // One-time URL import. Do not persist or silently overwrite a saved setup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    reportImport(code, false);
   }, []);
   const code = writeCurrentCrosshair(crosshair);
   const color = `#${[crosshair.red, crosshair.green, crosshair.blue].map(x => x.toString(16).padStart(2, '0')).join('')}`;
-  const importCode = () => {
-    try {
-      setCrosshair(readCurrentCrosshair(input));
-      setMessage('Imported. Export uses the current CS format. Legacy V3/V4 pixel settings are retained; new outline/scope fields start with defaults. Check the result in CS2.');
-      trackEvent('crosshair_import', { source: 'current_editor', format_version: 'cs2-v1' });
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not read this code.'); trackEvent('crosshair_import_failed',{source:'current_editor',reason:'unsupported_or_invalid'}); }
-  };
+  const importCode = () => reportImport(input, true);
   return (
     <section id="current-crosshair" aria-labelledby="current-crosshair-title" className="mb-8 rounded-2xl border border-blue-500/40 bg-gray-900 p-5 sm:p-7">
       <h2 id="current-crosshair-title" className="text-2xl font-bold text-white">Current CS2 editor · CS format</h2>
@@ -40,10 +44,11 @@ export default function CurrentCrosshairEditor() {
       <div className="mt-4 flex flex-wrap gap-4"><CurrentCrosshairPreview crosshair={crosshair}/><CurrentCrosshairPreview crosshair={crosshair} background="#c9c5b8"/><p className="max-w-sm text-xs text-gray-400">Enlarged static schematics on two backgrounds—not in-game scale, dynamic spread or recoil simulation. Compare at your playing resolution in CS2.</p></div>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <label className="flex-1 text-sm text-gray-300">Current share code
-          <input value={input} onChange={e => setInput(e.target.value)} placeholder="CS… (current) or CSGO-… (legacy)" className="mt-1 w-full rounded bg-gray-800 p-3 font-mono" />
+          <input value={input} onChange={e => setInput(e.target.value)} placeholder="CS… (current), CSGO-… (legacy), or cl_crosshair_length" className="mt-1 w-full rounded bg-gray-800 p-3 font-mono" />
         </label>
         <button type="button" onClick={importCode} className="self-end rounded bg-blue-600 px-5 py-3 font-semibold">Import current code</button>
       </div>
+      <p className="mt-2 text-xs text-gray-400">{crosshairImportHint('current_editor')}</p>
       <p role="status" className="mt-2 text-sm text-amber-200">{message}</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm text-gray-300">Style
