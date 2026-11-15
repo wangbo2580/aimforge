@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: 'CS2 Practice Pro — Training History, Plans & Reassessment',
   description:
     'Compare free and Pro training support. See baseline requirements, weekly reports, cloud history and what personalized practice can and cannot tell you.',
+  alternates: { canonical: '/upgrade' },
+  openGraph: {
+    title: 'CS2 Practice Pro — Training History, Plans & Reassessment',
+    description:
+      'Compare free and Pro training support. See baseline requirements, weekly reports, cloud history and what personalized practice can and cannot tell you.',
+    url: '/upgrade',
+    type: 'website',
+  },
 };
 
 const PRO_FEATURES = [
@@ -102,6 +110,13 @@ export default async function UpgradePage() {
       <p className="mt-8 text-center text-xs text-gray-600">
         {text('Cancel anytime. Pro stays active until the end of the billing period. Payments are handled by PayPal.', '可以随时取消。Pro 权益会保留到当前计费周期结束，付款由 PayPal 安全处理。')}
       </p>
+      <nav aria-label={text('Policies', '政策')} className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+        <Link href="/refund" className="text-blue-400 hover:underline">{text('Refund Policy', '退款政策')}</Link>
+        <Link href="/terms" className="text-blue-400 hover:underline">{text('Terms of Service', '服务条款')}</Link>
+        <Link href="/privacy" className="text-blue-400 hover:underline">{text('Privacy Policy', '隐私政策')}</Link>
+        <Link href="/cookies" className="text-blue-400 hover:underline">{text('Cookie Policy', 'Cookie 政策')}</Link>
+        <Link href="/contact" className="text-blue-400 hover:underline">{text('Contact', '联系')}</Link>
+      </nav>
     </main></>
   );
 }

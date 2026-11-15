@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import OperatorNotice from '@/components/layout/OperatorNotice';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | CS2 Practice',
@@ -16,7 +17,8 @@ export default function PrivacyPage() {
   return <div className="flex min-h-screen flex-col"><Header /><main className="flex-1 px-4 py-12"><div className="container mx-auto max-w-3xl">
     <h1 className="mb-8 text-3xl font-bold">Privacy Policy</h1>
     <div className="prose prose-invert prose-gray max-w-none space-y-7">
-      <p className="text-gray-400">Last updated: September 14, 2026</p>
+      <p className="text-gray-400">Last updated: November 15, 2026</p>
+      <OperatorNotice className="text-gray-400" />
       <Section title="1. Overview"><p>This policy explains what CS2 Practice collects, why we use it, where it is processed, and the controls available to you.</p></Section>
       <Section title="2. Data stored on your device"><p>Training results, trainer settings, and preferences are saved in your browser so core training works without an account. Clearing browser storage may remove this local data.</p></Section>
       <Section title="Training evidence and personal experiments"><p>New Flicking runs may include aggregate first-click classifications and path-directness totals. We do not store raw mouse trajectories. If you choose cloud saving, these aggregates can be saved with your run and its sensitivity and training-condition snapshots.</p><p>Personal programs retain baseline copies, schedule dates and previous-cycle decisions. Sensitivity experiments retain the two settings, a hardware/setup label you provide, and copies of the selected trial results. Do not put personal or sensitive information in setup labels. Program and experiment training requires explicit cloud-sync agreement in that flow; it does not enable global automatic saving.</p><p>You can delete an experiment without deleting its original training runs. Deleting account training history also clears saved personal programs and experiments. Turning saving off does not delete previously saved copies.</p></Section>

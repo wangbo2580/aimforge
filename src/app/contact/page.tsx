@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Header from '@/components/layout/Header';
+import OperatorNotice from '@/components/layout/OperatorNotice';
 
 export const metadata: Metadata = {
   title: 'Contact | CS2 Practice',
@@ -14,7 +15,8 @@ export default function ContactPage() {
 
       <main className="flex-1 py-12 px-4">
         <div className="container mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold mb-8">Contact</h1>
+          <h1 className="text-3xl font-bold mb-3">Contact</h1>
+          <OperatorNotice className="mb-8 text-gray-400" />
 
           <div className="prose prose-invert prose-gray max-w-none space-y-8">
 

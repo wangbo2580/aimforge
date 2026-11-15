@@ -388,39 +388,6 @@ export default function HomeClient() {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="py-8 px-4 border-t border-gray-800">
-        <div className="container mx-auto text-center text-gray-500 text-sm">
-          <p>CS2 Practice - Free FPS Aim Trainer</p>
-          <p className="mt-2">{t('footer_tagline')}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3">
-            <Link href="/about" className="hover:text-gray-300 transition-colors">
-              {t('footer_about')}
-            </Link>
-            <Link href="/contact" className="hover:text-gray-300 transition-colors">
-              {t('footer_contact')}
-            </Link>
-            <Link href="/terms" className="hover:text-gray-300 transition-colors">
-              {t('footer_terms')}
-            </Link>
-            <Link href="/privacy" className="hover:text-gray-300 transition-colors">
-              {t('footer_privacy')}
-            </Link>
-            <Link href="/refund" className="hover:text-gray-300 transition-colors">
-              Refunds
-            </Link>
-            <Link href="/cookies" className="hover:text-gray-300 transition-colors">
-              Cookies
-            </Link>
-          </div>
-          <p className="mx-auto mt-4 max-w-3xl text-xs leading-5 text-gray-600">
-            Counter-Strike, CS2, Steam, and other product names and logos are trademarks or
-            registered trademarks of their respective owners. Their use does not imply affiliation
-            or endorsement. CS2 Practice is not affiliated with Valve Corporation.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

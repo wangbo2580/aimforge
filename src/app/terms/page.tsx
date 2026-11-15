@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import OperatorNotice from '@/components/layout/OperatorNotice';
 
 export const metadata: Metadata = { title: 'Terms of Service | CS2 Practice', description: 'Terms for CS2 Practice training, accounts, AI Coach, cloud sync, and Pro subscriptions.', alternates: { canonical: '/terms' } };
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => <section><h2 className="mb-3 text-xl font-semibold">{title}</h2><div className="space-y-3 text-gray-300">{children}</div></section>;
@@ -8,7 +9,8 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 export default function TermsPage() {
   return <div className="flex min-h-screen flex-col"><Header /><main className="flex-1 px-4 py-12"><div className="container mx-auto max-w-3xl">
     <h1 className="mb-8 text-3xl font-bold">Terms of Service</h1><div className="prose prose-invert prose-gray max-w-none space-y-7">
-      <p className="text-gray-400">Last updated: July 15, 2026</p>
+      <p className="text-gray-400">Last updated: November 15, 2026</p>
+      <OperatorNotice className="text-gray-400" />
       <Section title="1. Agreement"><p>By using CS2 Practice, you agree to these Terms and our Privacy Policy. If you do not agree, do not use the service.</p></Section>
       <Section title="2. Service"><p>CS2 Practice provides browser-based aim drills, settings resources, local statistics, optional accounts, a limited free cloud baseline, AI-generated coaching, and Pro full-history sync, plans, and reports. Features may change as the product develops.</p></Section>
       <Section title="3. Accounts"><p>You are responsible for access to your account and for providing accurate information. Tell us promptly if you believe the account has been compromised. We may suspend accounts used for abuse, fraud, attacks, or unlawful activity.</p></Section>
