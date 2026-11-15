@@ -336,6 +336,7 @@ export const translations = {
     // Footer Links
     footer_about: 'About',
     footer_contact: 'Contact',
+    footer_pricing: 'Pricing',
     footer_terms: 'Terms of Service',
     footer_privacy: 'Privacy Policy',
   },
@@ -673,6 +674,7 @@ export const translations = {
     // Footer Links
     footer_about: '关于',
     footer_contact: '联系我们',
+    footer_pricing: '定价',
     footer_terms: '服务条款',
     footer_privacy: '隐私政策',
   },

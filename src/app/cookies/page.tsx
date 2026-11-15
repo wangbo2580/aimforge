@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
+import OperatorNotice from '@/components/layout/OperatorNotice';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | CS2 Practice',
@@ -23,7 +24,8 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: July 15, 2026</p>
+            <p className="text-gray-400">Last updated: November 15, 2026</p>
+            <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
               <p>

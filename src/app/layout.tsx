@@ -7,6 +7,7 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PlausibleAnalytics from '@/components/PlausibleAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
+import SiteFooter from '@/components/layout/SiteFooter';
 
 const inter = Inter({ subsets: ['latin'] });
 const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
@@ -57,6 +58,7 @@ export default function RootLayout({
         <Providers>
           <RetentionTracker />
           {children}
+          <SiteFooter />
           <FeedbackButton />
         </Providers>
       </body>

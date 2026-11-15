@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/tools/mouse-polling-rate-test`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/tools/mouse-double-click-test`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/guides`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/upgrade`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
