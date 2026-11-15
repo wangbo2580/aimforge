@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import OperatorNotice from '@/components/layout/OperatorNotice';
+import AiCoachDisclosure from '@/components/billing/AiCoachDisclosure';
 
 export const metadata: Metadata = {
   title: 'About | CS2 Practice',
@@ -91,7 +92,7 @@ export default function AboutPage() {
                 <li>A 90-second pre-queue check with a focused 5-minute follow-up routine</li>
                 <li>Three training modes: Gridshot, Tracking, and Flicking</li>
                 <li>CS2-style sensitivity calibration with input confidence</li>
-                <li>AI Aim Coach diagnosis after warm-up</li>
+                <li>Text-only AI Aim Coach diagnosis after warm-up</li>
                 <li>A sensitivity converter if you switch between games</li>
                 <li>Pro player settings database &mdash; s1mple, ZywOo, donk, NiKo, m0NESY, and more</li>
                 <li>CS2 crosshair code library with one-click copy</li>
@@ -103,8 +104,9 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">How it&apos;s built</h2>
               <p className="text-gray-300">
                 CS2 Practice runs on Next.js and uses the HTML Canvas API for rendering the training modes.
-                The drills and click processing run in your browser. Optional account features use Supabase for authentication and the training history you explicitly choose to save; PayPal handles Pro subscriptions, and the AI Coach uses a server endpoint for generated analysis. The site is hosted on Vercel for fast worldwide delivery.
+                The drills and click processing run in your browser. Optional account features use Supabase for authentication and the training history you explicitly choose to save. Earlier Pro subscriptions were processed by PayPal. Paid checkout is temporarily unavailable while payment integration is in progress. The site is hosted on Vercel for fast worldwide delivery.
               </p>
+              <AiCoachDisclosure className="text-gray-300 mt-3" />
               <p className="text-gray-300 mt-3">
                 It&apos;s a side project. I work on it when I have time, which usually means after a frustrating
                 session of getting one-tapped on Mirage.

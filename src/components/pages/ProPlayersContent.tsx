@@ -8,6 +8,7 @@ import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 
 interface ProPlayersContentProps {
   featured: ProPlayer[];
@@ -94,7 +95,7 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
             onClick={() => trackEvent('pro_beta_details_click', { source: 'pro_hero' })}
             className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-5 py-3 font-semibold text-yellow-100 transition-colors hover:border-yellow-300"
           >
-            {isPro ? text('Start Pro-guided warm-up', '开始 Pro 指导热身') : text('Unlock AI Coach Pro', '解锁 AI Coach Pro')}
+            {isPro ? text('Start Pro-guided warm-up', '开始 Pro 指导热身') : <CheckoutPausedLabel />}
           </UpgradeLink>
         </div>
       </div>

@@ -78,9 +78,12 @@ export default function CookiePolicyPage() {
 
             <Section title="6. PayPal and external websites">
               <p>
-                When you start or manage a subscription, PayPal may set cookies and process device, account, fraud-
-                prevention, and payment information under PayPal&apos;s own policies. External sites reached through ads,
-                affiliate links, or resources apply their own cookie choices and are not controlled by this policy.
+                PayPal may set cookies and process device, account, fraud-prevention, and payment information
+                under PayPal&apos;s own policies when you manage a subscription that was already purchased through
+                PayPal. This site does not currently send you to PayPal to start a new subscription, because paid
+                checkout is temporarily unavailable while payment integration is in progress. External sites reached
+                through ads, affiliate links, or resources apply their own cookie choices and are not controlled by
+                this policy.
               </p>
             </Section>
 

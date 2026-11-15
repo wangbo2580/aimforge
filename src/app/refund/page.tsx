@@ -29,8 +29,10 @@ export default function RefundPolicyPage() {
 
             <Section title="1. Scope">
               <p>
-                This policy applies to CS2 Practice Pro subscriptions purchased through PayPal. It should be read
-                together with our <Link href="/terms" className="text-blue-400 hover:underline">Terms of Service</Link>.
+                Paid checkout is temporarily unavailable while payment integration is in progress, so this
+                policy is not an invitation to start a subscription today. It applies to CS2 Practice Pro
+                subscriptions that were purchased through PayPal. It should be read together with our{' '}
+                <Link href="/terms" className="text-blue-400 hover:underline">Terms of Service</Link>.
                 Nothing in this policy limits refund or cancellation rights that cannot be excluded under applicable law.
               </p>
             </Section>

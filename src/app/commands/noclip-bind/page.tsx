@@ -294,8 +294,8 @@ export default async function NoclipBindPage() {
                 <Link href="/commands/cheats-commands-list" className="text-blue-400 hover:underline">
                   the full sv_cheats commands list
                 </Link>{' '}
-                — show impacts, infinite ammo, bot freeze, and the wallhack/ESP-style commands for
-                vision-checking your own crosshair placement. The second is{' '}
+                — show impacts, infinite ammo, bot freeze, and the official sv_cheats visibility overlay for
+                checking your own crosshair placement. The second is{' '}
                 <Link href="/commands/jumpthrow-bind" className="text-blue-400 hover:underline">
                   the jumpthrow bind
                 </Link>

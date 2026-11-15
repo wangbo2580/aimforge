@@ -10,6 +10,7 @@ import AiCoachFollowUp from '@/components/game/AiCoachFollowUp';
 import SensitivityCoachCard from '@/components/game/SensitivityCoachCard';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
@@ -883,7 +884,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 }}
                 className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
               >
-                {isPro ? 'View weekly report' : 'Unlock Pro — $4.99/mo'}
+                {isPro ? 'View weekly report' : <CheckoutPausedLabel />}
               </UpgradeLink>
             </div>
 
@@ -922,8 +923,10 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </div>
 
             <div className="mt-5 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-gray-300">
-              Pro is $4.99/month and includes unlimited AI Coach follow-ups, automatic deep
-              analysis, synced history, weekly reports, personal plans, and an ad-free site.
+              Planned Pro is $4.99/month or $39.99/year and includes unlimited text-only AI Coach
+              follow-ups, automatic deep analysis, synced history, weekly reports, personal plans,
+              and an ad-free site. Paid checkout is temporarily unavailable while payment integration
+              is in progress.
             </div>
           </section>
 

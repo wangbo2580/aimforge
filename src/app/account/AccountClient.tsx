@@ -6,7 +6,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { syncLocalHistory } from '@/lib/sync/history-sync';
 import { useCloudSyncPreference } from '@/lib/sync/preference';
 import AuthButton from '@/components/auth/AuthButton';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useTranslation } from '@/lib/i18n';
 import { useGameStore } from '@/store/game-store';
 import { baselineModeLabel, buildBaselineSnapshot, mergeBaselineRuns } from '@/lib/baseline';
 import { trackEvent } from '@/lib/analytics';
@@ -26,6 +26,7 @@ interface Props {
 
 export default function AccountClient({ user, plan }: Props) {
   const { locale } = useI18n();
+  const { t } = useTranslation();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
   const trainingHistory = useGameStore((state) => state.trainingHistory);
   const cloudBaseline = useCloudBaseline(Boolean(user));
@@ -241,6 +242,12 @@ export default function AccountClient({ user, plan }: Props) {
             <div className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${planBadge}`}>
               {plan === 'pro' ? text('Pro active', 'Pro 已生效') : text('Free plan', '免费版')}
             </div>
+            {plan !== 'pro' && (
+              <p className="mt-3 text-sm leading-6 text-gray-300">
+                {t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}{' '}
+                {text('Planned Pro prices are $4.99/month or $39.99/year.', '计划中的 Pro 价格为每月 $4.99 或每年 $39.99。')}
+              </p>
+            )}
           </div>
         </div>
       </div>

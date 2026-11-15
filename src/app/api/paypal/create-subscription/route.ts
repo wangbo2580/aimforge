@@ -1,11 +1,17 @@
-// 创建 PayPal 订阅 → 返回 approve URL。登录必需；已是 Pro 则拒绝。
+// 新建 PayPal 订阅已暂停。暂停期间不得返回 approveUrl，也不得调用 PayPal 创建订阅。
+// Webhook 与已有订阅的取消 / 状态读取不在这条路由里。
 
 import { NextResponse } from 'next/server';
 import { getEntitlements } from '@/lib/entitlements';
 import { createSubscription, paypalConfigured } from '@/lib/paypal';
 import { subscriptionPlan } from '@/lib/checkout-response';
+import { PAID_CHECKOUT_PAUSED, pausedCheckoutPayload } from '@/lib/checkout-pause';
 
 export async function POST(request: Request) {
+  if (PAID_CHECKOUT_PAUSED) {
+    return NextResponse.json(pausedCheckoutPayload(), { status: 503 });
+  }
+
   if (!paypalConfigured()) {
     return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   }

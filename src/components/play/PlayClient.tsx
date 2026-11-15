@@ -12,6 +12,7 @@ import { useEntitlements } from '@/lib/entitlements/context';
 import { useGameStore } from '@/store/game-store';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 
 export default function PlayClient() {
   const { t } = useTranslation();
@@ -249,7 +250,7 @@ export default function PlayClient() {
                       }
                       className="rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
                     >
-                      {isPro ? text('View weekly report', '查看每周报告') : text('Unlock Pro — $4.99/mo', '解锁 Pro — 每月 $4.99')}
+                      {isPro ? text('View weekly report', '查看每周报告') : <CheckoutPausedLabel />}
                     </UpgradeLink>
                     <Link
                       href={primaryWarmupHref}

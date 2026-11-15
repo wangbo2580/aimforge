@@ -5,6 +5,7 @@ import { commands } from '@/data/commands';
 import TrackedLink from '@/components/ui/TrackedLink';
 import PracticeConfigWorkbench from '@/components/commands/PracticeConfigWorkbench';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
+import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
@@ -71,7 +72,7 @@ export default async function CommandsHubPage() {
     'cheats-commands-list': { title: '训练服指令大全', description: '私服练习常用的 sv_cheats 指令合集。' },
     'noclip-bind': { title: '穿墙飞行绑定', description: '快速移动到投掷点，提高道具练习效率。' },
     'bhop-console': { title: '连跳训练指令', description: '在私人服务器中配置连跳与空中加速。' },
-    'esp-command-practice': { title: '透视练习指令', description: '仅用于私服预瞄和站位练习。' },
+    'esp-command-practice': { title: '私人服务器骨骼显示', description: '官方 sv_cheats 指令，只用于离线或私人服务器的预瞄核对。' },
   };
   const legalCommands = commands.filter((command) =>
     ['jumpthrow-bind', 'plant-bomb-bind', 'scroll-wheel-jump-bind', 'fps-max-bind', 'bind-say-message'].includes(command.slug)
@@ -120,7 +121,7 @@ export default async function CommandsHubPage() {
             <p className={`${zh ? 'hidden' : ''} text-gray-400 text-lg max-w-2xl`}>
               Copy one complete private-server practice config, see what it changes and how to
               disable the helpers. Need one specific bind or command instead? The focused pages below keep
-              jumpthrow, bhop, noclip, ESP, and other tasks separate.
+              jumpthrow, bhop, noclip, visibility overlays, and other tasks separate.
             </p>
 
             <LandingTaskCTA
@@ -177,7 +178,7 @@ export default async function CommandsHubPage() {
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '私人服务器' : 'Private server'}</span>
               <h2 className="mt-2 text-xl font-bold text-white">{zh ? '训练指令' : 'Practice commands'}</h2>
-              <p className="mt-2 text-sm text-gray-400">{zh ? '穿墙飞行、投掷物轨迹、连跳、无限弹药和透视练习。' : 'Noclip, grenade trajectory, bhop, infinite ammo, and visibility.'}</p>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '穿墙飞行、投掷物轨迹、连跳、无限弹药和私人服务器骨骼显示。' : 'Noclip, grenade trajectory, bhop, infinite ammo, and a private-server visibility overlay.'}</p>
             </TrackedLink>
             <TrackedLink
               href="/play/quick-warmup"
@@ -205,12 +206,13 @@ export default async function CommandsHubPage() {
               <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '仅限私人服务器' : 'Private servers only'}</p>
               <h2 className="mt-1 text-2xl font-bold text-white">{zh ? '训练服指令' : 'Practice-server commands'}</h2>
               <p className="mt-2 text-sm text-gray-400">{zh ? '这些指令需要服务器控制权或 sv_cheats 1，不能用于匹配。' : 'These require server control or `sv_cheats 1`; they do not work in matchmaking.'}</p>
+              <PracticeCommandDisclosure zh={zh} className="mt-4" />
             </div>
             <div className="grid gap-6 md:grid-cols-2">{practiceCommands.map(renderCommandCard)}</div>
           </section>
 
           {/* SEO Content */}
-          {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。单动作绑定与复合输入脚本不同：旧跳投脚本受 Valve 输入规则限制。不能把所有绑定视为官方匹配或第三方平台通用安全；请核对服务器和赛事规则。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和透视练习需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们用于学习地图、投掷物和预瞄位置，在匹配服务器中会被服务端禁用。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先理解手动跳投与单动作滚轮跳的区别，备份原有绑定。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。浏览器里用 <Link href="/" className="text-blue-400 hover:underline">CS2 aim trainer</Link>，创意工坊机器人练习看 <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim maps</Link>。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
+          {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。单动作绑定与复合输入脚本不同：旧跳投脚本受 Valve 输入规则限制。不能把所有绑定视为官方匹配或第三方平台通用安全；请核对服务器和赛事规则。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和私人服务器骨骼显示需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们是官方练习指令，用于学习地图、投掷物和预瞄位置，在 Valve 匹配中会被服务端禁用。本站不出售外挂、账号、代练或游戏内物品。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先理解手动跳投与单动作滚轮跳的区别，备份原有绑定。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。浏览器里用 <Link href="/" className="text-blue-400 hover:underline">CS2 aim trainer</Link>，创意工坊机器人练习看 <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim maps</Link>。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Settings, restricted automation, and private practice</h2>
               <p>
@@ -226,7 +228,7 @@ export default async function CommandsHubPage() {
               <p className="mt-3">
                 <strong className="text-white">Practice-only commands</strong> require{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                and only run on private servers. Noclip, bhop, ESP, infinite ammo, grenade
+                and only run on private servers. Noclip, bhop, visibility overlays, infinite ammo, grenade
                 trajectory. Useless in real games, but the fastest way to learn lineups, off-angles,
                 and movement tech is on a practice server with these enabled.
               </p>
@@ -302,10 +304,10 @@ export default async function CommandsHubPage() {
                 </li>
                 <li>
                   <Link href="/commands/esp-command-practice" className="text-blue-400 hover:underline font-medium">
-                    ESP / see-through-walls
+                    Private-server visibility overlay
                   </Link>{' '}
                   — <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">ent_skeleton</code>{' '}
-                  is the CS2 replacement for the old r_drawothermodels 2. Use it to drill off-angle
+                  is the official CS2 sv_cheats replacement for the removed r_drawothermodels 2. Use it on a server you control to check off-angle
                   pre-aim.
                 </li>
               </ul>
@@ -314,8 +316,8 @@ export default async function CommandsHubPage() {
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">CS2 removed some classic commands. Here&apos;s the new equivalents.</h2>
               <p>
-                If you searched for a wallhack or god-mode command and the console said &ldquo;Unknown
-                command&rdquo;, that&apos;s because Source 2 deleted a handful of CS:GO-era commands.
+                If an older CS:GO command such as r_drawothermodels or god returns &ldquo;Unknown
+                command&rdquo;, that is because Source 2 removed a handful of those commands.
                 Replacements:
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-3">

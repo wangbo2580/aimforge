@@ -14,9 +14,9 @@ export default function AiCoachFollowUp({ clientRunId, training, diagnosis }: { 
   const [messages, setMessages] = useState<Array<{ question: string; answer: string; deep: boolean }>>([]);
   const [status, setStatus] = useState<'idle' | 'sending' | 'used' | 'error'>('idle');
   const copy = locale === 'zh' ? {
-    title: '继续问 AI 教练', subtitle: isPro ? 'Pro 可围绕本次训练持续追问，深度分析会自动启用。' : '免费用户可针对本次训练追问 1 次。', placeholder: '例如：我下一轮最应该注意什么？', send: '追问教练', sending: '教练正在分析…', signIn: '登录后可追问一次', used: '本次免费追问已使用。升级 Pro 可继续追问。', upgrade: '升级 Pro', error: '暂时无法回答，请稍后再试。', deep: '深度分析',
+    title: '继续问 AI 教练', subtitle: isPro ? 'Pro 可围绕本次训练持续追问，深度分析会自动启用。' : '免费用户可针对本次训练追问 1 次。', placeholder: '例如：我下一轮最应该注意什么？', send: '追问教练', sending: '教练正在分析…', signIn: '登录后可追问一次', used: '本次免费追问已使用。更多追问暂时无法购买，支付接入进行中。', upgrade: '接入中', error: '暂时无法回答，请稍后再试。', deep: '深度分析',
   } : {
-    title: 'Ask your AI Coach', subtitle: isPro ? 'Pro includes unlimited follow-ups for this run. Deep analysis activates automatically.' : 'Free accounts get one follow-up for this run.', placeholder: 'For example: What should I focus on next round?', send: 'Ask coach', sending: 'Coach is reviewing your run…', signIn: 'Sign in to ask one follow-up', used: 'Your free follow-up for this run is used. Upgrade to keep asking.', upgrade: 'Upgrade to Pro', error: 'The coach is unavailable right now. Please try again.', deep: 'Deep analysis',
+    title: 'Ask your AI Coach', subtitle: isPro ? 'Pro includes unlimited follow-ups for this run. Deep analysis activates automatically.' : 'Free accounts get one follow-up for this run.', placeholder: 'For example: What should I focus on next round?', send: 'Ask coach', sending: 'Coach is reviewing your run…', signIn: 'Sign in to ask one follow-up', used: 'Your free follow-up for this run is used. More follow-ups are temporarily unavailable to purchase.', upgrade: 'Integration in progress', error: 'The coach is unavailable right now. Please try again.', deep: 'Deep analysis',
   };
 
   async function submit(event: FormEvent) {
