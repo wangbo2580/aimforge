@@ -5,6 +5,7 @@ import { cookies } from 'next/headers';
 import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
+import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 
 export const metadata: Metadata = {
   title: 'CS2 sv_cheats Commands: Full Practice-Only Reference (2026)',
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   keywords: [
     'best console commands for cs2',
     'cs2 sv_cheats commands',
-    'cs2 cheat commands list',
+    'cs2 private server practice commands',
     'cs2 practice commands',
     'cs2 buddha command',
     'cs2 god mode command',
@@ -128,9 +129,10 @@ export default async function CheatsCommandsListPage() {
               CS2 sv_cheats Commands: Full Practice-Only Reference
             </h1>
             <p className="text-gray-400 text-lg">
-              Every CS2 console command worth knowing for solo practice. None of these work on Valve
-              matchmaking — they&apos;re for offline maps, private servers, and aim training routines.
+              Official CS2 console commands for solo practice on an offline map or a private server you
+              control. None of these work on Valve matchmaking.
             </p>
+            <PracticeCommandDisclosure className="mt-5" />
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
@@ -251,17 +253,17 @@ export default async function CheatsCommandsListPage() {
                 you&apos;re not typing it every time.
               </p>
 
-              <h3 className="text-lg font-semibold text-white mt-6 mb-2">ESP-style visibility (changed in CS2)</h3>
+              <h3 className="text-lg font-semibold text-white mt-6 mb-2">Private-server visibility overlay (changed in CS2)</h3>
               <p>
                 CS:GO had{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">r_drawothermodels 2</code>{' '}
-                for see-through-walls models. Valve removed it in CS2. The closest replacements are{' '}
+                for a debug model overlay. Valve removed it in CS2. The closest official replacements are{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">ent_skeleton</code>{' '}
-                (shows player skeletons through walls) and{' '}
+                (draws player skeletons through geometry on a server you control) and{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">toggle r_aoproxy_show 0 1</code>{' '}
-                (yellow visibility overlay). Full setup is on the{' '}
+                (a coarse debug outline). Full setup is on the{' '}
                 <Link href="/commands/esp-command-practice" className="text-blue-400 hover:underline">
-                  ESP practice command page
+                  private-server visibility overlay page
                 </Link>
                 .
               </p>
@@ -341,9 +343,9 @@ export default async function CheatsCommandsListPage() {
                 </Link>{' '}
                 (for movement practice),{' '}
                 <Link href="/commands/esp-command-practice" className="text-blue-400 hover:underline">
-                  ESP-style visibility
+                  private-server visibility overlay
                 </Link>{' '}
-                (for advanced practice routines), and a{' '}
+                (for pre-aim practice on a server you control), and a{' '}
                 <Link href="/commands/jumpthrow-bind" className="text-blue-400 hover:underline">
                   jumpthrow bind
                 </Link>{' '}
@@ -379,8 +381,8 @@ export default async function CheatsCommandsListPage() {
                 <p className="text-sm text-gray-400">Full bunny hop server setup.</p>
               </Link>
               <Link href="/commands/esp-command-practice" className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors block">
-                <h3 className="font-bold text-white mb-1">ESP practice commands</h3>
-                <p className="text-sm text-gray-400">CS2 replacements for r_drawothermodels.</p>
+                <h3 className="font-bold text-white mb-1">Private-server visibility overlay</h3>
+                <p className="text-sm text-gray-400">Official sv_cheats replacements for r_drawothermodels.</p>
               </Link>
             </div>
           </aside>

@@ -38,7 +38,7 @@ test('about, contact, and legal pages include the operator sentence', () => {
   }
 });
 
-test('upgrade canonical is itself and legal links stay next to PayPal copy', () => {
+test('upgrade canonical is itself and legal links stay next to paused checkout copy', () => {
   const page = source('src/app/upgrade/page.tsx');
   assert.match(page, /canonical: '\/upgrade'/);
   assert.match(page, /href="\/refund"/);
@@ -46,13 +46,17 @@ test('upgrade canonical is itself and legal links stay next to PayPal copy', () 
   assert.match(page, /href="\/privacy"/);
   assert.match(page, /href="\/cookies"/);
   assert.match(page, /href="\/contact"/);
-  assert.match(page, /Payments are handled by PayPal\./);
+  assert.match(page, /Integration in progress/);
+  assert.match(page, /接入中/);
+  assert.match(page, /temporarily unavailable/);
   assert.match(page, /\$4\.99/);
   assert.match(page, /\$39\.99/);
-  assert.match(page, /Cancel anytime\. Pro stays active until the end of the billing period\./);
+  assert.match(page, /earlier PayPal purchase/);
+  assert.doesNotMatch(page, /Payments are handled by PayPal/);
   assert.doesNotMatch(page, /creem/i);
   assert.match(source('src/app/sitemap.ts'), /\/upgrade/);
-  assert.match(source('src/app/terms/page.tsx'), /billed by PayPal/);
-  assert.match(source('src/app/privacy/page.tsx'), /PayPal processes subscription payments/);
+  assert.match(source('src/app/terms/page.tsx'), /already purchased through PayPal/);
+  assert.match(source('src/app/privacy/page.tsx'), /does not currently start a new subscription/);
   assert.match(source('src/app/refund/page.tsx'), /purchased through PayPal/);
+  assert.match(source('src/app/refund/page.tsx'), /temporarily unavailable/);
 });

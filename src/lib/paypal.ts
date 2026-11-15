@@ -1,5 +1,8 @@
 // PayPal Subscriptions 封装。sandbox / live 由 PAYPAL_ENV 决定。
 // Node runtime（用到 Buffer）——不要设 edge runtime。
+// 新建订阅在 checkout pause 期间必须失败；webhook 读取与取消仍走下面的函数。
+
+import { PAID_CHECKOUT_PAUSED } from '@/lib/checkout-pause';
 
 const base = () =>
   process.env.PAYPAL_ENV === 'live'
@@ -46,6 +49,9 @@ export async function createSubscription(params: {
   returnUrl: string;
   cancelUrl: string;
 }): Promise<{ id: string; approveUrl: string | null }> {
+  if (PAID_CHECKOUT_PAUSED) {
+    throw new Error('checkout_paused');
+  }
   const token = await getAccessToken();
   const res = await fetch(`${base()}/v1/billing/subscriptions`, {
     method: 'POST',

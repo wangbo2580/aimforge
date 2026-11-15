@@ -339,6 +339,9 @@ export const translations = {
     footer_pricing: 'Pricing',
     footer_terms: 'Terms of Service',
     footer_privacy: 'Privacy Policy',
+
+    checkout_integration_in_progress: 'Integration in progress',
+    checkout_paused_detail: 'Paid checkout is temporarily unavailable while payment integration is in progress.',
   },
 
   zh: {
@@ -677,6 +680,9 @@ export const translations = {
     footer_pricing: '定价',
     footer_terms: '服务条款',
     footer_privacy: '隐私政策',
+
+    checkout_integration_in_progress: '接入中',
+    checkout_paused_detail: '支付接入进行中，付费结账暂时不可用。',
   },
 };
 

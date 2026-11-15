@@ -4,6 +4,7 @@ import AuthButton from '@/components/auth/AuthButton';
 import ReportClient from './ReportClient';
 import Header from '@/components/layout/Header';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 
 export const metadata: Metadata = {
   title: 'Weekly Report — CS2 Practice Pro',
@@ -42,7 +43,7 @@ export default async function WeeklyReportPage() {
           source="report_gate"
           className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-500"
         >
-          Go Pro — $4.99/mo
+          <CheckoutPausedLabel />
         </UpgradeLink>
       </div>
     </>);

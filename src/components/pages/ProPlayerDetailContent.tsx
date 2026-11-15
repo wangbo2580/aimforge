@@ -11,6 +11,7 @@ import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
+import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
 
 interface ProPlayerDetailContentProps {
@@ -591,7 +592,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             }
             className="mt-3 inline-flex rounded-lg bg-yellow-500 px-4 py-2 text-sm font-bold text-gray-950 transition-colors hover:bg-yellow-400"
           >
-            {isPro ? 'Start Pro-guided warm-up' : 'Unlock Pro — $4.99/mo'}
+            {isPro ? 'Start Pro-guided warm-up' : <CheckoutPausedLabel />}
           </UpgradeLink>
         </div>
       </div>}

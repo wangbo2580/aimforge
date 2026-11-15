@@ -4,25 +4,25 @@ import Header from '@/components/layout/Header';
 import { cookies } from 'next/headers';
 import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
+import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 
 export const metadata: Metadata = {
-  title: 'CS2 ESP Command: See Through Walls in Practice Servers (2026)',
+  title: 'CS2 sv_cheats Visibility Overlay for Private-Server Practice (2026)',
   description:
-    'The CS2 commands that show enemy or bot positions through walls on practice servers. ent_skeleton for skeleton wireframes, r_aoproxy_show as a fallback, and what to use now that r_drawothermodels was removed from Source 2.',
+    'Official CS2 sv_cheats commands for an offline map or a private server you control. ent_skeleton draws a debug skeleton, r_aoproxy_show is a fallback, and r_drawothermodels was removed from Source 2. Not a cheat product and not for Valve matchmaking.',
   keywords: [
-    'cs2 esp command',
-    'cs2 wallhack command',
-    'cs2 see through walls command',
+    'cs2 sv_cheats practice commands',
     'ent_skeleton cs2',
+    'cs2 private server practice commands',
     'r_drawothermodels cs2',
-    'cs2 practice wallhack',
-    'sv_cheats wallhack',
+    'cs2 offline practice console',
+    'cs2 ent_skeleton practice',
   ],
   alternates: { canonical: '/commands/esp-command-practice' },
   openGraph: {
-    title: 'CS2 ESP / Wallhack Command for Practice Servers',
+    title: 'CS2 sv_cheats Visibility Overlay for Private Servers',
     description:
-      'ent_skeleton replaces r_drawothermodels 2 in CS2. Use it to learn off-angles, common holds, and pre-aim positions on a bot server. Legal on private servers only.',
+      'ent_skeleton replaces r_drawothermodels 2 in CS2. Use this official sv_cheats overlay to study off-angles and pre-aim on a private server you control. It does not run in Valve matchmaking.',
     url: '/commands/esp-command-practice',
     type: 'article',
   },
@@ -56,9 +56,9 @@ bind "p" "ent_clear_debug_overlays"`;
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'CS2 ESP Command: See Through Walls in Practice Servers',
+  headline: 'CS2 sv_cheats Visibility Overlay for Private-Server Practice',
   description:
-    'Step-by-step guide for the CS2 commands that show player positions through walls on a private practice server. Covers ent_skeleton, the r_drawothermodels removal in Source 2, and a full off-angle drill setup.',
+    'Official sv_cheats commands for an offline map or private server. Covers ent_skeleton, the r_drawothermodels removal in Source 2, and an off-angle practice setup. Not a cheat product.',
   datePublished: '2026-05-18',
   dateModified: '2026-05-18',
   author: {
@@ -90,7 +90,7 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 3,
-      name: 'ESP Command for Practice',
+      name: 'Private-server visibility overlay',
       item: 'https://www.cs2practice.com/commands/esp-command-practice',
     },
   ],
@@ -129,19 +129,21 @@ export default async function EspCommandPracticePage() {
               Commands
             </Link>
             <span className="text-gray-600 mx-2">/</span>
-            <span className="text-white">ESP Command for Practice</span>
+            <span className="text-white">Private-server visibility overlay</span>
           </nav>
 
           <header className="mb-8">
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              CS2 ESP Command: See Through Walls in Practice Servers
+              CS2 sv_cheats Visibility Overlay for Private-Server Practice
             </h1>
             <p className="text-gray-400 text-lg">
-              The replacement for the old{' '}
-              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400 text-base">r_drawothermodels 2</code>{' '}
-              wallhack. Works on private servers with sv_cheats 1, useful for learning off-angles
-              and pre-aim positions.
+              Official console commands for an offline map or a private server you control. With{' '}
+              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400 text-base">sv_cheats 1</code>,{' '}
+              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400 text-base">ent_skeleton</code>{' '}
+              draws a debug skeleton so you can check pre-aim and off-angles. It replaces the removed CS:GO command{' '}
+              <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400 text-base">r_drawothermodels 2</code>.
             </p>
+            <PracticeCommandDisclosure className="mt-5" />
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
@@ -152,7 +154,7 @@ export default async function EspCommandPracticePage() {
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">ent_skeleton</code>{' '}
                 draws a skeleton wireframe through walls for every player entity in the world, bots
                 included. You see the exact bone structure — head, spine, hips, limbs — which is
-                often more useful than full-model ESP because the skeleton lines up with the actual
+                often more useful than a full player-model overlay because the skeleton lines up with the actual
                 hitbox the server is checking.
               </p>
               <p className="mt-3">
@@ -167,7 +169,7 @@ export default async function EspCommandPracticePage() {
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Why r_drawothermodels 2 doesn&apos;t work anymore</h2>
               <p>
-                If you searched for CS2 wallhack commands, you probably found{' '}
+                If an older guide told you to use a removed CS:GO overlay, you probably found{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">r_drawothermodels 2</code>{' '}
                 in old guides. That was the CS:GO command — it forced enemy models to render as
                 neon-bright wireframes through walls. Source 2 removed it.
@@ -253,7 +255,7 @@ export default async function EspCommandPracticePage() {
               </ol>
               <p className="mt-4">
                 The training value is in pre-aiming{' '}
-                <strong className="text-white">before</strong> the ESP confirms — using it as
+                <strong className="text-white">before</strong> the skeleton overlay confirms — using it as
                 feedback, not as a constant overlay. If you leave skeletons on the whole match you
                 build the habit of looking at the wireframe, which doesn&apos;t transfer to real
                 games.
@@ -273,8 +275,8 @@ export default async function EspCommandPracticePage() {
                 </li>
                 <li>
                   <strong className="text-white">Faceit / ESEA / pro tournaments:</strong> Same —
-                  cheats locked. Plus those clients have their own anti-cheat layer that flags any
-                  injected wallhack, but the in-engine{' '}
+                  cheats locked. Plus those clients have their own anti-cheat layer that flags an
+                  injected third-party cheat, but the in-engine{' '}
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">ent_skeleton</code>{' '}
                   is rejected before it gets that far.
                 </li>
@@ -333,7 +335,7 @@ export default async function EspCommandPracticePage() {
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">What pairs well with this</h2>
               <p>
-                ESP commands give you visual feedback on positioning, which is most useful when
+                This official visibility overlay gives you feedback on positioning, which is most useful when
                 you&apos;re also moving freely.{' '}
                 <Link href="/commands/noclip-bind" className="text-blue-400 hover:underline">
                   The noclip bind
