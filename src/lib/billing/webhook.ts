@@ -78,12 +78,28 @@ function json(body: unknown, status = 200): Response {
 
 export const MAX_WEBHOOK_BYTES = 1_000_000;
 
+/** Persistence seam for subscription-level events (paid, canceled, refunded, ...). */
+export interface SubscriptionSyncDeps {
+  findSubscription: typeof findSubscription;
+  findUserIdForCustomer: typeof findUserIdForCustomer;
+  upsertCreemSubscription: typeof upsertCreemSubscription;
+  applyEntitlement: typeof applyEntitlement;
+}
+
+const defaultSubscriptionDeps = (): SubscriptionSyncDeps => ({
+  findSubscription,
+  findUserIdForCustomer,
+  upsertCreemSubscription,
+  applyEntitlement,
+});
+
 /** Persistence seam: production uses the Supabase repository, tests pass fakes. */
 export interface WebhookDeps {
   claimWebhookEvent: typeof claimWebhookEvent;
   processEvent: typeof processEvent;
   completeWebhookEvent: typeof completeWebhookEvent;
   failWebhookEvent: typeof failWebhookEvent;
+  subscriptionDeps?: SubscriptionSyncDeps;
 }
 
 const defaultWebhookDeps = (): WebhookDeps => ({
@@ -129,7 +145,7 @@ export async function handleCreemWebhook(request: Request, deps: WebhookDeps = d
   if (claim === 'duplicate') return json({ ok: true, duplicate: true });
 
   try {
-    const outcome = await deps.processEvent(event, eventId, eventType, mode);
+    const outcome = await deps.processEvent(event, eventId, eventType, mode, deps.subscriptionDeps);
     await deps.completeWebhookEvent(eventId);
     return json({ ok: true, ...(claim === 'retry' ? { retried: true } : {}), ...outcome }, 200);
   } catch (error) {
@@ -142,11 +158,12 @@ export async function handleCreemWebhook(request: Request, deps: WebhookDeps = d
 
 type ProcessOutcome = { ignored?: string; subscriptionId?: string; status?: BillingStatus };
 
-async function processEvent(
+export async function processEvent(
   event: CreemEvent,
   eventId: string,
   eventType: string,
   mode: CreemMode,
+  subscriptionDeps: SubscriptionSyncDeps = defaultSubscriptionDeps(),
 ): Promise<ProcessOutcome> {
   const object = record(event.object);
   const eventAt = eventTime(event);
@@ -167,27 +184,28 @@ async function processEvent(
     const subscription = record(object.subscription);
     // Only a full refund of a paid subscription revokes access; partial refunds do not.
     if (objectId(subscription) && paidAmount > 0 && refundAmount >= paidAmount) {
-      return syncSubscription(subscription, 'refunded', eventAt, mode);
+      return syncSubscription(subscription, 'refunded', eventAt, mode, subscriptionDeps);
     }
     return { ignored: 'partial_or_unknown_refund' };
   }
 
   if (eventType === 'dispute.created') {
     const subscription = record(object.subscription);
-    if (objectId(subscription)) return syncSubscription(subscription, 'disputed', eventAt, mode);
+    if (objectId(subscription)) return syncSubscription(subscription, 'disputed', eventAt, mode, subscriptionDeps);
     return { ignored: 'dispute_without_subscription' };
   }
 
   const status = statusForEvent(eventType, object.status);
   if (!status) return { ignored: 'unhandled_event' };
-  return syncSubscription(object, status, eventAt, mode);
+  return syncSubscription(object, status, eventAt, mode, subscriptionDeps);
 }
 
-async function syncSubscription(
+export async function syncSubscription(
   object: UnknownRecord,
   status: BillingStatus,
   eventAt: string,
   mode: CreemMode,
+  deps: SubscriptionSyncDeps = defaultSubscriptionDeps(),
 ): Promise<ProcessOutcome> {
   const subscriptionId = objectId(object.id);
   if (!subscriptionId) return { ignored: 'missing_subscription_id' };
@@ -196,19 +214,28 @@ async function syncSubscription(
   let plan = planForProductId(productId);
   const customerId = customerIdOf(object);
 
-  // Identity: metadata first (set at checkout), then the stored subscription row, then the customer mapping.
-  let userId = stringOrNull(record(object.metadata).userId);
-  if (!userId) {
-    const existing = await findSubscription(subscriptionId);
-    userId = existing?.user_id ?? null;
-    plan = plan ?? existing?.plan_key ?? null;
+  // Identity: a stored subscription row is authoritative. Checkout metadata (set by our
+  // own server) binds a subscription the first time it is seen; a signed event whose
+  // metadata names a different owner than the stored row is ignored instead of moving
+  // the subscription (or failing on a foreign key) — the customer mapping is the last resort.
+  const existing = await deps.findSubscription(subscriptionId);
+  const metadataUserId = stringOrNull(record(object.metadata).userId);
+  let userId: string | null;
+  if (existing) {
+    if (metadataUserId && metadataUserId !== existing.user_id) {
+      return { ignored: 'user_mismatch', subscriptionId, status };
+    }
+    userId = existing.user_id;
+    plan = plan ?? existing.plan_key;
+  } else {
+    userId = metadataUserId;
   }
-  if (!userId && customerId) userId = await findUserIdForCustomer(customerId);
+  if (!userId && customerId) userId = await deps.findUserIdForCustomer(customerId);
   if (!userId || !plan) return { ignored: 'unmappable_subscription' };
 
   const periodEnd = periodEndOf(object) ?? fallbackPeriodEnd(plan);
   const decision = entitlementFor(status, periodEnd);
-  const applied = await upsertCreemSubscription({
+  const applied = await deps.upsertCreemSubscription({
     subscriptionId,
     userId,
     plan,
@@ -221,7 +248,7 @@ async function syncSubscription(
     eventAt,
   });
   if (!applied) return { ignored: 'stale_event', subscriptionId, status };
-  await applyEntitlement(userId, decision);
+  await deps.applyEntitlement(userId, decision);
   return { subscriptionId, status };
 }
 

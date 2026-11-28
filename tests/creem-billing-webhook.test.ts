@@ -4,10 +4,12 @@ import { createHmac } from 'node:crypto';
 import {
   completeCheckoutFromProvider,
   handleCreemWebhook,
+  processEvent,
   type CheckoutCompletionDeps,
+  type SubscriptionSyncDeps,
   type WebhookDeps,
 } from '../src/lib/billing/webhook.ts';
-import type { BillingOrderRow } from '../src/lib/billing/repository.ts';
+import type { BillingOrderRow, SubscriptionRow } from '../src/lib/billing/repository.ts';
 
 const SECRET = 'whsec_c2VjcmV0LXNpZ25pbmcta2V5LTAxMjM0NTY3ODk';
 const USER = '11111111-1111-4111-8111-111111111111';
@@ -321,4 +323,129 @@ test('checkout.completed without a subscription id stores a checkout-bound refer
   assert.equal(outcome.subscriptionId, `checkout:${CHECKOUT}`);
   assert.equal(log.upserts[0].subscriptionId, `checkout:${CHECKOUT}`);
   assert.equal(log.entitlements.length, 1);
+});
+
+// ---------------------------------------------------------------------------
+// Subscription-level events (paid / canceled / refunded / ...) against the real
+// processEvent, with the subscription persistence seam faked.
+// ---------------------------------------------------------------------------
+
+const storedSubscription: SubscriptionRow = {
+  id: 10,
+  user_id: USER,
+  provider: 'creem',
+  status: 'active',
+  plan_key: 'monthly',
+  creem_subscription_id: 'sub_1',
+  creem_customer_id: 'cust_1',
+  current_period_end: '2026-12-28T00:00:00.000Z',
+  cancel_at_period_end: false,
+  last_event_at: '2026-11-28T12:00:00.000Z',
+  mode: 'test',
+};
+
+function fakeSubscriptionDeps(stored: SubscriptionRow | null) {
+  const log = {
+    finds: [] as string[][],
+    customerLookups: [] as string[],
+    upserts: [] as Record<string, unknown>[],
+    entitlements: [] as unknown[][],
+  };
+  const deps: SubscriptionSyncDeps = {
+    findSubscription: async (subscriptionId) => {
+      log.finds.push([subscriptionId]);
+      return stored && stored.creem_subscription_id === subscriptionId ? stored : null;
+    },
+    findUserIdForCustomer: async (customerId) => {
+      log.customerLookups.push(customerId);
+      return customerId === 'cust_1' ? USER : null;
+    },
+    upsertCreemSubscription: async (input) => {
+      log.upserts.push(input);
+      return true;
+    },
+    applyEntitlement: async (userId, decision) => {
+      log.entitlements.push([userId, decision]);
+    },
+  };
+  return { deps, log };
+}
+
+function subscriptionEvent(object: Record<string, unknown>): Parameters<typeof processEvent>[0] {
+  return {
+    id: 'evt_sub',
+    eventType: 'subscription.active',
+    created_at: 1764300000000,
+    object: { id: 'sub_1', mode: 'test', status: 'active', product: { id: PRODUCT }, ...object },
+  };
+}
+
+test('a subscription event never moves a stored subscription to the user named in its metadata', async () => {
+  process.env.CREEM_PRODUCT_MONTHLY = PRODUCT;
+  const { deps, log } = fakeSubscriptionDeps(storedSubscription);
+  const outcome = await processEvent(
+    subscriptionEvent({ metadata: { userId: OTHER_USER }, current_period_end_date: '2027-01-01T00:00:00.000Z' }),
+    'evt_sub',
+    'subscription.active',
+    'test',
+    deps,
+  );
+  assert.deepEqual(outcome, { ignored: 'user_mismatch', subscriptionId: 'sub_1', status: 'active' });
+  assert.equal(log.upserts.length, 0);
+  assert.equal(log.entitlements.length, 0);
+});
+
+test('a stored subscription follows the stored owner when the event carries no metadata', async () => {
+  process.env.CREEM_PRODUCT_MONTHLY = PRODUCT;
+  const { deps, log } = fakeSubscriptionDeps(storedSubscription);
+  const outcome = await processEvent(
+    subscriptionEvent({ current_period_end_date: '2027-01-01T00:00:00.000Z' }),
+    'evt_sub',
+    'subscription.active',
+    'test',
+    deps,
+  );
+  assert.deepEqual(outcome, { subscriptionId: 'sub_1', status: 'active' });
+  assert.equal(log.customerLookups.length, 0, 'the stored row is authoritative, no customer lookup');
+  assert.equal(log.upserts[0].userId, USER);
+  assert.equal(log.entitlements[0][0], USER);
+});
+
+test('a subscription seen for the first time binds to the checkout metadata user, else to the customer mapping', async () => {
+  process.env.CREEM_PRODUCT_MONTHLY = PRODUCT;
+
+  const withMetadata = fakeSubscriptionDeps(null);
+  const first = await processEvent(
+    subscriptionEvent({ metadata: { userId: USER }, customer: { id: 'cust_1' } }),
+    'evt_sub',
+    'subscription.active',
+    'test',
+    withMetadata.deps,
+  );
+  assert.deepEqual(first, { subscriptionId: 'sub_1', status: 'active' });
+  assert.equal(withMetadata.log.upserts[0].userId, USER);
+  assert.equal(withMetadata.log.customerLookups.length, 0);
+
+  const withoutMetadata = fakeSubscriptionDeps(null);
+  const second = await processEvent(
+    subscriptionEvent({ customer: { id: 'cust_1' } }),
+    'evt_sub',
+    'subscription.active',
+    'test',
+    withoutMetadata.deps,
+  );
+  assert.deepEqual(second, { subscriptionId: 'sub_1', status: 'active' });
+  assert.deepEqual(withoutMetadata.log.customerLookups, ['cust_1']);
+  assert.equal(withoutMetadata.log.upserts[0].userId, USER);
+
+  const unmappable = fakeSubscriptionDeps(null);
+  const third = await processEvent(
+    subscriptionEvent({ customer: { id: 'cust_unknown' } }),
+    'evt_sub',
+    'subscription.active',
+    'test',
+    unmappable.deps,
+  );
+  assert.deepEqual(third, { ignored: 'unmappable_subscription' });
+  assert.equal(unmappable.log.upserts.length, 0);
 });

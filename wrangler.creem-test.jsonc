@@ -1,0 +1,26 @@
+/**
+ * Creem TEST MODE worker: same code and Supabase project as production, but
+ * isolated on its own workers.dev hostname with Creem test products, a test
+ * API key and a test webhook (nothing here can move real money).
+ *
+ * Secrets: `npx wrangler secret bulk .dev.vars.creem-test --config wrangler.creem-test.jsonc`
+ * Deploy:  `npx opennextjs-cloudflare build && npx wrangler deploy --config wrangler.creem-test.jsonc`
+ *
+ * Never add routes here: the canonical hostnames belong to wrangler.jsonc.
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cs2practice-creem-test",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-06-16",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"workers_dev": true,
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true
+}
