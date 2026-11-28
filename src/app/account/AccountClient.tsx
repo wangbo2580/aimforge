@@ -395,7 +395,7 @@ export default function AccountClient({ user, plan }: Props) {
               >
                 {cancelling ? text('Cancelling…', '正在取消…') : text('Cancel subscription (PayPal)', '取消订阅（PayPal）')}
               </button>
-            ) : (
+            ) : billingProvider === 'creem' ? (
               <button
                 onClick={doManage}
                 disabled={managing}
@@ -405,7 +405,7 @@ export default function AccountClient({ user, plan }: Props) {
                   ? text('Opening portal…', '正在打开管理页…')
                   : text('Manage subscription', '管理订阅')}
               </button>
-            )}
+            ) : null}
           </div>
           {cancelMsg && <div className="mt-2 text-sm text-gray-400">{cancelMsg}</div>}
           {manageMsg && <div className="mt-2 text-sm text-gray-400">{manageMsg}</div>}

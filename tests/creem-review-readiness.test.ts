@@ -145,7 +145,13 @@ test('purchase surfaces start a Creem checkout (or show the explicit kill switch
   assert.match(account, /fetch\('\/api\/billing\/portal', \{ method: 'POST' \}\)/);
   assert.equal(account.includes('/^https:\\/\\//i.test(data.url)'), true, 'portal redirects only to an https URL');
   assert.match(account, /billingProvider === 'paypal'/);
+  // No billing record (or still loading) must not surface a dead portal button.
+  assert.match(account, /\) : billingProvider === 'creem' \? \(/);
   assert.match(account, /href="\/upgrade"/);
+
+  const accountPage = source('src/app/account/page.tsx');
+  assert.match(accountPage, /plan_expires_at/);
+  assert.match(accountPage, /plan=\{proActive \? 'pro' : 'free'\}/);
 
   const billingReturn = source('src/app/billing/return/BillingReturnClient.tsx');
   assert.match(billingReturn, /provider: 'creem'/);

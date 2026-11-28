@@ -2,6 +2,7 @@
 // 所有 Pro 功能的 API 必须用它做服务端校验，不能只靠前端隐藏。
 
 import { createClient } from '@/lib/supabase/server';
+import { isPlanActive } from '@/lib/plan-status';
 
 // Free 每周 AI Coach 次数上限；Pro 视为无限（设一个防滥用的高上限）
 export interface Entitlements {
@@ -27,10 +28,7 @@ export async function getEntitlements(): Promise<Entitlements> {
     .eq('id', user.id)
     .single();
 
-  const plan = (profile?.plan as string) ?? 'free';
-  const notExpired =
-    !profile?.plan_expires_at || new Date(profile.plan_expires_at).getTime() > Date.now();
-  const isPro = plan === 'pro' && notExpired;
+  const isPro = isPlanActive(profile?.plan, profile?.plan_expires_at);
 
   return { userId: user.id, email: user.email ?? null, isPro };
 }
