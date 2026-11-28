@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Keep Next/OpenNext builds viable on the low-memory Windows build host.
+    cpus: 1,
+  },
   async headers() {
     const feedbackInboxHeaders = [
       { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },

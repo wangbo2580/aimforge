@@ -1,0 +1,50 @@
+# Copy to `.dev.vars` and fill with the production values from Vercel
+# (Project aimforge → Settings → Environment Variables). Never commit `.dev.vars`.
+#
+# `.dev.vars` feeds both:
+#   - `opennextjs-cloudflare preview` / `wrangler dev` (local runtime)
+#   - `wrangler secret bulk .dev.vars` (Worker runtime secrets)
+# `.env.production` for `next build` is derived from this file (NEXTJS_ENV stripped).
+
+# Required by OpenNext to run the Next server in production mode inside the Worker.
+NEXTJS_ENV=production
+
+# --- Supabase (required: `secrets.required` in wrangler.jsonc) ---
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# --- AI coach (OpenRouter) ---
+OPENROUTER_API_KEY=
+AI_COACH_MODEL=
+AI_COACH_PRO_MODEL=
+
+# --- PayPal ---
+PAYPAL_ENV=
+PAYPAL_CLIENT_ID=
+PAYPAL_CLIENT_SECRET=
+PAYPAL_WEBHOOK_ID=
+PAYPAL_PLAN_ID_MONTHLY=
+PAYPAL_PLAN_ID_ANNUAL=
+
+# --- Feedback / ops ---
+FEEDBACK_HASH_SECRET=
+FEEDBACK_ADMIN_EMAILS=
+SLACK_WEBHOOK_URL=
+
+# --- Site ---
+NEXT_PUBLIC_SITE_URL=https://www.cs2practice.com
+NEXT_PUBLIC_PERSONAL_PROGRAM_OFFER_ENABLED=
+NEXT_PUBLIC_AMAZON_TAG=
+NEXT_PUBLIC_GA_ID=
+NEXT_PUBLIC_ADSENSE_CLIENT_ID=
+
+# --- Adsterra ---
+NEXT_PUBLIC_ADSTERRA_NATIVE_SRC=
+NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID=
+NEXT_PUBLIC_ADSTERRA_BANNER_SRC=
+NEXT_PUBLIC_ADSTERRA_BANNER_KEY=
+NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_SRC=
+NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_KEY=
+NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_SRC=
+NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_KEY=

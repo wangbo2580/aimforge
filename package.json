@@ -7,26 +7,31 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "test:game": "node --experimental-strip-types --test tests/game-runtime.test.ts tests/training-comparison.test.ts tests/weekly-report-comparison.test.ts tests/difficulty-coach.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.110.0",
     "csgo-sharecode": "7.0.1",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.169.0"
   },
   "overrides": {
     "postcss": "8.5.29",

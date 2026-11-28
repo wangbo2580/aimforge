@@ -1,0 +1,30 @@
+/**
+ * Cloudflare Workers + OpenNext configuration for cs2practice.com.
+ * Secrets are set with `wrangler secret bulk .dev.vars`; never commit live values.
+ *
+ * Routing: Workers Routes on the existing (proxied) DNS records, so no DNS
+ * changes are required to cut over from Vercel. Switch to `custom_domain: true`
+ * later only after deleting the Vercel A/CNAME records in the dashboard.
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cs2practice",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-06-16",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"routes": [
+		{ "pattern": "cs2practice.com/*", "zone_name": "cs2practice.com" },
+		{ "pattern": "www.cs2practice.com/*", "zone_name": "cs2practice.com" }
+	],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"secrets": {
+		"required": ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]
+	}
+}
