@@ -3,6 +3,7 @@
 
 import { NextResponse } from 'next/server';
 import { getEntitlements } from '@/lib/entitlements';
+import { getBillingProvider } from '@/lib/billing/repository';
 
 function accountEmailHint(value: string | null): string | null {
   if (!value) return null;
@@ -13,9 +14,20 @@ function accountEmailHint(value: string | null): string | null {
 
 export async function GET() {
   const ent = await getEntitlements();
+  // Only Pro users have a billing record worth looking up; a lookup failure must never
+  // break the entitlement response the whole UI depends on.
+  let billingProvider: 'creem' | 'paypal' | null = null;
+  if (ent.isPro && ent.userId) {
+    try {
+      billingProvider = await getBillingProvider(ent.userId);
+    } catch {
+      billingProvider = null;
+    }
+  }
   return NextResponse.json({
     isPro: ent.isPro,
     signedIn: Boolean(ent.userId),
     emailHint: accountEmailHint(ent.email),
+    billingProvider,
   });
 }

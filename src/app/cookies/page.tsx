@@ -24,7 +24,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: November 15, 2026</p>
+            <p className="text-gray-400">Last updated: November 28, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
@@ -76,14 +76,12 @@ export default function CookiePolicyPage() {
               <p>Active Pro members receive an ad-free site, but essential account technologies and service measurement may still operate.</p>
             </Section>
 
-            <Section title="6. PayPal and external websites">
+            <Section title="6. Creem, PayPal and external websites">
               <p>
-                PayPal may set cookies and process device, account, fraud-prevention, and payment information
-                under PayPal&apos;s own policies when you manage a subscription that was already purchased through
-                PayPal. This site does not currently send you to PayPal to start a new subscription, because paid
-                checkout is temporarily unavailable while payment integration is in progress. External sites reached
-                through ads, affiliate links, or resources apply their own cookie choices and are not controlled by
-                this policy.
+                Creem may set cookies and process device, account, fraud-prevention, and payment information under
+                Creem&apos;s own policies when you start or manage a Pro subscription. PayPal may do the same for a
+                subscription that was already purchased through PayPal. External sites reached through ads,
+                affiliate links, or resources apply their own cookie choices and are not controlled by this policy.
               </p>
             </Section>
 

@@ -18,6 +18,7 @@ import BaselineProPreview from '@/components/training/BaselineProPreview';
 import NextSessionCard from '@/components/training/NextSessionCard';
 import { summarizeTrainingDays } from '@/lib/training-days';
 import { trackTrainingDayMilestones } from '@/lib/training-retention';
+import { CHECKOUT_DISABLED } from '@/lib/checkout-status';
 
 interface Props {
   user: { id: string; email: string; name: string; avatarUrl: string } | null;
@@ -43,6 +44,9 @@ export default function AccountClient({ user, plan }: Props) {
   const [syncMsg, setSyncMsg] = useState('');
   const [cancelling, setCancelling] = useState(false);
   const [cancelMsg, setCancelMsg] = useState('');
+  const [billingProvider, setBillingProvider] = useState<'creem' | 'paypal' | null>(null);
+  const [managing, setManaging] = useState(false);
+  const [manageMsg, setManageMsg] = useState('');
   const [deletingCloud, setDeletingCloud] = useState(false);
   const { preference, setPreference } = useCloudSyncPreference();
   const handledSaveReturn = useRef(false);
@@ -51,6 +55,28 @@ export default function AccountClient({ user, plan }: Props) {
   useEffect(() => {
     localeRef.current = locale;
   }, [locale]);
+
+  // Which provider manages this Pro account (Creem portal vs. legacy PayPal cancel).
+  // Read from the server's billing records; the client never supplies a customer id.
+  useEffect(() => {
+    if (plan !== 'pro') return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const response = await fetch('/api/me', { cache: 'no-store' });
+        const data = response.ok ? await response.json() : null;
+        if (cancelled) return;
+        setBillingProvider(
+          data?.billingProvider === 'creem' || data?.billingProvider === 'paypal' ? data.billingProvider : null,
+        );
+      } catch {
+        if (!cancelled) setBillingProvider(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [plan]);
 
   const formatSyncResult = (result: Awaited<ReturnType<typeof syncLocalHistory>>, automatic = false) => {
     if (!('synced' in result)) return text(`Sync error: ${result.error}`, `同步失败：${result.error}`);
@@ -222,6 +248,27 @@ export default function AccountClient({ user, plan }: Props) {
     setCancelling(false);
   };
 
+  const doManage = async () => {
+    setManaging(true);
+    setManageMsg('');
+    try {
+      const res = await fetch('/api/billing/portal', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && typeof data.url === 'string' && /^https:\/\//i.test(data.url)) {
+        window.location.assign(data.url);
+        return;
+      }
+      setManageMsg(
+        data?.error === 'no_billing_customer'
+          ? text('No billing record was found for this account. Contact us for help.', '未找到该账号的账单记录，请联系我们处理。')
+          : text('Could not open the billing portal right now. Please try again later.', '暂时无法打开账单管理页，请稍后重试。'),
+      );
+    } catch {
+      setManageMsg(text('Could not open the billing portal right now. Please try again later.', '暂时无法打开账单管理页，请稍后重试。'));
+    }
+    setManaging(false);
+  };
+
   const planBadge =
     plan === 'pro' ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-200';
 
@@ -242,12 +289,23 @@ export default function AccountClient({ user, plan }: Props) {
             <div className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${planBadge}`}>
               {plan === 'pro' ? text('Pro active', 'Pro 已生效') : text('Free plan', '免费版')}
             </div>
-            {plan !== 'pro' && (
-              <p className="mt-3 text-sm leading-6 text-gray-300">
-                {t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}{' '}
-                {text('Planned Pro prices are $4.99/month or $39.99/year.', '计划中的 Pro 价格为每月 $4.99 或每年 $39.99。')}
-              </p>
-            )}
+            {plan !== 'pro' &&
+              (CHECKOUT_DISABLED ? (
+                <p className="mt-3 text-sm leading-6 text-gray-300">
+                  {t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}{' '}
+                  {text('Planned Pro prices are $4.99/month or $39.99/year.', '计划中的 Pro 价格为每月 $4.99 或每年 $39.99。')}
+                </p>
+              ) : (
+                <p className="mt-3 text-sm leading-6 text-gray-300">
+                  {text(
+                    'Pro is $4.99/month or $39.99/year: weekly reports, personal plans, unlimited AI Coach and an ad-free site. Secure checkout by Creem.',
+                    'Pro 为每月 $4.99 或每年 $39.99：每周报告、个性化计划、不限次数 AI Coach 和无广告站点。由 Creem 安全结账。',
+                  )}{' '}
+                  <Link href="/upgrade" className="font-semibold text-blue-300 underline">
+                    {text('Upgrade to Pro', '升级 Pro')}
+                  </Link>
+                </p>
+              ))}
           </div>
         </div>
       </div>
@@ -329,15 +387,36 @@ export default function AccountClient({ user, plan }: Props) {
             >
               {text('View weekly report', '查看每周报告')}
             </Link>
-            <button
-              onClick={doCancel}
-              disabled={cancelling}
-              className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-800 disabled:opacity-60"
-            >
-              {cancelling ? text('Cancelling…', '正在取消…') : text('Cancel subscription', '取消订阅')}
-            </button>
+            {billingProvider === 'paypal' ? (
+              <button
+                onClick={doCancel}
+                disabled={cancelling}
+                className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-800 disabled:opacity-60"
+              >
+                {cancelling ? text('Cancelling…', '正在取消…') : text('Cancel subscription (PayPal)', '取消订阅（PayPal）')}
+              </button>
+            ) : (
+              <button
+                onClick={doManage}
+                disabled={managing}
+                className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-800 disabled:opacity-60"
+              >
+                {managing
+                  ? text('Opening portal…', '正在打开管理页…')
+                  : text('Manage subscription', '管理订阅')}
+              </button>
+            )}
           </div>
           {cancelMsg && <div className="mt-2 text-sm text-gray-400">{cancelMsg}</div>}
+          {manageMsg && <div className="mt-2 text-sm text-gray-400">{manageMsg}</div>}
+          {billingProvider === 'creem' && (
+            <p className="mt-3 text-xs leading-5 text-gray-500">
+              {text(
+                'Billing is managed by Creem, our Merchant of Record. Cancel from the portal; Pro stays active until the end of the paid period.',
+                '账单由我们的商户记录方（Merchant of Record）Creem 管理。可在管理页取消；取消后 Pro 保留到已付周期结束。',
+              )}
+            </p>
+          )}
         </div>
       ) : null}
 

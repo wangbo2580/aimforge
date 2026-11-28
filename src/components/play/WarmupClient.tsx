@@ -15,6 +15,7 @@ import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
+import { CHECKOUT_DISABLED } from '@/lib/checkout-status';
 import {
   CS2_WARMUP_ROUTINE_ID,
   getAdaptiveStepConfig,
@@ -923,10 +924,15 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </div>
 
             <div className="mt-5 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-gray-300">
-              Planned Pro is $4.99/month or $39.99/year and includes unlimited text-only AI Coach
-              follow-ups, automatic deep analysis, synced history, weekly reports, personal plans,
-              and an ad-free site. Paid checkout is temporarily unavailable while payment integration
-              is in progress.
+              {CHECKOUT_DISABLED
+                ? text(
+                  'Planned Pro is $4.99/month or $39.99/year and includes unlimited text-only AI Coach follow-ups, automatic deep analysis, synced history, weekly reports, personal plans, and an ad-free site. Paid checkout is temporarily unavailable while payment integration is in progress.',
+                  '计划中的 Pro 为每月 $4.99 或每年 $39.99，包含不限次数的纯文本 AI Coach 追问、自动深度分析、云端同步历史、每周报告、个性化计划和无广告站点。支付接入进行中，付费结账暂时不可用。',
+                )
+                : text(
+                  'Pro is $4.99/month or $39.99/year and includes unlimited text-only AI Coach follow-ups, automatic deep analysis, synced history, weekly reports, personal plans, and an ad-free site. Secure checkout by Creem; cancel anytime from Account.',
+                  'Pro 为每月 $4.99 或每年 $39.99，包含不限次数的纯文本 AI Coach 追问、自动深度分析、云端同步历史、每周报告、个性化计划和无广告站点。由 Creem 安全结账，可随时在账号页取消。',
+                )}
             </div>
           </section>
 

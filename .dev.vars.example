@@ -27,6 +27,21 @@ PAYPAL_WEBHOOK_ID=
 PAYPAL_PLAN_ID_MONTHLY=
 PAYPAL_PLAN_ID_ANNUAL=
 
+# --- Creem (Pro checkout, webhook, customer portal) ---
+# CREEM_MODE must be exactly "test" or "prod". Checkout stays disabled (503, no order
+# created) until CREEM_MODE + CREEM_API_KEY + CREEM_WEBHOOK_SECRET + both product IDs
+# are present for the same environment. Test and Production keys/products are never mixed.
+CREEM_MODE=
+CREEM_API_KEY=
+CREEM_WEBHOOK_SECRET=
+CREEM_PRODUCT_MONTHLY=
+CREEM_PRODUCT_ANNUAL=
+# Emergency kill switch: "true" turns every purchase button back into the
+# "integration in progress" label and makes /api/checkout/creem answer 503.
+# Webhooks and the customer portal keep working for existing subscribers. Leave unset.
+NEXT_PUBLIC_CHECKOUT_DISABLED=
+
+
 # --- Feedback / ops ---
 FEEDBACK_HASH_SECRET=
 FEEDBACK_ADMIN_EMAILS=

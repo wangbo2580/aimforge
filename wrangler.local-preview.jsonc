@@ -1,0 +1,29 @@
+/**
+ * Local-only preview config: identical to wrangler.jsonc except that it has no
+ * `routes`. With routes present, `wrangler dev` maps every local request onto the
+ * `cs2practice.com` host and the Next config's "cs2practice.com -> www" permanent
+ * redirect fires for every path, so nothing can be smoke-tested locally.
+ *
+ *   npx opennextjs-cloudflare build
+ *   npx opennextjs-cloudflare preview --config wrangler.local-preview.jsonc
+ *
+ * Never deploy with this file; secrets still come from .dev.vars.
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cs2practice-local-preview",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-06-16",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"secrets": {
+		"required": ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]
+	}
+}

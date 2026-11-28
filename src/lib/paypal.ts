@@ -1,8 +1,8 @@
-// PayPal Subscriptions 封装。sandbox / live 由 PAYPAL_ENV 决定。
-// Node runtime（用到 Buffer）——不要设 edge runtime。
-// 新建订阅在 checkout pause 期间必须失败；webhook 读取与取消仍走下面的函数。
-
-import { PAID_CHECKOUT_PAUSED } from '@/lib/checkout-pause';
+// Legacy PayPal Subscriptions client, retained only for subscriptions that were
+// purchased before Creem became the processor: webhook verification, status reads
+// and cancellation. New subscriptions are created through Creem (/api/checkout/creem);
+// the PayPal create-subscription route is retired with 410 and must not be revived.
+// sandbox / live 由 PAYPAL_ENV 决定。Node runtime（用到 Buffer）——不要设 edge runtime。
 
 const base = () =>
   process.env.PAYPAL_ENV === 'live'
@@ -41,37 +41,6 @@ export interface PayPalSubscription {
   custom_id?: string;
   billing_info?: { next_billing_time?: string };
   links?: PayPalLink[];
-}
-
-export async function createSubscription(params: {
-  planId: string;
-  userId: string;
-  returnUrl: string;
-  cancelUrl: string;
-}): Promise<{ id: string; approveUrl: string | null }> {
-  if (PAID_CHECKOUT_PAUSED) {
-    throw new Error('checkout_paused');
-  }
-  const token = await getAccessToken();
-  const res = await fetch(`${base()}/v1/billing/subscriptions`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      plan_id: params.planId,
-      custom_id: params.userId,
-      application_context: {
-        brand_name: 'CS2 Practice',
-        user_action: 'SUBSCRIBE_NOW',
-        shipping_preference: 'NO_SHIPPING',
-        return_url: params.returnUrl,
-        cancel_url: params.cancelUrl,
-      },
-    }),
-  });
-  if (!res.ok) throw new Error(`create subscription failed: ${res.status} ${await res.text()}`);
-  const data = (await res.json()) as PayPalSubscription;
-  const approve = (data.links ?? []).find((l) => l.rel === 'approve');
-  return { id: data.id, approveUrl: approve?.href ?? null };
 }
 
 export async function getSubscription(subscriptionId: string): Promise<PayPalSubscription> {

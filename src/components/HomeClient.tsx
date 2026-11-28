@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import AiCoachDisclosure from '@/components/billing/AiCoachDisclosure';
+import { CHECKOUT_DISABLED } from '@/lib/checkout-status';
 
 export default function HomeClient() {
   const { t } = useTranslation();
@@ -270,7 +271,15 @@ export default function HomeClient() {
                 <div className="rounded-xl border border-gray-700 bg-gray-900 p-5"><p className="font-bold text-white">{zh ? '免费训练闭环' : 'Free training loop'}</p><p className="mt-2 text-sm text-gray-400">{zh ? '训练 → AI 总结 → 免费追问一次' : 'Train → AI summary → one free follow-up'}</p></div>
                 <div className="rounded-xl border border-blue-500/40 bg-blue-500/10 p-5"><p className="font-bold text-blue-100">Pro</p><p className="mt-2 text-sm text-blue-100/80">{zh ? '完整跨设备历史 → 持续追问 → 长期趋势 → 每周计划' : 'Complete cross-device history → ongoing coaching → long-term trends → weekly plan'}</p></div>
                 <UpgradeLink href={isPro ? '/account/report' : '/upgrade'} source="homepage_pro_section" className="sm:col-span-2 rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-500">{isPro ? (zh ? '查看我的每周报告' : 'View my weekly report') : (zh ? '查看 Pro 如何帮助你进步' : 'See how Pro helps you improve')}</UpgradeLink>
-                {!isPro && <p className="sm:col-span-2 text-center text-sm text-gray-400">{t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}</p>}
+                {!isPro && (
+                  <p className="sm:col-span-2 text-center text-sm text-gray-400">
+                    {CHECKOUT_DISABLED
+                      ? `${t('checkout_integration_in_progress')} — ${t('checkout_paused_detail')}`
+                      : (zh
+                        ? '$4.99/月或 $39.99/年 · Creem 安全结账 · 可随时在账号页取消'
+                        : '$4.99/month or $39.99/year · Secure checkout by Creem · Cancel anytime from Account')}
+                  </p>
+                )}
                 <AiCoachDisclosure zh={zh} className="sm:col-span-2 text-sm leading-6 text-gray-400" />
               </div>
             </div>
