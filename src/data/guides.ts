@@ -17,6 +17,122 @@ export interface Guide {
 
 export const guides: Guide[] = [
   {
+    slug: 'donk-sensitivity',
+    title: 'donk Sensitivity in CS2: 1.25 Sens @ 800 DPI (1000 eDPI)',
+    titleZh: 'donk 的 CS2 灵敏度：1.25 sens @ 800 DPI（1000 eDPI）',
+    description: `donk (Danil Kryshkovets, Team Spirit) plays 1.25 sens @ 800 DPI = 1000 eDPI ≈ 41.6 cm/360 on 1280x960 stretched. What eDPI and cm/360 mean, why pros go slow, and how to test it yourself.`,
+    descriptionZh: `donk（Danil Kryshkovets，Team Spirit）使用 1.25 sens @ 800 DPI = 1000 eDPI ≈ 41.6 cm/360，1280x960 拉伸。通俗解释 eDPI 与 cm/360，为什么职业选手用慢灵敏度，以及如何亲自测试。`,
+    category: 'intermediate',
+    readTime: 7,
+    author: 'CS2 Practice Team',
+    publishedAt: '2026-10-09',
+    updatedAt: '2026-10-09',
+    content: `## Who is donk?
+
+donk is **Danil Kryshkovets**, the entry fragger for **Team Spirit** and HLTV's #1 player of 2024 — the youngest ever to hold that spot. The setting people ask about most is his sensitivity, so this guide answers it directly: what the numbers mean, why they are what they are, and whether you should try them.
+
+## donk's sensitivity: the numbers
+
+- **Sensitivity: 1.25**
+- **DPI: 800**
+- **eDPI: 1.25 × 800 = 1000**
+- **Speed: ≈ 41.6 cm per 360° turn**
+- **Resolution: 1280x960 stretched (4:3)**
+
+That is the short answer. For the full current snapshot — crosshair code, viewmodel, gear and peripherals — see the [donk pro settings page](/pro/donk). This guide deliberately does not repeat that snapshot; it explains the sensitivity itself.
+
+## What eDPI means, in plain words
+
+- **DPI** (dots per inch) is how sensitive your mouse hardware is. You set it in your mouse software, not in CS2.
+- **In-game sensitivity** is a multiplier CS2 applies on top of that.
+- **eDPI = DPI × in-game sensitivity.** It merges both into one comparable number. donk's case: 800 × 1.25 = **1000 eDPI**.
+
+Why this matters: two players with the same eDPI feel roughly the same aim speed even if one runs 400 DPI × 2.5 and the other 1600 DPI × 0.625. eDPI is the fairest way to compare setups across the pro scene.
+
+## What cm/360 means, in plain words
+
+cm/360 is how many centimeters you must move your mouse across the pad to spin a full 360° in game. It is the most physical way to describe sensitivity: **a higher number means a slower turn, a lower number means a faster turn.**
+
+donk's ≈ **41.6 cm/360** means one long swipe across a large mousepad is roughly a full spin. That kind of distance needs **arm movement, not wrist flicks**. Check your own numbers with the [eDPI calculator](/tools/edpi-calculator), or use the [sensitivity converter](/tools/sensitivity-converter) to keep the same speed at a different DPI.
+
+## Why pros play low sensitivity
+
+- **Precision first:** a slower sens means small hand errors move the crosshair less — micro-corrections stay on the head.
+- **Repeatability:** large, fixed arm movements are easier to reproduce under pressure than tiny wrist twitches.
+- **Spray control:** pulling recoil patterns down is more consistent when the whole arm is anchored.
+- **Consistency over long sessions:** arm aiming spreads the load over bigger muscles and reduces jitter.
+
+The trade-off is turn speed: fast 180s and emergency close-range flicks get harder. That is why donk's 1000 eDPI actually sits at the **faster end** of the pro rifler band (roughly 600–1000 eDPI) rather than being a slow-sniper number — it suits an entry fragger who still aims with his arm.
+
+## Should you copy donk's sensitivity?
+
+Maybe — but as a **test**, not a magic fix. donk's aim comes from years of full-time practice; 1.25 @ 800 DPI is just a setting that fits his arm aiming, pad space and playstyle. Copying it does not make you donk.
+
+That said, 1000 eDPI is a mainstream, reasonable range, so trying it for a week or two is low-risk. If your desk is small, your pad is small, or you play lots of chaotic close-range fights, you may genuinely prefer something faster. Judge by your own result, not by the number on a pro's profile.
+
+## How to test donk's sens yourself (about 5 minutes to set up)
+
+1. Set your mouse software to **800 DPI** and CS2 sensitivity to **1.25** (eDPI 1000). Write down your old settings first so you can switch back.
+2. Optionally switch to **1280x960 stretched** to match his view — this changes how big targets look, not how the sensitivity feels.
+3. Run the free browser [rifle-entry warm-up](/play/routines/rifle-entry) — no install needed — or the general [warm-up routine](/play/warmup).
+4. Play a few sessions over several days, then compare your scores on the same drills against your old sensitivity.
+5. Keep it if your long-range first-shot accuracy improves without feeling too slow; if you want the same speed at a different DPI, use the [sensitivity converter](/tools/sensitivity-converter).
+
+## Bottom line
+
+donk plays **1.25 sens @ 800 DPI = 1000 eDPI ≈ 41.6 cm/360** at **1280x960 stretched** — a controlled, arm-aiming setup on the faster side of the pro rifler band. Set the numbers, warm up with the rifle-entry routine, and let your own scores decide.`,
+    contentZh: `## donk 是谁？
+
+donk 本名 **Danil Kryshkovets**，是 **Team Spirit** 的突破手，2024 年成为 HLTV 年度第一——史上最年轻。他最常被问到的设置就是灵敏度，本文直接回答：这些数字是什么意思，以及你该不该试试。
+
+## donk 的灵敏度数字
+
+- **灵敏度：1.25**
+- **DPI：800**
+- **eDPI：1.25 × 800 = 1000**
+- **速度：约 41.6 cm/360**
+- **分辨率：1280x960 拉伸（4:3）**
+
+完整设置快照（准星代码、视角模型、外设）见 [donk 选手页](/pro/donk)，本文不重复那份快照。
+
+## eDPI 是什么（通俗解释）
+
+- **DPI** 是鼠标硬件灵敏度，在鼠标软件里设置。
+- **游戏内灵敏度** 是在其上的倍率。
+- **eDPI = DPI × 游戏内灵敏度**，把两者合成一个可比较的数字。donk：800 × 1.25 = **1000 eDPI**。
+
+相同 eDPI 的两名玩家手感速度大致相同，因此 eDPI 是比较设置最公平的方式。
+
+## cm/360 是什么
+
+cm/360 指鼠标在垫上移动多少厘米才能在游戏里转满 360°。数值越大转得越慢。donk 约 **41.6 cm/360**，需要用手臂而非手腕完成整圈。用 [eDPI 计算器](/tools/edpi-calculator) 验证你自己的数字，或用 [灵敏度换算器](/tools/sensitivity-converter) 在不同 DPI 之间换算。
+
+## 为什么职业选手用低灵敏度
+
+- **精度优先**：慢灵敏度让微小误差影响更小，微调更稳。
+- **可重复**：大幅度的固定手臂动作比细小的手腕抖动更容易复现。
+- **压枪更稳**：低灵敏度下拉弹道更一致。
+
+代价是转身速度。donk 的 1000 eDPI 在职业步枪手区间（约 600–1000 eDPI）里已偏快一侧，符合突破手身份。
+
+## 该照抄吗？
+
+可以作为**测试**：1000 eDPI 是主流合理区间，试一两周风险不大。但 donk 的强来自多年全职训练，不是这一个数字。桌面小、鼠标垫小或常打近距离混战的玩家可能更适合更快的灵敏度。以你自己的成绩为准。
+
+## 如何亲自测试（约 5 分钟）
+
+1. 鼠标软件设为 **800 DPI**，CS2 灵敏度设为 **1.25**（先记下旧设置）。
+2. 可选：切到 **1280x960 拉伸** 匹配他的视野（不影响灵敏度手感）。
+3. 打开免费的浏览器版 [步枪突破热身](/play/routines/rifle-entry)，或通用 [热身流程](/play/warmup)。
+4. 连续几天多打几轮，再用同样的训练对比新旧灵敏度的成绩。
+5. 若远距离首枪精度提升且不觉太慢就保留；想换 DPI 可用 [灵敏度换算器](/tools/sensitivity-converter)。
+
+## 结论
+
+donk：**1.25 sens @ 800 DPI = 1000 eDPI ≈ 41.6 cm/360**，1280x960 拉伸。设定数字、跑热身，让成绩说话。`,
+  },
+
+  {
     slug: 'improve-aim-cs2',
     title: 'How to Improve Your Aim in CS2: Complete Guide',
     titleZh: '如何提升 CS2 瞄准能力：完整指南',
