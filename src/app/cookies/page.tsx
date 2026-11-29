@@ -24,7 +24,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: November 28, 2026</p>
+            <p className="text-gray-400">Last updated: November 29, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
@@ -62,6 +62,16 @@ export default function CookiePolicyPage() {
                 Analytics may use cookies or similar identifiers and can receive your IP address and approximate
                 location. We use these measurements to operate, secure, and improve the service, not to read your local
                 training history.
+              </p>
+              <p>
+                We use Microsoft Clarity to understand how visitors move through the site with heatmaps and masked
+                session recordings. Clarity sets first-party cookies (_clck, _clsk) and Microsoft third-party cookies
+                (CLID, MUID and related cookies) that store a pseudonymous browser identifier so page views can be
+                connected into a session; it also receives page interactions, device and browser information, and
+                approximate location. Clarity masks form input by default. For visitors in the EEA, the UK and
+                Switzerland, Clarity applies its consent mode and operates in cookieless mode with limited features
+                unless consent is granted. Microsoft processes this data under its own terms; see the Microsoft
+                Clarity privacy documentation for details and controls.
               </p>
             </Section>
 

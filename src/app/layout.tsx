@@ -5,6 +5,7 @@ import './globals.css';
 import Providers from '@/components/Providers';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PlausibleAnalytics from '@/components/PlausibleAnalytics';
+import ClarityAnalytics from '@/components/ClarityAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -55,6 +56,7 @@ export default function RootLayout({
         )}
         <PlausibleAnalytics />
         <GoogleAnalytics />
+        <ClarityAnalytics />
         <Providers>
           <RetentionTracker />
           {children}
