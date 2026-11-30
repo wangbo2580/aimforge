@@ -3519,6 +3519,95 @@ Pink+ 段你打的是前 8% 玩家。爬升放慢是因为对手真的更强,不
 - [每段要赢几场](/guides/how-many-wins-to-rank-up-cs2) — 移动的数学
 `,
   },
+  {
+    slug: 'donk-sens',
+    title: 'donk Sens in CS2: 1.25 @ 800 DPI (1000 eDPI)',
+    titleZh: 'donk 灵敏度：CS2 中 1.25 @ 800 DPI（1000 eDPI）',
+    description: 'donk sens explained: donk plays CS2 at 1.25 sensitivity @ 800 DPI = 1000 eDPI (~41.56 cm/360). Why it fits his entry role, and how to copy it in two minutes.',
+    descriptionZh: 'donk sens 一句话答案：donk 在 CS2 中使用 1.25 灵敏度 @ 800 DPI，即 1000 eDPI（约 41.56 cm/360）。为什么适合突破手，以及两分钟照抄设置。',
+    category: 'tips',
+    readTime: 3,
+    publishedAt: '2026-10-09',
+    author: 'CS2 Practice Team',
+    content: `
+## The Direct Answer
+
+**donk plays CS2 at 1.25 sensitivity @ 800 DPI = 1000 eDPI** (about 41.56 cm per 360° turn).
+
+That is the complete answer to the donk sens search. The numbers come from the published settings snapshot for Team Spirit's entry fragger, last checked October 2026. This page covers only the sens — the [full donk settings profile](/pro/donk) keeps the crosshair code, gear, resolution and viewmodel.
+
+## Why 1000 eDPI Works for donk
+
+1000 eDPI sits just above the pro rifler middle. At roughly 41.56 cm/360°, donk turns fast enough to swing wide angles on entry, while staying slow enough that long-range one-taps do not turn into jitter.
+
+Why that split fits his role:
+
+- **Entry fragger speed**: donk opens rounds for Team Spirit — wide swings, shoulder peeks, retake fights. A slower setup would delay the 180° turns his role runs on.
+- **Still in the controllable band**: 1000 eDPI is fast, but nowhere near the 1500+ zone where spray resets start drifting. Arm-driven micro-corrections stay reliable.
+- **Standard 800 DPI base**: the DPI most pros run, so sensor tracking stays predictable.
+
+One honest caveat: copying donk's sens does not give you donk's aim. Treat it as a tested starting point for an aggressive entry style — verify it feels right for your grip before committing.
+
+## How to Copy donk's Sens in Two Minutes
+
+1. **Set DPI to 800** in your mouse software (Logitech G HUB, Razer Synapse, etc.) — DPI lives in the driver, not inside CS2.
+2. **Set in-game sensitivity to 1.25** — CS2 settings → Keyboard/Mouse → Mouse Sensitivity, or type \`sensitivity 1.25\` in console.
+3. **Verify the math**: 800 × 1.25 = 1000 eDPI. Check your own numbers with the [eDPI calculator](/tools/edpi-calculator) and compare against other pro benchmarks.
+4. **Test before ranked**: ten minutes of deathmatch or a [quick warm-up](/play/quick-warmup) tells you whether 1000 eDPI feels controllable before you queue.
+
+Coming from a different DPI stage (say 400)? Do not just halve your sens — use the [sensitivity converter](/tools/sensitivity-converter) to keep your current cm/360° first, then adjust from there.
+
+## Same eDPI, Different Splits
+
+donk is not the only pro at 1000 eDPI: huNter- runs 1.25 @ 800 and stavn runs 2.5 @ 400 — identical eDPI, different sens/DPI splits. What matters for muscle memory is the resulting eDPI, not either number alone. The full comparison lives in the [pro player database](/pro); this page deliberately stays on the sens.
+
+## Quick Recap
+
+- **donk sens**: 1.25
+- **DPI**: 800
+- **eDPI**: 1000 (≈ 41.56 cm/360°)
+- Full settings snapshot: [/pro/donk](/pro/donk)
+`,
+    contentZh: `
+## 直接答案
+
+**donk 在 CS2 中使用 1.25 灵敏度 @ 800 DPI，即 1000 eDPI**（约 41.56 cm/360°）。
+
+这就是 donk sens 搜索的完整答案。数据来自 Team Spirit 突破手的公开设置快照，2026 年 10 月核对。本页只讲灵敏度——准星码、外设、分辨率和视角模型都在 [donk 完整设置页](/pro/donk)。
+
+## 为什么 1000 eDPI 适合 donk
+
+1000 eDPI 略高于职业步枪手中位。约 41.56 cm/360° 意味着转身够快，能完成突破手的大幅拉枪，又不至于快到远距离点射变成抖动。
+
+为什么这个组合契合他的角色：
+
+- **突破手速度**：donk 负责为 Team Spirit 打开局面——大幅拉枪、肩部探点、回防对枪。更慢的设置会拖慢他赖以生存的 180° 转身。
+- **仍在可控区间**：1000 eDPI 偏快，但远没到 1500+ 那种扫射重置开始漂移的区域，手臂主导的微调依然可靠。
+- **标准的 800 DPI 底数**：大多数职业选手使用的 DPI，传感器追踪表现可预测。
+
+诚实提醒：抄 donk 的灵敏度不会让你拥有 donk 的枪法。把它当作经过验证的激进突破风格起点——先确认对你的握姿顺手，再长期使用。
+
+## 两分钟照抄 donk 的灵敏度
+
+1. **DPI 设为 800**——在鼠标驱动里设置（罗技 G HUB、雷蛇 Synapse 等），DPI 不在 CS2 里改。
+2. **游戏内灵敏度设为 1.25**——CS2 设置 → 键盘/鼠标 → 鼠标灵敏度，或控制台输入 \`sensitivity 1.25\`。
+3. **验证数学**：800 × 1.25 = 1000 eDPI。用 [eDPI 计算器](/tools/edpi-calculator) 核对你的数字，并对比其他职业基准。
+4. **排位前先测试**：十分钟死斗或一次[快速热身](/play/quick-warmup)，确认 1000 eDPI 对你可控再排队。
+
+从其他 DPI 档换过来（比如 400）？不要直接把灵敏度减半——先用[灵敏度转换器](/tools/sensitivity-converter)保持你现在的 cm/360°，再从那里调整。
+
+## 相同 eDPI，不同拆分
+
+1000 eDPI 不是 donk 独有：huNter- 用 1.25 @ 800，stavn 用 2.5 @ 400——eDPI 相同，灵敏度/DPI 拆分不同。对肌肉记忆真正重要的是最终的 eDPI，不是单个数字。完整对比在[职业选手数据库](/pro)；本页刻意只讲灵敏度。
+
+## 快速回顾
+
+- **donk 灵敏度**：1.25
+- **DPI**：800
+- **eDPI**：1000（约 41.56 cm/360°）
+- 完整设置快照：[/pro/donk](/pro/donk)
+`,
+  },
 ];
 
 // 获取所有 slug
