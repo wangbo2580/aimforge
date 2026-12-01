@@ -5,6 +5,12 @@
 #   - `opennextjs-cloudflare preview` / `wrangler dev` (local runtime)
 #   - `wrangler secret bulk .dev.vars` (Worker runtime secrets)
 # `.env.production` for `next build` is derived from this file (NEXTJS_ENV stripped).
+#
+# IMPORTANT: `NEXT_PUBLIC_*` values are inlined into the browser bundle by `next build`
+# from `.env.production` only — NOT from wrangler.jsonc vars or `.dev.vars`. A value that
+# only exists at runtime is `undefined` on the client and the feature silently turns off
+# (this is how the ad slots stopped rendering after the Cloudflare migration). Run
+# `npm run check:public-env` before building; "MISSING" means add it to `.env.production`.
 
 # Required by OpenNext to run the Next server in production mode inside the Worker.
 NEXTJS_ENV=production
@@ -57,6 +63,7 @@ NEXT_PUBLIC_CLARITY_PROJECT_ID=
 NEXT_PUBLIC_ADSENSE_CLIENT_ID=
 
 # --- Adsterra ---
+# Production desktop/mobile banner values: docs/adsterra-setup.md
 NEXT_PUBLIC_ADSTERRA_NATIVE_SRC=
 NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID=
 NEXT_PUBLIC_ADSTERRA_BANNER_SRC=
