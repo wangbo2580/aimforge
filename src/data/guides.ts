@@ -3522,6 +3522,100 @@ Pink+ 段你打的是前 8% 玩家。爬升放慢是因为对手真的更强,不
 ];
 
 // 获取所有 slug
+// strat-2026-12-02-4efce8b6：cs2practice 长尾词英文指南（免费内容页，无付费墙）
+const cs2PracticeGuide: Guide = {
+  slug: 'cs2practice',
+  title: 'CS2Practice: Free CS2 Practice in Your Browser',
+  titleZh: 'CS2Practice：浏览器里的免费 CS2 Practice 练习站',
+  description: 'CS2 Practice explained: CS2Practice is a free, no-install aim training site that runs in your browser. What you can train, 3 steps to start, and FAQ.',
+  descriptionZh: 'CS2 Practice 详解：CS2Practice 是免费、无需安装、浏览器即开即玩的 CS2 练习站。能练什么、三步上手与常见问题。',
+  category: 'beginner',
+  readTime: 5,
+  publishedAt: '2026-12-02',
+  updatedAt: '2026-12-02',
+  author: 'CS2 Practice Team',
+  content: `**CS2Practice is this site**: a free, no-install CS2 Practice aim trainer that runs entirely in your browser. Open a page, click a drill, and you are training within seconds — no CS2 launch, no Workshop maps, no downloads, and nothing to pay to use the core practice tools.
+
+## What is CS2Practice?
+
+CS2Practice is a browser-based CS2 Practice training site. Every drill runs on standard web technology, so it works on any computer with a mouse — Windows, macOS or Linux — without installing anything. It is free to use: you can run the warm-up routines, check your sensitivity math, and read the guides without an account or payment. Because nothing needs to install or load a game engine, it is the fastest way to start a focused aim session.
+
+## What can you practice here?
+
+- **Aiming (flicks and clicks)** — snap to targets and click with precision. Flick drills train the fast, decisive movement you need for duels.
+- **Warm-up** — a short structured routine that gets your hands and eyes ready before you queue ranked matches.
+- **Tracking** — follow moving targets smoothly to train crosshair control and mouse-hand stability.
+- **Reaction time** — measure how quickly you respond to visual cues and practice trimming that delay.
+
+## Start in three steps
+
+1. Open the [5-minute warm-up routine](/play/warmup) and run it once. It combines Gridshot, Tracking and Flicking into one short, focused session.
+2. Enter your DPI and sensitivity in the [eDPI calculator](/tools/edpi-calculator) so your practice matches what you actually use in CS2.
+3. Compare your setup against a reference profile like [donk's CS2 settings](/pro/donk), then re-run the warm-up and see whether your numbers move.
+
+That is the whole loop. No install, no signup — repeat it a few times a week and the saved progress makes it easy to see whether accuracy or reaction time is your weak point.
+
+## Frequently asked questions
+
+### Is CS2Practice really free?
+
+Yes. The guides, warm-up routines and tools referenced on this page are free to use in your browser. There is no paywall on this content.
+
+### Do I need to install anything?
+
+No. CS2Practice runs in your browser. You need a mouse and a browser tab — nothing else.
+
+### Does browser practice replace playing CS2?
+
+No. Treat it as a warm-up and a diagnostic. A few focused minutes here before you queue will feel better than jumping into ranked cold.
+
+### How long should a session be?
+
+Five to ten minutes is enough for a warm-up. Longer sessions often train fatigue rather than aim.`,
+  contentZh: `**CS2Practice 就是本站**：一个免费、无需安装的 CS2 Practice 瞄准训练站，完全在浏览器中运行。打开页面、点击一个练习，几秒内即可开始训练——无需启动 CS2、无需 Workshop 地图、无需下载，核心练习工具也无需付费。
+
+## 什么是 CS2Practice？
+
+CS2Practice 是一个基于浏览器的 CS2 Practice 训练站。所有练习都基于标准 Web 技术，任何有鼠标的电脑——Windows、macOS 或 Linux——都无需安装即可使用。它是免费的：无需账号或付费，即可运行热身流程、核对灵敏度换算并阅读指南。由于无需安装或加载游戏引擎，这是开始一次专注瞄准训练最快的方式。
+
+## 在这里能练什么？
+
+- **瞄准（甩枪与点击）**——快速精准地锁定目标并点击，训练对决所需的果断动作。
+- **预热**——上排位前用一段短而结构化的流程让手和眼进入状态。
+- **跟枪**——平滑跟随移动目标，训练准星控制与鼠标手稳定性。
+- **反应速度**——测量你对视觉信号的反应时间，并练习缩短延迟。
+
+## 三步上手
+
+1. 打开 [5 分钟热身流程](/play/warmup) 跑一遍，Gridshot、Tracking 和 Flicking 合成一次短而专注的训练。
+2. 在 [eDPI 计算器](/tools/edpi-calculator) 中填入你的 DPI 和灵敏度，让练习与你在 CS2 中的实际设置一致。
+3. 对照参考档案如 [donk 的 CS2 设置](/pro/donk)，再跑一次热身，看数据是否变化。
+
+这就是全部流程。无需安装、无需注册——每周重复几次，保存的进度会让你清楚准确率还是反应时间是短板。
+
+## 常见问题
+
+### CS2Practice 真的免费吗？
+
+是的。本页提到的指南、热身流程和工具均可在浏览器中免费使用，内容没有付费墙。
+
+### 需要安装什么吗？
+
+不需要。CS2Practice 在浏览器中运行，你只需要一个鼠标和一个浏览器标签页。
+
+### 浏览器练习能替代打 CS2 吗？
+
+不能。把它当作热身和诊断工具，排位前在这里练几分钟，比冷启动直接进排位体验更好。
+
+### 一次练多久合适？
+
+5 到 10 分钟足够完成热身，更长的练习往往训练的是疲劳而非准星。`,
+};
+
+// 追加注册进 guides 数组：列表页、/guides/[slug] 路由与 sitemap 单一数据源自动收录
+export const registeredGuides = guides;
+registeredGuides.push(cs2PracticeGuide);
+
 export function getAllGuideSlugs(): string[] {
   return guides.map(g => g.slug);
 }
