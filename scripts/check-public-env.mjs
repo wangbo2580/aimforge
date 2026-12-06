@@ -14,7 +14,12 @@ const OPTIONAL = new Set([
   // Feature flags / optional integrations that are legitimately allowed to be unset.
   "NEXT_PUBLIC_CHECKOUT_DISABLED",
   "NEXT_PUBLIC_PERSONAL_PROGRAM_OFFER_ENABLED",
-  "NEXT_PUBLIC_AMAZON_TAG",
+  // Adsterra fallbacks / unused variants: the banner slots read DESKTOP_/MOBILE_BANNER_*
+  // first, and NATIVE_* is only needed by a `format="native"` slot.
+  "NEXT_PUBLIC_ADSTERRA_BANNER_KEY",
+  "NEXT_PUBLIC_ADSTERRA_BANNER_SRC",
+  "NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID",
+  "NEXT_PUBLIC_ADSTERRA_NATIVE_SRC",
 ]);
 
 function walk(dir, out = []) {

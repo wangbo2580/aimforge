@@ -56,7 +56,6 @@ SLACK_WEBHOOK_URL=
 # --- Site ---
 NEXT_PUBLIC_SITE_URL=https://www.cs2practice.com
 NEXT_PUBLIC_PERSONAL_PROGRAM_OFFER_ENABLED=
-NEXT_PUBLIC_AMAZON_TAG=
 NEXT_PUBLIC_GA_ID=
 # Microsoft Clarity project id (heatmaps / session recordings). Empty = script not loaded.
 NEXT_PUBLIC_CLARITY_PROJECT_ID=

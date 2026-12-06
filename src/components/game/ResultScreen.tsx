@@ -23,7 +23,7 @@ import AimEvidenceCard from '@/components/training/AimEvidenceCard';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 import { buildCoachDecision } from '@/lib/coach-decision';
 
-// 导流到已变现内容页（/pro Amazon 联盟、/crosshairs Adsterra）+ GA 事件埋点，
+// 导流到已变现内容页（/pro 详情页 Adsterra 广告位 + Pro 转化、/crosshairs Adsterra）+ GA 事件埋点，
 // 用于衡量「训练页 → 变现内容页」导流效果（复盘实验 #2）。
 function trackContentCta(target: 'pro' | 'crosshairs') {
   trackEvent('content_cta_click', {

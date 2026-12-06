@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import WarmupClient from '@/components/play/WarmupClient';
+import RoutineExplainer from '@/components/play/RoutineExplainer';
 import { AWP_FLICK_ROUTINE_ID } from '@/lib/training-routines';
 
 export const metadata: Metadata = {
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function AwpFlickRoutinePage() {
-  return <WarmupClient routineId={AWP_FLICK_ROUTINE_ID} />;
+  return (
+    <>
+      <WarmupClient routineId={AWP_FLICK_ROUTINE_ID} />
+      <RoutineExplainer routineId={AWP_FLICK_ROUTINE_ID} />
+    </>
+  );
 }

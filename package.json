@@ -12,7 +12,7 @@
     "deploy": "node scripts/check-public-env.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "node scripts/check-public-env.mjs && opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "test:game": "node --experimental-strip-types --test tests/game-runtime.test.ts tests/training-comparison.test.ts tests/weekly-report-comparison.test.ts tests/difficulty-coach.test.ts",
-    "test:billing": "node --experimental-strip-types --import ./tests/ts-loader.mjs --test tests/creem-billing-signature.test.ts tests/creem-billing-state.test.ts tests/creem-billing-webhook.test.ts tests/creem-review-readiness.test.ts tests/site-footer-upgrade.test.ts tests/plan-status.test.ts tests/clarity-analytics.test.ts tests/ad-env-contract.test.ts"
+    "test:billing": "node --experimental-strip-types --import ./tests/ts-loader.mjs --test tests/creem-billing-signature.test.ts tests/creem-billing-state.test.ts tests/creem-billing-webhook.test.ts tests/creem-review-readiness.test.ts tests/site-footer-upgrade.test.ts tests/plan-status.test.ts tests/clarity-analytics.test.ts tests/ad-env-contract.test.ts tests/ads-policy-contract.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

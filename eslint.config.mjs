@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // OpenNext / Wrangler build output (gitignored). Linting it exhausts the Node heap.
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 

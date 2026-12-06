@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from 'react';
 import { median } from '@/lib/tool-math';
 import { trackToolComplete, trackToolStart } from '@/lib/tool-analytics';
 import { ToolPanel, ToolStat } from '@/components/tools/ToolControls';
-import ToolAffiliateLink from '@/components/tools/ToolAffiliateLink';
 
 const KEY_ROWS = [
   ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'],
@@ -186,12 +185,6 @@ export default function KeyboardTestClient() {
           </div>
         </div>
       </div>
-
-      {eventCount >= 20 ? (
-        <div className="mt-5">
-          <ToolAffiliateLink toolSlug="keyboard-polling-rate-test" query="gaming keyboard n-key rollover" label="Need to compare true rollover specifications?" placement="after_keyboard_result" description="This browser test shows received keys. Manufacturer documentation and independent hardware tests are still needed for USB polling and NKRO claims." />
-        </div>
-      ) : null}
     </ToolPanel>
   );
 }

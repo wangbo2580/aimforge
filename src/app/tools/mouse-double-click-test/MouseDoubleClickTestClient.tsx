@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import ToolAffiliateLink from '@/components/tools/ToolAffiliateLink';
 import { RangeField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
 import { trackToolComplete, trackToolStart } from '@/lib/tool-analytics';
 
@@ -126,12 +125,6 @@ export default function MouseDoubleClickTestClient() {
               </tbody>
             </table>
           </div>
-
-          {enoughClicks && stats.suspicious > 0 ? (
-            <div className="mt-6">
-              <ToolAffiliateLink toolSlug={TOOL_SLUG} query="reliable gaming mouse optical switches" label="Compare gaming mice with optical switches" placement="after_flagged_clicks" />
-            </div>
-          ) : null}
         </div>
       ) : null}
     </ToolPanel>

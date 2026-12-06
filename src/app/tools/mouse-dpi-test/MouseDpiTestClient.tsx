@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { median, relativeSpread } from '@/lib/tool-math';
 import { trackToolComplete, trackToolStart } from '@/lib/tool-analytics';
 import { NumberField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
-import ToolAffiliateLink from '@/components/tools/ToolAffiliateLink';
 
 type Unit = 'cm' | 'in';
 type RawPointerElement = HTMLDivElement & {
@@ -163,12 +162,6 @@ export default function MouseDpiTestClient() {
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link href="/tools/edpi-calculator" className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-500">Use this in the eDPI calculator</Link>
               </div>
-            </div>
-          ) : null}
-
-          {trials.length >= 3 && spread > 18 ? (
-            <div className="mt-4">
-              <ToolAffiliateLink toolSlug="mouse-dpi-test" query="gaming mouse accurate sensor" label="Large variation can also come from scaling, acceleration, or technique" placement="high_variation_result" description="Recheck OS acceleration and repeat the ruler method before considering a replacement mouse." />
             </div>
           ) : null}
         </div>
