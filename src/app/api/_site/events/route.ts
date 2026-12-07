@@ -1,0 +1,110 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { randomBytes } from 'node:crypto';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
+const MAX_REQUEST_BYTES = 16_000;
+const MAX_NAME_LENGTH = 80;
+const MAX_PATH_LENGTH = 512;
+const MAX_PROPS_LENGTH = 4_096;
+
+interface D1PreparedStatement {
+  bind(...values: unknown[]): { run(): Promise<{ success?: boolean }> };
+}
+
+interface D1Database {
+  prepare(query: string): D1PreparedStatement;
+}
+
+// The site's Worker exposes its D1 database through the env.DB binding.
+type WorkerBindings = { DB?: D1Database };
+
+// analyticsTags come from config (comma-separated ANALYTICS_TAGS) and are stamped
+// onto every stored event so queries can segment the data without code changes.
+const analyticsTags = (process.env.ANALYTICS_TAGS ?? '')
+  .split(',')
+  .map((tag) => tag.trim().slice(0, 80))
+  .filter(Boolean)
+  .slice(0, 16);
+
+function noStoreJson(body: unknown, status = 200) {
+  return NextResponse.json(body, {
+    status,
+    headers: {
+      'cache-control': 'private, no-store, max-age=0',
+      'x-robots-tag': 'noindex, nofollow, noarchive',
+    },
+  });
+}
+
+function eventDatabase(): D1Database | null {
+  return (process.env as unknown as WorkerBindings).DB ?? null;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const contentLength = Number(request.headers.get('content-length') || '0');
+    if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+      return noStoreJson({ error: 'Event payload is too large' }, 413);
+    }
+
+    const origin = request.headers.get('origin');
+    if (origin && origin !== new URL(request.url).origin) {
+      return noStoreJson({ error: 'Invalid origin' }, 403);
+    }
+
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return noStoreJson({ error: 'Invalid JSON' }, 400);
+    }
+
+    const input = asRecord(body);
+    const name = typeof input?.name === 'string' ? input.name.trim() : '';
+    const path = typeof input?.path === 'string' ? input.path.trim() : '';
+    const props = asRecord(input?.props) ?? {};
+
+    if (!name || name.length > MAX_NAME_LENGTH || !path || path.length > MAX_PATH_LENGTH) {
+      return noStoreJson({ error: 'Invalid event' }, 400);
+    }
+
+    const propsJson = JSON.stringify({ ...props, analyticsTags });
+    if (propsJson.length > MAX_PROPS_LENGTH) {
+      return noStoreJson({ error: 'Event props are too large' }, 413);
+    }
+
+    const db = eventDatabase();
+    if (!db) {
+      console.error('Site events DB binding is missing.');
+      return noStoreJson({ error: 'Event storage is unavailable' }, 503);
+    }
+
+    const id = `evt_${randomBytes(8).toString('hex')}`;
+    const occurredAt = new Date().toISOString();
+
+    try {
+      await db
+        .prepare(
+          'INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)',
+        )
+        .bind(id, name, path, propsJson, occurredAt)
+        .run();
+    } catch (error) {
+      console.error('Site event persistence error:', error);
+      return noStoreJson({ error: 'Event could not be saved' }, 503);
+    }
+
+    return noStoreJson({ success: true, id });
+  } catch (error) {
+    console.error('Site events API error:', error);
+    return noStoreJson({ error: 'Internal server error' }, 500);
+  }
+}
