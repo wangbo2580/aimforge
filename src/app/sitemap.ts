@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Guides 动态路由
+  // Guides 动态路由（URL 由 src/data/guides.ts 数据源派生，新增 guide 条目会自动进入 sitemap，例如 /guides/donk-sensitivity）
   const guideRoutes: MetadataRoute.Sitemap = getAllGuideSlugs().map(slug => ({
     url: `${BASE_URL}/guides/${slug}`,
     lastModified,
