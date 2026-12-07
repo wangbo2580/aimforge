@@ -55,7 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Guides 动态路由
+  // Guides 动态路由 — slugs are enumerated from src/data/guides.ts via getAllGuideSlugs(),
+  // so any guide entry added there (e.g. slug 'bind-noclip-cs2') is included in sitemap.xml
+  // automatically with no explicit route list needed here.
   const guideRoutes: MetadataRoute.Sitemap = getAllGuideSlugs().map(slug => ({
     url: `${BASE_URL}/guides/${slug}`,
     lastModified,
