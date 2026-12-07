@@ -3519,6 +3519,143 @@ Pink+ 段你打的是前 8% 玩家。爬升放慢是因为对手真的更强,不
 - [每段要赢几场](/guides/how-many-wins-to-rank-up-cs2) — 移动的数学
 `,
   },
+  {
+    slug: 'donk-dpi',
+    title: 'donk DPI Explained: 800 DPI and 1000 eDPI in CS2',
+    titleZh: 'donk 的 DPI 是多少？CS2 800 DPI / 1000 eDPI 详解',
+    description: "donk plays CS2 at 800 DPI with 1.25 in-game sensitivity — 1000 eDPI. What DPI means, why 800 is the common pro choice, and how to set it on your mouse.",
+    descriptionZh: 'donk 在 CS2 中使用 800 DPI 和 1.25 游戏内灵敏度,即 1000 eDPI。本文讲 DPI 是什么、为什么职业选手常用 800,以及如何在鼠标上设置。',
+    category: 'tips',
+    readTime: 5,
+    publishedAt: '2026-10-09',
+    author: 'CS2 Practice Team',
+    content: `
+## The Direct Answer
+
+**donk plays CS2 at 800 DPI with 1.25 in-game sensitivity — an eDPI of 1000.**
+
+That's the whole answer. 800 × 1.25 = 1000 eDPI, which works out to roughly 41.5 cm of physical mouse travel for a full 360° turn. These numbers match our [donk settings snapshot](/pro/donk), where you'll also find his crosshair, resolution, viewmodel, and gear.
+
+If you just want to copy it: set your mouse to 800 DPI in its driver software, then set \`sensitivity 1.25\` in CS2. The rest of this page explains what you're actually changing, because DPI alone is only half the story.
+
+## What DPI Actually Means
+
+DPI stands for dots per inch — how many counts your mouse's sensor registers for every inch you physically move it.
+
+- **400 DPI**: the sensor reports 400 counts per inch of movement
+- **800 DPI**: 800 counts per inch
+- **1600 DPI**: 1600 counts per inch
+
+Two things people often get wrong:
+
+1. **DPI is hardware-level.** It's set in the mouse itself (or its driver), not in the game. Your desktop cursor uses the same DPI as CS2 does.
+2. **CS2 never sees your DPI directly.** The game receives the sensor counts and applies its own in-game sensitivity multiplier on top. That's why two players with different DPI can aim identically — more on that in the eDPI section below.
+
+## Why 800 DPI Is the Common Pro Choice
+
+Across the pro scene, 800 DPI is the single most common setting, with most of the remainder on 400 DPI. donk sits squarely in that majority. The reasons are practical, not magic:
+
+- **Modern sensors are most accurate around 800.** It's the sweet spot where tracking stays clean without pushing the sensor into its noisier ranges.
+- **Finer input granularity.** More counts per inch means smaller physical movements register, which makes micro-adjustments marginally smoother than the same eDPI built on 400 DPI.
+- **The in-game number stays "normal-looking."** At 800 DPI a pro eDPI of ~1000 means an in-game sens around 1.25 (donk's value). The same eDPI at 400 DPI would need 2.5, which looks unusually high in settings screens and stream overlays.
+- **Desktop usability.** 800 DPI moves your cursor at a comfortable speed outside the game; 400 DPI can feel sluggish day to day.
+
+What DPI does *not* determine is how fast you turn in-game. That's decided by the product of DPI and sensitivity — your eDPI. A player at 400 DPI × 2.5 sens turns exactly as fast as donk does at 800 × 1.25.
+
+## How to Set DPI on Your Mouse
+
+1. **Open your mouse's driver software** — Logitech G HUB, Razer Synapse, Pulsar's tool, etc. On ZOWIE mice there's a DPI button on the underside that cycles preset stages instead.
+2. **Set the DPI stage to 800** and disable the other stages so you can't accidentally cycle into them mid-match.
+3. **Leave Windows alone**: pointer speed at the default 6/11 and "Enhance pointer precision" unchecked. Windows scaling would contaminate the raw sensor input.
+4. **Verify it worked** with our [mouse DPI test tool](/tools/mouse-dpi-test) — move your mouse a known physical distance and check the measured DPI matches 800.
+
+If your measured number is consistently double or half what you set, a second DPI stage or a driver profile override is usually the culprit.
+
+## DPI × Sensitivity = eDPI
+
+**eDPI = DPI × in-game sensitivity.** It's the single number that describes how fast you turn in CS2.
+
+- donk: 800 DPI × 1.25 sens = **1000 eDPI**
+- Equivalent setup: 400 DPI × 2.5 sens = 1000 eDPI — identical in-game turning speed
+
+This is why "what DPI does donk use" is only half a question. Copying his 800 DPI without his 1.25 sensitivity gives you nothing meaningful, and vice versa. When you compare yourself to a pro, compare eDPI (and ideally cm/360) rather than either number alone.
+
+Want to check your own number? Our [eDPI calculator](/tools/edpi-calculator) does the math and converts it to cm/360 for you.
+
+## Where to Go Next
+
+This page deliberately stops at DPI. The sensitivity side of donk's setup is covered separately:
+
+- [donk's sensitivity, in brief](/guides/donk-sens) — the quick reference to his 1.25 sens
+- [donk's sensitivity in depth](/guides/donk-sensitivity) — how his sens compares across the pro range and what it means for your own choice
+- [donk's full settings snapshot](/pro/donk) — crosshair, resolution, viewmodel, and gear
+
+And once your DPI is set, verify it physically before trusting it in a match: [run the mouse DPI test](/tools/mouse-dpi-test).
+`,
+    contentZh: `
+## 直接答案
+
+**donk 在 CS2 中使用 800 DPI 和 1.25 游戏内灵敏度——即 1000 eDPI。**
+
+这就是全部答案。800 × 1.25 = 1000 eDPI,换算下来大约需要移动鼠标 41.5 厘米才能完成一个 360° 转身。这些数字与我们的 [donk 设置快照](/pro/donk)一致,那里还有他的准星、分辨率、视角模型和外设。
+
+如果你只想照抄:在鼠标驱动里设 800 DPI,然后在 CS2 里设 \`sensitivity 1.25\`。本文剩余部分解释你实际改的是什么——因为单看 DPI 只有一半意义。
+
+## DPI 到底是什么
+
+DPI 全称 dots per inch(每英寸点数)——鼠标传感器在你每移动一英寸时登记多少个计数。
+
+- **400 DPI**:传感器每英寸报告 400 个计数
+- **800 DPI**:每英寸 800 个计数
+- **1600 DPI**:每英寸 1600 个计数
+
+两个常见误解:
+
+1. **DPI 是硬件层面的。**它设置在鼠标本身(或驱动)里,不在游戏里。桌面光标和 CS2 用的是同一个 DPI。
+2. **CS2 根本看不到你的 DPI。**游戏只接收传感器计数,再叠加游戏内灵敏度倍率。这就是为什么不同 DPI 的玩家可以瞄准手感完全一致——见下面的 eDPI 部分。
+
+## 为什么 800 DPI 是职业选手的常见选择
+
+整个职业圈里,800 DPI 是最常用的设置,其余大部分用 400 DPI。donk 正好在这个主流区间。原因是实操层面的,不是玄学:
+
+- **现代传感器在 800 左右最精准。**这是追踪保持干净、又不把传感器推进高噪区的甜点值。
+- **输入颗粒度更细。**每英寸计数更多,更小的物理移动也能被登记,同等 eDPI 下微调比 400 DPI 方案略平滑。
+- **游戏内数字看起来"正常"。**800 DPI 下约 1000 的职业 eDPI 对应约 1.25 的游戏内灵敏度(donk 的值)。同样的 eDPI 在 400 DPI 下需要 2.5,在设置界面和直播画面里显得异常高。
+- **日常桌面可用性。**800 DPI 在游戏外移动光标速度舒适;400 DPI 日常会觉得慢。
+
+DPI **不**决定的是你在游戏里转身多快。那由 DPI × 灵敏度决定——即你的 eDPI。400 DPI × 2.5 灵敏度的玩家,转身速度和 donk 的 800 × 1.25 完全一样。
+
+## 如何在鼠标上设置 DPI
+
+1. **打开鼠标驱动软件**——Logitech G HUB、Razer Synapse、Pulsar 工具等。ZOWIE 鼠标则是底部按钮循环切换预设档位。
+2. **把 DPI 档位设为 800**,并禁用其他档位,避免比赛中误切。
+3. **Windows 保持默认**:指针速度 6/11,不勾选"提高指针精确度"。Windows 缩放会污染原始传感器输入。
+4. **用我们的[鼠标 DPI 测试工具](/tools/mouse-dpi-test)验证**——按已知物理距离移动鼠标,看测得的 DPI 是否等于 800。
+
+如果测得的数值总是设置值的两倍或一半,通常是第二个 DPI 档位或驱动配置覆盖导致的。
+
+## DPI × 灵敏度 = eDPI
+
+**eDPI = DPI × 游戏内灵敏度。**它是描述你在 CS2 中转身速度的唯一数字。
+
+- donk:800 DPI × 1.25 灵敏度 = **1000 eDPI**
+- 等效方案:400 DPI × 2.5 灵敏度 = 1000 eDPI——游戏内转身速度完全相同
+
+这就是为什么"donk 用什么 DPI"只是半个问题。只抄他的 800 DPI 而不抄 1.25 灵敏度,什么都得不到;反过来也一样。和职业选手对比时,应该比 eDPI(理想情况下比 cm/360),而不是单独比其中任何一个数字。
+
+想查自己的数字?用我们的 [eDPI 计算器](/tools/edpi-calculator)算一下,顺便换算成 cm/360。
+
+## 接下来看什么
+
+本文刻意止步于 DPI。donk 设置的灵敏度部分单独成篇:
+
+- [donk 的灵敏度(简版)](/guides/donk-sens) — 他的 1.25 灵敏度速查
+- [donk 的灵敏度(详解)](/guides/donk-sensitivity) — 他的灵敏度在职业区间中的位置,以及对你自己选择的参考意义
+- [donk 的完整设置快照](/pro/donk) — 准星、分辨率、视角模型和外设
+
+设好 DPI 之后,先物理验证再上分:[运行鼠标 DPI 测试](/tools/mouse-dpi-test)。
+`,
+  },
 ];
 
 // 获取所有 slug
