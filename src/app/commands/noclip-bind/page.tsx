@@ -131,7 +131,12 @@ export default async function NoclipBindPage() {
             </h1>
             <p className="text-gray-400 text-lg">
               Bind noclip to a single key so you can teleport-fly to any smoke spot, callout, or
-              angle on the map. The fastest way to learn lineups.
+              angle on the map. The fastest way to learn lineups. Just want the one-line bind and
+              when it works? The{' '}
+              <Link href="/guides/bind-noclip-cs2" className="text-blue-400 hover:underline">
+                quick noclip bind tutorial
+              </Link>{' '}
+              covers it in a shorter format.
             </p>
           </header>
 
