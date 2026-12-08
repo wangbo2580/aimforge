@@ -2,6 +2,25 @@
 
 Use only Native Banner or standard Banner for now. Do not add Popunder, Social Bar, or Interstitial scripts to this site.
 
+## Current status: PAUSED (2026-12-08)
+
+Adsterra is paused while the AdSense site review runs, so the reviewer only sees
+third-party ad code we control.
+
+- `.env.production` keeps the four `*_BANNER_SRC` / `*_BANNER_KEY` values blank and
+  sets `ADSTERRA_PAUSED=1`. Every `AdsterraAdSlot` therefore renders nothing and no
+  Adsterra script is requested.
+- `npm run deploy` prints `Adsterra is explicitly PAUSED (ADSTERRA_PAUSED=1)` instead
+  of a MISSING warning. Without the marker, blank banner values are still reported as
+  MISSING — do not "fix" that warning by restoring the values while the review runs.
+- AdSense and Adsterra may coexist under Google's policies, but the publisher is
+  responsible for other networks' behaviour; keep Adsterra limited to the banner
+  formats below if it is restored.
+
+To restore after the review: paste the desktop/mobile values below back into
+`.env.production`, delete the `ADSTERRA_PAUSED` line, run `npm run check:public-env`
+(expect OK) and `npm run deploy`.
+
 ## Environment variables
 
 ```env

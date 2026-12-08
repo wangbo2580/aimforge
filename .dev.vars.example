@@ -63,6 +63,9 @@ NEXT_PUBLIC_ADSENSE_CLIENT_ID=
 
 # --- Adsterra ---
 # Production desktop/mobile banner values: docs/adsterra-setup.md
+# Optional build-time marker: "1" = banners intentionally blank (paused); see
+# "Current status" in docs/adsterra-setup.md. Remove it when restoring the values.
+ADSTERRA_PAUSED=
 NEXT_PUBLIC_ADSTERRA_NATIVE_SRC=
 NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID=
 NEXT_PUBLIC_ADSTERRA_BANNER_SRC=

@@ -36,3 +36,27 @@ test('the build-time public env check exists and is wired into npm scripts', () 
   assert.match(pkg, /"check:public-env": "node scripts\/check-public-env\.mjs"/);
   assert.match(pkg, /"deploy": "node scripts\/check-public-env\.mjs && opennextjs-cloudflare build/);
 });
+
+test('an Adsterra pause is explicit: ADSTERRA_PAUSED is recognised by the env check and documented', () => {
+  const script = source('scripts/check-public-env.mjs');
+  assert.match(script, /ADSTERRA_PAUSED/);
+  // Only the four banner names may be silenced by the marker; everything else must still warn.
+  const pausedBlock = /const PAUSED_ADSTERRA = new Set\(\[([\s\S]*?)\]\);/.exec(script)?.[1] ?? '';
+  const pausedNames = [...pausedBlock.matchAll(/"([A-Z0-9_]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(pausedNames, [
+    'NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_KEY',
+    'NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_SRC',
+    'NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_KEY',
+    'NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_SRC',
+  ]);
+  // The strict gate must keep failing for non-Adsterra variables even while paused.
+  assert.match(script, /strict && missing\.some\(\(name\) => !OPTIONAL\.has\(name\) && !\(adsterraPaused && PAUSED_ADSTERRA\.has\(name\)\)\)/);
+
+  const doc = source('docs/adsterra-setup.md');
+  assert.match(doc, /## Current status: PAUSED/);
+  assert.match(doc, /ADSTERRA_PAUSED=1/);
+  assert.match(doc, /npm run deploy/);
+  // The restore instructions must keep pointing at real, well-formed banner values.
+  assert.match(doc, /^NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_KEY=[a-f0-9]{32}$/m);
+  assert.match(doc, /^NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_KEY=[a-f0-9]{32}$/m);
+});
