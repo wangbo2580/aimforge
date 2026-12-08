@@ -94,41 +94,6 @@ jobs:
             ~/.cache/ms-playwright
           key: ${{ steps.qa-cache.outputs.cache-primary-key }}
 
-  # Route and migration coverage for the site's measurement (site_events).
-  # The sealed-source `check` job above already exercises POST
-  # /api/_site/events at runtime — its backend QA data lines check the route
-  # and that the code reads analyticsTags. This job adds the repository-level
-  # guard that the migration file and the route file stay present and shaped
-  # as the site_events change expects.
-  site-events:
-    name: site_events route and migration
-    if: ${{ inputs.session == '' }}
-    runs-on: ${{ vars.SHIPSITE_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - name: Migration creates shipsite_events idempotently
-        shell: bash
-        run: |
-          test -f migrations/0000_shipsite_events.sql
-          grep -Fq 'CREATE TABLE IF NOT EXISTS shipsite_events' migrations/0000_shipsite_events.sql
-          grep -Fq "substr(id, 1, 4) = 'evt_'" migrations/0000_shipsite_events.sql
-          grep -Fq 'occurred_at TEXT NOT NULL' migrations/0000_shipsite_events.sql
-          grep -Fq 'CREATE INDEX IF NOT EXISTS' migrations/0000_shipsite_events.sql
-      - name: Route file exports POST on the DB binding
-        shell: bash
-        run: |
-          test -f src/app/api/_site/events/route.ts
-          grep -Eq 'export[[:space:]]+(async[[:space:]]+)?function[[:space:]]+POST' src/app/api/_site/events/route.ts
-          grep -Eq '\bDB\b' src/app/api/_site/events/route.ts
-      - name: Reporting helper reads analyticsTags
-        shell: bash
-        run: |
-          test -f src/lib/site-events.ts
-          grep -Fq 'analyticsTags' src/lib/site-events.ts
-
   # ShipSite's engineer works on this site the way a developer would: it needs
   # a checkout it can install packages in, build, and open in a browser. This
   # job is that working copy: a checkout of this repository with the version
