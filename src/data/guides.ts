@@ -3658,8 +3658,8 @@ DPI **不**决定的是你在游戏里转身多快。那由 DPI × 灵敏度决�
   },
   {
     slug: 'donk-sensitivity',
-    title: 'donk Sensitivity in CS2: 1.25 Sens and 1000 eDPI',
-    titleZh: 'donk 的灵敏度是多少？CS2 1.25 灵敏度 / 1000 eDPI',
+    title: 'donk Sensitivity in CS2: 1.25 Sens, 800 DPI, 1000 eDPI',
+    titleZh: 'donk 的灵敏度是多少？CS2 1.25 灵敏度 / 800 DPI / 1000 eDPI',
     description: "donk plays CS2 with 1.25 sensitivity at 800 DPI — 1000 eDPI. The direct answer to donk sens, how it compares across pro CS2, and whether you should copy it.",
     descriptionZh: 'donk 在 CS2 中使用 1.25 游戏内灵敏度和 800 DPI,即 1000 eDPI。本文直接给出 donk sens 数值、在职业圈中的位置,以及是否适合照抄。',
     category: 'tips',
