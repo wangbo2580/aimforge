@@ -3656,6 +3656,139 @@ DPI **不**决定的是你在游戏里转身多快。那由 DPI × 灵敏度决�
 设好 DPI 之后,先物理验证再上分:[运行鼠标 DPI 测试](/tools/mouse-dpi-test)。
 `,
   },
+  {
+    slug: 'donk-sensitivity',
+    title: 'donk Sensitivity in CS2: 1.25 Sens and 1000 eDPI',
+    titleZh: 'donk 的灵敏度是多少？CS2 1.25 灵敏度 / 1000 eDPI',
+    description: "donk plays CS2 with 1.25 sensitivity at 800 DPI — 1000 eDPI. The direct answer to donk sens, how it compares across pro CS2, and whether you should copy it.",
+    descriptionZh: 'donk 在 CS2 中使用 1.25 游戏内灵敏度和 800 DPI,即 1000 eDPI。本文直接给出 donk sens 数值、在职业圈中的位置,以及是否适合照抄。',
+    category: 'tips',
+    readTime: 5,
+    publishedAt: '2026-10-09',
+    author: 'CS2 Practice Team',
+    content: `
+## What Sensitivity Does donk Use in CS2?
+
+**donk's CS2 sensitivity is 1.25 at 800 DPI — a donk eDPI of 1000.** That is the complete answer in one line: 800 × 1.25 = 1000 eDPI, which works out to roughly 41.5 cm of physical mouse travel for a full 360° turn.
+
+**Data date and source:** these donk sensitivity values were last verified on 2026-10-09 against the settings snapshot in our [donk pro profile](/pro/donk), which we cross-check with tournament client screenshots and Team Spirit roster data. Pros do change settings occasionally, so treat that date as the as-of stamp and re-check the profile before copying.
+
+If you just want the donk sens CS2 setup: set your mouse to 800 DPI in its driver software, then enter \`sensitivity 1.25\` in the CS2 console. The rest of this guide explains what the numbers mean and whether they fit your hand and playstyle.
+
+## donk DPI and eDPI: The Two Numbers That Matter
+
+The donk sensitivity question is really two numbers multiplied together:
+
+- **donk DPI**: 800 — the hardware sensitivity set in his mouse driver, the most common value across the pro scene
+- **donk eDPI**: 1000 — DPI × in-game sensitivity, the single number that describes how fast he turns in-game
+
+This matters because copying only half the setup gives you nothing. A player at 400 DPI × 2.5 sens turns exactly as fast as donk does at 800 × 1.25 — same eDPI, same cm/360. When people ask about donk sensitivity CS2, they usually mean the eDPI feel, not the raw number in his settings screen.
+
+Want to check your own equivalent? Our [eDPI calculator](/tools/edpi-calculator) does the math and converts it to cm/360, and the [sensitivity converter](/tools/sensitivity-converter) matches your cm/360 if you're coming from Valorant, Apex, or another FPS.
+
+## How 1000 eDPI Compares Across Pro CS2
+
+Most professional CS2 players sit between 400 and 1200 eDPI, with the average around 850. donk's 1000 eDPI is on the faster side of the pro range but well inside it. It's a noticeably quicker feel than the typical AWP-heavy low-sens setup, and noticeably slower than entry fraggers who run 1200+.
+
+In practice, 1000 eDPI (about 41.5 cm/360) is a balanced middle-fast sensitivity:
+
+- Enough control for precise micro-adjustments at range
+- Enough speed for 180° turns without running off the mousepad
+- Room for arm aiming with wrist fine-tuning
+
+If you want the DPI side explained in depth, read [donk DPI explained](/guides/donk-dpi) — it covers why 800 DPI is the pro standard and how to verify your own DPI.
+
+## Should You Copy the donk Sensitivity?
+
+You can try it, but don't copy it blindly. Pro sensitivity works because it was tuned to that player's grip, desk space, and thousands of hours of muscle memory. Use the donk sens as a starting point, not a destination:
+
+1. Set 800 DPI and 1.25 sensitivity exactly
+2. Run a fixed drill — for example [Gridshot](/play/gridshot) — at the same time each day
+3. Give it two weeks before judging. Don't change it after one bad match
+4. If 1000 eDPI feels too fast, drop to 800 eDPI (1.0 sens at 800 DPI); if too slow, try 1120 (1.4 sens)
+
+One caution: donk is famous for aggressive, whip-fast duels. If your aim style is more patient or you play lots of AWP, a lower eDPI in the 700-900 range will likely suit you better.
+
+## Setting It Correctly
+
+Three settings must line up or the numbers above mean nothing:
+
+- Mouse driver: exactly 800 DPI, other DPI stages disabled so you can't cycle into them
+- Windows: pointer speed 6/11, \"Enhance pointer precision\" off
+- CS2: \`sensitivity 1.25\` — check it with \`sensitivity\` in console after changing
+
+Then verify physically before trusting it in a match. If your DPI isn't what you think it is, your sensitivity is wrong too — [run the mouse DPI test](/tools/mouse-dpi-test) to confirm.
+
+## More donk Settings
+
+- [donk's full settings snapshot](/pro/donk) — crosshair, resolution, viewmodel, and gear, same 2026-10-09 data date
+- [donk DPI explained](/guides/donk-dpi) — the DPI half of the setup in depth
+- [CS2 sensitivity guide](/guides/sensitivity-guide) — how to find the sensitivity that fits *you*
+
+Start from the [guides hub](/) for more aim and settings content, then put the setup to work: the donk sensitivity only helps if the muscle memory behind it is trained.
+`,
+    contentZh: `
+## donk 在 CS2 中用多少灵敏度？
+
+**donk 的 CS2 灵敏度是 1.25,DPI 为 800——即 1000 eDPI。** 一行给出全部答案:800 × 1.25 = 1000 eDPI,换算下来约需移动鼠标 41.5 厘米完成一个 360° 转身。
+
+**数据日期与来源:** 以上 donk 灵敏度数值最后核对于 2026-10-09,与 [donk 职业选手档案](/pro/donk)的设置快照一致,该快照通过比赛客户端截图和 Team Spirit 名单数据交叉验证。职业选手偶尔会改设置,把上面的日期当作"截至时间",照抄前再去档案页确认。
+
+如果只想照抄 donk sens 的 CS2 配置:鼠标驱动设 800 DPI,控制台输入 \`sensitivity 1.25\`。本文其余部分解释这些数字的含义,以及是否适合你的握鼠方式和打法。
+
+## donk DPI 和 eDPI:两个关键数字
+
+"donk 灵敏度"实际上是两个数字相乘:
+
+- **donk DPI**:800——鼠标驱动里的硬件灵敏度,也是职业圈最常用的值
+- **donk eDPI**:1000——DPI × 游戏内灵敏度,描述他游戏内转身速度的唯一数字
+
+这一点很重要,因为只抄一半没有意义。400 DPI × 2.5 灵敏度的玩家转身速度和 donk 的 800 × 1.25 完全相同——同样的 eDPI、同样的 cm/360。多数人问的"donk sensitivity cs2"其实指的是 eDPI 手感,不是设置界面里的原始数字。
+
+想查自己的等效数值?用我们的 [eDPI 计算器](/tools/edpi-calculator)算一下并换算成 cm/360;如果从 Valorant、Apex 等游戏过来,用[灵敏度转换器](/tools/sensitivity-converter)匹配 cm/360。
+
+## 1000 eDPI 在职业圈里处于什么位置
+
+大多数 CS2 职业选手的 eDPI 在 400-1200 之间,平均约 850。donk 的 1000 eDPI 偏快,但仍在主流区间内:比典型的狙击手低灵敏配置明显快,比 1200+ 的激进突破手又慢。
+
+实操层面,1000 eDPI(约 41.5 cm/360)是偏中快的平衡灵敏度:
+
+- 远距离微调仍有足够控制力
+- 180° 转身不需要甩出鼠标垫
+- 适合手臂瞄准加手腕微调的组合
+
+想深入了解 DPI 部分,看 [donk DPI 详解](/guides/donk-dpi)——讲为什么 800 DPI 是职业标准,以及如何验证你自己的 DPI。
+
+## 要不要照抄 donk 的灵敏度?
+
+可以试,但别盲抄。职业选手的灵敏度是围绕他自己的握姿、桌面空间和上千小时肌肉记忆调出来的。把 donk 灵敏度当起点,不当终点:
+
+1. 精确设置 800 DPI 和 1.25 灵敏度
+2. 每天固定时间跑同一个训练,比如 [Gridshot](/play/gridshot)
+3. 至少坚持两周再评判。不要因为一场比赛打差就改
+4. 1000 eDPI 偏快就降到 800(800 DPI × 1.0);偏慢就试 1120(800 DPI × 1.4)
+
+一个提醒:donk 以凶悍快速的对枪著称。如果你的打法更稳健,或者常玩 AWP,700-900 eDPI 区间可能更适合你。
+
+## 正确设置的方法
+
+以下三项必须对齐,否则上面的数字毫无意义:
+
+- 鼠标驱动:精确 800 DPI,禁用其他 DPI 档位,避免误切
+- Windows:指针速度 6/11,关闭\"提高指针精确度\"
+- CS2:\`sensitivity 1.25\`——改完后在控制台输入 \`sensitivity\` 复查
+
+然后在上分前做物理验证。如果 DPI 不是你以为的值,灵敏度也全是错的——用[鼠标 DPI 测试工具](/tools/mouse-dpi-test)确认。
+
+## 更多 donk 设置
+
+- [donk 完整设置快照](/pro/donk) — 准星、分辨率、视角模型和外设,同一 2026-10-09 数据日期
+- [donk DPI 详解](/guides/donk-dpi) — 配置中 DPI 部分的深入解读
+- [CS2 灵敏度指南](/guides/sensitivity-guide) — 如何找到适合*你自己*的灵敏度
+
+从[指南中心](/)查看更多瞄准和设置内容,然后把配置练起来:donk 灵敏度只有在肌肉记忆跟上的前提下才有用。
+`,
+  },
 ];
 
 // 获取所有 slug
