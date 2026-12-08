@@ -1,7 +1,7 @@
 # site_events 路由与 analyticsTags 接线验证
 
-任务：task_182a86cd68f64ce28144（Verify event route and analyticsTags wiring，风险 low）
-基线提交：ddfb31a371605ec5707c82f37c82cb9faf525cb2
+任务：task_563b8e19c19340ef859f（site_events QA 证据与审查，风险 low）
+基线提交：61484197cfea55e3eefd1607c220b3df1f06857d
 证据位置：docs/shipsite/changes/site-events/qa-evidence.md（本文件）
 
 ## run_qa_checks 数据行 → 检查映射
@@ -21,7 +21,7 @@
 
 ## 结果记录边界
 
-- 以上检查由 Shipsite 的确定性 runtime / 仓库 CI 在交接后执行并记录；lint 与 build 是本任务的 required checks，不由代理自报，本文件不写通过数字。
+- 以上检查由 Shipsite 的确定性 runtime / 仓库 CI 在交接后执行并记录；repository CI（tests + lint）与 quality review sign-off 是本任务的 required checks，不由代理自报，本文件不写通过数字。
 - 本任务没有向生产或预览发起真实 POST：成功路径在处理器层验证，D1 为内存 stub，不写真实 D1，也不证明生产 DB 绑定或 ANALYTICS_TAGS 环境变量已配置。
 - shipsite_events 迁移应用到 preview 与 production 属发布/运维动作，不在本任务可写范围；以其发布流水线记录为准。
 - 若测试进程无法加载 next/server（路由模块依赖），第 1—3 条路由测试会失败，第 4—6 条（源码合同与 helper 行为）不受影响；恢复方式是在支持 Next 的测试运行器里执行路由测试。

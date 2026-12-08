@@ -3,6 +3,14 @@
 //
 // 所有 conversion 事件应通过这个函数走，便于后续添加额外的统计/打点平台。
 
+import { forwardSiteKeyEvent, initSiteEvents } from '@/lib/site-events';
+
+// site_events wiring (docs/shipsite/changes/site-events/wiring.md): arm the
+// single page_view reporter on route readiness, client-side only.
+if (typeof window !== 'undefined') {
+  initSiteEvents();
+}
+
 type LoginState = 'signed_in' | 'anonymous';
 
 type GtagFn = {
@@ -233,6 +241,11 @@ export function trackEvent(eventName: string, params: TrackEventParams = {}): vo
 
   try {
     const eventParams = normalizeEventParams(addLandingTaskAttribution(eventName, params));
+
+    // site_events: forward the plan's key events through the single helper at
+    // the moment this event happens (page_view is armed by initSiteEvents).
+    forwardSiteKeyEvent(eventName, eventParams);
+
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);
     } else {
