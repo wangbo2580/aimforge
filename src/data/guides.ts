@@ -3862,6 +3862,97 @@ donk 的角色是突破手对枪:肩部探点、要么赢要么死的对枪、�
 - [donk DPI 详解](/guides/donk-dpi) — 为什么 800 DPI 是职业标准,以及如何验证你的鼠标真的在跑这个值
 `,
   },
+  {
+    slug: 'bind-noclip-cs2',
+    title: 'CS2 Noclip Bind: How to Bind Noclip in CS2',
+    titleZh: 'CS2 noclip bind 教程:一行命令绑定穿墙飞行',
+    description: 'The direct answer: bind v noclip. This CS2 noclip bind guide covers when it works (sv_cheats 1 on a local or practice server), how to toggle it, why it never works in official matchmaking, and safe practice uses.',
+    descriptionZh: '直接答案:bind v noclip。本 CS2 noclip bind 指南讲何时有效(本地或练习服 sv_cheats 1)、如何开关 noclip、为什么官方匹配永远用不了,以及安全的练习用途。',
+    category: 'tips',
+    readTime: 4,
+    publishedAt: '2026-10-12',
+    author: 'CS2 Practice Team',
+    content: `
+## The Direct Answer
+
+**Bind noclip in CS2 with one console command: \`bind v noclip\`.**
+
+That is the entire setup. Open the console (the ~ key), type \`bind v noclip\`, press Enter, and from then on the V key is your noclip switch — one press lets you fly through walls, a second press returns you to normal movement. Any unused key works; the command shape is always \`bind <key> noclip\`.
+
+One condition applies before the bind does anything: the server you are on must have \`sv_cheats 1\` enabled. More on that below.
+
+## When the Noclip Bind Works
+
+Noclip is a cheat-flagged command, so it only functions where cheats are turned on:
+
+- **A local or practice server you host yourself**: works. Load any map (workshop practice maps included), type \`sv_cheats 1\` once in the console, and your bind is live.
+- **Community practice-config maps**: most already enable cheats, so the bind works immediately.
+- **Valve official matchmaking (Premier, Competitive, Casual, Deathmatch)**: never works. The cheat flag is locked server-side at 0 and only the server operator can change it. Pressing your bind on an official server does nothing — the key press registers, but the command silently fails.
+
+That last point is worth saying plainly: there is no workaround, console trick, or config line that turns noclip on in official matchmaking. VAC is not the obstacle — noclip is a vanilla Source 2 command — but the server lock is absolute, and trying to bypass it on official servers is both impossible and against the rules.
+
+## Toggling Noclip On and Off
+
+The plain \`noclip\` command is already a toggle, which is why the one-line bind is all you need:
+
+1. Press your key once — you are flying. Walk through walls, hold jump to rise, hold crouch to descend, and aim in the direction you want to travel.
+2. Press it again — you return to normal movement with full collision.
+
+Two small tips: land on solid ground before disabling, because switching off mid-air can occasionally leave you stuck in geometry, and tune \`sv_noclipspeed\` if the default fly speed feels too fast for close-range lineup work.
+
+## Safe Practice Uses
+
+With \`sv_cheats 1\` on your own server, the noclip bind is a legitimate practice tool:
+
+- **Smoke and lineup checks**: fly out to see where a grenade actually landed, fly back, and throw it again from the same spot.
+- **Learning callouts**: fly a map top to bottom once and attach names to areas you normally only see from ground level.
+- **Studying angles**: check what a peek exposes from the enemy's side before you commit to standing there in a real match.
+
+For the full command stack around this bind — the practice config, the jumpthrow bind, and pairing noclip with grenade tools — the dedicated [noclip bind command page](/commands/noclip-bind) goes deeper. This guide stays on the bind itself; that page handles the surrounding setup without repeating it.
+
+Once your positioning reps are done, close the loop with aim work: a couple of [Gridshot](/play/gridshot) runs, or a general session across our [aim training modes](/play), keeps the mechanical side matched to the map knowledge you just built.
+`,
+    contentZh: `
+## The Direct Answer
+
+**CS2 绑定 noclip 只需要一条控制台命令:\`bind v noclip\`。**
+
+设置到此完成。打开控制台(~ 键),输入 \`bind v noclip\` 并回车,之后 V 键就是 noclip 开关——按一下穿墙飞行,再按一下恢复正常移动。任意未占用按键都可以,命令格式始终是 \`bind <键位> noclip\`。
+
+有一个前提:所在服务器必须开启 \`sv_cheats 1\`,绑定才会生效。详见下文。
+
+## noclip bind 什么时候有效
+
+noclip 是带作弊标记的命令,只在开启作弊的服务器上可用:
+
+- **自己开的本地或练习服**:可用。加载任意地图(包括创意工坊练习图),控制台输入一次 \`sv_cheats 1\`,绑定立即生效。
+- **社区练习配置图**:大多已默认开启作弊,绑定直接可用。
+- **Valve 官方匹配(Premier、Competitive、休闲、死斗)**:永远不可用。作弊开关在服务器端被锁为 0,只有服务器操作者能改。在官服按绑定键没有任何反应——按键被注册,但命令静默失败。
+
+这一点值得直说:没有任何绕过方法、控制台技巧或配置能让 noclip 在官方匹配里生效。障碍不是 VAC——noclip 是 Source 2 原版命令——但服务器锁是绝对的,在官服尝试绕过既不可能也违反规则。
+
+## 怎么开关 noclip
+
+裸的 \`noclip\` 命令本身就是开关,所以一行绑定就够:
+
+1. 按一次键——进入飞行:穿墙行走,按跳跃上升,按下蹲下降,准星指向即飞行方向。
+2. 再按一次——恢复正常移动和碰撞。
+
+两个小提示:关闭前先落到实地,悬空关闭偶尔会卡进模型里;如果默认飞行速度不合适,用 \`sv_noclipspeed\` 调整。
+
+## 安全的练习用途
+
+在自己的服务器上开启 \`sv_cheats 1\` 后,noclip 绑定是正当的练习工具:
+
+- **检查烟位和点位**:飞出去确认投掷物真实落点,飞回来,从同一位置再投一次。
+- **记 callout**:把整张图从头顶到地面飞一遍,给平时只在地面视角看到的区域对应名称。
+- **研究角度**:在实战站上那个位置之前,先从敌人视角检查一个 peek 实际暴露什么。
+
+想了解围绕这个绑定的完整命令配置——练习 config、跳投绑定以及 noclip 与道具工具的搭配,[noclip bind 命令页](/commands/noclip-bind)讲得更深。本页只讲绑定本身,那边负责外围配置,内容不重复。
+
+定位练习做完后,补上枪法:跑几局 [Gridshot](/play/gridshot),或在我们[瞄准训练模式](/play)里做一轮常规训练,让机械水平和刚建立的地图理解保持同步。
+`,
+  },
 ];
 
 // 获取所有 slug
