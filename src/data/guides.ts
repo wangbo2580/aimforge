@@ -3819,7 +3819,7 @@ One nuance most copy-jobs miss: "donk sens" only holds when the DPI pairing stay
 ## Copy the Setup in Three Steps
 
 1. **Set your mouse to 800 DPI** in its driver software. That's the only driver change these numbers depend on.
-2. **Enter \\`sensitivity 1.25\\` in CS2**, then type \\`sensitivity\\` in the console once to confirm it took.
+2. **Enter \`sensitivity 1.25\` in CS2**, then type \`sensitivity\` in the console once to confirm it took.
 3. **Keep the pair together.** If you ever change DPI, recompute the sens instead of editing one number blindly — eDPI = DPI × sens, and the [eDPI calculator](/tools/edpi-calculator) does that math (plus cm/360) for you.
 
 Then judge it under load, not on an empty server: a few [Gridshot](/play/gridshot) runs will tell you within minutes whether 1000 eDPI is controllable for your hand, pad, and desk space. If it feels fast, tune from there — that's adjusting your own sens, not copying his.
@@ -3848,7 +3848,7 @@ donk 的角色是突破手对枪:肩部探点、要么赢要么死的对枪、�
 ## 三步照抄配置
 
 1. **在鼠标驱动里把 DPI 设为 800。** 这些数字依赖的驱动改动只有这一处。
-2. **在 CS2 里输入 \\`sensitivity 1.25\\`**,然后在控制台再输一次 \\`sensitivity\\` 确认生效。
+2. **在 CS2 里输入 \`sensitivity 1.25\`**,然后在控制台再输一次 \`sensitivity\` 确认生效。
 3. **两个数字绑在一起改。** 以后如果换 DPI,要重新算灵敏度,而不是盲目只改一个——eDPI = DPI × 灵敏度,用 [eDPI 计算器](/tools/edpi-calculator)算,顺便换算 cm/360。
 
 然后在有压力的环境下检验,不是在空服里:跑几局 [Gridshot](/play/gridshot),几分钟内就能知道 1000 eDPI 对你的手、鼠标垫和桌面空间来说是否可控。觉得快就从那里调——那是调你自己的灵敏度,不是抄他的。
