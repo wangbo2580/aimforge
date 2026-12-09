@@ -3793,6 +3793,75 @@ Start from the [guides hub](/) for more aim and settings content, then put the s
 从[指南中心](/)查看更多瞄准和设置内容,然后把配置练起来:donk 灵敏度只有在肌肉记忆跟上的前提下才有用。
 `,
   },
+  {
+    slug: 'donk-sens',
+    title: 'donk sens (CS2): 1.25 Sens @ 800 DPI, 1000 eDPI',
+    titleZh: 'donk sens 速答:CS2 1.25 灵敏度 @ 800 DPI = 1000 eDPI',
+    description: "donk sens answered: donk plays CS2 at 1.25 sensitivity @ 800 DPI — 1000 eDPI. A one-line answer, why it fits his entry-duel style, and how to copy the exact setup.",
+    descriptionZh: 'donk sens 速答:donk 在 CS2 中使用 1.25 灵敏度 @ 800 DPI,即 1000 eDPI。一句话答案、为什么适合他的打法,以及三步照抄配置。',
+    category: 'tips',
+    readTime: 3,
+    publishedAt: '2026-10-09',
+    author: 'CS2 Practice Team',
+    content: `
+## The Direct Answer
+
+**donk plays CS2 at 1.25 sensitivity @ 800 DPI — 1000 eDPI.**
+
+That's the whole answer in one line: 800 × 1.25 = 1000 eDPI, which works out to about 41.5 cm of physical mouse travel for a full 360° turn. The values are identical to the dated snapshot on [donk's pro profile](/pro/donk) — his crosshair, resolution, viewmodel, and gear all live there, and none of it is repeated on this page.
+
+## Why 1000 eDPI Works for His Game
+
+donk's role is entry duels: shoulder peeks, swing-or-die fights, re-clearing angles at speed. 1000 eDPI (~41.5 cm/360) is the trade that role wants — precise enough on the mid-range duel that follows the swing, fast enough that a 180° turn never runs off the mousepad. It aims mostly from the arm, with wrist range left over for micro-adjustments, which matches how an entry fragger actually moves the mouse.
+
+One nuance most copy-jobs miss: "donk sens" only holds when the DPI pairing stays intact. 1.25 at 400 DPI is 500 eDPI — half the turn speed and a completely different feel. The sensitivity and the DPI are one number split across two settings.
+
+## Copy the Setup in Three Steps
+
+1. **Set your mouse to 800 DPI** in its driver software. That's the only driver change these numbers depend on.
+2. **Enter \\`sensitivity 1.25\\` in CS2**, then type \\`sensitivity\\` in the console once to confirm it took.
+3. **Keep the pair together.** If you ever change DPI, recompute the sens instead of editing one number blindly — eDPI = DPI × sens, and the [eDPI calculator](/tools/edpi-calculator) does that math (plus cm/360) for you.
+
+Then judge it under load, not on an empty server: a few [Gridshot](/play/gridshot) runs will tell you within minutes whether 1000 eDPI is controllable for your hand, pad, and desk space. If it feels fast, tune from there — that's adjusting your own sens, not copying his.
+
+## Where the Depth Lives
+
+This page is deliberately the quick answer. For everything around it:
+
+- [donk's full settings snapshot](/pro/donk) — crosshair, resolution, viewmodel, gear, and the settings-source date
+- [donk sensitivity in depth](/guides/donk-sensitivity) — how 1000 eDPI compares across the pro range, and a two-week copy-or-not protocol
+- [donk DPI explained](/guides/donk-dpi) — why 800 DPI is the pro standard, and how to verify your mouse is actually running it
+`,
+    contentZh: `
+## 直接答案
+
+**donk 在 CS2 中使用 1.25 灵敏度 @ 800 DPI——即 1000 eDPI。**
+
+一行就是全部答案:800 × 1.25 = 1000 eDPI,换算下来完成一个 360° 转身大约需要移动鼠标 41.5 厘米。数值与 [donk 职业选手档案](/pro/donk)上的带日期快照完全一致——他的准星、分辨率、视角模型和外设都在那边,本页一概不重复。
+
+## 为什么 1000 eDPI 适合他的打法
+
+donk 的角色是突破手对枪:肩部探点、要么赢要么死的对枪、高速清角。1000 eDPI(约 41.5 cm/360)正是这个角色需要的取舍——甩出去之后的中距离对枪依然精准,180° 转身也不会甩出鼠标垫。以手臂瞄准为主,手腕留有微调余量,和突破手实际移动鼠标的方式吻合。
+
+一个多数照抄者会漏掉的细节:只有 DPI 配对保持不变,"donk sens" 的手感才成立。1.25 @ 400 DPI 是 500 eDPI——转身速度砍半,手感完全不同。灵敏度和 DPI 是拆在两个设置里的同一个数字。
+
+## 三步照抄配置
+
+1. **在鼠标驱动里把 DPI 设为 800。** 这些数字依赖的驱动改动只有这一处。
+2. **在 CS2 里输入 \\`sensitivity 1.25\\`**,然后在控制台再输一次 \\`sensitivity\\` 确认生效。
+3. **两个数字绑在一起改。** 以后如果换 DPI,要重新算灵敏度,而不是盲目只改一个——eDPI = DPI × 灵敏度,用 [eDPI 计算器](/tools/edpi-calculator)算,顺便换算 cm/360。
+
+然后在有压力的环境下检验,不是在空服里:跑几局 [Gridshot](/play/gridshot),几分钟内就能知道 1000 eDPI 对你的手、鼠标垫和桌面空间来说是否可控。觉得快就从那里调——那是调你自己的灵敏度,不是抄他的。
+
+## 更深的内容在哪
+
+本页刻意只做速答。外围内容:
+
+- [donk 完整设置快照](/pro/donk) — 准星、分辨率、视角模型、外设和设置来源日期
+- [donk 灵敏度详解](/guides/donk-sensitivity) — 1000 eDPI 在职业区间中的位置,以及两周试用判断法
+- [donk DPI 详解](/guides/donk-dpi) — 为什么 800 DPI 是职业标准,以及如何验证你的鼠标真的在跑这个值
+`,
+  },
 ];
 
 // 获取所有 slug
