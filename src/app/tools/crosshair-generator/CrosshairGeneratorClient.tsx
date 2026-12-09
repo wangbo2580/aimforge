@@ -319,6 +319,9 @@ export default function CrosshairGeneratorClient() {
               <p className="mt-3 text-gray-400 text-sm">
                 Use the current editor&apos;s console output for current parameters. The legacy inspector retains historical commands for reference, not a guaranteed migration.
               </p>
+              <p className="mt-3 text-gray-400 text-sm">
+                A crosshair is only half of consistent aim — <Link href="/guides/cs2practice" className="text-blue-400 hover:underline">see how to practice with cs2practice</Link> for a free 5-minute browser warm-up to run before every queue.
+              </p>
             </section>
 
             <section>

@@ -826,7 +826,7 @@ The "best" sensitivity is one that:
 2. You can turn quickly enough with
 3. You've practiced consistently with
 
-Use our [sensitivity converter](/tools/sensitivity-converter) to match your settings across games, and our [aim trainer](/play) to practice.
+Use our [sensitivity converter](/tools/sensitivity-converter) to match your settings across games, and our [aim trainer](/play) to practice. Not sure how to build practice around your new sensitivity? Our [cs2practice overview](/guides/cs2practice) walks through a free 5-minute warm-up routine.
 `,
     contentZh: `
 ## 理解 CS2 中的灵敏度
@@ -953,7 +953,7 @@ DPI × 游戏内灵敏度 = eDPI
 2. 你能快速转身的
 3. 你持续练习过的
 
-使用我们的[灵敏度转换器](/tools/sensitivity-converter)在不同游戏间同步设置，使用我们的[瞄准训练器](/play)进行练习。
+使用我们的[灵敏度转换器](/tools/sensitivity-converter)在不同游戏间同步设置，使用我们的[瞄准训练器](/play)进行练习。不知道怎么围绕新灵敏度安排练习？看看 [cs2practice 使用指南](/guides/cs2practice)，里面有免费的 5 分钟热身流程。
 `,
   },
   {
@@ -1563,6 +1563,8 @@ Or via console: \`cl_crosshair_sharecode "CODE"\`
 
 Most important: once you find a crosshair that works, stop tweaking it. Muscle memory builds over weeks. Every time you change size by 1 pixel, you reset that.
 
+Once your crosshair is locked in, the other half of consistency is practice — see [what cs2practice is and how to train with it](/guides/cs2practice) for a free 5-minute browser warm-up you can run before every queue.
+
 [Browse 100+ crosshair codes →](/crosshairs)
 `,
     contentZh: `
@@ -1663,6 +1665,8 @@ CS2 有十几个准星参数，下面这些真正影响手感：
 - 换了显示器或分辨率后看起来不对
 
 最重要：找到顺手的准星后就别再动了。肌肉记忆是按周建立的，每次调 1 像素都会重置。
+
+准星定下来之后，稳定的另一半来自练习——看看 [cs2practice 是什么、怎么用它练枪](/guides/cs2practice)，排位前跑一次免费的 5 分钟浏览器热身。
 
 [浏览 100+ 准星代码 →](/crosshairs)
 `,
