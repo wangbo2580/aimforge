@@ -29,12 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Title puts the numbers up front — that's what people search for and what makes them click.
   // Length budget ~60 chars; longest player name + team still fits.
-  const title = isDonk || isS1mple
+  // donk gets an exact-value title: the "donk sensitivity" cluster converts poorly on vague
+  // titles, so the title states the exact number searchers want, plus the year for freshness.
+  const title = isDonk
+    ? `donk Sensitivity: ${sens} (${player.edpi} eDPI) — CS2 Settings 2026`
+    : isS1mple
     ? `${player.name} CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
 
   // Description leads with the actual numbers, no marketing fluff.
-  const description = isDonk || isS1mple
+  const description = isDonk
+    ? `donk uses ${sens} sensitivity at ${dpi} DPI in CS2 — exactly ${player.edpi} eDPI (${cm360} cm/360°), checked ${checkedLabel}. Copy the crosshair and config, compare, then test the setup.`
+    : isS1mple
     ? `Checked ${checkedLabel}: ${player.name} uses ${sens} sensitivity at ${dpi} DPI (${player.edpi} eDPI, ${cm360} cm/360°). Copy the crosshair and config, compare, then test the setup.`
     : `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
 
@@ -142,6 +148,34 @@ export default async function ProPlayerPage({ params }: Props) {
       />
       <Header />
       <main className="flex-1 py-12 px-4">
+        {player.slug === 'donk' && (
+          <section
+            aria-label="donk CS2 sensitivity and eDPI quick answer"
+            className="container mx-auto max-w-4xl mb-8 rounded-xl border border-blue-500/40 bg-gradient-to-r from-blue-600/15 to-purple-600/15 p-6"
+          >
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-blue-300">\              donk CS2 sensitivity — quick answer
+            </h2>
+            <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+              <div>
+                <div className="text-3xl font-extrabold text-white">{player.sensitivity}</div>
+                <div className="mt-1 text-sm text-gray-400">Sensitivity</div>
+              </div>
+              <div>
+                <div className="text-3xl font-extrabold text-white">{player.dpi}</div>
+                <div className="mt-1 text-sm text-gray-400">DPI</div>
+              </div>
+              <div>
+                <div className="text-3xl font-extrabold text-blue-400">{player.edpi}</div>
+                <div className="mt-1 text-sm text-gray-400">eDPI</div>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-gray-300">
+              donk plays CS2 at {player.sensitivity} sensitivity on {player.dpi} DPI — exactly{' '}
+              {player.edpi} eDPI ({player.cm360.toFixed(1)} cm/360°), checked{' '}
+              {player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated}.
+            </p>
+          </section>
+        )}
         <ProPlayerDetailContent player={player} similarPlayers={similarPlayers} />
       </main>
     </div>
