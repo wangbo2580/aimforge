@@ -187,6 +187,10 @@ test('route source reads analyticsTags and writes shipsite_events rows with evt_
   assert.match(helper, /SITE_EVENTS_ENDPOINT = '\/api\/_site\/events'/);
   assert.match(helper, /SITE_KEY_EVENTS/);
   assert.match(helper, /reportSitePageView/);
+
+  // Clarity mirroring: literal optional calls shipped for every recorded event.
+  assert.match(helper, /window\.clarity\?\.\("event",\s*name\)/);
+  assert.match(helper, /window\.clarity\?\.\("set",\s*"funnel_step",\s*name\)/);
 });
 
 test('one helper posts page_view and plan key events the moment each happens', () => {
@@ -210,6 +214,31 @@ test('one helper posts page_view and plan key events the moment each happens', (
     assert.deepEqual(keyEvent.props, { mode: 'flicking', duration: 30 });
     assert.ok(SITE_KEY_EVENTS.has('valid_training_completed'));
     assert.equal(SITE_KEY_EVENTS.has('not_in_the_plan'), false);
+  } finally {
+    browser.restore();
+  }
+});
+
+test('every recorded event is mirrored to Clarity as event + funnel_step', () => {
+  const browser = installBrowser('/');
+  try {
+    const clarityCalls: unknown[][] = [];
+    window.clarity = (...args: unknown[]) => {
+      clarityCalls.push(args);
+    };
+
+    reportSitePageView({ analyticsTags: ['plan:home'] });
+    forwardSiteKeyEvent('start_training', { mode: 'flicking' });
+    forwardSiteKeyEvent('not_in_the_plan');
+
+    // One recorded event, one POST, then exactly one event call plus one
+    // funnel_step call; events outside the plan are not recorded or mirrored.
+    assert.equal(browser.posts.length, 2);
+    assert.equal(clarityCalls.length, 4);
+    assert.deepEqual(clarityCalls[0], ['event', 'page_view']);
+    assert.deepEqual(clarityCalls[1], ['set', 'funnel_step', 'page_view']);
+    assert.deepEqual(clarityCalls[2], ['event', 'start_training']);
+    assert.deepEqual(clarityCalls[3], ['set', 'funnel_step', 'start_training']);
   } finally {
     browser.restore();
   }
