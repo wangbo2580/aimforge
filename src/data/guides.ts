@@ -4072,7 +4072,7 @@ noclip 是带作弊标记的命令,只在开启作弊的服务器上可用:
 ];
 
 // 获取所有 slug
-// strat-2026-12-02-4efce8b6：cs2practice 长尾词英文指南（免费内容页，无付费墙）
+// strat-2026-12-01-4efce8b6：cs2practice 品牌词英文指南（免费内容页，无付费墙）
 const cs2PracticeGuide: Guide = {
   slug: 'cs2practice',
   title: 'CS2Practice: Free CS2 Practice in Your Browser',
