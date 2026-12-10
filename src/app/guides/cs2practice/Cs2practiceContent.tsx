@@ -13,6 +13,10 @@ const faqsEn = [
     a: 'No. The aim trainer and all diagnostic tools run directly in a desktop browser. A mouse is strongly recommended for the most accurate input.',
   },
   {
+    q: 'Is cs2practice suitable for my skill level?',
+    a: 'Yes. Beginners use it to build the core click, tracking, and flicking fundamentals; experienced players use the warm-up and weak-point diagnosis to sharpen one specific mechanic before ranked sessions.',
+  },
+  {
     q: 'How long should I practice on cs2practice?',
     a: 'A 5-minute warm-up before queueing is enough for most players. Longer sessions are for fixing a specific weak mechanic, not for grinding scores. If your accuracy drops the longer you train, stop — you are practicing bad habits.',
   },
@@ -34,6 +38,10 @@ const faqsZh = [
   {
     q: '使用 cs2practice 需要安装什么吗？',
     a: '不需要。瞄准训练器和所有诊断工具都直接在桌面浏览器中运行。强烈建议使用鼠标，以获得最准确的输入。',
+  },
+  {
+    q: 'cs2practice 适合什么水平？',
+    a: '都适合。新手可以用它建立点击、跟枪和甩枪的基本功；有经验的玩家用热身和薄弱环节诊断，在排位前针对某个具体机制做专项强化。',
   },
   {
     q: '每天应该练多久？',
@@ -79,10 +87,10 @@ export default function Cs2practiceContent() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/play"
+            href="/play/warmup"
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-medium transition-colors text-white"
           >
-            {isZh ? '打开瞄准训练器' : 'Open the aim trainer'}
+            {isZh ? '现在就开始练' : 'Start practicing now'}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
@@ -202,6 +210,34 @@ export default function Cs2practiceContent() {
             {' — '}
             {isZh ? 'CS2 ↔ Valorant / Apex / OW2 按 cm/360 换算' : 'match your cm/360 across CS2, Valorant, Apex, and OW2'}
           </li>
+          <li>
+            <Link href="/tools/edpi-calculator" className="text-blue-400 hover:underline">{isZh ? 'eDPI 计算器' : 'eDPI calculator'}</Link>
+            {' — '}
+            {isZh ? '核对 DPI × 灵敏度，让热身与你在 CS2 里的设置一致' : 'verify DPI × sensitivity so warm-up matches your CS2 setup'}
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mt-6 mb-3 text-white">{isZh ? '职业选手设置' : 'Pro settings'}</h3>
+        <ul className="list-disc list-inside space-y-1 my-4 text-gray-300">
+          <li>
+            <Link href="/pro" className="text-blue-400 hover:underline">{isZh ? '职业选手设置数据库' : 'Pro settings database'}</Link>
+            {' — '}
+            {isZh ? '带日期的灵敏度、DPI、eDPI、准星与外设快照' : 'dated sensitivity, DPI, eDPI, crosshair, and gear snapshots'}
+          </li>
+          <li>
+            <Link href="/pro/donk" className="text-blue-400 hover:underline">{isZh ? 'donk 设置快照' : 'donk settings snapshot'}</Link>
+            {' — '}
+            {isZh ? '被问得最多的一份：1.25 灵敏度 @ 800 DPI（1000 eDPI）' : 'the most-asked-about snapshot: 1.25 sens @ 800 DPI (1000 eDPI)'}
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mt-6 mb-3 text-white">{isZh ? '命令参考' : 'Commands reference'}</h3>
+        <ul className="list-disc list-inside space-y-1 my-4 text-gray-300">
+          <li>
+            <Link href="/commands" className="text-blue-400 hover:underline">{isZh ? '命令与绑定中心' : 'Commands and binds hub'}</Link>
+            {' — '}
+            {isZh ? '跳投绑定、noclip、fps_max 等练习常用配置' : 'jumpthrow bind, noclip, fps_max, and other practice setup guides'}
+          </li>
         </ul>
 
         <h3 className="text-xl font-bold mt-6 mb-3 text-white">{isZh ? '灵敏度指南' : 'Sensitivity guides'}</h3>
@@ -262,10 +298,10 @@ export default function Cs2practiceContent() {
             : 'No account, no download. Open the trainer, run one 5-minute warm-up, and see where your weak point is.'}
         </p>
         <Link
-          href="/play"
+          href="/play/warmup"
           className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-medium transition-colors text-white"
         >
-          {isZh ? '打开免费瞄准训练器' : 'Open the free aim trainer'}
+          {isZh ? '开始 5 分钟热身' : 'Start the 5-minute warm-up'}
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
