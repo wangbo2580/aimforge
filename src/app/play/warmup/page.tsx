@@ -52,6 +52,13 @@ export default function WarmupPage() {
               drops below the others, repeat that drill once before queueing. If all three feel
               stable, close the browser and play CS2.
             </p>
+            <p className="mt-3">
+              New to structured practice? The{' '}
+              <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline">
+                cs2 aim training guide
+              </Link>{' '}
+              explains why each drill is in the routine and how to turn it into a daily habit.
+            </p>
           </section>
 
           <section>
