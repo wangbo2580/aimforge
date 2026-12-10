@@ -10,6 +10,20 @@ const SITE_EVENTS_ENDPOINT = '/api/_site/events';
 
 const MAX_ANALYTICS_TAGS = 10;
 
+// Microsoft Clarity mirrors every recorded event so the owner can open its
+// recordings filtered to one funnel step (Studio's data view). The page may
+// not load Clarity at all, so the calls stay optional.
+type ClarityFn = {
+  (command: 'event', name: string): void;
+  (command: 'set', key: string, value: string): void;
+};
+
+declare global {
+  interface Window {
+    clarity?: ClarityFn;
+  }
+}
+
 export type SiteEventProps = Record<string, string | number | boolean | undefined>;
 
 export interface SiteEventOptions {
@@ -74,6 +88,20 @@ function normalizeProps(props: SiteEventProps | undefined): SiteEventProps {
   return clean;
 }
 
+// Every recorded event is mirrored to Clarity at the moment its record is
+// sent: the event name tags the recording, and funnel_step lets the owner's
+// data view open recordings filtered to one step. The calls stay literal and
+// optional so they are findable in the live scripts and safe when the page
+// loads no Clarity.
+function reportEventToClarity(name: string): void {
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // Clarity is best-effort; measurement must never affect the page.
+  }
+}
+
 // The single send path: one request per event, fired immediately. sendBeacon
 // survives page unload; fetch keepalive is the fallback. Failures are
 // swallowed so measurement can never affect the page.
@@ -90,7 +118,10 @@ function sendSiteEvent(payload: SiteEventPayload): void {
   try {
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       const blob = new Blob([body], { type: 'application/json' });
-      if (navigator.sendBeacon(SITE_EVENTS_ENDPOINT, blob)) return;
+      if (navigator.sendBeacon(SITE_EVENTS_ENDPOINT, blob)) {
+        reportEventToClarity(payload.name);
+        return;
+      }
     }
   } catch {
     // sendBeacon unavailable or rejected; fall through to fetch.
@@ -103,6 +134,7 @@ function sendSiteEvent(payload: SiteEventPayload): void {
       body,
       keepalive: true,
     }).catch(() => undefined);
+    reportEventToClarity(payload.name);
   } catch {
     // Best effort only.
   }
