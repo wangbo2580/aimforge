@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Header from '@/components/layout/Header';
+import Link from 'next/link';
 import Cs2practiceContent from './Cs2practiceContent';
 
 export const metadata: Metadata = {
@@ -80,6 +81,13 @@ export default function Cs2practicePage() {
       <Header />
       <main className="flex-1 py-12 px-4">
         <Cs2practiceContent />
+        <p className="max-w-3xl mx-auto text-gray-300 pb-8">
+          Just getting started with structured practice? Read the{' '}
+          <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline">
+            cs2 aim training guide
+          </Link>{' '}
+          for the three drills, a 5-minute daily routine, and FAQ.
+        </p>
       </main>
     </div>
   );
