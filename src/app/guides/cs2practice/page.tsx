@@ -3,9 +3,9 @@ import Header from '@/components/layout/Header';
 import Cs2practiceContent from './Cs2practiceContent';
 
 export const metadata: Metadata = {
-  title: 'What Is cs2practice? Free Online CS2 Aim Trainer & Guides',
+  title: 'What Is cs2practice? Free Online CS2 Practice Aim Trainer & Guides',
   description:
-    'cs2practice is a free online CS2 practice site: a browser aim trainer with warm-up modes, sensitivity guides (including donk settings), and input tools. Learn what it is and how to train with it.',
+    'CS2 Practice explained: cs2practice is a free online CS2 practice site — a browser aim trainer with warm-up routines, pro settings snapshots, sensitivity tools, and command guides. No download, no account.',
   keywords: [
     'cs2practice',
     'cs2 practice',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/guides/cs2practice' },
   openGraph: {
-    title: 'What Is cs2practice? Free Online CS2 Aim Trainer & Guides',
+    title: 'What Is cs2practice? Free Online CS2 Practice Aim Trainer & Guides',
     description:
-      'A free online CS2 practice tool collection: aim trainer, sensitivity guides, and input diagnostics. No account, no download.',
+      'What CS2 Practice is: a free online aim trainer and practice tool collection — warm-up routines, sensitivity guides, pro settings, and input diagnostics. No account, no download.',
     type: 'article',
   },
 };
@@ -41,6 +41,14 @@ const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'No. The aim trainer and all diagnostic tools run directly in a desktop browser. A mouse is strongly recommended for the most accurate input.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is cs2practice suitable for my skill level?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Beginners use it to build the core click, tracking, and flicking fundamentals; experienced players use the warm-up and weak-point diagnosis to sharpen one specific mechanic before ranked sessions.',
       },
     },
     {
