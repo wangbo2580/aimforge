@@ -69,7 +69,12 @@ export default function PlayPage() {
                 5-minute CS2 warm-up
               </Link>
               . It combines all three drills and ends with a weak-point diagnosis. The individual
-              modes are still useful when you already know what needs extra work.
+              modes are still useful when you already know what needs extra work. For the full
+              method — drills, daily routine, and FAQ — read the{' '}
+              <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline font-medium">
+                cs2 aim training guide
+              </Link>
+              .
             </p>
             <ul className="list-disc pl-6 space-y-3 mt-3">
               <li>
