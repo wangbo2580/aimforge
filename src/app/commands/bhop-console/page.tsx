@@ -141,6 +141,13 @@ export default async function BhopConsolePage() {
               Two assisted private-server presets, plus a separate jump bind. Neither preset
               reproduces matchmaking: auto-jump and modified stamina settings change the task.
             </p>
+            <p className="mt-3 text-gray-400">
+              For the full bunny-hop setup walkthrough, see the{' '}
+              <Link href="/guides/bhop-command-cs2" className="text-blue-400 hover:underline">
+                CS2 bhop commands guide
+              </Link>
+              .
+            </p>
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
