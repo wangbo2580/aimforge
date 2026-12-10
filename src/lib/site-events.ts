@@ -6,6 +6,8 @@
 // shipsite_events D1 table (binding `DB`); the client only reports what
 // happened. Wiring lives in docs/shipsite/changes/site-events/wiring.md.
 
+import { analyticsTags as ownerAnalyticsTags } from '@/config/site-settings';
+
 const SITE_EVENTS_ENDPOINT = '/api/_site/events';
 
 const MAX_ANALYTICS_TAGS = 10;
@@ -133,7 +135,11 @@ function sendSiteEvent(payload: SiteEventPayload): void {
       headers: { 'content-type': 'application/json' },
       body,
       keepalive: true,
-    }).catch(() => undefined);
+    })
+      .then((response) => {
+        response.body?.cancel();
+      })
+      .catch(() => undefined);
     reportEventToClarity(payload.name);
   } catch {
     // Best effort only.
@@ -149,7 +155,9 @@ export function reportSiteEvent(
   if (typeof window === 'undefined') return;
   if (!name) return;
 
-  const analyticsTags = normalizeAnalyticsTags(options.analyticsTags);
+  // analyticsTags come from the owner settings module
+  // (src/config/site-settings.ts); a caller may still override them per event.
+  const analyticsTags = normalizeAnalyticsTags(options.analyticsTags ?? ownerAnalyticsTags);
 
   sendSiteEvent({
     name,
@@ -160,9 +168,42 @@ export function reportSiteEvent(
   });
 }
 
+// page_view props: the plan's entrance marks the one view that opens a
+// visit — the referrer is empty or another host and the page was not
+// reloaded — with where it came from (referrer host, utm_source) when
+// present. Later routes of the same document carry no entrance props, and
+// nothing is kept in the browser to measure any of it.
+let firstPageViewReported = false;
+
+function pageViewProps(): SiteEventProps {
+  if (firstPageViewReported) return {};
+  const props: SiteEventProps = {};
+  try {
+    let entrance = !document.referrer;
+    if (document.referrer) {
+      const url = new URL(document.referrer);
+      if (url.hostname !== window.location.hostname) {
+        entrance = true;
+        props.referrer = url.hostname;
+      }
+    }
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navigation?.type === 'reload') entrance = false;
+    if (entrance) props.entrance = true;
+    const utmSource = new URLSearchParams(window.location.search).get('utm_source');
+    if (utmSource) props.utm_source = utmSource;
+  } catch {
+    // Measurement must never affect the page.
+  }
+  firstPageViewReported = true;
+  return props;
+}
+
 // page_view: fires at route readiness, exactly once per committed route.
 export function reportSitePageView(options: SiteEventOptions = {}): void {
-  reportSiteEvent('page_view', {}, options);
+  reportSiteEvent('page_view', pageViewProps(), options);
 }
 
 // Forward a curated key event from the shared tracking funnel at its moment
@@ -180,11 +221,19 @@ export function forwardSiteKeyEvent(
 let initialized = false;
 let lastReportedPath: string | null = null;
 
-function reportPageViewForCurrentRoute(): void {
-  const path = window.location.pathname;
+// One page_view per committed route, reported when the route commits. The
+// shared root layout's SiteEventsReporter calls this with the router's
+// pathname on mount and on every route change; the history watcher in
+// initSiteEvents shares the same dedupe.
+export function reportPageViewForRoute(path: string): void {
+  if (typeof window === 'undefined') return;
   if (path === lastReportedPath) return;
   lastReportedPath = path;
   reportSitePageView();
+}
+
+function reportPageViewForCurrentRoute(): void {
+  reportPageViewForRoute(window.location.pathname);
 }
 
 function watchClientNavigations(): void {
@@ -210,6 +259,7 @@ function watchClientNavigations(): void {
 export function initSiteEvents(): void {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
+  installKeyEventTap();
 
   // First route readiness: one tick after the client bundle is live so the
   // router has committed the initial route. A single page_view — not a batch.
@@ -223,4 +273,169 @@ export function initSiteEvents(): void {
   }
 
   watchClientNavigations();
+}
+
+// ---- Key-event tap ----
+//
+// The plan's key events already happen through the site's shared analytics
+// funnel (src/lib/analytics.ts, driven by src/lib/tool-analytics.ts and the
+// trackers in src/components/analytics/). Those calls go out through the
+// page's analytics channels: window.gtag, GA's dataLayer queue,
+// window.plausible and window.clarity. The tap observes them and forwards
+// every plan key event through forwardSiteKeyEvent at the same moment it
+// happens: one record per occurrence, nothing on page load, and nothing
+// kept in the browser.
+
+let tapInstalled = false;
+let forwarding = false;
+
+// The same occurrence can reach several channels in one tick (gtag and
+// plausible, say); the first tap wins so the record stays single.
+const DEDUPE_WINDOW_MS = 100;
+const recentForwards = new Map<string, number>();
+
+function toEventProps(value: unknown): SiteEventProps {
+  const props: SiteEventProps = {};
+  if (value === null || typeof value !== 'object') return props;
+  for (const [key, prop] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof prop === 'string' || typeof prop === 'number' || typeof prop === 'boolean') {
+      props[key] = prop;
+    }
+  }
+  return props;
+}
+
+function forwardTappedEvent(name: unknown, props: unknown): void {
+  if (forwarding || typeof name !== 'string' || !SITE_KEY_EVENTS.has(name)) return;
+  const now = Date.now();
+  if (now - (recentForwards.get(name) ?? 0) < DEDUPE_WINDOW_MS) return;
+  recentForwards.set(name, now);
+  forwarding = true;
+  try {
+    forwardSiteKeyEvent(name, toEventProps(props));
+  } catch {
+    // Measurement must never affect the page.
+  } finally {
+    forwarding = false;
+  }
+}
+
+type TappedFunction = ((...args: unknown[]) => unknown) & { __shipsiteTap?: true };
+
+function wrapFunction(fn: unknown, onTap: (args: unknown[]) => void): unknown {
+  if (typeof fn !== 'function') return fn;
+  const existing = fn as TappedFunction;
+  if (existing.__shipsiteTap) return existing;
+  const wrapped = function (this: unknown, ...args: unknown[]) {
+    try {
+      onTap(args);
+    } catch {
+      // The tap only observes; the platform's own call always runs.
+    }
+    return existing.apply(this, args);
+  } as TappedFunction;
+  wrapped.__shipsiteTap = true;
+  return wrapped;
+}
+
+function watchCallArgs(channel: 'gtag' | 'plausible' | 'clarity', args: unknown[]): void {
+  // gtag('event', name, params) and plausible(name, { props }) carry the
+  // funnel's names and props; clarity('event', name) carries the name only.
+  if (channel === 'plausible') {
+    if (typeof args[0] === 'string') {
+      const options = args[1];
+      const props =
+        options !== null && typeof options === 'object'
+          ? (options as { props?: unknown }).props
+          : undefined;
+      forwardTappedEvent(args[0], props);
+    }
+    return;
+  }
+  if (args[0] === 'event' && typeof args[1] === 'string') {
+    forwardTappedEvent(args[1], channel === 'gtag' ? args[2] : {});
+  }
+}
+
+function watchGlobalFunction(key: 'gtag' | 'plausible' | 'clarity'): void {
+  const scope = window as unknown as Record<string, unknown>;
+  let current: unknown;
+  try {
+    current = scope[key];
+    const adopt = (value: unknown): unknown =>
+      wrapFunction(value, (args) => watchCallArgs(key, args));
+    Object.defineProperty(scope, key, {
+      configurable: true,
+      get: () => current,
+      set: (next: unknown) => {
+        current = adopt(next);
+      },
+    });
+    current = adopt(current);
+  } catch {
+    // A global that cannot be redefined stays untouched; the dataLayer tap
+    // still observes gtag traffic.
+  }
+}
+
+// gtag() queues its commands through window.dataLayer, so wrapping that
+// queue observes GA traffic even when window.gtag itself cannot be tapped.
+// A queued command is the call's arguments object: ['event', name, params].
+function inspectDataLayerEntry(item: unknown): void {
+  if (item === null || typeof item !== 'object') return;
+  const entry = item as { 0?: unknown; 1?: unknown; 2?: unknown };
+  if (entry[0] === 'event' && typeof entry[1] === 'string') {
+    forwardTappedEvent(entry[1], entry[2]);
+  }
+}
+
+function watchDataLayer(value: unknown): unknown {
+  if (!Array.isArray(value)) return value;
+  const queue = value as unknown[];
+  const existing = queue.push as unknown as
+    | (TappedFunction & ((...items: unknown[]) => number))
+    | undefined;
+  if (typeof existing !== 'function' || existing.__shipsiteTap) return queue;
+  const wrappedPush = function (this: unknown[], ...items: unknown[]): number {
+    for (const item of items) {
+      try {
+        inspectDataLayerEntry(item);
+      } catch {
+        // The tap only observes; the platform's own push always runs.
+      }
+    }
+    return existing.apply(this, items);
+  } as TappedFunction & ((...items: unknown[]) => number);
+  wrappedPush.__shipsiteTap = true;
+  queue.push = wrappedPush;
+  return queue;
+}
+
+function watchDataLayerGlobal(): void {
+  const scope = window as unknown as Record<string, unknown>;
+  let current: unknown;
+  try {
+    current = scope.dataLayer;
+    Object.defineProperty(scope, 'dataLayer', {
+      configurable: true,
+      get: () => current,
+      set: (next: unknown) => {
+        current = watchDataLayer(next);
+      },
+    });
+    current = watchDataLayer(current);
+  } catch {
+    // Leave an unconfigurable queue untouched.
+  }
+}
+
+// Arm the tap once per page load from the root layout's SiteEventsReporter.
+// Installing it reports nothing on its own.
+export function installKeyEventTap(): void {
+  if (tapInstalled || typeof window === 'undefined') return;
+  tapInstalled = true;
+  watchGlobalFunction('gtag');
+  watchGlobalFunction('plausible');
+  watchGlobalFunction('clarity');
+  watchDataLayerGlobal();
 }

@@ -7,6 +7,7 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PlausibleAnalytics from '@/components/PlausibleAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
+import SiteEventsReporter from '@/components/analytics/SiteEventsReporter';
 import SiteFooter from '@/components/layout/SiteFooter';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -57,6 +58,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <Providers>
           <RetentionTracker />
+          <SiteEventsReporter />
           {children}
           <SiteFooter />
           <FeedbackButton />
