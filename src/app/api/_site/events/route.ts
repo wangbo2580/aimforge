@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'node:crypto';
 
+import { analyticsTags } from '@/config/site-settings';
+
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
@@ -20,13 +22,23 @@ interface D1Database {
 // The site's Worker exposes its D1 database through the env.DB binding.
 type WorkerBindings = { DB?: D1Database };
 
-// analyticsTags come from config (comma-separated ANALYTICS_TAGS) and are stamped
+// analyticsTags are the site's own ids, written once in the owner settings
+// module (src/config/site-settings.ts) and imported above; they are stamped
 // onto every stored event so queries can segment the data without code changes.
-const analyticsTags = (process.env.ANALYTICS_TAGS ?? '')
-  .split(',')
-  .map((tag) => tag.trim().slice(0, 80))
-  .filter(Boolean)
-  .slice(0, 16);
+
+// Plan contract: an event name matches ^[a-z][a-z0-9_]{1,39}$.
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+
+// The paid funnel's rows (purchase, refund, checkout_started,
+// checkout_completed) are written only by the site's own server code with
+// "evs_" ids, never by the page. The route refuses these names with a 400
+// and stores nothing.
+const WORKER_ONLY_EVENT_NAMES: ReadonlySet<string> = new Set([
+  'purchase',
+  'refund',
+  'checkout_started',
+  'checkout_completed',
+]);
 
 function noStoreJson(body: unknown, status = 200) {
   return NextResponse.json(body, {
@@ -74,6 +86,16 @@ export async function POST(request: NextRequest) {
 
     if (!name || name.length > MAX_NAME_LENGTH || !path || path.length > MAX_PATH_LENGTH) {
       return noStoreJson({ error: 'Invalid event' }, 400);
+    }
+
+    if (!EVENT_NAME_PATTERN.test(name)) {
+      return noStoreJson({ error: 'Invalid event name' }, 400);
+    }
+
+    // A payment the page reported is no payment; these rows are written by
+    // the site's own server code only.
+    if (WORKER_ONLY_EVENT_NAMES.has(name)) {
+      return noStoreJson({ error: 'Event name is not accepted here' }, 400);
     }
 
     const propsJson = JSON.stringify({ ...props, analyticsTags });
