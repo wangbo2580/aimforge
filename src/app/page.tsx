@@ -4,7 +4,7 @@ import HomeClient from '@/components/HomeClient';
 export const metadata: Metadata = {
   title: 'CS2 Aim Trainer — Free Online Aim Practice | CS2 Practice',
   description: 'CS2 Practice is a free online CS2 aim trainer. Practice aim in the browser with Gridshot, tracking, and flicking, then run a 90-second check or a 5-minute warm-up. Best with a mouse and desktop browser.',
-  keywords: ['aim trainer', 'cs2 aim trainer', 'fps aim trainer', 'valorant aim trainer', 'cs2 aim practice', 'cs2 practice', 'free aim trainer', 'gridshot', 'crosshair codes cs2', 'pro settings cs2'],
+  keywords: ['aim trainer', 'cs2 aim trainer', 'fps aim trainer', 'valorant aim trainer', 'cs2 aim practice', 'cs2 practice', 'free aim trainer', 'gridshot', 'crosshair codes cs2', 'pro settings cs2', 'cs2 aim training', 'aim training cs2'],
   alternates: {
     canonical: '/',
   },
