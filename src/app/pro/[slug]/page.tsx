@@ -31,15 +31,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Length budget ~60 chars; longest player name + team still fits.
   // donk gets an exact-value title: the "donk sensitivity" cluster converts poorly on vague
   // titles, so the title states the exact number searchers want, plus the year for freshness.
+  const isM0nesy = player.slug === 'm0nesy';
   const title = isDonk
-    ? `donk Sensitivity: ${sens} (${player.edpi} eDPI) — CS2 Settings 2026`
+    ? 'donk CS2 Settings: Sensitivity, eDPI, DPI & Crosshair'
+    : isM0nesy
+    ? 'm0NESY CS2 Settings: Sensitivity, eDPI, DPI & Crosshair'
     : isS1mple
     ? `${player.name} CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
 
   // Description leads with the actual numbers, no marketing fluff.
   const description = isDonk
-    ? `donk uses ${sens} sensitivity at ${dpi} DPI in CS2 — exactly ${player.edpi} eDPI (${cm360} cm/360°), checked ${checkedLabel}. Copy the crosshair and config, compare, then test the setup.`
+    ? "donk's CS2 sensitivity, eDPI and DPI at a glance, with crosshair and viewmodel — every value ready to copy into your own game."
+    : isM0nesy
+    ? "m0NESY's CS2 sensitivity, eDPI and DPI at a glance, with crosshair and viewmodel — every value ready to copy into your game."
     : isS1mple
     ? `Checked ${checkedLabel}: ${player.name} uses ${sens} sensitivity at ${dpi} DPI (${player.edpi} eDPI, ${cm360} cm/360°). Copy the crosshair and config, compare, then test the setup.`
     : `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
