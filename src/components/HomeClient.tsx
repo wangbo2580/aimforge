@@ -590,6 +590,173 @@ export default function HomeClient() {
             </div>
           </div>
         </section>
+
+        {/* cs2 aim training landing section (growth strat-2026-12-11-1ce8063b).
+            Conversion path: land → use the drills → get a result. The paid step
+            appears only where the free tier stops, and pricing is rendered by the
+            upgrade page from the site plan contract — never hardcoded here. */}
+        <section className="py-16 px-4 border-t border-gray-800">
+          <div className="container mx-auto max-w-3xl text-gray-300 space-y-10">
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                cs2 aim training you can start directly in your browser
+              </h2>
+              <p>
+                The fastest version of cs2 aim training is the one with zero setup. Open the{' '}
+                <Link href="/play" className="text-blue-400 hover:underline font-semibold">
+                  browser aim trainer
+                </Link>
+                , pick a drill, and targets are on screen in seconds — no installer, no Steam
+                Workshop download, no account needed to practice. Enter your CS2 sensitivity and
+                DPI once and every drill runs at your real cm/360, so the reps you do here transfer
+                straight into the game.
+              </p>
+              <p className="mt-3">
+                Short on time? The{' '}
+                <Link href="/play/quick-warmup" className="text-blue-400 hover:underline font-semibold">
+                  90-second quick check
+                </Link>{' '}
+                runs all three drills and names your weakest signal, and the{' '}
+                <Link href="/play/warmup" className="text-blue-400 hover:underline font-semibold">
+                  5-minute warm-up
+                </Link>{' '}
+                is the full routine before you queue.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Flicking, tracking, clicking: what each drill trains and which one to pick
+              </h2>
+              <p>
+                cs2 aim training works because each drill isolates one mechanical skill. Pick the
+                one that matches the fights you keep losing:
+              </p>
+              <ul className="list-disc list-inside space-y-2 mt-3">
+                <li>
+                  <Link href="/play/gridshot" className="text-blue-400 hover:underline font-semibold">
+                    Clicking (Gridshot)
+                  </Link>{' '}
+                  &ndash; stationary targets, one clean click each. Pick this if you keep losing
+                  first-bullet duels on peeks.
+                </li>
+                <li>
+                  <Link href="/play/tracking" className="text-blue-400 hover:underline font-semibold">
+                    Tracking
+                  </Link>{' '}
+                  &ndash; hold your crosshair on moving targets. Pick this if your sprays drift off
+                  the head in the middle of a fight.
+                </li>
+                <li>
+                  <Link href="/play/flicking" className="text-blue-400 hover:underline font-semibold">
+                    Flicking
+                  </Link>{' '}
+                  &ndash; snap to targets that spawn off-angle. Pick this if your flicks
+                  undershoot or your AWP timing feels late.
+                </li>
+              </ul>
+              <p className="mt-3">
+                Don&apos;t know your weak spot yet? Run the 90-second check once &mdash; it grades
+                accuracy, speed, and target control and tells you which drill to open next.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Browser cs2 aim training vs. downloaded practice software
+              </h2>
+              <p>
+                Downloaded trainers (Aim Lab, KovaaK&apos;s) are built for deep scenario libraries
+                and hour-long sessions. That is a real strength &mdash; if you are running a
+                multi-week deliberate-practice block, they are the better tool. Browser cs2 aim
+                training wins on the other 90% of days: nothing to install or update, it opens in
+                seconds before ranked, and it runs on the same machine, mouse, and sensitivity you
+                queue with, so the warm-up feel matches the game exactly.
+              </p>
+              <p className="mt-3">
+                The practical split: use the browser trainer for the daily 5-10 minute warm-up and
+                the weakness check; keep a downloaded trainer only if you later need long scenario
+                work. Many players use both and never overlap them.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                How to schedule a 10-minute cs2 aim training warm-up each day
+              </h2>
+              <p>Ten minutes is the sweet spot: enough to be sharp, short enough to stay daily. A schedule that works:</p>
+              <ul className="list-disc list-inside space-y-2 mt-3">
+                <li>Minutes 0-2 &mdash; Gridshot at a comfortable pace, prioritizing first-bullet accuracy.</li>
+                <li>Minutes 2-4 &mdash; Tracking on the strafe pattern, smooth arm movement, relaxed grip.</li>
+                <li>Minutes 4-6 &mdash; Flicking, sharp snaps, accuracy over speed.</li>
+                <li>Minutes 6-8 &mdash; Run the 90-second check and read the weakest signal.</li>
+                <li>Minutes 8-10 &mdash; One more set of only your weakest drill, then queue.</li>
+              </ul>
+              <p className="mt-3">
+                Stop when scores drop &mdash; tired reps train fatigue, not aim. Every drill, the
+                check, and the routine are free and save locally in your browser. Where the free
+                tier stops is history and follow-up: cross-device history, ongoing AI coaching, and
+                the weekly weak-point report are part of Pro, with current plan pricing shown on the
+                upgrade page.
+              </p>
+              <UpgradeLink
+                href="/upgrade"
+                source="homepage_aim_training_seo"
+                className="mt-4 inline-flex rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-500"
+              >
+                See Pro plans and pricing
+              </UpgradeLink>
+              <p className="mt-3 text-sm text-gray-400">
+                {t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">cs2 aim training FAQ</h2>
+              <div className="space-y-4">
+                <div>
+                  <p className="font-semibold text-white">How long should a cs2 aim training session be?</p>
+                  <p className="mt-1">
+                    5-10 minutes before ranked is enough for most players; 15 minutes is the
+                    ceiling before fatigue starts training the wrong thing. Daily short sessions
+                    beat long weekend marathons.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">Does browser aim training actually improve CS2 aim?</p>
+                  <p className="mt-1">
+                    It improves the mechanical layer &mdash; clicking, tracking, and flick timing
+                    &mdash; when it runs at your real cm/360. It does not teach positioning,
+                    utility, or game sense, so treat it as a warm-up and weak-signal finder, not a
+                    ranked replacement.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">Should I train at a different sensitivity?</p>
+                  <p className="mt-1">
+                    No. Train at the sensitivity you queue with so the muscle memory carries over.
+                    If you are coming from another game first, the{' '}
+                    <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
+                      sensitivity converter
+                    </Link>{' '}
+                    gives you the matching CS2 value.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">How fast will I see results?</p>
+                  <p className="mt-1">
+                    The warm-up effect is immediate &mdash; your first rounds stop being cold.
+                    Measurable accuracy improvement from deliberate daily practice usually shows
+                    within 2-4 weeks. For the full method, read the{' '}
+                    <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline">
+                      cs2 aim training guide
+                    </Link>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
