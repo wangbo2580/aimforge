@@ -5,10 +5,12 @@ import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { crosshairs } from '@/data/crosshairs';
 import DotCrosshairList from './DotCrosshairList';
+import CopyButton from '@/components/ui/CopyButton';
 
 export const metadata: Metadata = {
   title: 'CS2 Dot Crosshair Codes — Current CS Presets & Editor',
   description: 'Original dot presets in the current CS share-code format. Compare color and size, edit a preset, and check visibility in CS2. Legacy CSGO codes explained.',
+  keywords: ['cs2 dot crosshair codes', 'dot crosshair share code cs2', 'dot crosshair presets cs2', 'cs2 dot crosshair thickness size opacity', 'best dot crosshair cs2'],
   alternates: { canonical: '/crosshairs/dot' },
 };
 const dots = crosshairs.filter(c => c.category === 'dot');
@@ -47,6 +49,42 @@ export default function DotCrosshairsPage() {
             See Pro plans and export pricing →
           </Link>
         </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Popular dot crosshair codes — copy in one click</h2>
+        <p>The most-copied dot presets from the list above, each with its current-format share code ready for a one-click copy. Paste it into CS2 Settings → Game → Crosshair → Share or Import, or open the full preset list to compare every dot first.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {dots.slice(0, 4).map((c) => (
+            <div key={c.id} className="rounded-xl border border-gray-700 bg-gray-900 p-4">
+              <p className="text-sm font-semibold text-white">{c.name}</p>
+              <p className="mt-1 break-all font-mono text-xs text-green-400">{c.code}</p>
+              <div className="mt-3">
+                <CopyButton
+                  text={c.code}
+                  label="Copy code"
+                  trackingEvent="copy_crosshair"
+                  trackingParams={{ crosshair_id: c.id, source_page: 'dot_code_quick_copy' }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p>These are share codes for the settings screen. If you want the console-command route instead — cl_crosshairdot 1 and friends pasted straight into the developer console — the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">CS2 dot crosshair code guide</Link> keeps that copy-paste block, and this page keeps the presets, so the two never repeat each other&rsquo;s steps.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Dot thickness, length, opacity, and style compared</h2>
+        <p>A dot crosshair is mostly a thickness value; the other three parameters decide whether it survives motion, bright walls, and long range. Change one variable at a time:</p>
+        <div className="overflow-x-auto"><table className="w-full text-left text-sm">
+          <caption className="mb-2 text-left text-gray-400">The four parameters behind every dot share code, and what each value looks like in game.</caption>
+          <thead><tr><th scope="col" className="p-3">Parameter</th><th scope="col" className="p-3">Low end</th><th scope="col" className="p-3">High end</th><th scope="col" className="p-3">Effect on a dot</th></tr></thead>
+          <tbody>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairthickness</code></td><td className="p-3">0.5–1 pinpoint</td><td className="p-3">2–3 blocky</td><td className="p-3">The dot&rsquo;s diameter — the &ldquo;size&rdquo; most players actually mean</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairsize</code></td><td className="p-3">0 (pure dot)</td><td className="p-3">1–2 (dot + short cross)</td><td className="p-3">Line length; 0 hides the four lines, anything above turns a dot into a hybrid</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairalpha</code></td><td className="p-3">150–200 translucent</td><td className="p-3">255 fully opaque</td><td className="p-3">Opacity; translucent dots blend into bright walls, opaque dots cover more of a distant head</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairstyle</code></td><td className="p-3">4 static</td><td className="p-3">5 dynamic</td><td className="p-3">Style; a dot should stay static so it never expands while you move</td></tr>
+          </tbody>
+        </table></div>
+        <p>Every preset on this page encodes these four values inside its share code. Decode any code in the generator to read the exact numbers, or adjust thickness and opacity there and export a fresh code that re-imports cleanly.</p>
       </section>
       <section className="space-y-3">
         <h2 className="text-2xl font-bold text-white">Dot crosshair code (CS2 share code)</h2>
@@ -122,9 +160,16 @@ export default function DotCrosshairsPage() {
       <ContentTrainingCTA sourcePage="dot_crosshairs" title="Warm up separately after checking the dot" description="Gridshot is a browser click exercise. It does not import this CS2 crosshair or validate its in-game appearance." primaryHref="/play/gridshot" primaryLabel="Open separate Gridshot warmup" />
       <AdsterraAdSlot slotId="dot_crosshairs_after_list" />
       <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Can I copy a CSGO dot code into current CS2?</h2>
+        <h2 className="text-2xl font-bold text-white">FAQ: CS2 dot crosshair codes</h2>
+        <h3 className="text-xl font-semibold text-white">Can I copy a CSGO dot code into current CS2?</h3>
         <p>Do not assume compatibility. The current CS container differs from CSGO- codes. The editor identifies the format: legacy V3/V4 pixel settings can be imported with explicit defaults for new fields, while V1 remains a historical inspector because its old units are not equivalent.</p>
         <p>Renaming the prefix does not convert a code. Current encoding is checked against the <a href="https://github.com/akiver/csgo-sharecode" target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">upstream format implementation</a>, reviewed October 9, 2026. A valid code still needs an in-game appearance check.</p>
+        <h3 className="mt-6 text-xl font-semibold text-white">Do dot crosshair codes work in matchmaking?</h3>
+        <p>Crosshair settings are client-side, so a dot imported from a share code works in Premier, Competitive, Casual and Deathmatch — no cheat flags involved, unlike practice commands such as sv_cheats.</p>
+        <h3 className="mt-6 text-xl font-semibold text-white">Share code or console commands — which should I use?</h3>
+        <p>Use the share code from this page to import a finished dot in one step. Use the console block in the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">dot crosshair code guide</Link> when you want to paste or tweak each parameter line by line. Both routes end at the same in-game settings.</p>
+        <h3 className="mt-6 text-xl font-semibold text-white">Why does my dot look different from the preview?</h3>
+        <p>Browser previews are enlarged static schematics at a reference height, not game rendering. Import the code and check it on a private map at your usual resolution before judging size or visibility.</p>
       </section>
       <section className="space-y-3">
         <h2 className="text-2xl font-bold text-white">Alternatives and settings references</h2>
