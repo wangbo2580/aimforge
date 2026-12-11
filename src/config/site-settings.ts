@@ -21,3 +21,10 @@ export const analyticsTags: readonly string[] = [
   'purchase',
   'refund',
 ];
+
+// Typed loader other modules import to read the tags from settings (the
+// site-events helper loads them here); the ids stay written exactly once,
+// in the array above. Never restate them elsewhere.
+export function getAnalyticsTags(): readonly string[] {
+  return analyticsTags;
+}
