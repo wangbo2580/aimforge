@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cm360 = player.cm360.toFixed(1);
   const isDonk = player.slug === 'donk';
   const isS1mple = player.slug === 's1mple';
+  const isM0nesy = player.slug === 'm0nesy';
   const checkedLabel = player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated;
 
   // Title puts the numbers up front — that's what people search for and what makes them click.
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // titles, so the title states the exact number searchers want, plus the year for freshness.
   const title = isDonk
     ? `donk Sensitivity in CS2 (2026): ${sens} @ ${dpi} DPI, ${player.edpi} eDPI`
+    : isM0nesy
+    ? `${player.name} CS2 Sensitivity (2026): ${sens} @ ${dpi} DPI — ${player.edpi} eDPI`
     : isS1mple
     ? `${player.name} CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
@@ -40,6 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Description leads with the actual numbers, no marketing fluff.
   const description = isDonk
     ? `donk uses ${sens} sensitivity at ${dpi} DPI in CS2 — exactly ${player.edpi} eDPI (${cm360} cm/360°), checked ${checkedLabel}. Copy the crosshair and config, compare, then test the setup.`
+    : isM0nesy
+    ? `${player.name} plays CS2 at ${sens} sens on ${dpi} DPI (${player.edpi} eDPI), checked 2026-10-09. Copy his crosshair and config, compare with your own setup, then test it in our trainer.`
     : isS1mple
     ? `Checked ${checkedLabel}: ${player.name} uses ${sens} sensitivity at ${dpi} DPI (${player.edpi} eDPI, ${cm360} cm/360°). Copy the crosshair and config, compare, then test the setup.`
     : `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
