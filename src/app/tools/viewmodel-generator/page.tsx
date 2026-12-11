@@ -6,10 +6,10 @@ import ViewmodelGeneratorClient from './ViewmodelGeneratorClient';
 import CopyButton from '@/components/ui/CopyButton';
 import { buildToolSchemas } from '@/lib/tool-schema';
 
-const description = 'CS2 viewmodel generator with recommended viewmodel_fov and viewmodel_offset_x/y/z values, copy-ready console commands, pro presets, and reset steps. A viewmodel CS2 maker for weapon position that runs in any browser.';
+const description = 'CS2 viewmodel generator with the default viewmodel code answered up front: viewmodel_fov 68 and viewmodel_offset_x/y/z 2.5/0/-1.5 in a copy-ready command line. A viewmodel generator cs2 players paste straight into the console, with pro presets and reset steps — a viewmodel cs2 generator for weapon position that runs in any browser.';
 
 export const metadata: Metadata = {
-  title: 'CS2 Viewmodel Generator — Viewmodel CS2 Maker, Recommended FOV & X/Y/Z Commands',
+  title: 'CS2 Viewmodel Generator — Default Viewmodel Code & FOV/X/Y/Z Values',
   description,
   keywords: ['cs2 viewmodel generator', 'viewmodel generator cs2', 'viewmodel cs2 generator', 'viewmodel cs2 maker', 'cs2 viewmodel commands', 'viewmodel fov cs2', 'cs2 weapon position', 'cs2 pro viewmodel settings'],
   alternates: { canonical: '/tools/viewmodel-generator' },
@@ -40,7 +40,7 @@ export default function ViewmodelGeneratorPage() {
         slug="viewmodel-generator"
         eyebrow="CS2 command generator"
         title="CS2 Viewmodel Generator"
-        description="Adjust weapon FOV and X/Y/Z position, compare presets from the CS2 Practice player database, and copy one command line you can paste into the console. Built as a viewmodel generator CS2 players can run in any browser — a viewmodel CS2 maker for weapon placement."
+        description="Answer first: the default CS2 viewmodel is viewmodel_fov 68 with offset X 2.5, Y 0, Z -1.5 — copy the recommended command block below, paste it into the console, then fine-tune. This viewmodel generator cs2 players search for is a viewmodel cs2 generator that also compares pro presets from the CS2 Practice database."
         tool={
           <>
             <section aria-labelledby="recommended-viewmodel-title" className="mb-6 rounded-2xl border border-blue-500/30 bg-gray-900/70 p-5">
