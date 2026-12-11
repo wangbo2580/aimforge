@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { RangeField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
 import { trackToolComplete, trackToolCopy, trackToolStart } from '@/lib/tool-analytics';
 import TrackedLink from '@/components/ui/TrackedLink';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 interface ViewmodelSettings {
   fov: number;
@@ -149,6 +150,12 @@ export default function ViewmodelGeneratorClient({ presets }: { presets: Viewmod
             <code className="mt-3 block break-words font-mono text-xs leading-6 text-green-400">{commands}</code>
             <p role="status" className="mt-2 text-sm text-amber-200">{copyError ? 'Clipboard access was blocked. Select and copy the command text above instead.' : copied ? 'Copied. Apply and verify these values inside CS2.' : ''}</p>
             <p className="mt-3 text-xs leading-5 text-gray-500">Open the developer console with ~, paste, and press Enter. This output does not run host_writeconfig. Test first and back up your config; deliberately add chosen values to your own autoexec if you want persistence.</p>
+          </div>
+
+          <div className="mt-4 rounded-xl border border-blue-500/30 bg-blue-950/40 p-4">
+            <p className="text-sm font-semibold text-white">Want more than a one-off copy?</p>
+            <p className="mt-1 text-sm leading-6 text-gray-300">After you export this command line, Pro adds saved setups, cross-day result comparison and guided warm-up drills. Current plans and prices are rendered live from the site&apos;s plan contract on the pricing page — nothing is hard-coded here.</p>
+            <UpgradeLink href="/pricing" source="viewmodel-generator" placement="export" trigger="pro_value" className="mt-3 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">View Pro plans &amp; pricing</UpgradeLink>
           </div>
 
           <div className="mt-4 rounded-xl border border-gray-800 bg-gray-950/70 p-4 text-sm text-gray-400">
