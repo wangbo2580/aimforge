@@ -132,7 +132,12 @@ export default function CrosshairsPage() {
           <ul className="list-disc pl-6 space-y-2 mt-3">
             <li>
               <strong className="text-white">Dot</strong> — a compact center reference; inspect
-              whether it covers distant targets at your actual display scale.
+              whether it covers distant targets at your actual display scale. For a pure dot you
+              can paste straight into the console, see the{' '}
+              <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-400 hover:underline">
+                CS2 dot crosshair code guide
+              </Link>
+              .
             </li>
             <li>
               <strong className="text-white">Cross with a gap</strong> — leaves the center open;

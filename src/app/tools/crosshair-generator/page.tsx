@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import CrosshairGeneratorClient from './CrosshairGeneratorClient';
 
 export const metadata: Metadata = {
@@ -82,6 +83,13 @@ export default function CrosshairGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <CrosshairGeneratorClient />
+      <p className="container mx-auto max-w-3xl px-4 py-6 text-gray-300">
+        Want the code straight away? Read the{' '}
+        <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-400 hover:underline">
+          CS2 dot crosshair code guide
+        </Link>{' '}
+        for a copy-paste dot crosshair via console commands.
+      </p>
     </>
   );
 }
