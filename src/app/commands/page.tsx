@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { commands } from '@/data/commands';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 import TrackedLink from '@/components/ui/TrackedLink';
 import PracticeConfigWorkbench from '@/components/commands/PracticeConfigWorkbench';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
@@ -65,6 +66,42 @@ const difficultyLabels: Record<string, { label: string; color: string }> = {
   intermediate: { label: 'Intermediate', color: 'text-yellow-400' },
   advanced: { label: 'Advanced', color: 'text-orange-400' },
 };
+
+// One-click combo blocks for the cs2 practice commands section below.
+// commandSlug values reference slugs that exist in src/data/commands.ts,
+// so copy events map onto the existing focused command pages.
+const practiceCommandCombos: { slug: string; zhLabel: string; enLabel: string; code: string }[] = [
+  {
+    slug: 'cheats-commands-list',
+    zhLabel: '组合 1：开启练习模式全套',
+    enLabel: 'Combo 1: full practice-mode base setup',
+    code: `sv_cheats 1\nmp_warmup_end\nmp_freezetime 0\nmp_limitteams 0\nmp_autoteambalance 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nmp_buytime 9999\nmp_buy_anywhere 1`,
+  },
+  {
+    slug: 'noclip-bind',
+    zhLabel: '组合 2：投掷物点位练习',
+    enLabel: 'Combo 2: grenade lineup practice',
+    code: `sv_infinite_ammo 1\nsv_grenade_trajectory_prac_pipreview 1\nsv_rethrow_last_grenade\nbind "n" "noclip"`,
+  },
+  {
+    slug: 'cheats-commands-list',
+    zhLabel: '组合 3：打 bot 压枪热身',
+    enLabel: 'Combo 3: bot spray-control warmup',
+    code: `bot_stop 1\nbot_place\nmp_respawn_on_death_ct 1\nmp_respawn_on_death_t 1\nsv_infinite_ammo 1\nsv_showimpacts 1`,
+  },
+  {
+    slug: 'bhop-console',
+    zhLabel: '组合 4：连跳与滚轮跳',
+    enLabel: 'Combo 4: bhop and scroll-wheel jump',
+    code: `sv_enablebunnyhopping 1\nsv_autobunnyhopping 1\nbind "mwheelup" "+jump"\nbind "mwheeldown" "+jump"`,
+  },
+  {
+    slug: 'jumpthrow-bind',
+    zhLabel: '组合 5：手动跳投与重投',
+    enLabel: 'Combo 5: manual throw and rethrow',
+    code: `bind "j" "sv_rethrow_last_grenade"`,
+  },
+];
 
 export default async function CommandsHubPage() {
   const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
@@ -334,6 +371,109 @@ bind "mwheeldown" "+jump"`}</pre>
               >
                 {zh ? '查看 Pro 套餐与价格' : 'See Pro plans and pricing'}
               </UpgradeLink>
+            </div>
+          </section>
+
+          <section id="cs2-practice-commands" className="mb-12 scroll-mt-24 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? 'cs2 practice commands 分组速查' : 'cs2 practice commands quick reference'}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{zh ? 'CS2 练习指令：开启练习、分组复制' : 'CS2 practice commands: enable practice and copy by group'}</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              {zh ? '不知道该练什么？先读' : 'Not sure what to practice? Read the '}
+              <Link href="/guides" className="text-blue-400 hover:underline">{zh ? '瞄准训练指南' : 'aim training guides'}</Link>
+              {zh ? '确定目标，再回到本页把对应分组复制进你的私人服务器；要一次生成完整配置，直接用' : ' to set a goal, come back here to copy the matching group into your private server, or build the whole setup at once with '}
+              <Link href="#complete-practice-config" className="text-blue-400 hover:underline">{zh ? '完整训练配置工具' : 'the practice config workbench'}</Link>
+              {zh ? '。' : '.'}
+            </p>
+            <div className="mt-6 space-y-10">
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '1. 开启练习模式基础指令' : '1. Enable practice mode: base commands'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '先在控制台执行这一组；换图后 sv_cheats 会回到 0，需要重新执行。' : 'Run this group first in the console. sv_cheats resets to 0 after a map change, so re-run it.'}</p>
+                <CommandCodeBlock
+                  commandSlug="cheats-commands-list"
+                  label={zh ? '开启练习模式' : 'Enable practice mode'}
+                  code={`sv_cheats 1\nmp_warmup_end\nmp_freezetime 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nmp_limitteams 0\nmp_autoteambalance 0`}
+                />
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '某条指令报错或不确定是否还在 Source 2：先查' : 'If a command errors or you are unsure it still exists in Source 2: check the '}
+                  <Link href="/commands/cheats-commands-list" className="text-blue-400 hover:underline">{zh ? '训练服指令大全' : 'sv_cheats commands list'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '2. 投掷与压枪练习指令' : '2. Grenade and recoil practice commands'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '开启无限弹药与轨迹预览，固定一个投掷点反复重投；压枪没有官方一键开关，用弹着点对照准星移动修正。' : 'Infinite ammo plus trajectory preview lets you rethrow from one spot. Recoil has no official one-switch toggle — read the impact markers against your crosshair movement.'}</p>
+                <CommandCodeBlock
+                  commandSlug="noclip-bind"
+                  label={zh ? '投掷物与压枪反馈' : 'Grenade and recoil feedback'}
+                  code={`sv_infinite_ammo 1\nsv_grenade_trajectory_prac_pipreview 1\nbind "j" "sv_rethrow_last_grenade"\nsv_showimpacts 1\nsv_showimpacts_time 5`}
+                />
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '旧跳投脚本为何受限、手动跳投怎么练：见' : 'Why old jumpthrow aliases are restricted and how to train manual throws: '}
+                  <Link href="/commands/jumpthrow-bind" className="text-blue-400 hover:underline">{zh ? '跳投绑定' : 'the jumpthrow bind'}</Link>
+                  {zh ? '；投掷点之间快速移动用' : '. To move between lineup spots quickly, use the '}
+                  <Link href="/commands/noclip-bind" className="text-blue-400 hover:underline">{zh ? '穿墙飞行绑定' : 'noclip bind'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '3. 机器人与时间弹药设置' : '3. Bots, round time, and ammo settings'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '清场、固定或摆放 bot、死亡即重生，并放宽购买时间与地点，方便反复练同一条枪线。' : 'Clear the map, freeze or place bots, respawn instantly on death, and loosen buy time and buy-anywhere so you can repeat one drill.'}</p>
+                <CommandCodeBlock
+                  commandSlug="cheats-commands-list"
+                  label={zh ? '机器人与回合设置' : 'Bot and round settings'}
+                  code={`bot_kick\nbot_stop 1\nbot_place\nbot_difficulty 4\nmp_respawn_on_death_ct 1\nmp_respawn_on_death_t 1\nmp_buytime 9999\nmp_buy_anywhere 1`}
+                />
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '把 bot 练习换到跳跃与空中控制：见' : 'To move from bot drills to jumping and air control: '}
+                  <Link href="/commands/bhop-console" className="text-blue-400 hover:underline">{zh ? '连跳训练指令' : 'bhop console commands'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '4. 常用组合一次复制' : '4. Common combos, one click to copy'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '按今天的练习目的整组复制；每组右上角一键复制，只用于你控制的私人服务器。' : 'Copy a whole group by purpose. One click on the copy button in each block; private servers you control only.'}</p>
+                {practiceCommandCombos.map((combo, idx) => (
+                  <CommandCodeBlock
+                    key={`${combo.slug}-${idx}`}
+                    commandSlug={combo.slug}
+                    label={zh ? combo.zhLabel : combo.enLabel}
+                    code={combo.code}
+                  />
+                ))}
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '5. 常见问题' : '5. FAQ'}</h3>
+                <dl className="mt-2 space-y-4 text-sm text-gray-400">
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? 'cs2 practice commands 在哪里输入？' : 'Where do I type cs2 practice commands?'}</dt>
+                    <dd className="mt-1">{zh ? '先在设置里启用开发者控制台（~ 键），进入你控制的离线地图或私人服务器后逐行粘贴执行。' : 'Enable the developer console in settings (~ key), load an offline map or private server you control, then paste the lines one by one.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '提示 cannot be set with cheats off 怎么办？' : 'What does cannot be set with cheats off mean?'}</dt>
+                    <dd className="mt-1">{zh ? '说明该指令需要 sv_cheats 1：先执行第 1 组的基础指令，再重试。' : 'The command needs sv_cheats 1: run the base group from section 1 first, then retry.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '这些指令能在匹配里用吗？' : 'Can these commands run in matchmaking?'}</dt>
+                    <dd className="mt-1">{zh ? '不能。sv_cheats 由服务端锁定为 0；单动作绑定（如滚轮跳）是例外，多动作自动化仍受限。' : 'No. sv_cheats is locked to 0 server-side. Single-action binds like the scroll-wheel jump are the exception; multi-action automation stays restricted.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '逐条复制和完整训练配置有什么区别？' : 'One command at a time or the complete practice config?'}</dt>
+                    <dd className="mt-1">{zh ? '逐条复制适合今天只练一项；要一次带上开启与关闭块，用完整训练配置工具生成并下载 .cfg。' : 'Per-group copies suit single-drill days. For a full setup with its disable block, generate and download a .cfg from the practice config workbench.'}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <div className="mt-8 rounded-xl border border-blue-500/30 bg-blue-500/10 p-5">
+              <h3 className="text-lg font-bold text-white">{zh ? '从指令到训练' : 'From commands to training'}</h3>
+              <p className="mt-2 text-sm text-gray-300">
+                {zh ? '先读指南确定今天的练习目标：' : 'Pick today\u2019s goal in the guides: '}
+                <Link href="/guides" className="text-blue-400 hover:underline">{zh ? '瞄准训练指南' : 'aim training guides'}</Link>
+                {zh ? '；再把上面的分组复制进私人服务器，或在' : '. Then copy the groups above into your private server, or build the whole setup in '}
+                <Link href="#complete-practice-config" className="text-blue-400 hover:underline">{zh ? '完整训练配置工具' : 'the practice config workbench'}</Link>
+                {zh ? '里一键生成下载。配置完成后用 90 秒热身检查手感：' : ' with one click. After setup, check your mechanics with the '}
+                <Link href="/play/quick-warmup" className="text-blue-400 hover:underline">{zh ? '90 秒热身' : '90-second quick warmup'}</Link>
+                {zh ? '。' : '.'}
+              </p>
             </div>
           </section>
 
