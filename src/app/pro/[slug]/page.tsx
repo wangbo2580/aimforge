@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // donk gets an exact-value title: the "donk sensitivity" cluster converts poorly on vague
   // titles, so the title states the exact number searchers want, plus the year for freshness.
   const title = isDonk
-    ? `donk Sensitivity: ${sens} (${player.edpi} eDPI) — CS2 Settings 2026`
+    ? `donk Sensitivity in CS2 (2026): ${sens} @ ${dpi} DPI, ${player.edpi} eDPI`
     : isS1mple
     ? `${player.name} CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
