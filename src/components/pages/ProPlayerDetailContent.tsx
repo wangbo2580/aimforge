@@ -87,6 +87,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
   const roleText = player.role.toLowerCase();
   const isDonk = player.slug === 'donk';
   const isS1mple = player.slug === 's1mple';
+  const isM0nesy = player.slug === 'm0nesy';
+  const isSensitivityClusterPlayer = isDonk || isM0nesy;
   const recommendedRoutine = roleText.includes('awp')
     ? {
         href: '/play/routines/awp-flick',
@@ -105,10 +107,14 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         reason: 'Test the setup across precision, tracking, and flicking before committing to it.',
       };
 
-  const comparisonPlayers = ['m0nesy', 'niko', 'zywoo', 'hunter']
+  // Sensitivity-cluster comparison list: m0NESY swaps in donk so the two cluster pages
+  // interlink as a pro-settings hub alongside adjacent eDPI profiles.
+  const comparisonSlugs = isM0nesy ? ['donk', 'device', 'zywoo', 'niko'] : ['m0nesy', 'niko', 'zywoo', 'hunter'];
+  const comparisonPlayers = comparisonSlugs
     .map((slug) => proPlayers.find((p) => p.slug === slug))
     .filter((p): p is ProPlayer => Boolean(p));
-  const m0nesyProfile = comparisonPlayers.find((p) => p.slug === 'm0nesy');
+  const m0nesyProfile = proPlayers.find((p) => p.slug === 'm0nesy');
+  const donkProfile = proPlayers.find((p) => p.slug === 'donk');
 
   return (
     <div className="container mx-auto max-w-4xl">
@@ -123,7 +129,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 mb-8 border border-gray-700">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            {isDonk || isS1mple ? (
+            {isDonk || isS1mple || isM0nesy ? (
               <div className="mb-2">
                 <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
                 <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
@@ -147,7 +153,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 {player.role}
               </span>
             </div>
-            {(isDonk || isS1mple) && (
+            {(isDonk || isS1mple || isM0nesy) && (
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300">
                 {zh
                   ? `设置快照核验于 ${player.lastUpdated === '2026-06' ? '2026 年 6 月' : player.lastUpdated}。${player.sensitivity} 灵敏度与 ${player.dpi} DPI 对应 ${player.edpi} eDPI；请把这些数值当作测试起点，再与自己的结果比较。`
@@ -369,21 +375,21 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         </div>
       </section>
 
-      {/* donk sensitivity cluster — five dedicated sections for "donk sensitivity" searches */}
-      {isDonk && (
+      {/* Sensitivity cluster — five dedicated sections for "donk sensitivity" / "monesy sens" searches */}
+      {isSensitivityClusterPlayer && (
         <div className="bg-gray-800 rounded-xl p-6 md:p-8 mb-8">
           <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-            <span>📊</span> {zh ? 'donk 灵敏度参数详解' : 'donk sensitivity in detail'}
+            <span>📊</span> {zh ? `${player.name} 灵敏度参数详解` : `${player.name} sensitivity in detail`}
           </h2>
           <div className="space-y-10">
-            <section id="donk-sensitivity-edpi">
+            <section id={`${player.slug}-sensitivity-edpi`}>
               <h3 className="text-lg font-semibold text-white mb-2">
-                {zh ? 'donk 灵敏度与 eDPI、DPI 实测值' : "donk's sensitivity, eDPI, and DPI"}
+                {zh ? `${player.name} 灵敏度与 eDPI、DPI 实测值` : `${player.name}'s sensitivity, eDPI, and DPI`}
               </h3>
               <p className="text-sm text-gray-300 leading-relaxed">
                 {zh
-                  ? `donk 使用 ${player.sensitivity} 游戏内灵敏度、${player.dpi} DPI，合计 ${player.edpi} eDPI（约 ${player.cm360.toFixed(1)} cm/360°），开镜灵敏度 ${player.zoomSensitivity}。eDPI = DPI × 灵敏度，是同一游戏内比较鼠标速度最直接的数字。快照核验于 ${player.lastUpdated}${player.settingsSource ? `，来源 ${player.settingsSource.url}（核验日 ${player.settingsSource.checkedAt}）` : ''}；数值来自公开渠道，本站未在游戏内实测复核。`
-                  : `donk plays CS2 at ${player.sensitivity} in-game sensitivity on ${player.dpi} DPI, which equals ${player.edpi} eDPI (about ${player.cm360.toFixed(1)} cm/360°), with a zoom sensitivity of ${player.zoomSensitivity}. eDPI = DPI × sensitivity is the most direct number for comparing mouse speed within one game. Snapshot checked ${player.lastUpdated}${player.settingsSource ? ` (source ${player.settingsSource.url}, checked ${player.settingsSource.checkedAt})` : ''}; values come from public channels and were not verified in game by us.`}
+                  ? `${player.name} 使用 ${player.sensitivity} 游戏内灵敏度、${player.dpi} DPI，合计 ${player.edpi} eDPI（约 ${player.cm360.toFixed(1)} cm/360°），开镜灵敏度 ${player.zoomSensitivity}。eDPI = DPI × 灵敏度，是同一游戏内比较鼠标速度最直接的数字。快照核验于 ${player.lastUpdated}${player.settingsSource ? `，来源 ${player.settingsSource.url}（核验日 ${player.settingsSource.checkedAt}）` : ''}；数值来自公开渠道，本站未在游戏内实测复核。`
+                  : `${player.name} plays CS2 at ${player.sensitivity} in-game sensitivity on ${player.dpi} DPI, which equals ${player.edpi} eDPI (about ${player.cm360.toFixed(1)} cm/360°), with a zoom sensitivity of ${player.zoomSensitivity}. eDPI = DPI × sensitivity is the most direct number for comparing mouse speed within one game. Snapshot checked ${player.lastUpdated}${player.settingsSource ? ` (source ${player.settingsSource.url}, checked ${player.settingsSource.checkedAt})` : ''}; values come from public channels and were not verified in game by us.`}
               </p>
               <p className="mt-3 text-sm">
                 <Link
@@ -402,9 +408,11 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
               </p>
             </section>
 
-            <section id="donk-vs-other-pros">
+            <section id={`${player.slug}-vs-other-pros`}>
               <h3 className="text-lg font-semibold text-white mb-2">
-                {zh ? '与其他职业选手灵敏度对比' : 'How it compares with other pro players'}
+                {zh
+                  ? isDonk ? '与其他职业选手灵敏度对比' : '与 donk 等职业选手灵敏度对比'
+                  : isDonk ? 'How it compares with other pro players' : 'How it compares with donk and other pros'}
               </h3>
               <ul className="space-y-2 text-sm">
                 {comparisonPlayers.map((p) => (
@@ -426,19 +434,29 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
               </ul>
               <p className="mt-3 text-sm text-gray-300 leading-relaxed">
                 {zh
-                  ? `donk 的 ${player.edpi} eDPI 在步枪手里属于中等偏快：慢于纯冲锋位的极限数值，快于 NiKo、ZywOo 这类精确优先的老将。${m0nesyProfile ? `狙击手里 m0NESY 的 ${m0nesyProfile.edpi} eDPI 与 donk 最接近，可点开对比。` : ''}各选手快照核验时间不同，比较时以各自页面标注的日期为准。`
-                  : `donk's ${player.edpi} eDPI sits in the faster half of the rifle range — below the extreme entry numbers, above precision-first veterans like NiKo and ZywOo.${m0nesyProfile ? ` Among AWPers, m0NESY's ${m0nesyProfile.edpi} eDPI is closest to donk's — open his profile to compare.` : ''} Each player snapshot is checked at a different time, so compare using the dates on each page.`}
+                  ? isDonk
+                    ? `donk 的 ${player.edpi} eDPI 在步枪手里属于中等偏快：慢于纯冲锋位的极限数值，快于 NiKo、ZywOo 这类精确优先的老将。${m0nesyProfile ? `狙击手里 m0NESY 的 ${m0nesyProfile.edpi} eDPI 与 donk 最接近，可点开对比。` : ''}各选手快照核验时间不同，比较时以各自页面标注的日期为准。`
+                    : `m0NESY 的 ${player.edpi} eDPI 在狙击手里属于偏快的一档：高于 ZywOo、broky 这类 800 上下的标准狙击设置，仍保留开镜跟枪的精度。${donkProfile ? `步枪手里 donk 的 ${donkProfile.edpi} eDPI 与 m0NESY 最接近，两页互为职业选手参数区，可点开对比。` : ''}各选手快照核验时间不同，比较时以各自页面标注的日期为准。`
+                  : isDonk
+                    ? `donk's ${player.edpi} eDPI sits in the faster half of the rifle range — below the extreme entry numbers, above precision-first veterans like NiKo and ZywOo.${m0nesyProfile ? ` Among AWPers, m0NESY's ${m0nesyProfile.edpi} eDPI is closest to donk's — open his profile to compare.` : ''} Each player snapshot is checked at a different time, so compare using the dates on each page.`
+                    : `m0NESY's ${player.edpi} eDPI sits on the faster end of the AWPer range — above standard sniper setups around 800 eDPI like ZywOo and broky, while keeping scoped tracking precise.${donkProfile ? ` Among riflers, donk's ${donkProfile.edpi} eDPI is closest to m0NESY's — the two pages interlink as a pro-settings hub.` : ''} Each player snapshot is checked at a different time, so compare using the dates on each page.`}
               </p>
             </section>
 
-            <section id="donk-crosshair-viewmodel">
+            <section id={`${player.slug}-crosshair-viewmodel`}>
               <h3 className="text-lg font-semibold text-white mb-2">
-                {zh ? '准星与视角模型参数' : 'Crosshair and viewmodel parameters'}
+                {zh
+                  ? isDonk ? '准星与视角模型参数' : '准星参数'
+                  : isDonk ? 'Crosshair and viewmodel parameters' : 'Crosshair parameters'}
               </h3>
               <p className="text-sm text-gray-300 leading-relaxed">
                 {zh
-                  ? `准星码 ${player.crosshairCode} 由公开参数（长度 3、粗细 2、间距 1）在当前容器里重建，不是游戏内实捕分享码。视角模型：FOV ${player.viewmodel?.fov ?? '—'}、偏移 ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `、presetpos ${player.viewmodel.presetPos}` : ''}；分辨率 ${player.resolution}（${player.aspectRatio}，${player.scalingMode.toLowerCase()}）。`
-                  : `The crosshair code ${player.crosshairCode} is reconstructed in the current container from published parameters (length 3, thickness 2, gap 1) — not a live in-game capture. Viewmodel: FOV ${player.viewmodel?.fov ?? '—'}, offsets ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `, presetpos ${player.viewmodel.presetPos}` : ''}; resolution ${player.resolution} (${player.aspectRatio}, ${player.scalingMode.toLowerCase()}).`}
+                  ? `${isDonk
+                    ? `准星码 ${player.crosshairCode} 由公开参数（长度 3、粗细 2、间距 1）在当前容器里重建，不是游戏内实捕分享码。`
+                    : `准星码 ${player.crosshairCode} 是历史快照的公开参数记录，不是游戏内实捕分享码；准星为青色经典静态准星、无中点，导入后可在游戏内微调。`}视角模型：FOV ${player.viewmodel?.fov ?? '—'}、偏移 ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `、presetpos ${player.viewmodel.presetPos}` : ''}；分辨率 ${player.resolution}（${player.aspectRatio}，${player.scalingMode.toLowerCase()}）。`
+                  : `${isDonk
+                    ? `The crosshair code ${player.crosshairCode} is reconstructed in the current container from published parameters (length 3, thickness 2, gap 1) — not a live in-game capture.`
+                    : `The crosshair code ${player.crosshairCode} is a historical snapshot from public sources, not a live in-game capture; it is a cyan classic static crosshair with no dot — fine-tune it in game after importing.`} Viewmodel: FOV ${player.viewmodel?.fov ?? '—'}, offsets ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `, presetpos ${player.viewmodel.presetPos}` : ''}; resolution ${player.resolution} (${player.aspectRatio}, ${player.scalingMode.toLowerCase()}).`}
               </p>
               <p className="mt-3 text-sm">
                 <Link
@@ -457,7 +475,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
               </p>
             </section>
 
-            <section id="donk-setup-steps">
+            <section id={`${player.slug}-setup-steps`}>
               <h3 className="text-lg font-semibold text-white mb-2">
                 {zh ? '照参数设置步骤' : 'How to set these parameters up'}
               </h3>
@@ -480,39 +498,45 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                   }
                   className="text-blue-400 hover:underline"
                 >
-                  {zh ? '应用 donk 的设置 →' : "Apply donk's setup →"}
+                  {zh ? `应用 ${player.name} 的设置 →` : `Apply ${player.name}'s setup →`}
                 </Link>
                 <Link
-                  href="/play/routines/rifle-entry"
+                  href={recommendedRoutine.href}
                   onClick={() =>
                     trackEvent('pro_training_click', {
                       player: player.slug,
                       player_role: player.role,
-                      routine: '/play/routines/rifle-entry',
+                      routine: recommendedRoutine.href,
                     })
                   }
                   className="text-purple-400 hover:underline"
                 >
-                  {zh ? '跑一次步枪突破例程 →' : 'Run the rifle-entry routine →'}
+                  {zh
+                    ? isDonk ? '跑一次步枪突破例程 →' : '跑一次对应角色例程 →'
+                    : isDonk ? 'Run the rifle-entry routine →' : 'Run the matched role routine →'}
                 </Link>
               </div>
             </section>
 
-            <section id="donk-sensitivity-faq">
+            <section id={`${player.slug}-sensitivity-faq`}>
               <h3 className="text-lg font-semibold text-white mb-2">
                 {zh ? '常见问题' : 'Frequently asked questions'}
               </h3>
               <div className="space-y-4">
                 <div>
-                  <h4 className="text-base font-semibold text-white mb-1">{zh ? 'donk 的灵敏度算高还是低？' : "Is donk's sensitivity high or low?"}</h4>
+                  <h4 className="text-base font-semibold text-white mb-1">{zh ? `${player.name} 的灵敏度算高还是低？` : `Is ${player.name}'s sensitivity high or low?`}</h4>
                   <p className="text-sm text-gray-300 leading-relaxed">
                     {zh
-                      ? `${player.edpi} eDPI 在职业步枪手里属于中等偏快：比多数 AWPer 快，但低于纯冲锋位的极限区间。`
-                      : `${player.edpi} eDPI is mid-to-fast for a pro rifler: faster than most AWPers, but below the extreme entry-fragging range.`}
+                      ? isDonk
+                        ? `${player.edpi} eDPI 在职业步枪手里属于中等偏快：比多数 AWPer 快，但低于纯冲锋位的极限区间。`
+                        : `${player.edpi} eDPI 在职业狙击手里属于偏快的一档：比 800 eDPI 上下的标准狙击设置快，但仍在开镜精度可控的区间。`
+                      : isDonk
+                        ? `${player.edpi} eDPI is mid-to-fast for a pro rifler: faster than most AWPers, but below the extreme entry-fragging range.`
+                        : `${player.edpi} eDPI is on the fast side for a pro AWPer: quicker than the standard sniper setups around 800 eDPI, but still within a controllable scoped-precision range.`}
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-base font-semibold text-white mb-1">{zh ? 'donk 用多少 DPI？' : 'What DPI does donk use?'}</h4>
+                  <h4 className="text-base font-semibold text-white mb-1">{zh ? `${player.name} 用多少 DPI？` : `What DPI does ${player.name} use?`}</h4>
                   <p className="text-sm text-gray-300 leading-relaxed">
                     {zh
                       ? `公开来源长期显示 ${player.dpi} DPI；eDPI 的变化通常来自游戏内灵敏度的调整，而不是 DPI 档位切换。`
@@ -529,6 +553,32 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 </div>
               </div>
             </section>
+
+            {/* Pro-settings hub: donk and m0NESY interlink so the cluster reads as one area */}
+            <nav aria-label={zh ? '职业选手参数区' : 'Pro settings hub'} className="pt-2 border-t border-gray-700">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+                {zh ? '职业选手参数区' : 'Pro settings hub'}
+              </p>
+              <div className="flex flex-wrap gap-4 text-sm">
+                {proPlayers
+                  .filter((p) => (p.slug === 'donk' || p.slug === 'm0nesy') && p.slug !== player.slug)
+                  .map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/pro/${p.slug}`}
+                      onClick={() =>
+                        trackEvent('pro_similar_player_click', {
+                          from_player: player.slug,
+                          to_player: p.slug,
+                        })
+                      }
+                      className="text-blue-400 hover:underline"
+                    >
+                      {p.name} — {p.sensitivity} @ {p.dpi} DPI · {p.edpi} eDPI
+                    </Link>
+                  ))}
+              </div>
+            </nav>
           </div>
         </div>
       )}
@@ -699,8 +749,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
 
       <AdsterraAdSlot className="mb-8" />
 
-      {/* Practice CTA */}
-      {!isDonk && <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">
+      {/* Practice CTA — sensitivity-cluster players convert inside the cluster block instead */}
+      {!(isDonk || isM0nesy) && <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">
         <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
           Try the setup, then measure it
         </p>
