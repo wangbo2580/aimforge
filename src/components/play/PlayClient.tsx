@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/layout/Header';
 import NextSessionCard from '@/components/training/NextSessionCard';
 import { trackEvent } from '@/lib/analytics';
+import { forwardSiteKeyEvent } from '@/lib/site-events';
 import { getDailyChallenge, readWarmupProgress, WarmupProgress } from '@/lib/training-routines';
 import { summarizeTrainingDays } from '@/lib/training-days';
 import { useI18n, useTranslation } from '@/lib/i18n';
@@ -115,15 +116,20 @@ export default function PlayClient() {
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <Link
                 href={primaryWarmupHref}
-                onClick={() =>
+                onClick={() => {
                   trackEvent('warmup_cta_click', {
                     source: 'play_hub_primary',
                     routine_id: primaryRoutineId,
                     first_warmup: isFirstWarmup,
                     streak: warmupProgress.streak,
                     completions: warmupProgress.completions,
-                  })
-                }
+                  });
+                  forwardSiteKeyEvent('use', {
+                    surface: 'play_hub',
+                    action: 'start_warmup',
+                    routine_id: primaryRoutineId,
+                  });
+                }}
                 className="group rounded-lg border border-blue-500/30 bg-blue-500/10 p-6 transition-colors hover:border-blue-400 hover:bg-blue-500/15"
               >
                 <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
@@ -184,14 +190,21 @@ export default function PlayClient() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Link
                 href={isFirstWarmup ? '/play/warmup' : '/play/quick-warmup'}
-                onClick={() =>
+                onClick={() => {
                   trackEvent('warmup_cta_click', {
                     source: 'play_hub_alternative',
                     routine_id: isFirstWarmup
                       ? 'cs2-5-minute-warmup'
                       : 'cs2-90-second-quick-warmup',
-                  })
-                }
+                  });
+                  forwardSiteKeyEvent('use', {
+                    surface: 'play_hub',
+                    action: 'start_warmup',
+                    routine_id: isFirstWarmup
+                      ? 'cs2-5-minute-warmup'
+                      : 'cs2-90-second-quick-warmup',
+                  });
+                }}
                 className="rounded-lg border border-gray-700 bg-gray-800 px-5 py-4 text-sm font-semibold text-white transition-colors hover:border-blue-500 hover:bg-gray-700"
               >
                 {isFirstWarmup ? text('Prefer the full 5-minute routine?', '想做完整的 5 分钟热身？') : text('Need a 90-second quick check?', '只需要 90 秒快速检测？')}
@@ -281,12 +294,17 @@ export default function PlayClient() {
               <Link
                 key={mode.id}
                 href={`/play/${mode.id}`}
-                onClick={() =>
+                onClick={() => {
                   trackEvent('mode_select', {
                     mode: mode.id,
                     source: 'play_hub',
-                  })
-                }
+                  });
+                  forwardSiteKeyEvent('use', {
+                    surface: 'play_hub',
+                    action: 'select_mode',
+                    mode: mode.id,
+                  });
+                }}
                 className="group overflow-hidden rounded-lg bg-gray-800 transition-all hover:ring-2 hover:ring-blue-500"
               >
                 <div
