@@ -19,7 +19,7 @@ export default function DotCrosshairsPage() {
       <nav aria-label="Breadcrumb" className="text-sm"><Link className="text-blue-300 underline" href="/crosshairs">Crosshair library</Link> / Dot presets</nav>
       <header>
         <h1 className="text-4xl font-bold text-white">CS2 dot crosshair codes</h1>
-        <p className="mt-4">Choose an original site preset below, then adjust it in the editor. These use the current CS container, not the historical CSGO- format. They are not attributed to a professional player.</p>
+        <p className="mt-4">Choose an original site preset below, then adjust it in the editor. These use the current CS container, not the historical CSGO- format. They are not attributed to a professional player. Want the code directly? Read the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">CS2 dot crosshair code guide</Link> for the console commands you can paste.</p>
       </header>
       <section aria-labelledby="dot-presets">
         <h2 id="dot-presets" className="mb-4 text-2xl font-bold text-white">Dot presets ({dots.length})</h2>
