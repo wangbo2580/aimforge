@@ -69,6 +69,7 @@ export const SITE_KEY_EVENTS: ReadonlySet<string> = new Set([
   'crosshair_import',
   'crosshair_import_failed',
   'crosshair_preset',
+  'use',
 ]);
 
 function normalizeAnalyticsTags(analyticsTags: unknown): string[] {

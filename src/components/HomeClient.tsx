@@ -7,12 +7,15 @@ import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import AiCoachDisclosure from '@/components/billing/AiCoachDisclosure';
+import { useGameStore } from '@/store/game-store';
 
 export default function HomeClient() {
   const { t } = useTranslation();
   const { locale } = useI18n();
   const zh = locale === 'zh';
   const { isPro } = useEntitlements();
+  const trainingHistory = useGameStore((state) => state.trainingHistory);
+  const hasResult = trainingHistory.length > 0;
 
   const trainingModes = [
     {
@@ -277,9 +280,206 @@ export default function HomeClient() {
           </div>
         </section>
 
+        {/* 出结果后的付费提示（转化路径：落地 → 用工具 → 出结果 → 付费）：
+            仅当本浏览器已有训练结果且未订阅时展示；价格一律由升级页按站内计划契约渲染，此处不写死。 */}
+        {hasResult && !isPro && (
+          <section
+            data-shipsite-paywall
+            data-shipsite-moment="result"
+            data-shipsite-offer="pro-monthly"
+            className="border-y border-yellow-500/20 bg-yellow-500/5 px-4 py-12"
+          >
+            <div className="container mx-auto max-w-3xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-yellow-300">After your result</p>
+              <h2 className="mt-3 text-3xl font-black text-white">
+                {zh ? '成绩已经出来了 — 下一步是让它持续进步' : 'You have your result — the next step is making it stick'}
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-gray-300">
+                {zh ? '免费计划包含全部靶场与 AI 总结。Pro 保留完整跨设备训练历史、持续追问和每周弱项报告，价格以升级页面的计划为准。' : 'The free plan includes every drill and the AI summary. Pro keeps your complete cross-device history, ongoing follow-ups, and a weekly weak-point report. Current plan pricing is shown on the upgrade page.'}
+              </p>
+              <UpgradeLink
+                href="/upgrade"
+                source="homepage_after_result"
+                className="mt-5 inline-flex rounded-lg bg-yellow-500 px-6 py-3 text-center font-bold text-gray-950 transition-colors hover:bg-yellow-400"
+              >
+                {zh ? '查看 Pro 计划与价格' : 'See Pro plans and pricing'}
+              </UpgradeLink>
+              <p className="mt-3 text-sm text-gray-400">{t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}</p>
+            </div>
+          </section>
+        )}
+
         {/* SEO content */}
         <section className="py-16 px-4">
           <div className="container mx-auto max-w-3xl text-gray-300 space-y-10">
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                An aim trainer for CS2 that opens and plays instantly (no download)
+              </h2>
+              <p>
+                Most results for &ldquo;aim trainer cs2&rdquo; start with an installer or a
+                Steam Workshop map. This one is a browser aim trainer: open the page, pick
+                a drill, and the first targets are on screen in a couple of seconds. No
+                download, no account required to practice, and nothing to uninstall when
+                you are done.
+              </p>
+              <p className="mt-3">
+                Because it runs on the same machine you queue from, your mouse, DPI, and
+                CS2 sensitivity carry straight over &mdash; set them once and every drill
+                uses your real turn radius. It is built for short sessions right before
+                you play, not for hour-long grinding.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                What each of the three ranges trains: clicking, tracking, flicking
+              </h2>
+              <p>Three drills, each isolating one mechanical skill:</p>
+              <ul className="list-disc list-inside space-y-2 mt-3">
+                <li>
+                  <Link href="/play/gridshot" className="text-blue-400 hover:underline font-semibold">
+                    Gridshot (clicking)
+                  </Link>{' '}
+                  &ndash; stationary targets, one click each. Trains first-bullet accuracy
+                  and click speed, which is what decides peek duels.
+                </li>
+                <li>
+                  <Link href="/play/tracking" className="text-blue-400 hover:underline font-semibold">
+                    Tracking
+                  </Link>{' '}
+                  &ndash; hold your crosshair on moving targets. Trains the spray-control
+                  skill that keeps recoil on the head instead of everywhere else.
+                </li>
+                <li>
+                  <Link href="/play/flicking" className="text-blue-400 hover:underline font-semibold">
+                    Flicking
+                  </Link>{' '}
+                  &ndash; snap to targets that appear off-angle. Trains AWP timing and the
+                  one-tap flick you keep undershooting.
+                </li>
+              </ul>
+              <p className="mt-3">
+                Not sure which one is your weak spot? The 90-second check below runs all
+                three and tells you.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Use your own CS2 sensitivity: how the cm/360 calibration works
+              </h2>
+              <p>
+                A web aim trainer is only useful if it turns like your game. cm/360 is the
+                standard way to compare sensitivity: how many centimeters of mouse pad it
+                takes you to turn a full 360 degrees. It is the same physical number
+                whether a game calls its sensitivity 1.2 or 2.5, and it depends on your DPI
+                too &mdash; which is why a sens value alone means little.
+              </p>
+              <p className="mt-3">
+                Open the{' '}
+                <Link href="/settings" className="text-blue-400 hover:underline">
+                  calibration helper
+                </Link>
+                , enter your CS2 sensitivity and mouse DPI, and the trainer converts
+                browser mouse movement to the same cm/360. Flick distances and
+                micro-corrections then match what your hand already knows, so warm-up reps
+                transfer to the game instead of teaching a different feel. Coming from
+                another game? The{' '}
+                <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
+                  sensitivity converter
+                </Link>{' '}
+                gives you the matching CS2 value first.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                The 90-second warm-up routine and how the weakness diagnosis works
+              </h2>
+              <p>
+                The{' '}
+                <Link href="/play/quick-warmup" className="text-blue-400 hover:underline font-semibold">
+                  90-second quick warm-up
+                </Link>{' '}
+                runs all three ranges back to back: a short clicking set, a tracking set,
+                and a flick set. When it ends, the result screen grades accuracy, speed,
+                and target control separately, names your weakest signal in plain words,
+                and suggests exactly one next action &mdash; usually repeating the same
+                setup once before you change anything.
+              </p>
+              <p className="mt-3">
+                That single weakest signal is the point. One thing you can act on
+                (&ldquo;your time on target while tracking was low&rdquo;) beats a wall of
+                stats, and it tells you which of the three drills to open before you
+                queue.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                How long to practice, and how (a warm-up, not a ranked replacement)
+              </h2>
+              <p>
+                Five to ten minutes is enough. Rotate all three drills for roughly a
+                minute each until your flicks land where you expect them, then stop
+                &mdash; going long trains fatigue, not aim, and tired reps past the
+                30-minute mark mostly make your next session worse. Use it as a warm-up
+                before ranked, not instead of ranked: the browser trainer rebuilds raw
+                mechanics fast, but timing, positioning, and utility only come from real
+                matches. If your scores start dropping mid-session, that is your cue to
+                queue or take a break.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">Frequently asked questions</h2>
+              <div className="space-y-4">
+                <div>
+                  <p className="font-semibold text-white">Is this CS2 aim trainer free?</p>
+                  <p className="mt-1">
+                    Yes. Every drill, the 90-second check, and the 5-minute warm-up are
+                    free and need no account. The optional Pro plan only adds saved
+                    cross-device history, ongoing AI coaching, and a weekly report.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">Do I need CS2 installed to use it?</p>
+                  <p className="mt-1">
+                    No. The trainer runs entirely in your browser. Installing CS2 only
+                    matters if you want to take your warmed-up aim into an actual match
+                    afterwards.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">Will the aim feel the same as in CS2?</p>
+                  <p className="mt-1">
+                    Close, not identical. After you enter your CS2 sensitivity and DPI, the
+                    trainer matches your cm/360 so turn distances agree. Browser input goes
+                    through an extra calibration layer, and the result screen shows your
+                    input mode and calibration multiplier so you know how much to trust a
+                    run.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">Can I use a trackpad or play on mobile?</p>
+                  <p className="mt-1">
+                    A mouse on a desktop browser is strongly recommended &mdash; that is
+                    what the drills are tuned for. Trackpad and touch work, but the feel is
+                    far from CS2, so scores are not comparable.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-white">How is this different from Aim Lab or KovaaK&apos;s?</p>
+                  <p className="mt-1">
+                    Desktop trainers are built for deep scenario libraries and long
+                    sessions. This one is a fast check: open it, run 90 seconds, see your
+                    weakest signal, queue. Many players use both.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div>
               <h2 className="text-2xl font-bold text-white mb-4">
                 Why aim training works (when it does)
