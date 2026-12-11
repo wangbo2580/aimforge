@@ -4,16 +4,21 @@ import Header from '@/components/layout/Header';
 import { cookies } from 'next/headers';
 import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 
 export const metadata: Metadata = {
   title: 'CS2 Noclip Bind: Fly Through Maps for Lineup Practice',
   description:
-    'Bind noclip to a key in CS2 so you can fly through walls to practice grenade lineups, learn callouts, and set up bot scenarios. Single-key toggle, plus pairings with grenade trajectory and rethrow.',
+    'Bind noclip to a key in CS2 so you can fly through walls to practice grenade lineups, learn callouts, and set up bot scenarios. Covers how to bind noclip in CS2 (bind noclip cs2), toggle it on and off with one key, unbind it, and pair it with grenade trajectory and rethrow.',
   keywords: [
     'cs2 noclip bind',
     'noclip bind cs2',
+    'bind noclip cs2',
+    'cs2 bind noclip',
     'cs2 noclip command',
     'bind noclip key cs2',
+    'unbind noclip cs2',
+    'noclip toggle bind cs2',
     'noclip cs2 practice',
     'cs2 fly through walls',
   ],
@@ -29,6 +34,15 @@ export const metadata: Metadata = {
 
 const QUICK_BIND = `sv_cheats 1
 bind "n" "noclip"`;
+
+const UNBIND_BLOCK = `// Check what "n" is currently bound to (query: no second argument)
+bind "n"
+
+// Unbind noclip from "n"
+unbind "n"
+
+// Rebind noclip to a different free key
+bind "v" "noclip"`;
 
 const PRACTICE_BLOCK = `// Practice server one-liner
 sv_cheats 1
@@ -53,7 +67,7 @@ const articleSchema = {
   description:
     'Step-by-step setup for binding noclip to a key in CS2. Covers the simple toggle bind, the full lineup-practice config, and the cheat flag every server needs.',
   datePublished: '2026-05-18',
-  dateModified: '2026-05-18',
+  dateModified: '2026-12-11',
   author: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -162,6 +176,32 @@ export default async function NoclipBindPage() {
             </section>
 
             <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Separate on/off and how to unbind noclip</h2>
+              <p>
+                Noclip is a toggle command by itself, so{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind &quot;n&quot; &quot;noclip&quot;</code>{' '}
+                is already a one-key on/off switch — that&apos;s why every &ldquo;bind noclip
+                cs2&rdquo; tutorial lands on the same line. You can also run{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">noclip</code>{' '}
+                directly in console: once to start flying, again to drop back to normal movement.
+                If you&apos;re scripting something more complex and want hard on/off states, use
+                the explicit alias toggle in the toggle variant section further down this page.
+              </p>
+              <CodeBlock code={UNBIND_BLOCK} label="Check, unbind, and move the noclip bind" />
+              <p>
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">unbind &quot;n&quot;</code>{' '}
+                removes only the noclip bind — the key goes back to the game&apos;s default
+                handling. Run{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind &quot;n&quot;</code>{' '}
+                (command name plus key, no second argument) to query a key before you overwrite it.
+                Avoid{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">unbindall</code>{' '}
+                unless your autoexec is handy — it wipes every bind on the profile, not just the
+                cs2 noclip bind.
+              </p>
+            </section>
+
+            <section>
               <h2 className="text-2xl font-bold text-white mb-3">Why sv_cheats 1 is required</h2>
               <p>
                 Noclip is a cheat command. Valve has it locked behind{' '}
@@ -252,6 +292,35 @@ export default async function NoclipBindPage() {
             </section>
 
             <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Where the free tier stops</h2>
+              <p>
+                Everything above is free: copy the blocks, paste them into console on a
+                cheats-enabled server, and the noclip bind works for the session. The free plan
+                stops at copy-paste — binds typed into console reset every time you reload the map
+                or restart the game. Saving these binds into a permanent autoexec, generating a
+                full practice config in one click, and getting line-by-line explanations of your
+                setup are Pro features. This page doesn&apos;t hardcode a price: plan limits and
+                pricing are rendered from the plan contract on the pricing page.
+              </p>
+              <div className="bg-gray-900 border border-gray-800 rounded-lg p-5 my-4">
+                <h3 className="text-lg font-bold text-white mb-2">Make the noclip bind permanent</h3>
+                <p className="text-gray-400 text-sm mb-4">
+                  Pro stores your binds in a synced autoexec and writes the whole practice config
+                  for you — noclip, grenade kit, rethrow, trajectory — in one file.
+                </p>
+                <UpgradeLink
+                  href="/pricing"
+                  source="noclip-bind"
+                  placement="free-tier-stop"
+                  trigger="pro_value"
+                  className="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-5 py-2.5 rounded-lg"
+                >
+                  See the Pro plan and current pricing
+                </UpgradeLink>
+              </div>
+            </section>
+
+            <section>
               <h2 className="text-2xl font-bold text-white mb-3">Toggle variant (only if you want it)</h2>
               <CodeBlock code={TOGGLE_VARIANT} label="Explicit on/off toggle with alias" />
               <p>
@@ -292,6 +361,73 @@ export default async function NoclipBindPage() {
                   surf and bhop servers sometimes do this. Switch to a vanilla practice config map.
                 </li>
               </ol>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Frequently asked questions</h2>
+              <div className="space-y-6 mt-4">
+                <div>
+                  <h3 className="font-bold text-white">Is there any difference between a &ldquo;noclip bind cs2&rdquo; and a &ldquo;bind noclip cs2&rdquo; setup?</h3>
+                  <p className="mt-2">
+                    No. Both phrases describe the same thing: using the{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind</code>{' '}
+                    console command to attach noclip to a key in CS2. Word order in the search
+                    doesn&apos;t change the command —{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind &quot;n&quot; &quot;noclip&quot;</code>{' '}
+                    is the answer either way.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">Can I use a CS2 noclip bind in matchmaking?</h3>
+                  <p className="mt-2">
+                    No. Noclip is locked behind{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>,
+                    and Valve matchmaking servers keep that flag at 0. The bind can sit in your
+                    autoexec harmlessly, but pressing the key on Premier, Competitive, Casual, or
+                    Deathmatch servers does nothing.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">Is a noclip bind safe — can it get me VAC banned?</h3>
+                  <p className="mt-2">
+                    Yes, it&apos;s safe. Noclip is a built-in Source 2 command and binding keys is
+                    a normal client-side action. There&apos;s no anti-cheat risk as long as you
+                    only enable it on servers where you control sv_cheats.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">Does the same bind work in CS:GO?</h3>
+                  <p className="mt-2">
+                    Yes. The identical{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind &quot;n&quot; &quot;noclip&quot;</code>{' '}
+                    line and{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
+                    requirement apply in CS:GO, so older guides written for the previous game still
+                    work — and this page works for anyone searching the CS:GO phrasing.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">Why does my noclip bind stop working after a restart?</h3>
+                  <p className="mt-2">
+                    Console commands are session-only. Binds typed directly into the console
+                    disappear when the client restarts — put the bind line in your autoexec (or use
+                    the Pro config generator above) to make it permanent, then run{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
+                    again on each new server.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">How do I unbind noclip or change the key?</h3>
+                  <p className="mt-2">
+                    Run{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">unbind &quot;n&quot;</code>{' '}
+                    to remove it, then{' '}
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">bind &quot;v&quot; &quot;noclip&quot;</code>{' '}
+                    (or any other free key) to move it. The full copy-paste block is in the unbind
+                    section above.
+                  </p>
+                </div>
+              </div>
             </section>
 
             <section>
