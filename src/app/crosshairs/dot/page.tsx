@@ -24,6 +24,76 @@ export default function DotCrosshairsPage() {
       <section aria-labelledby="dot-presets">
         <h2 id="dot-presets" className="mb-4 text-2xl font-bold text-white">Dot presets ({dots.length})</h2>
         <DotCrosshairList items={dots} />
+        <div
+          data-shipsite-paywall
+          data-shipsite-moment="export"
+          data-shipsite-offer="pro-monthly"
+          className="mt-6 rounded-xl border border-amber-500/40 bg-gray-800 p-5"
+        >
+          <h3 className="text-lg font-bold text-white">Export every dot preset at once</h3>
+          <p className="mt-2 text-sm">
+            Copying a single code above stays free. Pro export hands you the complete
+            console config for all {dots.length} dot presets, ready to paste into your
+            autoexec, with your own color and thickness applied. Plan prices and what
+            Pro includes are rendered from the current plan contract on the pricing page.
+          </p>
+          <Link
+            href="/pricing"
+            data-shipsite-cta
+            data-shipsite-moment="export"
+            data-shipsite-offer="pro-monthly"
+            className="mt-3 inline-block rounded-lg bg-amber-500 px-4 py-2 font-medium text-gray-900 hover:bg-amber-400"
+          >
+            See Pro plans and export pricing →
+          </Link>
+        </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Dot crosshair code (CS2 share code)</h2>
+        <p>Every preset above is a current-format CS share code: it starts with <code className="text-green-400">CSGO-</code>, carries its own checksum, and imports through CS2 Settings → Game → Crosshair → Share or Import. These are original site presets written in the live container, not an old code with the prefix renamed.</p>
+        <p>A share code is the only format the settings screen accepts. The generator can also read a code you already have and show its decoded color, style, and dot settings before you commit to it.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">CS:GO syntax: legacy console commands, side by side</h2>
+        <p>If you built dots in CS:GO, you built them from console commands. The old cl_crosshair cvars still map cleanly to the fields a share code encodes:</p>
+        <div className="overflow-x-auto"><table className="w-full text-left text-sm">
+          <caption className="mb-2 text-left text-gray-400">A pure green dot in CS:GO command form, and what each line controls.</caption>
+          <thead><tr><th scope="col" className="p-3">CS:GO command</th><th scope="col" className="p-3">What it does for a dot</th></tr></thead>
+          <tbody>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairstyle 4</code></td><td className="p-3">Classic static — a dot needs a static style so it never expands</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairdot 1</code></td><td className="p-3">Turns the center dot on</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairsize 0</code></td><td className="p-3">Hides the four lines, leaving the dot alone</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairthickness 2</code></td><td className="p-3">Sets the dot diameter; 1–2 is the usual pure-dot range</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshairgap -2</code></td><td className="p-3">Irrelevant at size 0, but part of a full config</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshaircolor 1</code></td><td className="p-3">Preset green: 0 red, 1 green, 2 yellow, 3 blue, 4 cyan, 5 custom RGB via cl_crosshaircolor_r/g/b</td></tr>
+            <tr><td className="p-3"><code className="text-green-400">cl_crosshair_drawoutline 0</code></td><td className="p-3">A pure dot has no outline; set 1 with cl_crosshair_outlinethickness for contrast</td></tr>
+          </tbody>
+        </table></div>
+        <p>Pasting those lines into the console reproduces the same look in CS2, but the console path does not travel: share the code instead, because renaming a prefix or retyping commands on another machine converts nothing between formats.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Dot + outline variants and color parameters</h2>
+        <p>A pure dot is not the only option. The outline category of the library keeps a yellow dot with a one-pixel black outline: in command form that is <code className="text-green-400">cl_crosshair_drawoutline 1</code> plus <code className="text-green-400">cl_crosshair_outlinethickness 1</code>, and it stays visible on both bright and dark angles.</p>
+        <p>Color works the same as the CS:GO presets: 0–4 selects red, green, yellow, blue, cyan, and 5 switches to custom RGB through cl_crosshaircolor_r, _g and _b. Red and cyan are the common dot choices because green disappears on sandy maps and bright walls. The share code stores the exact RGB either way, so a code copied from a preset keeps its color exactly.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Paste steps and common failure reasons</h2>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Copy a preset code above, or open it in the generator and copy your adjusted version.</li>
+          <li>In CS2, open Settings → Game → Crosshair → Share or Import and paste the code.</li>
+          <li>Alternatively enable the developer console and paste the equivalent commands, then check the result in a private map at your usual resolution.</li>
+        </ol>
+        <p>Common failures, in the order they usually happen: the code loses one of its five dash groups in transit, so the import field rejects the length; a character is edited or mistyped and the checksum fails; the code is a genuinely legacy V1 code, which the editor keeps as a historical inspector because its old units are not equivalent; or the browser blocked clipboard access, in which case select the code text and copy it by hand.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Who a dot crosshair suits (pros and cons)</h2>
+        <p>A dot suits players who aim by a precise center reference: one-tap rifles, AWP angles where the target peeks a fixed line, and small resolutions where a full crosshair covers too much of the head.</p>
+        <p>The trade-offs are real. A dot gives no line reference for spray control, is easy to lose during fast movement, and covers a distant head completely when it lands on one. If your misses are tracking or spray errors rather than center placement, a short static cross from the full library diagnoses better. Neither shape changes how consistently you click — that is the practice part.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold text-white">Tune the preset into your own in the generator</h2>
+        <p>Pick the dot above that is closest to what you want, open it in the generator, and change one parameter at a time: thickness for dot size, color for visibility, gap only if you add lines back. The generator writes a fresh current-format share code each time, so what you copy always re-imports cleanly.</p>
+        <Link href="/tools/crosshair-generator" className="inline-block text-blue-300 underline">Open the generator with a dot preset →</Link>
       </section>
       <section className="space-y-3">
         <h2 className="text-2xl font-bold text-white">Choose a dot for your screen</h2>
