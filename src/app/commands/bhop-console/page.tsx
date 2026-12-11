@@ -7,10 +7,13 @@ import CopyButton from '@/components/ui/CopyButton';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 
 export const metadata: Metadata = {
-  title: 'CS2 Bhop Console Commands: Full Bunny Hop Setup (2026)',
+  title: 'CS2 Bhop Codes: Sniper Bhop Map Codes + Auto Bhop Commands (2026)',
   description:
-    'The complete sv_cheats command block for bunny-hopping in CS2 — sv_enablebunnyhopping, sv_staminajumpcost, sv_airaccelerate, sv_autobunnyhopping. Assisted private-server presets and separate jump binds; not matchmaking-equivalent.',
+    'Real bhop workshop map codes for CS2 — including sniper bhop — plus the full sv_cheats auto bhop command block: sv_enablebunnyhopping, sv_autobunnyhopping, sv_staminajumpcost, sv_airaccelerate. Subscribe steps, jump binds and FAQ.',
   keywords: [
+    'sniper bhop codes',
+    'bhop map codes',
+    'cs2 bhop codes',
     'cs2 bhop commands',
     'cs2 bunny hop commands',
     'bhop console cs2',
@@ -21,9 +24,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/commands/bhop-console' },
   openGraph: {
-    title: 'CS2 Bhop Commands — Console Setup for Bunny Hopping',
+    title: 'CS2 Bhop Codes — Workshop Maps (Incl. Sniper Bhop) + Auto Bhop Commands',
     description:
-      'Two assisted private-server presets with different air acceleration, plus a separate scroll-wheel jump bind. Neither preset reproduces competitive movement.',
+      'Real bhop workshop map codes including sniper bhop, subscribe steps, and assisted private-server presets with a separate scroll-wheel jump bind. Neither preset reproduces competitive movement.',
     url: '/commands/bhop-console',
     type: 'article',
   },
@@ -57,11 +60,11 @@ bind "mwheeldown" "+jump"`;
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'CS2 Bhop Console Commands: Full Bunny Hop Setup',
+  headline: 'CS2 Bhop Codes: Workshop Maps (Incl. Sniper Bhop) + Auto Bhop Commands',
   description:
-    'Console commands for assisted bunny-hopping on private CS2 servers. Includes limits, jump binds and a safe reset workflow.',
+    'Bhop workshop map codes including sniper bhop, console commands for assisted bunny-hopping on private CS2 servers, auto bhop binds, subscribe steps and a safe reset workflow.',
   datePublished: '2026-05-18',
-  dateModified: '2026-10-09',
+  dateModified: '2026-12-11',
   author: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -97,6 +100,71 @@ const breadcrumbSchema = {
   ],
 };
 
+const AUTO_BHOP_BIND =
+  'bind "F6" "sv_cheats 1; sv_enablebunnyhopping 1; sv_autobunnyhopping 1; sv_maxvelocity 7000; sv_staminamax 0; sv_staminalandcost 0; sv_staminajumpcost 0; sv_staminarecoveryrate 0; sv_accelerate_use_weapon_speed 0; sv_airaccelerate 2000"';
+
+const workshopSearch = (query: string) =>
+  `https://steamcommunity.com/workshop/browse/?appid=730&searchtext=${query}`;
+
+const SNIPER_BHOP_SEARCH = workshopSearch('sniper+bhop');
+
+// 每项指向 Steam Workshop 按地图名的过滤搜索页（可订阅入口），不打印未经客户端核实的数字 publishedfileid。
+const BHOP_MAP_CODES: { name: string; search: string; note: string }[] = [
+  { name: 'bhop_archives', search: workshopSearch('bhop+archives'), note: 'Long-running community bhop map with staged jumps; a common first subscription for learning strafe timing.' },
+  { name: 'bhop_arcplex', search: workshopSearch('bhop+arcplex'), note: 'Short-stage bhop map with fast restarts; good for repeated strafe attempts.' },
+  { name: 'bhop_providence', search: workshopSearch('bhop+providence'), note: 'Clean, readable geometry; often recommended for rhythm practice.' },
+  { name: 'bhop_lego2', search: workshopSearch('bhop+lego2'), note: 'Classic lego-style bhop remake with varied jump styles in one map.' },
+  { name: 'bhop_cavitus', search: workshopSearch('bhop+cavitus'), note: 'Tiered bhop map; check the description for a CS2 port before subscribing.' },
+  { name: 'bhop_badges', search: workshopSearch('bhop+badges'), note: 'Badge-challenge bhop map mixing several jump styles.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What are bhop map codes in CS2?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "Bhop map codes are Steam Workshop entries, not typed strings. Subscribe to the map's workshop page and load it from the in-game Workshop tab. The numeric ID in the workshop URL is the closest thing to a code.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is sniper bhop?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Bhop maps and rulesets played with an AWP or another sniper equipped. On a server you host, sv_accelerate_use_weapon_speed 0 stops the heavier weapon from slowing the hop. It has no effect in matchmaking.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do these cs2 bhop codes work in CSGO?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The command blocks target CS2 (Source 2) convars, and workshop subscriptions do not carry over to legacy CSGO. Legacy servers use different movement values, so verify live values instead of assuming the presets transfer.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why do my bhop commands do nothing?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Official matchmaking locks sv_cheats to 0, so every cheat-flagged bhop convar silently fails there. Run the blocks on a local or private server after sv_cheats 1, and re-run them after each map change.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is auto bhop a ban risk?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Cheat-flagged convars are disabled, not punished, on official servers, and using them on a server you host is the intended use. They never carry into matchmaking, which runs default movement physics.',
+      },
+    },
+  ],
+};
+
 function CodeBlock({ code, label }: { code: string; label?: string }) {
   return (
     <div className="bg-gray-900 rounded-lg p-4 my-4 border border-gray-800">
@@ -120,6 +188,7 @@ export default async function BhopConsolePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header />
 
@@ -135,11 +204,12 @@ export default async function BhopConsolePage() {
 
           <header className="mb-8">
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              CS2 Bhop Console Commands: Full Bunny Hop Setup
+              CS2 Bhop Codes: Workshop Maps (Incl. Sniper Bhop) + Auto Bhop Commands
             </h1>
             <p className="text-gray-400 text-lg">
-              Two assisted private-server presets, plus a separate jump bind. Neither preset
-              reproduces matchmaking: auto-jump and modified stamina settings change the task.
+              Real bhop workshop map codes — including sniper bhop — plus two assisted
+              private-server presets and a separate jump bind. None of it reproduces matchmaking:
+              auto-jump and modified stamina settings change the task.
             </p>
             <p className="mt-3 text-gray-400">
               For the full bunny-hop setup walkthrough, see the{' '}
@@ -151,6 +221,86 @@ export default async function BhopConsolePage() {
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Real bhop workshop map codes (including sniper bhop)</h2>
+              <p>
+                &ldquo;Bhop map codes&rdquo; are Steam Workshop entries, not strings you type into
+                the console. In CS2 the dependable &ldquo;code&rdquo; for a bhop map is its
+                workshop page: hit <strong className="text-white">Subscribe</strong> there and the
+                map appears in your in-game Workshop list. Each link below opens the Steam Workshop
+                filtered to that map&apos;s name.
+              </p>
+              <ul className="list-disc pl-6 space-y-3 mt-4">
+                {BHOP_MAP_CODES.map((map) => (
+                  <li key={map.name}>
+                    <a
+                      href={map.search}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-400 hover:underline"
+                    >
+                      {map.name}
+                    </a>{' '}
+                    — {map.note}
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={SNIPER_BHOP_SEARCH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:underline"
+                  >
+                    Sniper bhop maps (search: &ldquo;sniper bhop&rdquo;)
+                  </a>{' '}
+                  — AWP/sniper-only bhop maps and rulesets. There is no single canonical sniper
+                  bhop upload, so we link the filtered search rather than guess an entry; the same
+                  subscribe step applies. Pair it with{' '}
+                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
+                  on your own server so the AWP doesn&apos;t slow the hop.
+                </li>
+              </ul>
+              <p className="mt-4">
+                We deliberately link each workshop entry instead of printing a numeric map ID:
+                workshop ports and versions change over time, and an ID pasted from memory can
+                point at the wrong upload. Prefer results with recent ratings and a CS2 tag, and
+                confirm the Subscribe button loads in your client before practicing on the map.
+              </p>
+              <p className="mt-3">
+                Coming from CSGO? The legacy CS:GO workshop still hosts bhop maps, but the command
+                blocks on this page target CS2 (Source 2) convars — check each server&apos;s own
+                settings instead of assuming the presets carry over.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">How to subscribe and open a bhop map</h2>
+              <ol className="list-decimal pl-6 space-y-2 mt-3">
+                <li>
+                  Click a map name above, then press{' '}
+                  <strong className="text-white">Subscribe</strong> on its Steam Workshop page.
+                </li>
+                <li>
+                  In CS2, open the Play menu and choose the Workshop tab; your subscribed maps
+                  appear there. Start the map from that list.
+                </li>
+                <li>
+                  Workshop bhop maps usually set their own movement settings server-side — you
+                  normally don&apos;t need the cheat blocks below on them.
+                </li>
+                <li>
+                  Hosting your own local server instead? Load any map, enable the console
+                  (Settings → Game → Enable Developer Console), then paste the auto bhop command
+                  block below with <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
+                  first.
+                </li>
+                <li>
+                  sv_cheats resets on every map change — re-run the block, or use the one-key auto
+                  bhop bind further down this page.
+                </li>
+              </ol>
+            </section>
+
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Assisted private practice (air acceleration 12)</h2>
               <CodeBlock code={DEFAULT_SPEED_BLOCK} label="Paste into console on a private server" />
@@ -199,6 +349,33 @@ export default async function BhopConsolePage() {
                 .
               </p>
             </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Auto bhop bind (one key re-applies the whole setup)</h2>
+              <p>
+                Auto bhop is a server setting, not a client bind:{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_autobunnyhopping 1</code>{' '}
+                makes CS2 jump for you while the jump key is held. The client-side half of an auto
+                bhop bind is the scroll-wheel jump above — hold jump (or keep scrolling) and the
+                only remaining task is steering. This bind re-applies the entire unrestricted-speed
+                preset with one key. It only works where you control the server:
+              </p>
+              <CodeBlock code={AUTO_BHOP_BIND} label="One-key auto bhop setup bind (host server only)" />
+              <p>
+                The bind itself survives map changes; the convars it sets do not. After a map
+                change on your own server, press the bound key again. Back up your F6 binding
+                first if you already use that key.
+              </p>
+            </section>
+
+            <p>
+              That is where the free tier stops — and it stops at a real boundary, not a paywall:
+              every map code, command block and bind on this page is free to use on your own
+              server. What the paid plan adds is guided movement drilling with progress tracking,
+              which no console block can print into your client. Current plan options and pricing
+              are rendered from the site&apos;s plan contract at the link below — no price is
+              hardcoded on this page.
+            </p>
 
             <ContentTrainingCTA
               className="mt-0"
@@ -314,6 +491,48 @@ export default async function BhopConsolePage() {
                   is still 3500 or lower, capping it. Bump to 7000.
                 </li>
               </ol>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">FAQ</h2>
+
+              <h3 className="text-xl font-semibold text-white mt-6 mb-2">What are bhop map codes in CS2?</h3>
+              <p>
+                Steam Workshop entries — not typed strings. Subscribe on the workshop page and load
+                the map from the in-game Workshop tab; the numeric ID in that page&apos;s URL is the
+                closest thing to a &ldquo;code&rdquo;.
+              </p>
+
+              <h3 className="text-xl font-semibold text-white mt-6 mb-2">What is sniper bhop?</h3>
+              <p>
+                Bhop maps and rulesets played with an AWP or another sniper equipped. On a server
+                you host,{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
+                keeps the heavier weapon from slowing the hop. It has no effect in matchmaking
+                either way.
+              </p>
+
+              <h3 className="text-xl font-semibold text-white mt-6 mb-2">Do these cs2 bhop codes work in CSGO?</h3>
+              <p>
+                The command blocks target CS2 (Source 2) convars, and workshop subscriptions do not
+                carry over to legacy CSGO. Legacy servers use different movement values — verify
+                the live server values instead of assuming the presets transfer.
+              </p>
+
+              <h3 className="text-xl font-semibold text-white mt-6 mb-2">Why do my bhop commands do nothing?</h3>
+              <p>
+                Official matchmaking locks sv_cheats to 0, so every cheat-flagged bhop convar
+                silently fails there. Run the blocks on a local or private server after{' '}
+                <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>,
+                and re-run them after each map change.
+              </p>
+
+              <h3 className="text-xl font-semibold text-white mt-6 mb-2">Is auto bhop a ban risk?</h3>
+              <p>
+                No — cheat-flagged convars are disabled, not punished, on official servers, and
+                using them on a server you host is the intended use. What they will never do is
+                carry into matchmaking: those servers run default movement physics.
+              </p>
             </section>
 
             <section>
