@@ -3,9 +3,9 @@ import Link from 'next/link';
 import PlayClient from '@/components/play/PlayClient';
 
 export const metadata: Metadata = {
-  title: 'Free CS2 Aim Trainer Online — AI Warm-Up, Gridshot & Tracking',
+  title: 'Play — Free CS2 Aim Trainer: Warm-Up, Gridshot, Tracking & Flicking',
   description:
-    'Browser-based CS2 aim trainer, free, no download. Run a 5-minute or 90-second AI warm-up, or train Gridshot, Tracking, and Flicking with CS2-style cm/360 calibration.',
+    'Pick your goal and play right away: a 5-minute CS2 warm-up, Gridshot clicks, Tracking control, or Flicking for the first shot. Free in the browser, no download, nothing to pay.',
   keywords: [
     'cs2 aim trainer online',
     'cs2 aim training online',
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/play' },
   openGraph: {
-    title: 'Free CS2 Aim Trainer Online — AI Warm-Up, Gridshot & Tracking',
+    title: 'Play — Free CS2 Aim Trainer: Warm-Up, Gridshot, Tracking & Flicking',
     description:
-      'Browser-based, no download. Guided CS2 warm-ups with AI diagnosis plus Gridshot, Tracking, and Flicking modes.',
+      'Pick a goal, open a drill, start training. A 5-minute warm-up plus Gridshot, Tracking, and Flicking modes, free in the browser.',
     url: '/play',
     type: 'website',
   },
@@ -37,144 +37,172 @@ export default function PlayPage() {
         <div className="container mx-auto max-w-3xl text-gray-300 space-y-8">
           <header>
             <h2 className="text-3xl font-bold text-white mb-3">
-              Why aim training matters (and when it doesn&apos;t)
+              Pick your goal first, then open a drill
             </h2>
             <p className="text-gray-400">
-              A 5-minute warm-up before ranked is the single highest-ROI habit in CS2. Aim trainers
-              get a bad reputation because people grind them like they&apos;re the game, which
-              they&apos;re not.
+              Everything on this page starts instantly in your browser — no download, no account.
+              The fastest way to waste an aim trainer is to grind modes at random, so decide what
+              you&apos;re fixing today and jump straight in:
             </p>
           </header>
 
           <section>
-            <p>
-              The honest take: aim training works for warming up cold hands, and for fixing specific
-              broken habits you&apos;ve identified in your own play. It does not work as a
-              substitute for actually playing CS2. The pro players who stream aim trainer sessions
-              do them for 5-15 minutes before queueing, not for two hours of solo grinding.
-            </p>
-            <p className="mt-3">
-              If you&apos;re Eagle or below, your aim is probably fine and your real problem is
-              positioning, utility usage, or game sense — things no aim trainer fixes. Above MGE,
-              you&apos;ll start seeing rounds you lose specifically because your raw mechanics
-              dropped a duel you should have won. That&apos;s where aim training stops being optional.
-            </p>
-          </section>
-
-          <section>
-            <h3 className="text-xl font-semibold text-white mb-3">Which mode does what</h3>
-            <p>
-              If you only want to warm up before ranked, start with the{' '}
-              <Link href="/play/warmup" className="text-blue-400 hover:underline font-medium">
-                5-minute CS2 warm-up
-              </Link>
-              . It combines all three drills and ends with a weak-point diagnosis. The individual
-              modes are still useful when you already know what needs extra work. For the full
-              method — drills, daily routine, and FAQ — read the{' '}
-              <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline font-medium">
-                cs2 aim training guide
-              </Link>
-              .
-            </p>
-            <ul className="list-disc pl-6 space-y-3 mt-3">
+            <ul className="list-disc pl-6 space-y-3">
               <li>
+                Don&apos;t know where to start, or just need warm hands before ranked? Run the{' '}
+                <Link href="/play/warmup" className="text-blue-400 hover:underline font-medium">
+                  5-minute CS2 warm-up
+                </Link>
+                .
+              </li>
+              <li>
+                Heads appear and your click arrives late or wide? Train the click reflex in{' '}
                 <Link href="/play/gridshot" className="text-blue-400 hover:underline font-medium">
                   Gridshot
-                </Link>{' '}
-                — static targets, click them. Trains the &ldquo;head appears, click head&rdquo;
-                reflex that drives most CS2 kills. Where to start if you&apos;re not sure what to fix.
+                </Link>
+                .
               </li>
               <li>
+                You lose fights where the enemy keeps moving? Build smooth mouse control in{' '}
                 <Link href="/play/tracking" className="text-blue-400 hover:underline font-medium">
                   Tracking
-                </Link>{' '}
-                — moving targets, hold your crosshair on them. Trains the smooth muscle control
-                you need to spray-transfer between two enemies or to follow a runner past a smoke.
+                </Link>
+                .
               </li>
               <li>
+                Enemies show up off-angle and your first shot misses? Work on target snaps in{' '}
                 <Link href="/play/flicking" className="text-blue-400 hover:underline font-medium">
                   Flicking
-                </Link>{' '}
-                — sudden target spawns, snap to them. Trains the quick wrist or arm flick you need
-                for AWP shots and instant pre-aim adjustments when an enemy isn&apos;t exactly where
-                you expected.
+                </Link>
+                .
               </li>
             </ul>
             <p className="mt-4">
-              If you don&apos;t know which to fix, watch your own demos for two rounds. The kind of
-              fights you keep losing tells you which mechanic is the weak one.
+              Not sure which one is your weak spot? Watch two rounds of your own demos. The kind
+              of fight you keep losing points straight at the drill you need.
             </p>
           </section>
 
           <section>
-            <h3 className="text-xl font-semibold text-white mb-3">CS2-style sensitivity calibration</h3>
+            <h3 className="text-xl font-semibold text-white mb-3">Only got 5 minutes? Warm up</h3>
             <p>
-              The trainer starts from your CS2 (or Valorant) cm/360°, then shows whether raw mouse
-              input, standard Pointer Lock, or browser fallback is active. Open the settings panel
-              inside any mode, type in your sensitivity and DPI, then use browser calibration if the
-              feel needs a small adjustment.
-            </p>
-            <p className="mt-3">
-              Sensitivity on a weird number? The{' '}
-              <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
-                sensitivity converter
-              </Link>{' '}
-              handles CS2 ↔ Valorant, Apex, Overwatch 2, and back. Don&apos;t guess at the
-              conversion — they&apos;re not the simple multiplier most people think they are.
+              Before a ranked session, the highest-ROI move is the{' '}
+              <Link href="/play/warmup" className="text-blue-400 hover:underline font-medium">
+                5-minute warm-up
+              </Link>
+              : two minutes of Gridshot, two minutes of Tracking, one minute of Flicking, ending
+              with a weak-point diagnosis. Don&apos;t chase high scores — aim for warm hands. If
+              the diagnosis calls out one drill, repeat that drill once and queue. If your scores
+              get worse the longer you train, stop; tired practice trains bad habits.
             </p>
           </section>
 
           <section>
-            <h3 className="text-xl font-semibold text-white mb-3">A 5-minute warm-up that actually works</h3>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              First shot of the fight — Flicking
+            </h3>
             <p>
-              Two minutes of Gridshot, two minutes of Tracking, one minute of Flicking. That&apos;s
-              the routine. Don&apos;t aim for high scores, aim for warm hands. The accuracy you have
-              after five minutes is the accuracy you&apos;ll bring into your first ranked round —
-              your tenth round score on the trainer is irrelevant.
-            </p>
-            <p className="mt-3">
-              If your scores get worse the longer you train in one session, stop. You&apos;re tired
-              and you&apos;re training bad habits. Take a break, come back later. The whole point of
-              warming up is to be sharp for the actual game.
+              Most opening duels are decided by the first shot: an enemy appears somewhere you
+              didn&apos;t expect and you have one motion to get the crosshair there and click.
+              That&apos;s exactly what{' '}
+              <Link href="/play/flicking" className="text-blue-400 hover:underline font-medium">
+                Flicking
+              </Link>{' '}
+              trains — sudden target spawns, one fast movement, an accurate stop. Prioritize
+              accurate stops before speed, practice both directions, and hold the crosshair on
+              target for a beat after each hit. It&apos;s also the closest browser stand-in for
+              AWP snap practice.
             </p>
           </section>
 
           <section>
-            <h3 className="text-xl font-semibold text-white mb-3">Want to start with a pro&apos;s setup?</h3>
+            <h3 className="text-xl font-semibold text-white mb-3">Spray control and tracking</h3>
             <p>
-              There&apos;s no reason to invent a sensitivity from scratch when 30 pro players have
-              already done the work for you. Copy a sensitivity and{' '}
-              <Link href="/crosshairs" className="text-blue-400 hover:underline">
-                crosshair code
+              A browser can&apos;t reproduce CS2 recoil patterns, but most spray fights are lost
+              before the pattern matters — your crosshair never stays on the enemy long enough to
+              use it.{' '}
+              <Link href="/play/tracking" className="text-blue-400 hover:underline font-medium">
+                Tracking
               </Link>{' '}
-              from someone who plays your role —{' '}
-              <Link href="/pro/s1mple" className="text-blue-400 hover:underline">
-                s1mple
+              trains the continuous mouse control behind spray transfers: hold the crosshair on a
+              moving target, predict its path, correct without jerking. Start with the strafe
+              pattern, since that&apos;s the peek you actually face in matches. If your raw click
+              accuracy is also shaky, warm up with{' '}
+              <Link href="/play/gridshot" className="text-blue-400 hover:underline font-medium">
+                Gridshot
               </Link>{' '}
-              if you flex roles, an AWPer like{' '}
-              <Link href="/pro/zywoo" className="text-blue-400 hover:underline">
-                ZywOo
-              </Link>{' '}
-              or{' '}
-              <Link href="/pro/m0nesy" className="text-blue-400 hover:underline">
-                m0NESY
-              </Link>{' '}
-              if you snipe, a mechanical rifler like{' '}
-              <Link href="/pro/niko" className="text-blue-400 hover:underline">
-                NiKo
-              </Link>{' '}
-              if you prefer slower precision. Then tune from there based on what feels off.
+              first — one decisive click is the foundation everything else sits on.
             </p>
-            <p className="mt-3">
-              See the full{' '}
-              <Link href="/pro" className="text-blue-400 hover:underline">
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              Beyond the basics: three fixed routines
+            </h3>
+            <p>
+              When the individual drills feel easy, switch to a guided routine built around a
+              specific in-game job. Each one is a fixed sequence — no picking, no tuning, just
+              start:
+            </p>
+            <ul className="list-disc pl-6 space-y-3 mt-3">
+              <li>
+                <Link
+                  href="/play/routines/rifle-entry"
+                  className="text-blue-400 hover:underline font-medium"
+                >
+                  Rifle entry routine
+                </Link>{' '}
+                — first-bullet timing, strafe correction, and target reset for riflers who take
+                the first contact.
+              </li>
+              <li>
+                <Link
+                  href="/play/routines/awp-flick"
+                  className="text-blue-400 hover:underline font-medium"
+                >
+                  AWP flick routine
+                </Link>{' '}
+                — long-angle snaps, click discipline, and close-range reactions for AWPers.
+              </li>
+              <li>
+                <Link
+                  href="/play/routines/spray-transfer"
+                  className="text-blue-400 hover:underline font-medium"
+                >
+                  Spray transfer routine
+                </Link>{' '}
+                — tracking control, target switching, and unstable correction for holding multi-kill
+                  fights.
+              </li>
+            </ul>
+            <p className="mt-4">
+              All three are free, like every drill on this site. There&apos;s no paywall and no
+              paid tier anywhere in the trainer.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">After the drills — where to go</h3>
+            <p>
+              Check{' '}
+              <Link href="/stats" className="text-blue-400 hover:underline font-medium">
+                your progress page
+              </Link>{' '}
+              after a few days: one run is a warm-up, several runs show whether accuracy, reaction
+              time, or one drill keeps coming up weak. To turn the drills into a plan — goals,
+              weekly progression, and the FAQ — read the{' '}
+              <Link
+                href="/guides/cs2-aim-training"
+                className="text-blue-400 hover:underline font-medium"
+              >
+                cs2 aim training routine guide
+              </Link>
+              . And if you&apos;d rather start from a proven setup, copy a sensitivity and
+              crosshair from the{' '}
+              <Link href="/pro" className="text-blue-400 hover:underline font-medium">
                 pro player database
               </Link>{' '}
-              for 30 setups including mouse, monitor, and exact crosshair codes — or{' '}
-              <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">
-                build your own crosshair
-              </Link>{' '}
-              and tweak a pro&apos;s code from there.
+              before your next run.
             </p>
           </section>
         </div>
