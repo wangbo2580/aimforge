@@ -5,6 +5,7 @@ import { commands } from '@/data/commands';
 import TrackedLink from '@/components/ui/TrackedLink';
 import PracticeConfigWorkbench from '@/components/commands/PracticeConfigWorkbench';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
+import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 import { cookies } from 'next/headers';
 
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
     'cs2 practice config',
     'cs2 practice config copy paste',
     'cs2 practice commands',
+    'csgo commands for practice',
+    'csgo training commands',
+    'csgo practice map commands',
+    'cs2 training commands',
     'cs2 practice commands copy paste',
     'cs2 private server config',
   ],
@@ -209,6 +214,127 @@ export default async function CommandsHubPage() {
               <PracticeCommandDisclosure zh={zh} className="mt-4" />
             </div>
             <div className="grid gap-6 md:grid-cols-2">{practiceCommands.map(renderCommandCard)}</div>
+          </section>
+
+          <section id="practice-commands-by-scenario" className="mb-12 scroll-mt-24 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? '按场景分组' : 'Practice commands by scenario'}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{zh ? 'CS2 / CSGO 练习指令清单（按场景）' : 'CS2 and CS:GO commands for practice, grouped by scenario'}</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              {zh
+                ? '从开局三行到投掷物、bot、连跳与穿墙飞行，按练习场景逐组复制。全部指令仅用于私人服务器或你控制的离线地图。'
+                : 'The classic csgo commands for practice routine still maps directly onto CS2. These cs2 practice commands cover the same ground as the old csgo training commands and csgo practice map commands: copy the group you need, then run it on a private server or an offline map you control.'}
+            </p>
+            <div className="mt-6 space-y-8">
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '1. 开局三行：基础设置' : '1. The first three lines: base setup'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '每张练习地图开局先执行这三行，后面的分组指令才会生效。' : 'Run these three lines at the start of every practice map. The groups below depend on them.'}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{`sv_cheats 1
+mp_warmup_end
+mp_freezetime 0`}</pre>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '2. 投掷物练习命令' : '2. Grenade practice commands'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '开启轨迹预览并复现上一次投掷，配合手动跳投固定站位。' : 'Trajectory preview plus rethrow, paired with a manual throw for repeatable lineups.'}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{`sv_infinite_ammo 1
+sv_grenade_trajectory_prac_pipreview 1
+sv_grenade_trajectory_time_spectator 4
+bind "j" "sv_rethrow_last_grenade"`}</pre>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '旧的一键跳投脚本为何受限、如何练手动跳投，见' : 'Why old one-key jumpthrow aliases are restricted, and how to train manual throws: see the '}
+                  <Link href="/commands/jumpthrow-bind" className="text-blue-400 hover:underline">{zh ? '跳投绑定' : 'jumpthrow bind'}</Link>
+                  {zh ? '页面。' : ' page.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '3. bot、重生与无后座命令' : '3. Bot, respawn, and no-recoil commands'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '清场、固定 bot、死亡即重生，并用弹着点观察弹道与散布。' : 'Clear the map, freeze a bot in place, respawn instantly on death, and read recoil and spread from bullet impacts.'}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{`bot_kick
+bot_stop 1
+bot_place
+mp_respawn_on_death_ct 1
+mp_respawn_on_death_t 1
+sv_showimpacts 1`}</pre>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? 'Source 2 没有受支持的一键无后座开关；CS:GO 时代的部分调试指令已被移除，替代对照在' : 'Source 2 ships no supported one-switch no-recoil convar, and some CS:GO-era debug commands were removed. The removed-and-replaced pairs live on '}
+                  <Link href="/commands/cheats-commands-list" className="text-blue-400 hover:underline">{zh ? '训练服指令大全' : 'the sv_cheats commands list'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '4. bhop 与跳跃练习' : '4. Bhop and jump practice'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '在基础三行之后开启自动跳与落跳无减速，再用滚轮跳辅助连续起跳。' : 'After the base three lines, enable assisted bunny hopping and add a scroll-wheel jump for repeat inputs.'}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{`sv_enablebunnyhopping 1
+sv_autobunnyhopping 1
+bind "mwheelup" "+jump"
+bind "mwheeldown" "+jump"`}</pre>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '完整参数解释与两组预设见' : 'Full parameter explanations and both presets live on '}
+                  <Link href="/commands/bhop-console" className="text-blue-400 hover:underline">{zh ? '连跳训练指令' : 'bhop console commands'}</Link>
+                  {zh ? '；滚轮跳的取舍见 ' : '; the trade-offs are on '}
+                  <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">{zh ? '滚轮跳绑定' : 'scroll wheel jump bind'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '5. noclip 等常用绑键' : '5. Noclip and other everyday binds'}</h3>
+                <p className="mt-1 text-sm text-gray-400">{zh ? '把穿墙飞行绑到一个键，快速往返投掷点位检查落点。' : 'Bind free-fly movement to one key so you can hop between lineup spots and check landings.'}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{`bind "n" "noclip"`}</pre>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '一键开关、单独开关与解绑、练习用法见' : 'One-key toggle, separate on/off and unbind, and practice usage live on '}
+                  <Link href="/commands/noclip-bind" className="text-blue-400 hover:underline">{zh ? '穿墙飞行绑定' : 'the noclip bind'}</Link>
+                  {zh ? '页面。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '6. 常见报错与 config 排查' : '6. Common errors and config troubleshooting'}</h3>
+                <ul className="mt-2 list-disc space-y-2 pl-6 text-sm text-gray-400">
+                  <li>{zh ? '提示 cannot be set with cheats off：先执行第 1 组的 sv_cheats 1。' : 'cannot be set with cheats off: run sv_cheats 1 from group 1 first.'}</li>
+                  <li>{zh ? '提示 Unknown command：该指令可能已在 Source 2 移除，先查替代命令再改配置。' : 'Unknown command: the command may have been removed in Source 2. Check the replacement list before editing your config.'}</li>
+                  <li>{zh ? '换图后设置失效：sv_cheats 在换图后回到 0，重新执行基础三行或你的练习配置。' : 'Settings revert after a map change: sv_cheats resets to 0 between maps, so re-run the base lines or re-exec your practice config.'}</li>
+                  <li>{zh ? '配置文件完全没生效：按症状检查文件名、扩展名与加载顺序。' : 'The config file never loads at all: check filename, extension, and load order by symptom.'}</li>
+                </ul>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '逐症状排错流程在' : 'The symptom-by-symptom workflow lives on '}
+                  <Link href="/commands/config-troubleshooter" className="text-blue-400 hover:underline">{zh ? 'config 排错页' : 'the config troubleshooter'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '7. 常见问题' : '7. FAQ'}</h3>
+                <dl className="mt-2 space-y-4 text-sm text-gray-400">
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '这些 csgo commands for practice 在 CS2 里还能用吗？' : 'Do the old csgo commands for practice still work in CS2?'}</dt>
+                    <dd className="mt-1">{zh ? '大部分沿用；少数 Source 1 指令被移除并有官方替代（god → buddha 1，r_drawothermodels 2 → ent_skeleton）。' : 'Most carry over. A few Source 1 commands were removed and replaced: god became buddha 1, r_drawothermodels 2 became ent_skeleton.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? 'cs2 practice commands 能在匹配里用吗？' : 'Can cs2 practice commands run in matchmaking?'}</dt>
+                    <dd className="mt-1">{zh ? '不能。sv_cheats 由服务端锁定为 0；滚轮跳等单动作绑定是例外。' : 'No. sv_cheats is locked to 0 server-side. Single-action binds like the scroll-wheel jump are the exception.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? 'csgo training commands 和 cs2 training commands 有区别吗？' : 'Is there a difference between csgo training commands and cs2 training commands?'}</dt>
+                    <dd className="mt-1">{zh ? '目标一致，语法大多沿用；个别 convar 已改名或移除，以本页分组为准。' : 'Same goals, mostly the same syntax. A few convars were renamed or removed in Source 2, so treat the groups on this page as the current set.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '练习绑定允许带上正式比赛吗？' : 'Are practice binds allowed in official matches?'}</dt>
+                    <dd className="mt-1">{zh ? '单动作绑定通常可用，合并移动与攻击的多动作自动化受限；参赛前核对主办方规则。' : 'Single-action binds are generally fine; multi-action automation that merges movement and attack is restricted. Check competition rules before you play.'}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <div className="mt-8 rounded-xl border border-amber-500/30 bg-amber-500/10 p-5">
+              <h3 className="text-lg font-bold text-white">{zh ? '免费层到这里为止' : 'Where the free tier stops'}</h3>
+              <p className="mt-2 text-sm text-gray-300">
+                {zh ? '本页所有指令、配置与子页入口均免费。再往上一层是持续训练：AI 教练周期计划、进度跟踪与周报属于 Pro 套餐；当前价格以套餐页按套餐契约渲染的为准。' : 'Every command, config, and child page linked here is free. The layer above is ongoing training: AI-coach periodized plans, progress tracking, and weekly reports belong to the Pro plan. Current prices are rendered from the plan contract on the plan page — never quoted on this page.'}
+              </p>
+              <UpgradeLink
+                href="/pricing"
+                source="commands_hub"
+                placement="commands_practice_scenario_free_limit"
+                className="mt-3 inline-block rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:bg-amber-400"
+              >
+                {zh ? '查看 Pro 套餐与价格' : 'See Pro plans and pricing'}
+              </UpgradeLink>
+            </div>
           </section>
 
           {/* SEO Content */}
