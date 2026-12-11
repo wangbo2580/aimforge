@@ -11,9 +11,9 @@ import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisc
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'CS2 Practice Config: Complete Copy-Paste Commands',
+  title: 'CS2 & CS:GO Practice Commands: Copy-Paste Config',
   description:
-    'Copy a complete CS2 practice config for a private server, understand what each group does, disable practice helpers, or open a focused page for one command or bind.',
+    'Copy the complete CS2 practice config — sv_cheats, infinite ammo, grenade trajectory and binds. CS:GO practice commands included, each one explained.',
   keywords: [
     'cs2 practice config',
     'cs2 practice config copy paste',
