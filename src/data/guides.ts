@@ -4069,6 +4069,196 @@ noclip 是带作弊标记的命令,只在开启作弊的服务器上可用:
 定位练习做完后,补上枪法:跑几局 [Gridshot](/play/gridshot),或在我们[瞄准训练模式](/play)里做一轮常规训练,让机械水平和刚建立的地图理解保持同步。
 `,
   },
+  {
+    slug: 'grenade-practice-cs2',
+    title: 'How to Practice Grenades in CS2: Console Commands, Workshop Maps, Trajectory Preview & Rethrow',
+    titleZh: '如何在CS2里练手雷：练习命令、可订阅工坊练雷图、轨迹预览与重投',
+    description: 'The grenade practice console block for CS2: sv_cheats 1, trajectory preview, and rethrow on a private server, plus subscribable workshop grenade practice maps and how the PIP preview and rethrow commands work.',
+    descriptionZh: 'CS2 练雷控制台命令块：私服 sv_cheats 1、轨迹预览与重投，外加可订阅的工坊练雷图，以及画中画轨迹和重投命令的用法。',
+    category: 'intermediate',
+    readTime: 7,
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    author: 'CS2 Practice Team',
+    content: `## How to practice grenades in CS2: the short answer
+
+Practicing grenades — smokes, flashes, molotovs, and lineups — in CS2 needs three things: a private or local server with \`sv_cheats 1\`, grenade trajectory preview turned on so you can see where a throw actually lands, and the rethrow command so you can repeat the same throw from the same spot until the lineup is muscle memory. The fastest loop: subscribe to a workshop grenade practice map, paste the command block below, drill lineups for 15 minutes, then close the session with a short aim warm-up before you queue.
+
+## Step 1: the grenade practice console command block
+
+Enable the developer console first (Settings → Game → Enable Developer Console → Yes, open it with the key above Tab — never used it before? Start at the [console commands hub](/commands)). Load any map on a server you host yourself, open the console, and paste this block:
+
+- \`sv_cheats 1\`
+- \`mp_warmup_end\`
+- \`sv_infinite_ammo 1\`
+- \`sv_grenade_trajectory_prac_pipreview 1\`
+- \`sv_grenade_trajectory_time_spectator 4\`
+- \`bind "j" "sv_rethrow_last_grenade"\`
+
+What each line does:
+
+- \`sv_cheats 1\` — unlocks every practice command below. It resets to 0 on every map change, so re-run the block after reloading a map.
+- \`mp_warmup_end\` — ends the warm-up period so the round starts immediately.
+- \`sv_infinite_ammo 1\` — infinite grenades and ammo, so you never stop to buy.
+- \`sv_grenade_trajectory_prac_pipreview 1\` — shows the full grenade trajectory as a picture-in-picture preview the moment you throw. This is the single most useful grenade practice command in CS2.
+- \`sv_grenade_trajectory_time_spectator 4\` — keeps the drawn trajectory visible for 4 seconds after the throw, long enough to walk to the landing spot and check it.
+- \`bind "j" "sv_rethrow_last_grenade"\` — one-key rethrow (see Step 3).
+
+All of these are cheat-flagged or server-side commands: they only work on a private or local server, never in official matchmaking.
+
+## Step 2: trajectory preview — see where the grenade actually goes
+
+With \`sv_grenade_trajectory_prac_pipreview 1\`, a small picture-in-picture window appears at the top of the screen the moment you release a grenade, showing the exact flight path and landing point. Use it like this:
+
+1. Stand at your lineup spot and aim at a reference point (a crack in a wall, a rooftop edge, a window frame).
+2. Throw and watch the PIP preview — it shows whether the grenade clears the building and where it pops or lands.
+3. Walk to the landing spot and verify the smoke or molotov covers what you intended (fly there faster with the [noclip bind](/commands/noclip-bind)).
+4. Adjust your aim point and throw again.
+
+\`sv_grenade_trajectory_time_spectator 4\` keeps the drawn trajectory alive after the throw so you can walk the path. Raise the number if you need more time to reach the landing spot.
+
+## Step 3: rethrow — repeat the exact same throw
+
+\`sv_rethrow_last_grenade\` re-throws the last grenade with identical velocity and angle from its original position. It removes the biggest time sink in lineup practice: walking back, re-aiming, and hoping you threw identically. With the J-key bind above, the practice loop becomes:
+
+1. Throw once from the lineup spot.
+2. Check the result at the landing zone (use noclip to fly there faster).
+3. Return to the spot and press J — the identical throw replays while you watch from a new angle.
+4. Fix your aim reference and repeat.
+
+Note that rethrow replays the grenade from where it was originally thrown, not from your current position, so always confirm a new lineup with a real throw of your own.
+
+## Subscribable workshop grenade practice maps
+
+Grenade practice maps give you pre-marked lineup spots, throw indicators, and fast resets — much faster than an empty map. Subscribing works the same as any workshop map: open the map's Steam Workshop page, press Subscribe, then load it from the in-game Workshop tab. Each link below opens the Steam Workshop filtered to that search:
+
+- [Grenade practice maps (all types)](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=grenade+practice) — general grenade training maps with lineup markers.
+- [Smoke lineup maps](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=smoke+lineup) — smoke-specific lineups for common maps.
+- [Utility practice for Mirage](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=util+mirage) and [Dust 2](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=util+dust2) — map-specific utility packs.
+- [Molotov and fire practice](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=molotov+practice) — fire lineups for executes and retakes.
+
+We link filtered searches rather than specific numeric map IDs on purpose: workshop ports and versions change over time, and an ID pasted from memory can point at the wrong upload. Prefer maps with recent ratings, a CS2 tag, and an active author. Most practice maps enable \`sv_cheats 1\` and the trajectory preview themselves, so the command block above is mostly for practicing on a plain map or your own server.
+
+## Why none of this works in matchmaking
+
+Every command in the block is gated behind \`sv_cheats\`, and Valve matchmaking servers (Premier, Competitive, Casual, Deathmatch) lock it to 0 server-side. The commands silently fail there — no error, no effect, no ban risk, just nothing. Grenade practice commands are for private servers and workshop maps only; in real matches you rely on the lineups you drilled, not on trajectory overlays.
+
+## Close the loop: lineups win rounds, aim wins fights
+
+A perfect smoke with a lost duel is still a lost round. The practice order that works:
+
+1. Drill two or three lineups per map with the command block above — not twenty.
+2. Subscribe to one workshop practice map for the maps you actually queue.
+3. Before queueing, run the [5-minute warm-up routine](/play/warmup) so your flicks and spray control match the utility you just practiced.
+4. Need movement practice too? The [bhop console commands](/commands/bhop-console) page covers jump practice on the same kind of private server.
+
+## FAQ
+
+### What are the grenade practice commands in CS2?
+
+The core block: \`sv_cheats 1\`, \`sv_infinite_ammo 1\`, \`sv_grenade_trajectory_prac_pipreview 1\`, and \`sv_rethrow_last_grenade\` — all on a server you control.
+
+### How do I see the grenade trajectory in CS2?
+
+Enable \`sv_grenade_trajectory_prac_pipreview 1\` on a private server and a picture-in-picture trajectory preview appears when you throw. Pair it with \`sv_grenade_trajectory_time_spectator\` to keep the trajectory visible longer.
+
+### What is the rethrow command in CS2?
+
+\`sv_rethrow_last_grenade\` — it replays the last grenade at the same speed and angle from its original position. Common bind: \`bind "j" "sv_rethrow_last_grenade"\`.
+
+### Can I practice grenades in official matchmaking?
+
+No. Trajectory preview and rethrow both need \`sv_cheats 1\`, which official servers lock to 0. Drill lineups on a private server or workshop map, then execute them from muscle memory in matches.`,
+    contentZh: `## 在 CS2 里练手雷：简短答案
+
+练雷（烟、闪、火、点位投掷）需要三样东西：一台开启 \`sv_cheats 1\` 的私服或本地服务器、打开手雷轨迹预览看清真实落点、以及重投命令让你从同一位置反复复现同一次投掷。最快的练法：订阅一张工坊练雷图，粘贴下面的命令块，练 15 分钟点位，然后用一小段瞄准热身收尾再排队。
+
+## 第 1 步：练雷控制台命令块
+
+先启用开发者控制台（设置 → 游戏 → 启用开发者控制台 → 是，用 Tab 上方的按键打开；从没用过控制台先看[命令中心](/commands)）。在你自己控制的服务器上加载任意地图，打开控制台粘贴：
+
+- \`sv_cheats 1\`
+- \`mp_warmup_end\`
+- \`sv_infinite_ammo 1\`
+- \`sv_grenade_trajectory_prac_pipreview 1\`
+- \`sv_grenade_trajectory_time_spectator 4\`
+- \`bind "j" "sv_rethrow_last_grenade"\`
+
+每行作用：
+
+- \`sv_cheats 1\` — 解锁以下全部练习命令。换图后回到 0，需要重新执行。
+- \`mp_warmup_end\` — 立即结束热身期开始回合。
+- \`sv_infinite_ammo 1\` — 无限弹药和投掷物，不用停下来购买。
+- \`sv_grenade_trajectory_prac_pipreview 1\` — 投出瞬间以画中画显示完整弹道和落点。这是 CS2 里最有用的一条练雷命令。
+- \`sv_grenade_trajectory_time_spectator 4\` — 投掷后弹道保留 4 秒，够你走到落点核对。
+- \`bind "j" "sv_rethrow_last_grenade"\` — 一键重投（见第 3 步）。
+
+以上全部是带作弊标记或服务端命令：只在私人或本地服务器有效，官方匹配里永远无效。
+
+## 第 2 步：轨迹预览——看清手雷实际去向
+
+开启 \`sv_grenade_trajectory_prac_pipreview 1\` 后，松开投掷键的一瞬间屏幕上方会出现画中画窗口，显示完整飞行轨迹和落点。用法：
+
+1. 站在点位上，瞄准参照物（墙缝、屋顶边缘、窗框）。
+2. 投出并看画中画——它显示手雷是否越过建筑、在哪里爆炸或落地。
+3. 走到落点核对烟雾或火是否覆盖目标（用 [noclip 绑定](/commands/noclip-bind)飞过去更快）。
+4. 修正瞄准点再投。
+
+\`sv_grenade_trajectory_time_spectator 4\` 让弹道在投掷后继续保留，走过去需要更久就把数字调大。
+
+## 第 3 步：重投——复现完全相同的投掷
+
+\`sv_rethrow_last_grenade\` 会以完全相同的速度和角度，从原投掷位置重放上一次投掷。它解决了练雷最大的时间黑洞：走回去、重新瞄准、还要祈祷这次投得一样。绑好 J 键后循环变成：
+
+1. 从点位投一次。
+2. 到落点检查结果（用 noclip 飞过去）。
+3. 回到点位按 J——同一次投掷重放，你换个角度观察。
+4. 修正参照点，重复。
+
+注意：重投是从原投掷位置重放，不是你现在的位置，所以新点位最终一定要自己再投一次确认。
+
+## 可订阅的工坊练雷图
+
+练雷图自带点位标记、投掷指示器和快速重开，比空地图快得多。订阅方式与任何工坊图一样：打开地图的 Steam 工坊页面按 Subscribe，再从游戏内 Workshop 标签加载。下面每个链接打开按关键词过滤的 Steam 工坊搜索：
+
+- [练雷图（全部类型）](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=grenade+practice) — 带点位标记的通用道具训练图。
+- [烟位点位图](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=smoke+lineup) — 常用地图的烟雾点位合集。
+- [Mirage 道具练习](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=util+mirage) 和 [Dust 2 道具练习](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=util+dust2) — 单图道具包。
+- [燃烧弹点位练习](https://steamcommunity.com/workshop/browse/?appid=730&searchtext=molotov+practice) — 进攻和残局的火位点位。
+
+我们刻意链接过滤搜索而不是打印具体数字地图 ID：工坊移植和版本会变化，凭记忆贴 ID 可能指到错误上传。优先选近期有评分、带 CS2 标签、作者还在维护的地图。多数练雷图自己就会开启 \`sv_cheats 1\` 和轨迹预览，上面的命令块主要用于在普通地图或你自己的服务器上练习。
+
+## 为什么这些在匹配里没用
+
+命令块里每一条都被 \`sv_cheats\` 管控，而 Valve 官方匹配（Premier、Competitive、休闲、死斗）在服务端把它锁为 0。命令在官服静默失败——不报错、无效果、也不会封号，就是没反应。练雷命令只用于私服和工坊图；实战里你靠的是练熟的点位，不是轨迹覆盖层。
+
+## 收尾：点位赢回合，枪法赢对枪
+
+完美的烟雾配上输掉的对枪还是输。有效的练习顺序：
+
+1. 每张图用上面的命令块练两三个点位就够——别贪二十个。
+2. 给你常排的图订阅一张工坊练雷图。
+3. 排队前跑一遍 [5 分钟热身](/play/warmup)，让甩枪和压枪跟上刚练的道具。
+4. 还要练移动？[连跳控制台命令](/commands/bhop-console)页讲的是同一类私服上的跳跃练习。
+
+## FAQ
+
+### CS2 练雷命令有哪些？
+
+核心一组：\`sv_cheats 1\`、\`sv_infinite_ammo 1\`、\`sv_grenade_trajectory_prac_pipreview 1\` 和 \`sv_rethrow_last_grenade\`，全部需要你控制的服务器。
+
+### CS2 里怎么看手雷轨迹？
+
+在私服开启 \`sv_grenade_trajectory_prac_pipreview 1\`，投掷时会出现画中画轨迹预览；配合 \`sv_grenade_trajectory_time_spectator\` 延长显示时间。
+
+### CS2 的重投命令是什么？
+
+\`sv_rethrow_last_grenade\`，以相同速度和角度从原位置重放上一次投掷。常见绑法：\`bind "j" "sv_rethrow_last_grenade"\`。
+
+### 能在官方匹配里练雷吗？
+
+不能。轨迹预览和重投都需要 \`sv_cheats 1\`，官服锁为 0。练雷在私服或工坊图完成，匹配里靠肌肉记忆执行点位。`,
+  },
 ];
 
 // 获取所有 slug
