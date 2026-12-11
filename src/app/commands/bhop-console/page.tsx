@@ -7,9 +7,9 @@ import CopyButton from '@/components/ui/CopyButton';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 
 export const metadata: Metadata = {
-  title: 'CS2 Bhop Codes: Sniper Bhop Map Codes + Auto Bhop Commands (2026)',
+  title: 'CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste',
   description:
-    'Real bhop workshop map codes for CS2 — including sniper bhop — plus the full sv_cheats auto bhop command block: sv_enablebunnyhopping, sv_autobunnyhopping, sv_staminajumpcost, sv_airaccelerate. Subscribe steps, jump binds and FAQ.',
+    'Sniper bhop map codes in one click plus the exact auto bhop console block — copy, paste, hop. For your own CS2 server, with the scroll-jump bind included.',
   keywords: [
     'sniper bhop codes',
     'bhop map codes',
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/commands/bhop-console' },
   openGraph: {
-    title: 'CS2 Bhop Codes — Workshop Maps (Incl. Sniper Bhop) + Auto Bhop Commands',
+    title: 'CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste',
     description:
-      'Real bhop workshop map codes including sniper bhop, subscribe steps, and assisted private-server presets with a separate scroll-wheel jump bind. Neither preset reproduces competitive movement.',
+      'Sniper bhop map codes in one click plus the exact auto bhop console block — copy, paste, hop. For your own CS2 server, with the scroll-jump bind included.',
     url: '/commands/bhop-console',
     type: 'article',
   },
@@ -204,7 +204,7 @@ export default async function BhopConsolePage() {
 
           <header className="mb-8">
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              CS2 Bhop Codes: Workshop Maps (Incl. Sniper Bhop) + Auto Bhop Commands
+              CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste
             </h1>
             <p className="text-gray-400 text-lg">
               Real bhop workshop map codes — including sniper bhop — plus two assisted
