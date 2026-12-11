@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useI18n, useTranslation } from '@/lib/i18n';
-import { ProPlayer, countryToFlag, getPlayerConfig, getPlayerFaqs, getPlayerCrosshairDescription } from '@/data/pro-players';
+import { ProPlayer, countryToFlag, getPlayerConfig, getPlayerFaqs, getPlayerCrosshairDescription, proPlayers } from '@/data/pro-players';
 import CopyButton from '@/components/ui/CopyButton';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
@@ -104,6 +104,11 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         label: 'Run the 90-second setup test',
         reason: 'Test the setup across precision, tracking, and flicking before committing to it.',
       };
+
+  const comparisonPlayers = ['m0nesy', 'niko', 'zywoo', 'hunter']
+    .map((slug) => proPlayers.find((p) => p.slug === slug))
+    .filter((p): p is ProPlayer => Boolean(p));
+  const m0nesyProfile = comparisonPlayers.find((p) => p.slug === 'm0nesy');
 
   return (
     <div className="container mx-auto max-w-4xl">
@@ -363,6 +368,170 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </Link>
         </div>
       </section>
+
+      {/* donk sensitivity cluster — five dedicated sections for "donk sensitivity" searches */}
+      {isDonk && (
+        <div className="bg-gray-800 rounded-xl p-6 md:p-8 mb-8">
+          <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
+            <span>📊</span> {zh ? 'donk 灵敏度参数详解' : 'donk sensitivity in detail'}
+          </h2>
+          <div className="space-y-10">
+            <section id="donk-sensitivity-edpi">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {zh ? 'donk 灵敏度与 eDPI、DPI 实测值' : "donk's sensitivity, eDPI, and DPI"}
+              </h3>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                {zh
+                  ? `donk 使用 ${player.sensitivity} 游戏内灵敏度、${player.dpi} DPI，合计 ${player.edpi} eDPI（约 ${player.cm360.toFixed(1)} cm/360°），开镜灵敏度 ${player.zoomSensitivity}。eDPI = DPI × 灵敏度，是同一游戏内比较鼠标速度最直接的数字。快照核验于 ${player.lastUpdated}${player.settingsSource ? `，来源 ${player.settingsSource.url}（核验日 ${player.settingsSource.checkedAt}）` : ''}；数值来自公开渠道，本站未在游戏内实测复核。`
+                  : `donk plays CS2 at ${player.sensitivity} in-game sensitivity on ${player.dpi} DPI, which equals ${player.edpi} eDPI (about ${player.cm360.toFixed(1)} cm/360°), with a zoom sensitivity of ${player.zoomSensitivity}. eDPI = DPI × sensitivity is the most direct number for comparing mouse speed within one game. Snapshot checked ${player.lastUpdated}${player.settingsSource ? ` (source ${player.settingsSource.url}, checked ${player.settingsSource.checkedAt})` : ''}; values come from public channels and were not verified in game by us.`}
+              </p>
+              <p className="mt-3 text-sm">
+                <Link
+                  href="/tools/edpi-calculator"
+                  onClick={() =>
+                    trackEvent('pro_settings_tool_click', {
+                      player: player.slug,
+                      destination: '/tools/edpi-calculator',
+                      tool: 'edpi_calculator',
+                    })
+                  }
+                  className="text-blue-400 hover:underline"
+                >
+                  {zh ? '用 eDPI 计算器核对自己的数值 →' : 'Check your own numbers in the eDPI calculator →'}
+                </Link>
+              </p>
+            </section>
+
+            <section id="donk-vs-other-pros">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {zh ? '与其他职业选手灵敏度对比' : 'How it compares with other pro players'}
+              </h3>
+              <ul className="space-y-2 text-sm">
+                {comparisonPlayers.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/pro/${p.slug}`}
+                      onClick={() =>
+                        trackEvent('pro_similar_player_click', {
+                          from_player: player.slug,
+                          to_player: p.slug,
+                        })
+                      }
+                      className="text-blue-400 hover:underline"
+                    >
+                      {p.name} — {p.sensitivity} @ {p.dpi} DPI · {p.edpi} eDPI · {p.cm360.toFixed(1)} cm/360°
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm text-gray-300 leading-relaxed">
+                {zh
+                  ? `donk 的 ${player.edpi} eDPI 在步枪手里属于中等偏快：慢于纯冲锋位的极限数值，快于 NiKo、ZywOo 这类精确优先的老将。${m0nesyProfile ? `狙击手里 m0NESY 的 ${m0nesyProfile.edpi} eDPI 与 donk 最接近，可点开对比。` : ''}各选手快照核验时间不同，比较时以各自页面标注的日期为准。`
+                  : `donk's ${player.edpi} eDPI sits in the faster half of the rifle range — below the extreme entry numbers, above precision-first veterans like NiKo and ZywOo.${m0nesyProfile ? ` Among AWPers, m0NESY's ${m0nesyProfile.edpi} eDPI is closest to donk's — open his profile to compare.` : ''} Each player snapshot is checked at a different time, so compare using the dates on each page.`}
+              </p>
+            </section>
+
+            <section id="donk-crosshair-viewmodel">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {zh ? '准星与视角模型参数' : 'Crosshair and viewmodel parameters'}
+              </h3>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                {zh
+                  ? `准星码 ${player.crosshairCode} 由公开参数（长度 3、粗细 2、间距 1）在当前容器里重建，不是游戏内实捕分享码。视角模型：FOV ${player.viewmodel?.fov ?? '—'}、偏移 ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `、presetpos ${player.viewmodel.presetPos}` : ''}；分辨率 ${player.resolution}（${player.aspectRatio}，${player.scalingMode.toLowerCase()}）。`
+                  : `The crosshair code ${player.crosshairCode} is reconstructed in the current container from published parameters (length 3, thickness 2, gap 1) — not a live in-game capture. Viewmodel: FOV ${player.viewmodel?.fov ?? '—'}, offsets ${player.viewmodel ? `${player.viewmodel.offsetX}/${player.viewmodel.offsetY}/${player.viewmodel.offsetZ}` : '—'}${player.viewmodel?.presetPos !== undefined ? `, presetpos ${player.viewmodel.presetPos}` : ''}; resolution ${player.resolution} (${player.aspectRatio}, ${player.scalingMode.toLowerCase()}).`}
+              </p>
+              <p className="mt-3 text-sm">
+                <Link
+                  href="/tools/viewmodel-generator"
+                  onClick={() =>
+                    trackEvent('pro_settings_tool_click', {
+                      player: player.slug,
+                      destination: '/tools/viewmodel-generator',
+                      tool: 'viewmodel_generator',
+                    })
+                  }
+                  className="text-blue-400 hover:underline"
+                >
+                  {zh ? '在 Viewmodel 生成器里预览调整 →' : 'Preview and adjust it in the viewmodel generator →'}
+                </Link>
+              </p>
+            </section>
+
+            <section id="donk-setup-steps">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {zh ? '照参数设置步骤' : 'How to set these parameters up'}
+              </h3>
+              <ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300 leading-relaxed">
+                <li>{zh ? `在鼠标驱动里把 DPI 固定为 ${player.dpi}，系统指针速度保持默认。` : `Set DPI to ${player.dpi} in your mouse software and keep the OS pointer speed at default.`}</li>
+                <li>{zh ? `在 CS2 设置里把游戏内灵敏度改为 ${player.sensitivity}，开镜灵敏度保持 ${player.zoomSensitivity}。` : `Set the in-game sensitivity to ${player.sensitivity} in CS2 and keep zoom sensitivity at ${player.zoomSensitivity}.`}</li>
+                <li>{zh ? '用上方准星区的复制按钮粘贴准星码，或在生成器里微调。' : 'Paste the crosshair code with the copy button above, or fine-tune it in the generator.'}</li>
+                <li>{zh ? `视频设置按 ${player.resolution}（${player.aspectRatio}，${player.scalingMode.toLowerCase()}）对齐，再按需调整视角模型。` : `Match video settings to ${player.resolution} (${player.aspectRatio}, ${player.scalingMode.toLowerCase()}), then adjust the viewmodel as needed.`}</li>
+                <li>{zh ? '先在浏览器训练器里用相同数值跑一次步枪突破例程，再决定是否长期沿用。' : 'Run the rifle-entry routine once in the browser trainer with the same numbers before committing to them.'}</li>
+              </ol>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm">
+                <Link
+                  href={`/settings?sens=${player.sensitivity}&dpi=${player.dpi}&source=pro_${player.slug}`}
+                  onClick={() =>
+                    trackEvent('pro_setup_apply', {
+                      player: player.slug,
+                      sensitivity: player.sensitivity,
+                      dpi: player.dpi,
+                    })
+                  }
+                  className="text-blue-400 hover:underline"
+                >
+                  {zh ? '应用 donk 的设置 →' : "Apply donk's setup →"}
+                </Link>
+                <Link
+                  href="/play/routines/rifle-entry"
+                  onClick={() =>
+                    trackEvent('pro_training_click', {
+                      player: player.slug,
+                      player_role: player.role,
+                      routine: '/play/routines/rifle-entry',
+                    })
+                  }
+                  className="text-purple-400 hover:underline"
+                >
+                  {zh ? '跑一次步枪突破例程 →' : 'Run the rifle-entry routine →'}
+                </Link>
+              </div>
+            </section>
+
+            <section id="donk-sensitivity-faq">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {zh ? '常见问题' : 'Frequently asked questions'}
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-base font-semibold text-white mb-1">{zh ? 'donk 的灵敏度算高还是低？' : "Is donk's sensitivity high or low?"}</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? `${player.edpi} eDPI 在职业步枪手里属于中等偏快：比多数 AWPer 快，但低于纯冲锋位的极限区间。`
+                      : `${player.edpi} eDPI is mid-to-fast for a pro rifler: faster than most AWPers, but below the extreme entry-fragging range.`}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-base font-semibold text-white mb-1">{zh ? 'donk 用多少 DPI？' : 'What DPI does donk use?'}</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? `公开来源长期显示 ${player.dpi} DPI；eDPI 的变化通常来自游戏内灵敏度的调整，而不是 DPI 档位切换。`
+                      : `Public sources have consistently listed ${player.dpi} DPI; changes in his eDPI usually come from in-game sensitivity adjustments, not DPI-stage switches.`}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-base font-semibold text-white mb-1">{zh ? '复制这套设置能提高爆头率吗？' : 'Will copying these settings improve my aim?'}</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? `不能保证。把它当作测试起点：固定 DPI 与灵敏度，在相同条件下多次练习并对比结果，再决定是否保留。`
+                      : 'No guarantee. Treat it as a test starting point: fix the DPI and sensitivity, run several sessions under the same conditions, compare results, then decide whether to keep them.'}
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      )}
 
       {/* Crosshair */}
       {player.settingsSource && <aside className="mb-4 rounded-lg border border-blue-800 bg-blue-950/30 p-4 text-sm text-gray-300">
