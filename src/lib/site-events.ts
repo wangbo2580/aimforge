@@ -159,13 +159,24 @@ export function reportSiteEvent(
   // options report no tags.
   const analyticsTags = normalizeAnalyticsTags(options.analyticsTags);
 
-  sendSiteEvent({
-    name,
-    path: window.location.pathname,
-    props: normalizeProps(props),
-    occurred_at: new Date().toISOString(),
-    analyticsTags,
-  });
+  const path = window.location.pathname;
+  const at = new Date().toISOString();
+  const clean = normalizeProps(props);
+  if (typeof navigator !== 'undefined' && navigator.webdriver) clean.probe = 1;
+  const page = window as Window & {
+    __shipsiteEvents?: { name: string; path: string; at: string }[];
+    gtag?: (...args: unknown[]) => void;
+    plausible?: (event: string, options: { props: SiteEventProps }) => void;
+  };
+  (page.__shipsiteEvents ??= []).push({ name, path, at });
+  sendSiteEvent({ name, path, props: clean, occurred_at: at, analyticsTags });
+
+  // The site's own action names already came through its vendor channels.
+  // Mirror only the new measurement events; never feed an observed action back.
+  if (!SITE_KEY_EVENTS.has(name) && process.env.NEXT_PUBLIC_BUILD_ENV === 'production') {
+    try { page.gtag?.('event', name, clean); } catch { /* optional vendor */ }
+    try { page.plausible?.(name, { props: clean }); } catch { /* optional vendor */ }
+  }
 }
 
 // page_view props: the plan's entrance marks the one view that opens a
@@ -289,10 +300,52 @@ export function initSiteEvents(): void {
 let tapInstalled = false;
 let forwarding = false;
 
-// The same occurrence can reach several channels in one tick (gtag and
-// plausible, say); the first tap wins so the record stays single.
-const DEDUPE_WINDOW_MS = 100;
-const recentForwards = new Map<string, number>();
+// Match synchronous vendor fan-out by occurrence number, not by a time
+// window: two successive actions on the same channel must count twice.
+const deliveries = new Map<string, Map<string, number>>();
+
+function isFirstDelivery(channel: string, name: string): boolean {
+  if (!deliveries.size) queueMicrotask(() => deliveries.clear());
+  const counts = deliveries.get(name) ?? new Map<string, number>();
+  deliveries.set(name, counts);
+  const previousMax = Math.max(0, ...counts.values());
+  const ordinal = (counts.get(channel) ?? 0) + 1;
+  counts.set(channel, ordinal);
+  return ordinal > previousMax;
+}
+
+// This site's training and test flows expose action signals, not ToolFrame
+// state. Translate the signals rather than listening for our own output names.
+let attemptId: string | undefined;
+let started = false;
+let completed = false;
+function attemptProps(): SiteEventProps {
+  attemptId ??= Array.from(crypto.getRandomValues(new Uint8Array(8)),
+    byte => byte.toString(16).padStart(2, '0')).join('');
+  return { attempt_id: attemptId };
+}
+
+function reportActionTransition(name: string): void {
+  switch (name) {
+    case 'start_training':
+    case 'tool_test_start':
+      reportSiteEvent('task_start', { ...attemptProps(), ...(started ? { retry: true } : {}) });
+      started = true;
+      completed = false;
+      break;
+    case 'complete_training':
+    case 'valid_training_completed':
+    case 'tool_test_complete':
+      if (!completed) {
+        completed = true;
+        reportSiteEvent('task_complete', attemptProps());
+      }
+      break;
+    case 'crosshair_import_failed':
+      reportSiteEvent('task_error', { ...attemptProps(), reason: 'import_failed' });
+      break;
+  }
+}
 
 function toEventProps(value: unknown): SiteEventProps {
   const props: SiteEventProps = {};
@@ -305,14 +358,13 @@ function toEventProps(value: unknown): SiteEventProps {
   return props;
 }
 
-function forwardTappedEvent(name: unknown, props: unknown): void {
+function forwardTappedEvent(channel: string, name: unknown, props: unknown): void {
   if (forwarding || typeof name !== 'string' || !SITE_KEY_EVENTS.has(name)) return;
-  const now = Date.now();
-  if (now - (recentForwards.get(name) ?? 0) < DEDUPE_WINDOW_MS) return;
-  recentForwards.set(name, now);
+  if (!isFirstDelivery(channel, name)) return;
   forwarding = true;
   try {
     forwardSiteKeyEvent(name, toEventProps(props));
+    reportActionTransition(name);
   } catch {
     // Measurement must never affect the page.
   } finally {
@@ -322,19 +374,25 @@ function forwardTappedEvent(name: unknown, props: unknown): void {
 
 type TappedFunction = ((...args: unknown[]) => unknown) & { __shipsiteTap?: true };
 
+const tappedFunctions = new WeakSet<TappedFunction>();
+
 function wrapFunction(fn: unknown, onTap: (args: unknown[]) => void): unknown {
   if (typeof fn !== 'function') return fn;
   const existing = fn as TappedFunction;
-  if (existing.__shipsiteTap) return existing;
-  const wrapped = function (this: unknown, ...args: unknown[]) {
-    try {
-      onTap(args);
-    } catch {
-      // The tap only observes; the platform's own call always runs.
-    }
-    return existing.apply(this, args);
-  } as TappedFunction;
-  wrapped.__shipsiteTap = true;
+  if (tappedFunctions.has(existing)) return existing;
+  // Vendor bootstraps keep queues and flags on the function itself. Observe
+  // calls without hiding those properties from the asynchronously loaded tag.
+  const wrapped = new Proxy(existing, {
+    apply(target, receiver, args) {
+      try {
+        onTap(args);
+      } catch {
+        // The tap only observes; the platform's own call always runs.
+      }
+      return Reflect.apply(target, receiver, args);
+    },
+  });
+  tappedFunctions.add(wrapped);
   return wrapped;
 }
 
@@ -348,12 +406,12 @@ function watchCallArgs(channel: 'gtag' | 'plausible' | 'clarity', args: unknown[
         options !== null && typeof options === 'object'
           ? (options as { props?: unknown }).props
           : undefined;
-      forwardTappedEvent(args[0], props);
+      forwardTappedEvent(channel, args[0], props);
     }
     return;
   }
   if (args[0] === 'event' && typeof args[1] === 'string') {
-    forwardTappedEvent(args[1], channel === 'gtag' ? args[2] : {});
+    forwardTappedEvent(channel, args[1], channel === 'gtag' ? args[2] : {});
   }
 }
 
@@ -385,7 +443,7 @@ function inspectDataLayerEntry(item: unknown): void {
   if (item === null || typeof item !== 'object') return;
   const entry = item as { 0?: unknown; 1?: unknown; 2?: unknown };
   if (entry[0] === 'event' && typeof entry[1] === 'string') {
-    forwardTappedEvent(entry[1], entry[2]);
+    forwardTappedEvent('dataLayer', entry[1], entry[2]);
   }
 }
 
