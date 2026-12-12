@@ -1,7 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { randomBytes } from 'node:crypto';
+// Site measurement ledger: POST /api/_site/events.
+//
+// One row per reported event in the site's D1 table `shipsite_events`
+// (binding `DB`): id "evt_" + 16 lowercase hex, name, path, props JSON and
+// occurred_at (the server's ISO-8601 time). The handler speaks plain
+// Request/Response so tests/site-events.test.ts can exercise it directly
+// under `node --experimental-strip-types`.
 
-import { analyticsTags } from '@/config/site-settings';
+import { randomBytes } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -10,6 +15,7 @@ const MAX_REQUEST_BYTES = 16_000;
 const MAX_NAME_LENGTH = 80;
 const MAX_PATH_LENGTH = 512;
 const MAX_PROPS_LENGTH = 4_096;
+const MAX_ANALYTICS_TAGS = 10;
 
 interface D1PreparedStatement {
   bind(...values: unknown[]): { run(): Promise<{ success?: boolean }> };
@@ -19,12 +25,10 @@ interface D1Database {
   prepare(query: string): D1PreparedStatement;
 }
 
-// The site's Worker exposes its D1 database through the env.DB binding.
+// The site's Worker exposes its D1 database through its DB binding; the
+// route resolves it from the runtime environment so preview and production
+// need no code difference.
 type WorkerBindings = { DB?: D1Database };
-
-// analyticsTags are the site's own ids, written once in the owner settings
-// module (src/config/site-settings.ts) and imported above; they are stamped
-// onto every stored event so queries can segment the data without code changes.
 
 // Plan contract: an event name matches ^[a-z][a-z0-9_]{1,39}$.
 const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
@@ -40,10 +44,11 @@ const WORKER_ONLY_EVENT_NAMES: ReadonlySet<string> = new Set([
   'checkout_completed',
 ]);
 
-function noStoreJson(body: unknown, status = 200) {
-  return NextResponse.json(body, {
+function noStoreJson(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
     status,
     headers: {
+      'content-type': 'application/json',
       'cache-control': 'private, no-store, max-age=0',
       'x-robots-tag': 'noindex, nofollow, noarchive',
     },
@@ -54,13 +59,28 @@ function eventDatabase(): D1Database | null {
   return (process.env as unknown as WorkerBindings).DB ?? null;
 }
 
+// analyticsTags segment the stored rows for the owner's data view. The
+// ANALYTICS_TAGS environment variable carries them as a comma-separated
+// list, so operations can re-tag stored events without a code change;
+// entries are trimmed, empties dropped and the list capped like the
+// client helper's.
+function eventAnalyticsTags(): string[] {
+  const raw = process.env.ANALYTICS_TAGS;
+  if (typeof raw !== 'string') return [];
+  return raw
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter((tag) => tag.length > 0)
+    .slice(0, MAX_ANALYTICS_TAGS);
+}
+
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : null;
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request): Promise<Response> {
   try {
     const contentLength = Number(request.headers.get('content-length') || '0');
     if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
@@ -98,6 +118,7 @@ export async function POST(request: NextRequest) {
       return noStoreJson({ error: 'Event name is not accepted here' }, 400);
     }
 
+    const analyticsTags = eventAnalyticsTags();
     const propsJson = JSON.stringify({ ...props, analyticsTags });
     if (propsJson.length > MAX_PROPS_LENGTH) {
       return noStoreJson({ error: 'Event props are too large' }, 413);
@@ -124,7 +145,20 @@ export async function POST(request: NextRequest) {
       return noStoreJson({ error: 'Event could not be saved' }, 503);
     }
 
-    return noStoreJson({ success: true, id });
+    // The created event object comes back so the caller can reference the
+    // stored record: id and occurred_at are minted server-side, and props
+    // is exactly the stored JSON (input props plus analyticsTags).
+    return noStoreJson({
+      success: true,
+      id,
+      event: {
+        id,
+        name,
+        path,
+        props: JSON.parse(propsJson) as Record<string, unknown>,
+        occurred_at: occurredAt,
+      },
+    });
   } catch (error) {
     console.error('Site events API error:', error);
     return noStoreJson({ error: 'Internal server error' }, 500);
