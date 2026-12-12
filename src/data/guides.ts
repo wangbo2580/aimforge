@@ -17,6 +17,20 @@ export interface Guide {
 
 export const guides: Guide[] = [
   {
+    // The full article is rendered by the dedicated App Router page.
+    slug: 'cs2-bhop-commands',
+    title: 'CS2 Bhop Commands: Complete Copy-Paste Checklist',
+    titleZh: 'CS2 连跳完整命令清单：复制即用',
+    description: 'Copy one private-server bhop setup with auto-jump, air acceleration, and jump binds, then try a short practice run.',
+    descriptionZh: '整段复制私服连跳设置（自动跳、空中加速和跳跃绑定），再按步骤练跑。',
+    category: 'beginner',
+    readTime: 5,
+    publishedAt: '2026-12-12',
+    author: 'CS2 Practice Team',
+    content: 'A copy-paste command checklist for setting up and practicing bunny hopping on a private CS2 server.',
+    contentZh: '在 CS2 私服设置并练习连跳的可复制命令清单。',
+  },
+  {
     slug: 'donk-sensitivity',
     title: 'donk Sensitivity in CS2: 1.25 Sens @ 800 DPI (1000 eDPI)',
     titleZh: 'donk 的 CS2 灵敏度：1.25 sens @ 800 DPI（1000 eDPI）',

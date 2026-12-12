@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guides`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/cs2-aim-training`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/bhop-command-cs2`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/cs2-bhop-commands`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/cs2-dot-crosshair-code`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/upgrade`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
@@ -58,13 +59,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Guides 动态路由
-  const guideRoutes: MetadataRoute.Sitemap = getAllGuideSlugs().map(slug => ({
-    url: `${BASE_URL}/guides/${slug}`,
-    lastModified,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  // Guides 动态路由；已在静态路由中列出的新教程不重复输出。
+  const guideRoutes: MetadataRoute.Sitemap = getAllGuideSlugs()
+    .filter(slug => slug !== 'cs2-bhop-commands')
+    .map(slug => ({
+      url: `${BASE_URL}/guides/${slug}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
 
   // Commands 动态路由
   const commandRoutes: MetadataRoute.Sitemap = getAllCommandSlugs().map(slug => ({
