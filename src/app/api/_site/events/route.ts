@@ -1,7 +1,7 @@
 // Site measurement ledger: POST /api/_site/events.
 //
 // One row per reported event in the site's D1 table `shipsite_events`
-// (binding `DB`): id "evt_" + 16 lowercase hex, name, path, props JSON and
+// (Worker binding): id "evt_" + 16 lowercase hex, name, path, props JSON and
 // occurred_at (the server's ISO-8601 time). The handler speaks plain
 // Request/Response so tests/site-events.test.ts can exercise it directly
 // under `node --experimental-strip-types`.
@@ -25,10 +25,11 @@ interface D1Database {
   prepare(query: string): D1PreparedStatement;
 }
 
-// The site's Worker exposes its D1 database through its DB binding; the
-// route resolves it from the runtime environment so preview and production
-// need no code difference.
-type WorkerBindings = { DB?: D1Database };
+function isD1Binding(value: unknown): value is D1Database {
+  return value !== null && typeof value === 'object' &&
+    'prepare' in value && typeof value.prepare === 'function' &&
+    'batch' in value && typeof value.batch === 'function';
+}
 
 // Plan contract: an event name matches ^[a-z][a-z0-9_]{1,39}$.
 const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
@@ -55,8 +56,20 @@ function noStoreJson(body: unknown, status = 200): Response {
   });
 }
 
-function eventDatabase(): D1Database | null {
-  return (process.env as unknown as WorkerBindings).DB ?? null;
+async function eventDatabase(): Promise<D1Database | null> {
+  // workerd supplies this module at request time, not during the Next.js build.
+  const moduleName = 'cloudflare:workers';
+  try {
+    const { env } = await import(/* webpackIgnore: true */ moduleName) as {
+      env: Record<string, unknown>;
+    };
+    if (isD1Binding(env.DB)) return env.DB;
+    const databases = Object.values(env).filter(isD1Binding);
+    // Keep a site's existing binding name, but never guess between databases.
+    return databases.length === 1 ? databases[0] : null;
+  } catch {
+    return null;
+  }
 }
 
 // analyticsTags segment the stored rows for the owner's data view. The
@@ -124,7 +137,7 @@ export async function POST(request: Request): Promise<Response> {
       return noStoreJson({ error: 'Event props are too large' }, 413);
     }
 
-    const db = eventDatabase();
+    const db = await eventDatabase();
     if (!db) {
       console.error('Site events DB binding is missing.');
       return noStoreJson({ error: 'Event storage is unavailable' }, 503);

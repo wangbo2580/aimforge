@@ -1,0 +1,14 @@
+# site_events deployment configuration
+
+The repository's documented release path is Shipsite's deploy agent: the `read-session` job in `.github/workflows/shipsite-check.yml` gives the agent a read-only checkout of the release commit and lets it deploy with the site's Cloudflare access. The workflow's `check` job only builds and checks sealed source; it does not deploy. `next.config.ts` configures Next.js headers and redirects, not hosting or D1. The README's stock Vercel instructions do not establish that Vercel serves production.
+
+The pinned repository snapshot does not identify the deployed Worker entry point, the Worker route or custom domain serving `www.cs2practice.com`, or the D1 binding and database IDs for preview and production. Those must be verified in the active Shipsite/Cloudflare deployment settings before committing a Wrangler config. A guessed config could deploy a second Worker or write to the wrong database.
+
+## Release wiring
+
+1. Confirm which deployment serves `www.cs2practice.com`. If it is the Shipsite-managed Worker, verify that its build includes the Next.js POST handler and that requests to `/api/_site/events` reach that handler on the same origin. A D1 binding does not register the route or fix a 404 by itself.
+2. Keep each environment's existing D1 binding name and database ID. Use `DB` for a new binding only if the Worker has no D1 binding. The handler must read the database object from the Worker runtime using that binding name; setting a string environment variable is not a D1 binding.
+3. Point each environment's deployment configuration at `migrations/`. Apply the event migrations to the verified preview database before preview QA, then to the verified production database before production rollout. Verify the resulting schema in each database. At this snapshot, `0000_shipsite_events.sql` does not add `sid`, and its ID constraint permits only the `evt_` prefix. The application and migration task must supply the plan's final schema before release, including support for `evs_` rows if the site writes server-owned payment events.
+4. Have the release runtime run `run_qa_checks` on preview, then have Shipsite verify the live home page and POST route after rollout. A refused payload can verify that the route is mounted without writing a production row; any production check that writes an event must mark it `props.probe: 1`.
+
+If the live domain instead serves a Vercel Next.js deployment with no Worker, the Next.js POST handler must be present in that deployment and either forward server-side to a Worker with the existing D1 binding or use Cloudflare's D1 API with server-only credentials. A Wrangler file alone cannot expose a Worker binding to Vercel. In either case, apply the migrations to the D1 databases actually used by preview and production.

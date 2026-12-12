@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { installKeyEventTap, reportPageViewForRoute } from '@/lib/site-events';
+import { installKeyEventTap, reportPageViewForRoute, reportSiteEvent } from '@/lib/site-events';
 
 // The shared root layout's measurement mount. It renders nothing and
 // touches no styling: on mount it arms the key-event tap once, and on every
@@ -13,6 +13,16 @@ export default function SiteEventsReporter() {
 
   useEffect(() => {
     installKeyEventTap();
+    const onExport = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('a[download], [data-shipsite-export]')) {
+        reportSiteEvent('export');
+      }
+    };
+    document.addEventListener('click', onExport, true);
+    return () => document.removeEventListener('click', onExport, true);
+  }, []);
+
+  useEffect(() => {
     reportPageViewForRoute(pathname);
   }, [pathname]);
 
