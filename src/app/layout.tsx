@@ -7,6 +7,7 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PlausibleAnalytics from '@/components/PlausibleAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
+import AnalyticsTags from '@/components/analytics/AnalyticsTags';
 import SiteEventsReporter from '@/components/analytics/SiteEventsReporter';
 import SiteFooter from '@/components/layout/SiteFooter';
 
@@ -54,6 +55,7 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
+        <AnalyticsTags />
         <PlausibleAnalytics />
         <GoogleAnalytics />
         <Providers>
