@@ -6,8 +6,6 @@
 // shipsite_events D1 table (binding `DB`); the client only reports what
 // happened. Wiring lives in docs/shipsite/changes/site-events/wiring.md.
 
-import { analyticsTags as ownerAnalyticsTags } from '@/config/site-settings';
-
 const SITE_EVENTS_ENDPOINT = '/api/_site/events';
 
 const MAX_ANALYTICS_TAGS = 10;
@@ -156,9 +154,10 @@ export function reportSiteEvent(
   if (typeof window === 'undefined') return;
   if (!name) return;
 
-  // analyticsTags come from the owner settings module
-  // (src/config/site-settings.ts); a caller may still override them per event.
-  const analyticsTags = normalizeAnalyticsTags(options.analyticsTags ?? ownerAnalyticsTags);
+  // analyticsTags are read at send time from the event's options per the
+  // wiring contract (docs/shipsite/changes/site-events/wiring.md); unset
+  // options report no tags.
+  const analyticsTags = normalizeAnalyticsTags(options.analyticsTags);
 
   sendSiteEvent({
     name,
