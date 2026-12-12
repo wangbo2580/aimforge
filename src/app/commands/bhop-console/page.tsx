@@ -218,6 +218,13 @@ export default async function BhopConsolePage() {
               </Link>
               .
             </p>
+            <p className="mt-3 text-gray-400">
+              For a single copy-paste setup and a practice run, use the{' '}
+              <Link href="/guides/cs2-bhop-commands" className="text-blue-400 hover:underline">
+                complete CS2 bhop commands checklist
+              </Link>
+              . Stay here for sniper bhop maps and Workshop presets.
+            </p>
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">

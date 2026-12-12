@@ -104,6 +104,14 @@ export default function BhopCommandCs2Page() {
               <strong className="text-white">jump bind</strong> on spacebar or the scroll wheel.
               Everything below sets those up in about five minutes.
             </p>
+            <p className="mt-3 text-gray-300">
+              This guide explains why there is no single bhop command and what you need to get
+              started. If you just want one block to paste and a run to try, open the{' '}
+              <Link href="/guides/cs2-bhop-commands" className="text-blue-400 hover:underline">
+                complete CS2 bhop commands checklist
+              </Link>
+              .
+            </p>
           </div>
 
           <section className="mb-10">

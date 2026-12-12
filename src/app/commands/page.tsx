@@ -311,6 +311,11 @@ bind "mwheeldown" "+jump"`}</pre>
                   <Link href="/commands/scroll-wheel-jump-bind" className="text-blue-400 hover:underline">{zh ? '滚轮跳绑定' : 'scroll wheel jump bind'}</Link>
                   {zh ? '。' : '.'}
                 </p>
+                <p className="mt-2 text-sm text-gray-400">
+                  {zh ? '要一次复制私服连跳设置并开始练跑，请看' : 'For one copy-paste bhop setup and a practice run, see the '}
+                  <Link href="/guides/cs2-bhop-commands" className="text-blue-400 hover:underline">{zh ? 'CS2 连跳完整命令清单' : 'complete CS2 bhop commands checklist'}</Link>
+                  {zh ? '。' : '.'}
+                </p>
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white">{zh ? '5. noclip 等常用绑键' : '5. Noclip and other everyday binds'}</h3>
