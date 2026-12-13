@@ -69,6 +69,85 @@ export default function ViewmodelGeneratorPage() {
           { id: 'autoexec-steps', title: 'Copy the config into your autoexec: step by step', body: <ol className="list-decimal space-y-2 pl-5"><li>Copy the generated command line with the Copy button in the generator.</li><li>Paste it into the CS2 console (~) first and press Enter. Console values are temporary — they reset on restart, which is exactly what you want while testing.</li><li>Once you are happy with the look, open your CS2 cfg folder and find or create <code>autoexec.cfg</code> (typically under <code>game/csgo/cfg</code>, or your per-account <code>userdata</code> folder if you use one).</li><li>Paste the command line into autoexec.cfg on its own line and save the file. Keep a backup of the file before editing it.</li><li>Make sure the autoexec actually runs: type <code>exec autoexec</code> in the console once and keep whatever launch option or exec habit you already use. Do not rely on the generator writing <code>host_writeconfig</code> — it deliberately does not, so it never overwrites a saved file behind your back.</li><li>Restart CS2, then type <code>viewmodel_fov</code> in the console to confirm the saved value came back.</li></ol> },
           { id: 'viewmodel-crosshair-sens', title: 'How the viewmodel relates to your crosshair and sensitivity', body: <><p>Mechanically, there is no link. The viewmodel is a local, cosmetic render of your own hands and weapon: it does not change spread, recoil, movement speed, or what other players see. Your aim numbers live elsewhere — sensitivity and DPI set how far a mouse movement turns, and the crosshair is only a reference dot at screen center.</p><p>That is why each setting has its own tool: keep the position you settled on here, then lock in DPI × sensitivity with the <Link href="/tools/edpi-calculator" className="text-blue-400 hover:underline">eDPI calculator</Link> and rebuild the reference dot with the <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">crosshair generator</Link>. Change one of the three at a time; changing all at once makes it impossible to tell which change you actually liked.</p></> },
           { id: 'viewmodel-faq', title: 'Frequently asked questions', body: <><p><strong>Do viewmodel changes persist after restarting CS2?</strong> Only if the commands are in a config file that loads, such as your autoexec. Console entries reset on restart.</p><p><strong>Why did my custom offsets snap back?</strong> Something selected a built-in preset afterwards. The generator writes <code>viewmodel_presetpos 0</code> before the offsets for this reason; run the line again and check for other configs that set a preset.</p><p><strong>Does a bigger viewmodel FOV improve aim?</strong> No. It changes how much of the weapon you see, not hit registration or spread. Pick a comfortable value and stop changing it.</p><p><strong>Are viewmodel commands allowed in official and competitive play?</strong> Yes — <code>viewmodel_fov</code> and the offsets are standard, supported client settings, not cheats.</p><p><strong>Can I share my setup with a friend?</strong> Yes: the generated command line is the whole setup. They paste it into their console or autoexec the same way.</p></> },
+          {
+            id: 'when-to-adjust-viewmodel',
+            title: '什么时候该改视角、为什么',
+            body: <>
+              <p>如果枪模在换弹时反复挡住你要看的位置，或换了屏幕比例后觉得武器太靠近画面中央，就值得试着调一下。如果现有摆位不遮挡视线，也没有必要为了照搬职业设置而改。这里的 FOV 指枪模视野，不是地图画面的视野，也不会改变弹道。</p>
+              <p>无论你是搜 <span lang="en">viewmodel generator cs2</span> 还是 <span lang="en">viewmodel cs2 generator</span> 找到这里，都可以<Link href="/tools/viewmodel-generator#tool" className="text-blue-400 underline">跳转到上方的 viewmodel 生成器</Link>：实时调节 FOV、X、Y、Z，套用职业选手预设，再点 <span lang="en">Copy</span> 一键复制控制台命令。建议先保存当前数值，每次只改一项，方便在游戏里对照。</p>
+            </>,
+          },
+          {
+            id: 'pro-viewmodel-comparison',
+            title: '职业选手视角预设对比表（s1mple / donk / m0NESY）',
+            body: <>
+              <p>横向比较 FOV 与三个偏移量，再挑一组 viewmodel 预设作为起点。表格读取本站选手资料中的设置快照，不代表选手当前仍在使用；破折号表示站内没有可展示的数值。</p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm tabular-nums">
+                  <caption className="sr-only">s1mple、donk 与 m0NESY 的 FOV 和 X、Y、Z 偏移</caption>
+                  <thead className="border-b border-gray-700 text-white">
+                    <tr>
+                      <th scope="col" className="px-3 py-2">选手</th>
+                      <th scope="col" className="px-3 py-2">FOV</th>
+                      <th scope="col" className="px-3 py-2">X</th>
+                      <th scope="col" className="px-3 py-2">Y</th>
+                      <th scope="col" className="px-3 py-2">Z</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    {['s1mple', 'donk', 'm0NESY'].map((name) => {
+                      const key = name.toLowerCase();
+                      const viewmodel = proPlayers.find((player) => player.name.toLowerCase() === key || player.slug.toLowerCase() === key)?.viewmodel;
+                      return (
+                        <tr key={name}>
+                          <th scope="row" className="px-3 py-2 font-medium text-white">{name}</th>
+                          <td className="px-3 py-2">{viewmodel?.fov ?? '—'}</td>
+                          <td className="px-3 py-2">{viewmodel?.offsetX ?? '—'}</td>
+                          <td className="px-3 py-2">{viewmodel?.offsetY ?? '—'}</td>
+                          <td className="px-3 py-2">{viewmodel?.offsetZ ?? '—'}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p>如果生成器的职业预设列表里有对应选手，点击名字就能载入整组数值；如果没有按钮但表里有数值，可以手动调节四个滑块。</p>
+            </>,
+          },
+          {
+            id: 'viewmodel-aspect-ratio',
+            title: '4:3 与 16:9 分辨率下的视角差异',
+            body: <>
+              <p>同一组命令不会因为切换比例而改变数值，但屏幕上的遮挡感可能不同。16:9 通常比 4:3 显示更多左右场景；如果把 4:3 拉伸铺满宽屏，画面和枪模看起来会更宽，而保留黑边的 4:3 不会产生这种横向拉伸。提高枪模 FOV 也不能补回比例切换后少见到的场景。</p>
+              <p>在同一张练习地图、同一站位，用同一把武器和同一组数值分别截图。若切到 4:3 后只觉得枪模太高，先小幅降低 Z，不必把四项一起重调。站内预览只能示意变化方向，不能模拟游戏内的拉伸或黑边。</p>
+            </>,
+          },
+          {
+            id: 'viewmodel-troubleshooting-order',
+            title: '改完看不到预期效果的排查顺序',
+            body: <ol className="list-decimal space-y-2 pl-5">
+              <li>先确认命令已执行：在 CS2 开发者控制台粘贴完整命令并回车，再单独输入 <code>viewmodel_fov</code> 或你改过的偏移命令，对照当前值。</li>
+              <li>如果数值不符，确认命令先设 <code>viewmodel_presetpos 0</code>，再设 FOV 和偏移；之后不要再选游戏内置预设，以免覆盖自定义值。</li>
+              <li>如果数值正确但看起来不同，用同一把武器、同一分辨率在练习地图站定，只改一个滑块再对照。浏览器里的 <span lang="en">CS2 viewmodel maker</span> 只提供二维示意，实际外观以游戏为准。</li>
+              <li>如果当场生效、重启后才变回去，再排查启动时加载的配置；先确定哪份文件写了这些命令，不要先删配置。</li>
+            </ol>,
+          },
+          {
+            id: 'viewmodel-aim-setup',
+            title: '视角和准星、灵敏度怎么配合',
+            body: <>
+              <p>枪模负责手和武器的摆位，准星提供画面中心的瞄准参考，灵敏度决定鼠标移动对应的转向幅度。枪模改低以后即使画面显得更清爽，也不需要为此补偿灵敏度。</p>
+              <p>比较枪模时先保留原来的准星、DPI 和游戏内灵敏度。摆位确定后，如果准星在亮暗背景间难以辨认，再到<Link href="/tools/crosshair-generator" className="text-blue-400 underline">准星生成器</Link>单独试颜色或描边。只有当相同的鼠标移动带来的转向本身太快或太慢时，才单独测试灵敏度。</p>
+            </>,
+          },
+          {
+            id: 'viewmodel-reset-autoexec-faq',
+            title: '常见问题：重置与 autoexec 冲突',
+            body: <>
+              <p><strong>网页重置和游戏内重置一样吗？</strong> 不一样。网页的 <span lang="en">Reset custom</span> 只把生成器控件恢复到起始值，不会直接改动游戏。在游戏控制台执行 <code>viewmodel_presetpos 1</code> 则会选中第一个内置预设，而不是找回之前的自定义值。要找回原设置，请重新执行事先备份的命令。</p>
+              <p><strong>为什么手动改好了，启动后又变回去？</strong> 先备份 <code>autoexec.cfg</code>，在游戏里手动执行 <code>exec autoexec</code>，再查询刚改过的值。如果这一步就把数值改回去了，检查该文件及它调用的配置里是否还留着旧偏移或内置预设命令；如果只在重启后变回去，再查启动时是否还有别的配置随后执行。保留一组你打算长期使用的命令，重启后复查。</p>
+            </>,
+          },
         ]}
         faqs={schemaFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))}
         relatedTools={[

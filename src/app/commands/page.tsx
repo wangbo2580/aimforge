@@ -247,7 +247,7 @@ export default async function CommandsHubPage() {
             <div className="mb-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '仅限私人服务器' : 'Private servers only'}</p>
               <h2 className="mt-1 text-2xl font-bold text-white">{zh ? '训练服指令' : 'Practice-server commands'}</h2>
-              <p className="mt-2 text-sm text-gray-400">{zh ? '这些指令需要服务器控制权或 sv_cheats 1，不能用于匹配。' : 'These require server control or `sv_cheats 1`; they do not work in matchmaking.'}</p>
+              <p className="mt-2 text-sm text-gray-400">{zh ? '这些指令需要服务器控制权或 sv_cheats 1，不能用于匹配。' : 'These require server control or `sv_cheats 1`; they do not work in matchmaking.'} <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">准星生成器</Link></p>
               <PracticeCommandDisclosure zh={zh} className="mt-4" />
             </div>
             <div className="grid gap-6 md:grid-cols-2">{practiceCommands.map(renderCommandCard)}</div>

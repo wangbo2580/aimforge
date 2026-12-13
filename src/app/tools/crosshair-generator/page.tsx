@@ -111,6 +111,72 @@ export default function CrosshairGeneratorPage() {
         </Link>{' '}
         for a copy-paste dot crosshair via console commands.
       </p>
+      <article lang="zh-CN" aria-label="CS:GO 准星迁移指南" className="container mx-auto max-w-3xl space-y-8 px-4 pb-12 leading-7 text-gray-300">
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">老 CS:GO 准星代码现在还能用吗</h2>
+          <p>
+            可以尝试恢复旧准星的样式，但旧的 csgo crosshair code 不一定能直接导入 CS2。能被旧版检查器读取的 V1 分享码可以在网页上预览和调整；检查器导出的仍是 V1，不是当前 CS2 分享码。如果你的目标是在 CS2 还原外观，把旧预览当作参照，在页面上方的当前版编辑器中重建，再导出新的分享码。不要照搬旧版像素数值。
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">把旧 CS:GO 准星代码粘贴进来的步骤</h2>
+          <p className="mb-3">
+            如果你是搜 crosshair csgo generator 找到这里的，可以直接跳到{' '}
+            <a href="#legacy-inspector" className="text-blue-400 hover:underline">站内准星生成器的旧版检查区</a>。
+          </p>
+          <ol className="list-decimal space-y-2 pl-6">
+            <li>先备份游戏里正在用的准星，再展开 <span lang="en">Legacy V1 inspector and historical pro presets</span>。</li>
+            <li>在 <span lang="en">Import a Code</span> 中粘贴完整的旧分享码，保留 <code>CSGO-</code> 前缀和连字符，再点 <span lang="en">Load</span>。</li>
+            <li>在预览里调整线长、粗细、间距、中心点或描边。要在 CS:GO 使用，复制 <span lang="en">Console Commands</span> 区里的命令，粘贴到游戏的开发者控制台；不要把分享码粘贴到控制台里。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">CS:GO 经典准星参数对照</h2>
+          <p className="mb-3">
+            把这个 csgo crosshair creator 当作调参起点：先用静态十字，关掉中心点，再一次只调一项，方便看出差别。
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-800 text-white">
+                <tr>
+                  <th scope="col" className="px-3 py-2">参数</th>
+                  <th scope="col" className="px-3 py-2">控制台变量</th>
+                  <th scope="col" className="px-3 py-2">怎么调</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-800">
+                <tr><th scope="row" className="px-3 py-2 font-medium">样式</th><td className="px-3 py-2"><code>cl_crosshairstyle</code></td><td className="px-3 py-2">用 <code>4</code> 选经典静态。</td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">线长和粗细</th><td className="px-3 py-2"><code>cl_crosshairsize</code> / <code>cl_crosshairthickness</code></td><td className="px-3 py-2">先用短细线；远处看不清时再加长或加粗。</td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">间距</th><td className="px-3 py-2"><code>cl_crosshairgap</code></td><td className="px-3 py-2">调小让四条线更靠近中心。</td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">中心点和描边</th><td className="px-3 py-2"><code>cl_crosshairdot</code> / <code>cl_crosshair_drawoutline</code></td><td className="px-3 py-2">中心点先设 <code>0</code>；亮背景上看不清时，再试着开启描边。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">CS:GO 时代职业选手经典准星</h2>
+          <p>
+            想找 s1mple、NiKo 或 device 在 CS:GO 时期的准星，可以先用上方的职业选手预设比较线长、间距和中心点。点击可用的选手按钮会打开旧版检查区并加载预览。选手会换设置，部分预设也可能是重建版；想还原某场比赛里的准星，先核对代码的来源和日期，不要把同名预设当成当年的原版。
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">生成后去练习地图里验证</h2>
+          <p>
+            网页预览只适合比较样式。把命令应用到目标游戏后，用平时的分辨率和宽高比进入练习地图，在亮墙和暗处各试一次。先远距离点射几发，看中心是否清楚，再移动或连射，确认准星是否按预期保持静止或张开。如果远处目标被线条挡住，先缩短线长，再考虑减细，别同时改间距。
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">常见问题：代码不生效怎么办</h2>
+          <p>
+            从旧的 cs go crosshair generator 复制来的内容不生效，先分清分享码和控制台命令：旧分享码先到检查器里点 <span lang="en">Load</span>；当前 CS2 分享码用游戏里的 <span lang="en">Share or Import</span>；以 <code>cl_crosshair</code> 开头的命令才粘贴到开发者控制台。如果检查器读不出来，先检查代码有没有被截断、是否带了引号或多余空格，再确认格式是否受支持。如果命令当场生效、重启后却恢复旧样式，再检查 <code>autoexec.cfg</code> 或其他启动时载入的配置是否覆盖了它。
+          </p>
+        </section>
+      </article>
     </>
   );
 }
