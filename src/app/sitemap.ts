@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/commands`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE_URL}/commands/config-troubleshooter`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/tools`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/tools/aim-trainer-cs2`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/tools/sensitivity-converter`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/tools/crosshair-generator`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/tools/keyboard-polling-rate-test`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
