@@ -8,8 +8,8 @@ import DotCrosshairList from './DotCrosshairList';
 import CopyButton from '@/components/ui/CopyButton';
 
 export const metadata: Metadata = {
-  title: 'CS2 Dot Crosshair Codes — Current CS Presets & Editor',
-  description: 'Original dot presets in the current CS share-code format. Compare color and size, edit a preset, and check visibility in CS2. Legacy CSGO codes explained.',
+  title: 'CS2 Dot Crosshair Code – Copy & Paste in One Click',
+  description: 'Copy the CS2 dot crosshair code in one click and paste it into the game. Works for CS2 and CS:GO share codes, with sizes and styles to tweak.',
   keywords: ['cs2 dot crosshair codes', 'dot crosshair share code cs2', 'dot crosshair presets cs2', 'cs2 dot crosshair thickness size opacity', 'best dot crosshair cs2'],
   alternates: { canonical: '/crosshairs/dot' },
 };
