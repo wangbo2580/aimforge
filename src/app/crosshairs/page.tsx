@@ -159,7 +159,7 @@ export default function CrosshairsPage() {
           </p>
           <p className="mt-3">
             For a current code, use the{' '}
-            <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">crosshair editor</Link>{' '}
+            <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">准星生成器</Link>{' '}
             to change one property at a time, then export and inspect the result in game. Keep your
             previous code so a comparison is reversible.
           </p>
