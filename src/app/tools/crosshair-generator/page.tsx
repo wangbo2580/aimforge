@@ -177,6 +177,48 @@ export default function CrosshairGeneratorPage() {
           </p>
         </section>
       </article>
+      <article lang="en" aria-label="CS:GO to CS2 crosshair guide" className="container mx-auto max-w-3xl space-y-8 px-4 pb-12 leading-7 text-gray-300">
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Do CS:GO crosshair codes work in CS2?</h2>
+          <p>
+            Some can be migrated, but not every old share code can be pasted straight into CS2. This tool can migrate supported legacy V3/V4 codes in the current editor when their values fit the current limits. Original V1 codes belong in the legacy inspector, which previews them but does not turn them into current CS2 share codes. For settings both games still recognize, use console commands rather than a share code.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Generate a crosshair for CS:GO: the commands that carried over</h2>
+          <p className="mb-3">
+            Open the <a href="#legacy-inspector" className="text-blue-400 hover:underline">legacy inspector</a> and adjust length, thickness, gap, dot, or outline to see the preview update in real time. The tool generates a <strong>Console Commands</strong> block as you edit. Copy that block into the CS:GO developer console. To use the same commands in either game, copy just the shared lines, such as <code>cl_crosshairstyle 4</code> (classic static), <code>cl_crosshairdot 1</code> (center dot), or <code>cl_crosshair_drawoutline 1</code> (outline on), into the CS:GO or CS2 developer console.
+          </p>
+          <p>
+            For a full CS2 setup, use the current editor&rsquo;s output instead of pasting the entire legacy command block. Share codes go in <strong>Share or Import</strong> in the game settings, not in the console.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Import an old CS:GO code into CS2, step by step</h2>
+          <ol className="list-decimal space-y-2 pl-6">
+            <li>Back up your current CS2 share code so you can restore it later.</li>
+            <li>Paste the complete old code into the current editor. If it loads, fine-tune the result in the live preview and copy a fresh CS2 share code.</li>
+            <li>If the editor identifies the code as original V1, expand the legacy inspector, paste it into <strong>Import a Code</strong>, and click <strong>Load</strong>. Use that preview as a visual reference to rebuild the crosshair in the current editor. Adjust the shape there rather than copying the old numbers, then copy the new share code.</li>
+            <li>In CS2, open Settings → Crosshair/Scopes → Share or Import, paste the new code, and confirm.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">What changed between CS:GO and CS2 crosshairs</h2>
+          <p>
+            Current CS2 share codes use a newer format, and some console variables changed names and units. CS:GO used <code>cl_crosshairsize</code>, <code>cl_crosshairthickness</code>, and <code>cl_crosshairgap</code>; the current CS2 editor uses <code>cl_crosshair_length</code>, <code>cl_crosshair_thickness</code>, and <code>cl_crosshair_gap</code>. The same number may not produce the same shape. CS2 also has settings such as separate outline color and opacity that an original V1 code does not store.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Check the crosshair on a practice map</h2>
+          <p>
+            Open a practice map in the game you exported to, using your usual resolution and aspect ratio. Compare the crosshair against bright walls and dark corners, then move and fire to see whether it stays still or expands as expected. If the center gets lost at a distance, adjust one setting at a time in the live preview, copy the updated output, and check it again in game.
+          </p>
+        </section>
+      </article>
     </>
   );
 }

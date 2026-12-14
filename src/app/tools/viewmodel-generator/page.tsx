@@ -148,6 +148,36 @@ export default function ViewmodelGeneratorPage() {
               <p><strong>为什么手动改好了，启动后又变回去？</strong> 先备份 <code>autoexec.cfg</code>，在游戏里手动执行 <code>exec autoexec</code>，再查询刚改过的值。如果这一步就把数值改回去了，检查该文件及它调用的配置里是否还留着旧偏移或内置预设命令；如果只在重启后变回去，再查启动时是否还有别的配置随后执行。保留一组你打算长期使用的命令，重启后复查。</p>
             </>,
           },
+          {
+            id: 'cs2-left-hand',
+            title: 'Left hand in CS2: cl_prefer_lefthanded 1/0',
+            body: <p>In the CS2 developer console, enter <code>cl_prefer_lefthanded 1</code> to make left-handed your preferred viewmodel, or <code>cl_prefer_lefthanded 0</code> to prefer right-handed. Hand preference is separate from FOV and offsets. The generator does not include this command in its output, so enter it separately in CS2.</p>,
+          },
+          {
+            id: 'left-hand-offsets',
+            title: 'Flip offsets for a comfortable left-hand viewmodel',
+            body: <>
+              <p>Switch hands in CS2 before changing any offsets. Keep your original values for the first comparison: switching hands already mirrors the model. If you want to try the opposite horizontal offset, flip only X (for example, compare <code>2.5</code> with <code>-2.5</code>) and see which position leaves more of the screen clear. Keep Y (depth) and Z (height) unchanged at first; switching sides does not call for reversing either one.</p>
+              <p>In the <Link href="#tool" className="text-blue-400 underline">CS2 viewmodel generator</Link>, click a player under “Pro database presets” to load a starting point, then drag the FOV and X/Y/Z sliders to see the illustrative 2D preview update in real time. The preview does not switch hands. Click <strong>Copy</strong> to copy the generated viewmodel commands in one click, then paste them into CS2 to see the left-handed result.</p>
+            </>,
+          },
+          {
+            id: 'left-hand-viewmodel-limits',
+            title: 'The limits: max FOV and offsets, and when pushing them costs visibility',
+            body: <>
+              <p>CS2 viewmodel FOV ranges from <strong>54 to 68</strong>. X ranges from <strong>-2.5 to 2.5</strong>, and Y and Z each range from <strong>-2 to 2</strong>. These limits affect the weapon and hands, not how much of the map the camera shows.</p>
+              <p>Maxing out the sliders does not guarantee a clearer view. A higher FOV can make the weapon look smaller while showing more of its length. Moving it closer to the camera with Y or raising it with Z can put more of the model over a spot you need to see, especially during reloads. If that happens, back off one slider at a time and compare again.</p>
+            </>,
+          },
+          {
+            id: 'verify-left-hand-viewmodel',
+            title: 'Verify a left-hand viewmodel on a practice map, then save',
+            body: <ol className="list-decimal space-y-2 pl-5">
+              <li>Keep a copy of your original settings. On a <Link href="/maps/aim-training" className="text-blue-400 underline">practice map</Link>, run <code>cl_prefer_lefthanded 1</code> and paste the copied viewmodel commands into the console.</li>
+              <li>Compare from the same spot at your usual resolution. Check what a rifle and pistol cover while idle and reloading, then equip a grenade. If something important gets obscured, change one slider, copy again, and retest.</li>
+              <li>Once satisfied, back up <code>autoexec.cfg</code> and save the final command line there, with <code>cl_prefer_lefthanded 1</code> on a separate line. Run <code>exec autoexec</code> to check the file, then restart CS2 and confirm that both the preferred hand and the viewmodel values are still correct.</li>
+            </ol>,
+          },
         ]}
         faqs={schemaFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))}
         relatedTools={[
