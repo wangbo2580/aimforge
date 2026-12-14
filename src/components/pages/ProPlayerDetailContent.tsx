@@ -375,7 +375,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         </div>
       </section>
 
-      {/* Sensitivity cluster — five dedicated sections for "donk sensitivity" / "monesy sens" searches */}
+      {/* Sensitivity cluster — donk DPI and practice guide followed by shared comparison sections */}
       {isSensitivityClusterPlayer && (
         <div className="bg-gray-800 rounded-xl p-6 md:p-8 mb-8">
           <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
@@ -437,7 +437,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
 
                 <section id="donk-sensitivity-conversion">
                   <h3 className="text-lg font-semibold text-white mb-2">
-                    {zh ? '换算到自己的鼠标' : 'Match donk’s eDPI at your own DPI'}
+                    {zh ? '换算到自己鼠标：换算工具步骤' : 'Match donk’s eDPI at your own DPI: step by step'}
                   </h3>
                   <ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300 leading-relaxed">
                     <li>
@@ -470,20 +470,25 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                       ? `快照记录的鼠标是 ${player.mouse}，鼠标垫是 ${player.mousepad}，键盘是 ${player.keyboard}。准星为静态十字；下方准星区的分享码由公开参数重建，并非从 donk 的游戏内设置直接导出。`
                       : `The snapshot lists a ${player.mouse} mouse, ${player.mousepad} mousepad, and ${player.keyboard} keyboard. It shows a static crosshair; the code in the crosshair section below is reconstructed from published settings, not exported from donk’s game.`}
                   </p>
+                  <p className="mt-3 text-sm">
+                    <Link href="/crosshairs" className="text-blue-400 hover:underline">
+                      {zh ? '浏览准星图鉴 →' : 'Browse the crosshair gallery →'}
+                    </Link>
+                  </p>
                 </section>
 
                 <section id="donk-practice-range">
                   <h3 className="text-lg font-semibold text-white mb-2">
-                    {zh ? '照着练：免登录靶场' : 'Try the setup in the no-login practice range'}
+                    {zh ? '照着练：免登录靶场入口' : 'Try the setup in the no-login practice range'}
                   </h3>
                   <p className="text-sm text-gray-300 leading-relaxed">
                     {zh
-                      ? '在训练设置中填入自己的 DPI 和换算后的灵敏度。用同一个练习分别测试原设置和新设置，各做几轮，看看是否经常甩过目标，再决定要不要保留。'
-                      : 'Enter your own DPI and converted sensitivity in the training settings. Run the same drill a few times with your old and new setups, and note how often you overshoot before deciding which to keep.'}
+                      ? '打开 Gridshot，在训练设置里选择 CS2，填入自己的 DPI 和换算后的灵敏度。保持目标大小和每轮时长不变，用原设置和新设置各练几轮静态目标，对比命中率和甩过目标的次数，再决定要不要保留新设置。'
+                      : 'Open Gridshot, select CS2 in the training settings, and enter your own DPI and converted sensitivity. Keep target size and round length fixed, then run a few rounds with each setup. Compare accuracy and how often you overshoot before deciding which setting to keep.'}
                   </p>
                   <p className="mt-3 text-sm">
-                    <Link href="/play" className="text-blue-400 hover:underline">
-                      {zh ? '进入免登录浏览器靶场 →' : 'Open the no-login browser practice range →'}
+                    <Link href="/play/gridshot" className="text-blue-400 hover:underline">
+                      {zh ? '进入 Gridshot 靶场（免登录）→' : 'Play Gridshot in your browser (no login) →'}
                     </Link>
                   </p>
                 </section>
