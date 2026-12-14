@@ -384,7 +384,9 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           <div className="space-y-10">
             <section id={`${player.slug}-sensitivity-edpi`}>
               <h3 className="text-lg font-semibold text-white mb-2">
-                {zh ? `${player.name} 灵敏度与 eDPI、DPI 实测值` : `${player.name}'s sensitivity, eDPI, and DPI`}
+                {isDonk
+                  ? (zh ? 'donk 当前灵敏度与 eDPI' : 'donk’s current CS2 sensitivity and eDPI')
+                  : (zh ? `${player.name} 灵敏度与 eDPI、DPI 实测值` : `${player.name}'s sensitivity, eDPI, and DPI`)}
               </h3>
               <p className="text-sm text-gray-300 leading-relaxed">
                 {zh
@@ -407,6 +409,86 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
                 </Link>
               </p>
             </section>
+
+            {isDonk && (
+              <>
+                <section id="donk-mouse-dpi-polling-rate">
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {zh ? '鼠标 DPI 与回报率' : 'donk DPI and mouse polling rate'}
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? `快照记录的鼠标 DPI 为 ${player.dpi}。DPI 表示鼠标每移动一英寸产生多少计数；回报率（Hz）表示鼠标每秒向电脑报告多少次，不参与 eDPI 计算。本站现有快照未记录 donk 的回报率。`
+                      : `The DPI donk uses in this snapshot is ${player.dpi}. DPI describes how many counts the mouse registers per inch; polling rate (Hz) describes how often the mouse reports to the computer and is not part of eDPI. Our snapshot does not list donk’s polling rate.`}
+                  </p>
+                </section>
+
+                <section id="donk-edpi-formula">
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {zh ? 'eDPI 怎么算：DPI × 游戏内灵敏度' : 'How to calculate donk eDPI: DPI × in-game sensitivity'}
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    <strong className="text-white">{`${player.dpi} × ${player.sensitivity} = ${player.edpi} eDPI`}</strong>
+                    {zh
+                      ? '。这个乘积适合比较相同偏航系数下的 CS2 未开镜转身速度；跨游戏时，应比较 cm/360°，而不是直接照搬 eDPI。'
+                      : '. Use that product to compare unscoped turn speed in CS2 at the same yaw setting. For different games, compare cm/360° instead of copying eDPI directly.'}
+                  </p>
+                </section>
+
+                <section id="donk-sensitivity-conversion">
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {zh ? '换算到自己的鼠标' : 'Match donk’s eDPI at your own DPI'}
+                  </h3>
+                  <ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300 leading-relaxed">
+                    <li>
+                      <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
+                        {zh ? '打开灵敏度换算工具' : 'Open the sensitivity converter'}
+                      </Link>
+                      {zh
+                        ? `，选择 CS2，输入 ${player.dpi} DPI 和 ${player.sensitivity} 灵敏度，记下约 ${player.cm360.toFixed(1)} cm/360° 的转身距离。`
+                        : `, select CS2, and enter ${player.dpi} DPI and ${player.sensitivity} sensitivity. Note the turn distance of about ${player.cm360.toFixed(1)} cm/360°.`}
+                    </li>
+                    <li>
+                      {zh
+                        ? `用 ${player.edpi} 除以你鼠标当前的 DPI，得到等效的 CS2 灵敏度。例如，400 DPI 时用 ${player.edpi / 400}，不用改鼠标 DPI。`
+                        : `Divide the eDPI donk uses (${player.edpi}) by your active mouse DPI. At 400 DPI, for example, use ${player.edpi / 400} sensitivity without changing your mouse DPI.`}
+                    </li>
+                    <li>
+                      {zh
+                        ? '把自己的 DPI 和算出的灵敏度填回工具，确认转身距离一致，再把新灵敏度填入 CS2。开镜灵敏度单独设置。'
+                        : 'Enter your DPI and the new sensitivity in the converter to confirm the same turn distance, then apply the new sensitivity in CS2. Set zoom sensitivity separately.'}
+                    </li>
+                  </ol>
+                </section>
+
+                <section id="donk-gear-crosshair-overview">
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {zh ? '外设与准星速览' : 'Gear and crosshair at a glance'}
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? `快照记录的鼠标是 ${player.mouse}，鼠标垫是 ${player.mousepad}，键盘是 ${player.keyboard}。准星为静态十字；下方准星区的分享码由公开参数重建，并非从 donk 的游戏内设置直接导出。`
+                      : `The snapshot lists a ${player.mouse} mouse, ${player.mousepad} mousepad, and ${player.keyboard} keyboard. It shows a static crosshair; the code in the crosshair section below is reconstructed from published settings, not exported from donk’s game.`}
+                  </p>
+                </section>
+
+                <section id="donk-practice-range">
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {zh ? '照着练：免登录靶场' : 'Try the setup in the no-login practice range'}
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    {zh
+                      ? '在训练设置中填入自己的 DPI 和换算后的灵敏度。用同一个练习分别测试原设置和新设置，各做几轮，看看是否经常甩过目标，再决定要不要保留。'
+                      : 'Enter your own DPI and converted sensitivity in the training settings. Run the same drill a few times with your old and new setups, and note how often you overshoot before deciding which to keep.'}
+                  </p>
+                  <p className="mt-3 text-sm">
+                    <Link href="/play" className="text-blue-400 hover:underline">
+                      {zh ? '进入免登录浏览器靶场 →' : 'Open the no-login browser practice range →'}
+                    </Link>
+                  </p>
+                </section>
+              </>
+            )}
 
             <section id={`${player.slug}-vs-other-pros`}>
               <h3 className="text-lg font-semibold text-white mb-2">

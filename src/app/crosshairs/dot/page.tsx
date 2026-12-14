@@ -58,7 +58,7 @@ export default function DotCrosshairsPage() {
 
       <section aria-labelledby="what-is-dot" className="space-y-3">
         <h2 id="what-is-dot" className={headingClass}>什么是点准星</h2>
-        <p>纯点准星（<span lang="en">dot crosshair</span>）只保留屏幕中央的一点，不显示四条准星线。在 CS2 里，它给习惯步枪单发点射或狙击架点的玩家一个明确的中心参考，也能减少准星线对目标的遮挡。</p>
+        <p>CS2 纯点准星（<span lang="en">CS2 dot crosshair</span>）只保留屏幕中央的一点，不显示四条准星线。它给习惯步枪单发点射或狙击架点的玩家一个明确的中心参考，也能减少准星线对目标的遮挡。</p>
         <p>代价是快速转身后可能找不到细点，粗点又可能盖住远处的目标；连续扫射时也没有短线可作参照。换准星不会改变后坐力或灵敏度。如果你总在移动中丢失中心，先试小十字，而不是把点一味加粗。</p>
       </section>
 
@@ -97,7 +97,7 @@ export default function DotCrosshairsPage() {
         <h2 id="import-steps" className={headingClass}>代码导入游戏的步骤</h2>
         <h3 className={subheadingClass}>CS2：在设置中导入分享码</h3>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>打开「设置 → 游戏 → 准星 → 分享或导入」（<span lang="en">Share or Import</span>），先复制并保存当前准星的分享码，以便恢复。</li>
+          <li>打开游戏设置，在「准星／瞄准镜」（<span lang="en">Crosshair/Scopes</span>）里找到「分享或导入」（<span lang="en">Share or Import</span>）。先复制并保存当前准星的分享码，以便恢复。</li>
           <li>从本页复制一条 CS2 分享码，完整粘贴到导入框，再点击「导入」。</li>
           <li>用平时的分辨率进入练习地图，在亮墙和暗处各看一次，确认细点不会消失、粗点不会遮住目标。</li>
         </ol>
@@ -132,7 +132,7 @@ export default function DotCrosshairsPage() {
           <li><strong>颜色、描边和不透明度：</strong>亮背景上看不到点时，先换一个对比更强的颜色，或加描边，再试不透明度。</li>
           <li><strong>线长和间距：</strong>纯点保持线长为 0；如果想改成小十字，再增加线长并调整间距。</li>
         </ul>
-        <p>满意后复制新生成的分享码，按上面的 CS2 步骤导入。如果你用的是旧版 CS:GO，在<Link href="/tools/crosshair-generator#legacy-inspector" className={linkClass}>旧版检查区</Link>载入控制台配置、调整参数，再复制命令，不要导出当前 CS2 分享码给旧版游戏。</p>
+        <p>满意后复制新生成的分享码，按<Link href="#import-steps" className={linkClass}>上面的 CS2 步骤</Link>导入。如果你用的是旧版 CS:GO，并且已有旧版 <code>CSGO-</code> 分享码，可以在<Link href="/tools/crosshair-generator#legacy-inspector" className={linkClass}>旧版检查区</Link>粘贴完整分享码，点 <span lang="en">Load</span>，调整后从 <span lang="en">Console Commands</span> 区复制命令。没有旧分享码也可以直接用<Link href="#csgo-dot-code" className={linkClass}>本页的 CS:GO 控制台命令</Link>；不要把当前 CS2 分享码用于旧版游戏。</p>
         <p>在游戏里可用<Link href="/maps/aim-training" className={linkClass}>创意工坊练习地图</Link>找机器人对照。<Link href="/" className={linkClass}>网页瞄准训练</Link>可以单独练习点击，但不会导入游戏准星。</p>
       </section>
 
