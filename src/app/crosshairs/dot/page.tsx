@@ -1,180 +1,156 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { crosshairs } from '@/data/crosshairs';
-import DotCrosshairList from './DotCrosshairList';
 import CopyButton from '@/components/ui/CopyButton';
+import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
+import { crosshairToConVars, DEFAULT_CROSSHAIR } from '@/lib/crosshair-sharecode';
+import DotCrosshairList from './DotCrosshairList';
 
 export const metadata: Metadata = {
-  title: 'CS2 Dot Crosshair Code – Copy & Paste in One Click',
-  description: 'Copy the CS2 dot crosshair code in one click and paste it into the game. Works for CS2 and CS:GO share codes, with sizes and styles to tweak.',
-  keywords: ['cs2 dot crosshair codes', 'dot crosshair share code cs2', 'dot crosshair presets cs2', 'cs2 dot crosshair thickness size opacity', 'best dot crosshair cs2'],
+  title: 'CS2 / CS:GO 点准星代码：一键复制、导入与调参',
+  description: '复制 CS2 点准星分享码或 CS:GO 控制台命令，查看导入步骤，对比纯点、小十字和空心准星，再到生成器调整粗细、颜色与描边。',
+  keywords: ['csgo dot crosshair copy paste', 'cs2 dot crosshair code', 'cs2 dot crosshair', 'csgo dot crosshair code', 'crosshair copy paste', 'dot crosshair code'],
   alternates: { canonical: '/crosshairs/dot' },
 };
+
 const dots = crosshairs.filter(c => c.category === 'dot');
+const featuredDots = [
+  { id: 'green-dot', title: '绿色细点', tip: '占用画面较少，适合先试远距离点射。', color: 1, thickness: 1 },
+  { id: 'cyan-dot', title: '青色粗点', tip: '更容易找到屏幕中心，但可能遮住远处的小目标。', color: 4, thickness: 2 },
+].flatMap(preset => {
+  const sitePreset = dots.find(dot => dot.id === preset.id);
+  if (!sitePreset) return [];
+
+  // Match the look in CS:GO without treating its units as current CS2 pixels.
+  const commands = crosshairToConVars({
+    ...DEFAULT_CROSSHAIR,
+    style: 4,
+    length: 0,
+    centerDotEnabled: true,
+    outlineEnabled: false,
+    color: preset.color,
+    thickness: preset.thickness,
+  }).join('; ');
+
+  return [{ ...preset, code: sitePreset.code, commands }];
+});
+
+const linkClass = 'text-blue-300 underline';
+const headingClass = 'text-2xl font-bold text-white';
+const subheadingClass = 'text-lg font-semibold text-white';
+
 export default function DotCrosshairsPage() {
   return <div className="min-h-screen flex flex-col">
     <Header />
-    <main className="container mx-auto max-w-3xl space-y-10 px-4 py-12 text-gray-300">
-      <nav aria-label="Breadcrumb" className="text-sm"><Link className="text-blue-300 underline" href="/crosshairs">Crosshair library</Link> / Dot presets</nav>
+    <main lang="zh-CN" className="container mx-auto max-w-3xl space-y-10 px-4 py-12 text-gray-300">
+      <nav aria-label="面包屑导航" className="text-sm"><Link className={linkClass} href="/crosshairs">准星库</Link> / 点准星</nav>
       <header>
-        <h1 className="text-4xl font-bold text-white">CS2 dot crosshair codes</h1>
-        <p className="mt-4">Choose an original site preset below, then adjust it in the editor. These use the current CS container, not the historical CSGO- format. They are not attributed to a professional player. Want the code directly? Read the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">CS2 dot crosshair code guide</Link> for the console commands you can paste.</p>
+        <h1 className="text-4xl font-bold text-white">CS2 与 CS:GO 点准星代码：复制即用</h1>
+        <p className="mt-4">想直接换成点准星？CS2 用<Link href="#cs2-dot-code" className={linkClass}>分享码</Link>，旧版 CS:GO 用<Link href="#csgo-dot-code" className={linkClass}>控制台命令</Link>。下方是本站原创预设，不是职业选手设置。想改颜色或大小，可以在<Link href="/tools/crosshair-generator" className={linkClass}>准星生成器</Link>里先看效果。</p>
       </header>
       <section aria-labelledby="dot-presets">
-        <h2 id="dot-presets" className="mb-4 text-2xl font-bold text-white">Dot presets ({dots.length})</h2>
+        <h2 id="dot-presets" className="mb-4 text-2xl font-bold text-white">点准星预设（{dots.length} 款）</h2>
         <DotCrosshairList items={dots} />
-        <div
-          data-shipsite-paywall
-          data-shipsite-moment="export"
-          data-shipsite-offer="pro-monthly"
-          className="mt-6 rounded-xl border border-amber-500/40 bg-gray-800 p-5"
-        >
-          <h3 className="text-lg font-bold text-white">Export every dot preset at once</h3>
-          <p className="mt-2 text-sm">
-            Copying a single code above stays free. Pro export hands you the complete
-            console config for all {dots.length} dot presets, ready to paste into your
-            autoexec, with your own color and thickness applied. Plan prices and what
-            Pro includes are rendered from the current plan contract on the pricing page.
-          </p>
-          <Link
-            href="/pricing"
-            data-shipsite-cta
-            data-shipsite-moment="export"
-            data-shipsite-offer="pro-monthly"
-            className="mt-3 inline-block rounded-lg bg-amber-500 px-4 py-2 font-medium text-gray-900 hover:bg-amber-400"
-          >
-            See Pro plans and export pricing →
-          </Link>
-        </div>
       </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Popular dot crosshair codes — copy in one click</h2>
-        <p>The most-copied dot presets from the list above, each with its current-format share code ready for a one-click copy. Paste it into CS2 Settings → Game → Crosshair → Share or Import, or open the full preset list to compare every dot first.</p>
+
+      <section aria-labelledby="what-is-dot" className="space-y-3">
+        <h2 id="what-is-dot" className={headingClass}>什么是点准星</h2>
+        <p>纯点准星（<span lang="en">dot crosshair</span>）只保留屏幕中央的一点，不显示四条准星线。在 CS2 里，它给习惯步枪单发点射或狙击架点的玩家一个明确的中心参考，也能减少准星线对目标的遮挡。</p>
+        <p>代价是快速转身后可能找不到细点，粗点又可能盖住远处的目标；连续扫射时也没有短线可作参照。换准星不会改变后坐力或灵敏度。如果你总在移动中丢失中心，先试小十字，而不是把点一味加粗。</p>
+      </section>
+
+      <section aria-labelledby="cs2-dot-code" className="space-y-3">
+        <h2 id="cs2-dot-code" className={headingClass}>CS2 点准星代码（复制即用）</h2>
+        <p>想找 <span lang="en">CS2 dot crosshair code</span>，可以从下面两款开始。它们采用当前 CS2 的 <code>CS</code> 分享码格式（无连字符），复制后粘贴到游戏设置的导入框，不要粘贴到控制台。</p>
         <div className="grid gap-3 sm:grid-cols-2">
-          {dots.slice(0, 4).map((c) => (
-            <div key={c.id} className="rounded-xl border border-gray-700 bg-gray-900 p-4">
-              <p className="text-sm font-semibold text-white">{c.name}</p>
-              <p className="mt-1 break-all font-mono text-xs text-green-400">{c.code}</p>
-              <div className="mt-3">
-                <CopyButton
-                  text={c.code}
-                  label="Copy code"
-                  trackingEvent="copy_crosshair"
-                  trackingParams={{ crosshair_id: c.id, source_page: 'dot_code_quick_copy' }}
-                />
+          {featuredDots.map(({ id, title, tip, code }) => (
+            <div key={id} className="space-y-3 rounded-xl border border-gray-700 bg-gray-900 p-4">
+              <div className="flex items-center gap-3">
+                <div aria-hidden="true" className="shrink-0"><CrosshairCodePreview code={code} size={56} /></div>
+                <div><h3 className={subheadingClass}>{title}</h3><p className="text-sm">{tip}</p></div>
               </div>
+              <code className="block select-all break-all text-sm text-green-400">{code}</code>
+              <CopyButton text={code} label={`复制${title}分享码`} trackingEvent="copy_crosshair" trackingParams={{ crosshair_id: id, source_page: 'dot_code_quick_copy' }} />
             </div>
           ))}
         </div>
-        <p>These are share codes for the settings screen. If you want the console-command route instead — cl_crosshairdot 1 and friends pasted straight into the developer console — the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">CS2 dot crosshair code guide</Link> keeps that copy-paste block, and this page keeps the presets, so the two never repeat each other&rsquo;s steps.</p>
+        <p className="text-sm text-gray-400">网页显示的是放大的静态示意图，实际点大小请以常用游戏分辨率下的效果为准。</p>
       </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Dot thickness, length, opacity, and style compared</h2>
-        <p>A dot crosshair is mostly a thickness value; the other three parameters decide whether it survives motion, bright walls, and long range. Change one variable at a time:</p>
-        <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-          <caption className="mb-2 text-left text-gray-400">The four parameters behind every dot share code, and what each value looks like in game.</caption>
-          <thead><tr><th scope="col" className="p-3">Parameter</th><th scope="col" className="p-3">Low end</th><th scope="col" className="p-3">High end</th><th scope="col" className="p-3">Effect on a dot</th></tr></thead>
-          <tbody>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairthickness</code></td><td className="p-3">0.5–1 pinpoint</td><td className="p-3">2–3 blocky</td><td className="p-3">The dot&rsquo;s diameter — the &ldquo;size&rdquo; most players actually mean</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairsize</code></td><td className="p-3">0 (pure dot)</td><td className="p-3">1–2 (dot + short cross)</td><td className="p-3">Line length; 0 hides the four lines, anything above turns a dot into a hybrid</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairalpha</code></td><td className="p-3">150–200 translucent</td><td className="p-3">255 fully opaque</td><td className="p-3">Opacity; translucent dots blend into bright walls, opaque dots cover more of a distant head</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairstyle</code></td><td className="p-3">4 static</td><td className="p-3">5 dynamic</td><td className="p-3">Style; a dot should stay static so it never expands while you move</td></tr>
-          </tbody>
-        </table></div>
-        <p>Every preset on this page encodes these four values inside its share code. Decode any code in the generator to read the exact numbers, or adjust thickness and opacity there and export a fresh code that re-imports cleanly.</p>
+
+      <section aria-labelledby="csgo-dot-code" className="space-y-3">
+        <h2 id="csgo-dot-code" className={headingClass}>CS:GO 点准星代码（复制即用）</h2>
+        <p>如果你搜的是 <span lang="en">csgo dot crosshair copy paste</span>，请复制下面的控制台命令。这两组 <span lang="en">CS:GO dot crosshair code</span> 对应上面的颜色和粗细选择，但旧版数值不等于当前 CS2 的像素值。</p>
+        {featuredDots.map(({ id, title, commands }) => (
+          <div key={id} className="space-y-3 rounded-xl border border-gray-700 bg-gray-900 p-4">
+            <h3 className={subheadingClass}>{title} · CS:GO 控制台</h3>
+            <pre className="select-all whitespace-pre-wrap break-all text-sm text-green-400"><code>{commands}</code></pre>
+            <CopyButton text={commands} label={`复制${title}命令`} trackingEvent="copy_command" trackingParams={{ command: 'csgo-dot-crosshair', crosshair_id: id, source_page: 'dot_crosshairs' }} />
+          </div>
+        ))}
+        <p><code>cl_crosshairstyle 4</code> 选择经典静态样式，<code>cl_crosshairdot 1</code> 打开中心点，<code>cl_crosshairsize 0</code> 隐藏四条线。命令之间的分号让你可以整段粘贴并一次执行。</p>
       </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Dot crosshair code (CS2 share code)</h2>
-        <p>Every preset above is a current-format CS share code: it starts with <code className="text-green-400">CSGO-</code>, carries its own checksum, and imports through CS2 Settings → Game → Crosshair → Share or Import. These are original site presets written in the live container, not an old code with the prefix renamed.</p>
-        <p>A share code is the only format the settings screen accepts. The generator can also read a code you already have and show its decoded color, style, and dot settings before you commit to it.</p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">CS:GO syntax: legacy console commands, side by side</h2>
-        <p>If you built dots in CS:GO, you built them from console commands. The old cl_crosshair cvars still map cleanly to the fields a share code encodes:</p>
-        <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-          <caption className="mb-2 text-left text-gray-400">A pure green dot in CS:GO command form, and what each line controls.</caption>
-          <thead><tr><th scope="col" className="p-3">CS:GO command</th><th scope="col" className="p-3">What it does for a dot</th></tr></thead>
-          <tbody>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairstyle 4</code></td><td className="p-3">Classic static — a dot needs a static style so it never expands</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairdot 1</code></td><td className="p-3">Turns the center dot on</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairsize 0</code></td><td className="p-3">Hides the four lines, leaving the dot alone</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairthickness 2</code></td><td className="p-3">Sets the dot diameter; 1–2 is the usual pure-dot range</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshairgap -2</code></td><td className="p-3">Irrelevant at size 0, but part of a full config</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshaircolor 1</code></td><td className="p-3">Preset green: 0 red, 1 green, 2 yellow, 3 blue, 4 cyan, 5 custom RGB via cl_crosshaircolor_r/g/b</td></tr>
-            <tr><td className="p-3"><code className="text-green-400">cl_crosshair_drawoutline 0</code></td><td className="p-3">A pure dot has no outline; set 1 with cl_crosshair_outlinethickness for contrast</td></tr>
-          </tbody>
-        </table></div>
-        <p>Pasting those lines into the console reproduces the same look in CS2, but the console path does not travel: share the code instead, because renaming a prefix or retyping commands on another machine converts nothing between formats.</p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Dot + outline variants and color parameters</h2>
-        <p>A pure dot is not the only option. The outline category of the library keeps a yellow dot with a one-pixel black outline: in command form that is <code className="text-green-400">cl_crosshair_drawoutline 1</code> plus <code className="text-green-400">cl_crosshair_outlinethickness 1</code>, and it stays visible on both bright and dark angles.</p>
-        <p>Color works the same as the CS:GO presets: 0–4 selects red, green, yellow, blue, cyan, and 5 switches to custom RGB through cl_crosshaircolor_r, _g and _b. Red and cyan are the common dot choices because green disappears on sandy maps and bright walls. The share code stores the exact RGB either way, so a code copied from a preset keeps its color exactly.</p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Paste steps and common failure reasons</h2>
+
+      <section aria-labelledby="import-steps" className="space-y-3">
+        <h2 id="import-steps" className={headingClass}>代码导入游戏的步骤</h2>
+        <h3 className={subheadingClass}>CS2：在设置中导入分享码</h3>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>Copy a preset code above, or open it in the generator and copy your adjusted version.</li>
-          <li>In CS2, open Settings → Game → Crosshair → Share or Import and paste the code.</li>
-          <li>Alternatively enable the developer console and paste the equivalent commands, then check the result in a private map at your usual resolution.</li>
+          <li>打开「设置 → 游戏 → 准星 → 分享或导入」（<span lang="en">Share or Import</span>），先复制并保存当前准星的分享码，以便恢复。</li>
+          <li>从本页复制一条 CS2 分享码，完整粘贴到导入框，再点击「导入」。</li>
+          <li>用平时的分辨率进入练习地图，在亮墙和暗处各看一次，确认细点不会消失、粗点不会遮住目标。</li>
         </ol>
-        <p>Common failures, in the order they usually happen: the code loses one of its five dash groups in transit, so the import field rejects the length; a character is edited or mistyped and the checksum fails; the code is a genuinely legacy V1 code, which the editor keeps as a historical inspector because its old units are not equivalent; or the browser blocked clipboard access, in which case select the code text and copy it by hand.</p>
+        <h3 className={subheadingClass}>CS:GO：在开发者控制台执行命令</h3>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>先记录或备份当前设置。在「设置 → 游戏」里启用开发者控制台。</li>
+          <li>按控制台绑定键（通常是 Tab 上方的反引号键），复制上方一整组 CS:GO 命令并粘贴到输入行。</li>
+          <li>按回车执行。进练习地图确认只剩中心点；若重启后恢复旧样式，检查 <code>autoexec.cfg</code> 等启动配置是否覆盖了准星设置。</li>
+        </ol>
+        <p>想了解 CS2 的控制台设置，可另看<Link href="/guides/cs2-dot-crosshair-code" className={linkClass}>点准星命令指南</Link>；本页的 CS2 分享码不需要打开控制台。</p>
       </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Who a dot crosshair suits (pros and cons)</h2>
-        <p>A dot suits players who aim by a precise center reference: one-tap rifles, AWP angles where the target peeks a fixed line, and small resolutions where a full crosshair covers too much of the head.</p>
-        <p>The trade-offs are real. A dot gives no line reference for spray control, is easy to lose during fast movement, and covers a distant head completely when it lands on one. If your misses are tracking or spray errors rather than center placement, a short static cross from the full library diagnoses better. Neither shape changes how consistently you click — that is the practice part.</p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Tune the preset into your own in the generator</h2>
-        <p>Pick the dot above that is closest to what you want, open it in the generator, and change one parameter at a time: thickness for dot size, color for visibility, gap only if you add lines back. The generator writes a fresh current-format share code each time, so what you copy always re-imports cleanly.</p>
-        <Link href="/tools/crosshair-generator" className="inline-block text-blue-300 underline">Open the generator with a dot preset →</Link>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Choose a dot for your screen</h2>
-        <p>A small dot leaves more of the target visible but may be harder to locate during motion. A larger dot is easier to find and can cover a distant head. Neither option guarantees better aim.</p>
-        <p>A dot changes what you can see, not how consistently you click. Practice that click in the <Link href="/" className="text-blue-300 underline">free CS2 aim trainer</Link>, and check the same dot against bots on a <Link href="/maps/aim-training" className="text-blue-300 underline">workshop aim map</Link>. The browser drill does not import this crosshair.</p>
+
+      <section aria-labelledby="compare-shapes" className="space-y-3">
+        <h2 id="compare-shapes" className={headingClass}>点、小十字、空白准星怎么选</h2>
         <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-          <caption className="mb-2 text-left text-gray-400">Change one variable at a time; compare in CS2 at your usual resolution.</caption>
-          <thead><tr><th scope="col" className="p-3">Problem</th><th scope="col" className="p-3">Try</th><th scope="col" className="p-3">Check</th></tr></thead>
-          <tbody>
-            <tr><td className="p-3">Dot disappears on bright walls</td><td className="p-3">Contrast color or outline</td><td className="p-3">Bright and dark angles on your main map</td></tr>
-            <tr><td className="p-3">Dot covers distant targets</td><td className="p-3">Smaller thickness</td><td className="p-3">Visibility while moving, not just a screenshot</td></tr>
-            <tr><td className="p-3">Cannot find the center after a flick</td><td className="p-3">A larger dot or short cross</td><td className="p-3">Repeated turns with sensitivity unchanged</td></tr>
+          <caption className="mb-2 text-left text-gray-400">用相同的分辨率和灵敏度比较三种形状。</caption>
+          <thead className="bg-gray-800 text-white"><tr><th scope="col" className="p-3">形状</th><th scope="col" className="p-3">适合</th><th scope="col" className="p-3">取舍</th></tr></thead>
+          <tbody className="divide-y divide-gray-800">
+            <tr><th scope="row" className="p-3">纯点</th><td className="p-3">想要清楚的中心标记，常用单发点射。</td><td className="p-3">细点易丢，粗点易遮挡远处目标。</td></tr>
+            <tr><th scope="row" className="p-3">小十字</th><td className="p-3">转身后常丢失中心，或扫射时想要线条参照。</td><td className="p-3">比纯点占用更多画面；可在<Link href="/crosshairs" className={linkClass}>准星分类库</Link>里找极简类预设。</td></tr>
+            <tr><th scope="row" className="p-3">空白（空心）</th><td className="p-3">想露出正中央的目标，又希望保留外侧短线。</td><td className="p-3">这里指关闭中心点的留空准星，不是隐藏准星。间距太大反而难判断中心。</td></tr>
           </tbody>
         </table></div>
+        <p>喜欢点的形状但在亮墙前看不清，可以到<Link href="/crosshairs" className={linkClass}>准星库</Link>找描边类的黄点，也可以浏览<Link href="/crosshairs/funny" className={linkClass}>趣味准星分类页</Link>比较其他轮廓。对照职业设置时，<Link href="/pro/donk" className={linkClass}>Donk 的设置记录</Link>是单独的参考，并不代表他使用本页预设。</p>
       </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Build and import a dot</h2>
-        <ol className="list-decimal space-y-2 pl-6">
-          <li>Save your existing in-game share code so you can restore it.</li>
-          <li>Open a preset in our editor. Choose Dot, set color and thickness, and match the reference height to your intended setup.</li>
-          <li>Copy the current CS code and use CS2 Settings → Game → Crosshair → Share or Import.</li>
-          <li>Check a private map at your usual resolution. Browser previews are enlarged static schematics, not game rendering.</li>
-        </ol>
-        <Link href="/tools/crosshair-generator" className="inline-block text-blue-300 underline">Open the current-format editor →</Link>
+
+      <section aria-labelledby="build-a-dot" className="space-y-3">
+        <h2 id="build-a-dot" className={headingClass}>在生成器里调出自己的点准星</h2>
+        <p>打开<Link href="/tools/crosshair-generator" className={linkClass}>准星生成器</Link>，把上面的 CS2 分享码粘贴到当前版编辑器，或在编辑器里选点样式。用常用分辨率对应的参考高度，每次只改一项：</p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li><strong>粗细：</strong>远处目标被遮住时调细；快速转身后找不到点时再加粗。</li>
+          <li><strong>颜色、描边和不透明度：</strong>亮背景上看不到点时，先换一个对比更强的颜色，或加描边，再试不透明度。</li>
+          <li><strong>线长和间距：</strong>纯点保持线长为 0；如果想改成小十字，再增加线长并调整间距。</li>
+        </ul>
+        <p>满意后复制新生成的分享码，按上面的 CS2 步骤导入。如果你用的是旧版 CS:GO，在<Link href="/tools/crosshair-generator#legacy-inspector" className={linkClass}>旧版检查区</Link>载入控制台配置、调整参数，再复制命令，不要导出当前 CS2 分享码给旧版游戏。</p>
+        <p>在游戏里可用<Link href="/maps/aim-training" className={linkClass}>创意工坊练习地图</Link>找机器人对照。<Link href="/" className={linkClass}>网页瞄准训练</Link>可以单独练习点击，但不会导入游戏准星。</p>
       </section>
-      <ContentTrainingCTA sourcePage="dot_crosshairs" title="Warm up separately after checking the dot" description="Gridshot is a browser click exercise. It does not import this CS2 crosshair or validate its in-game appearance." primaryHref="/play/gridshot" primaryLabel="Open separate Gridshot warmup" />
+
+      <ContentTrainingCTA sourcePage="dot_crosshairs" title="检查准星后，单独做一轮热身" description="Gridshot 是网页点击练习，不会导入 CS2 准星，也不能验证它在游戏里的显示效果。" primaryHref="/play/gridshot" primaryLabel="打开 Gridshot 热身" />
       <AdsterraAdSlot slotId="dot_crosshairs_after_list" />
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">FAQ: CS2 dot crosshair codes</h2>
-        <h3 className="text-xl font-semibold text-white">Can I copy a CSGO dot code into current CS2?</h3>
-        <p>Do not assume compatibility. The current CS container differs from CSGO- codes. The editor identifies the format: legacy V3/V4 pixel settings can be imported with explicit defaults for new fields, while V1 remains a historical inspector because its old units are not equivalent.</p>
-        <p>Renaming the prefix does not convert a code. Current encoding is checked against the <a href="https://github.com/akiver/csgo-sharecode" target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">upstream format implementation</a>, reviewed October 9, 2026. A valid code still needs an in-game appearance check.</p>
-        <h3 className="mt-6 text-xl font-semibold text-white">Do dot crosshair codes work in matchmaking?</h3>
-        <p>Crosshair settings are client-side, so a dot imported from a share code works in Premier, Competitive, Casual and Deathmatch — no cheat flags involved, unlike practice commands such as sv_cheats.</p>
-        <h3 className="mt-6 text-xl font-semibold text-white">Share code or console commands — which should I use?</h3>
-        <p>Use the share code from this page to import a finished dot in one step. Use the console block in the <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 underline">dot crosshair code guide</Link> when you want to paste or tweak each parameter line by line. Both routes end at the same in-game settings.</p>
-        <h3 className="mt-6 text-xl font-semibold text-white">Why does my dot look different from the preview?</h3>
-        <p>Browser previews are enlarged static schematics at a reference height, not game rendering. Import the code and check it on a private map at your usual resolution before judging size or visibility.</p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold text-white">Alternatives and settings references</h2>
-        <p>If the dot is difficult to track, try a short static cross from the <Link href="/crosshairs" className="text-blue-300 underline">full library</Link>. Preserve DPI and sensitivity while comparing shapes.</p>
-        <p><Link href="/pro/donk" className="text-blue-300 underline">Donk settings source and reconstruction</Link> is a separate dated reference, not evidence that he uses these dot presets.</p>
+
+      <section aria-labelledby="dot-faq" className="space-y-3">
+        <h2 id="dot-faq" className={headingClass}>FAQ</h2>
+        <h3 className={subheadingClass}>旧的 CSGO- 分享码能直接导入当前 CS2 吗？</h3>
+        <p>不能只看前缀，也不要改前缀。编辑器可识别符合范围的旧版 V3/V4 并为新增字段填入默认值；更早的 V1 只在旧版检查区读取，因为它的尺寸单位不同。当前分享码的编解码依据可参考<Link href="https://github.com/akiver/csgo-sharecode" target="_blank" rel="noopener noreferrer" className={linkClass}>上游格式实现</Link>。</p>
+        <h3 className={subheadingClass}>分享码和控制台命令，应该复制哪一种？</h3>
+        <p>做 <span lang="en">crosshair copy paste</span> 前先看游戏版本：本页的 CS2 分享码粘贴到设置；旧版 CS:GO 则使用以 <code>cl_crosshair</code> 开头的命令。两种输入框不通用。</p>
+        <h3 className={subheadingClass}>为什么复制了点准星代码（dot crosshair code）却导入不了？</h3>
+        <p>检查有没有漏字符、改了大小写，或带上多余的引号和空格，并确认粘贴到了正确的输入框。如果浏览器拦截了剪贴板，可以直接选中页面上的完整代码手动复制。</p>
+        <h3 className={subheadingClass}>为什么游戏里的点和预览不一样大？</h3>
+        <p>预览是放大的静态示意图，不是游戏逐像素渲染。用常用的分辨率和宽高比试一次，再微调粗细和颜色。</p>
+        <h3 className={subheadingClass}>点准星能在官方匹配里用吗？</h3>
+        <p>普通准星是客户端设置，不需要开启作弊选项。导入后可在竞技、优先和死亡竞赛等模式里使用。</p>
       </section>
     </main>
   </div>;
