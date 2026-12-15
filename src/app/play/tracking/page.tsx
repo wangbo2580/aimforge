@@ -4,24 +4,26 @@ import TrackingClient from '@/components/play/TrackingClient';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'Tracking Trainer Online — Free CS2 / Valorant Aim Practice',
+  title: 'Aim Trace Trainer — Free CS2 & Valorant Tracking Practice',
   description:
-    'Free online tracking trainer for CS2 and Valorant — strafe, linear, curve, and random patterns. Browser-based, no download, with CS2-style cm/360 calibration.',
+    'Trace moving targets in your browser: strafe, linear, curve and random paths with on-target time scoring. Free aim trace practice for CS2 and Valorant.',
   keywords: [
+    'aim trace',
+    'aim trace trainer',
+    'valorant aim trace',
+    'valo aim trace',
+    'valorant aimtrace',
     'tracking trainer online',
     'tracking practice',
-    'tracking aim',
     'cs2 tracking training',
-    'cs2 spray transfer',
     'valorant tracking',
     'mouse smoothness',
-    'free aim trainer',
   ],
   alternates: { canonical: '/play/tracking' },
   openGraph: {
-    title: 'Tracking Trainer Online — Free CS2 / Valorant',
+    title: 'Aim Trace Trainer — Free CS2 & Valorant Tracking',
     description:
-      'Track moving targets across strafe, linear, curve and random patterns. Browser-based, no download, with CS2-style cm/360 calibration.',
+      'Trace moving targets across strafe, linear, curve and random paths with on-target time scoring. Free aim trace practice in the browser.',
     url: '/play/tracking',
     type: 'website',
   },
@@ -39,82 +41,114 @@ export default async function TrackingPage() {
           <header>
             <h2 className="text-3xl font-bold text-white mb-3">About Tracking</h2>
             <p className="text-gray-400">
-              Practice continuous mouse control against a moving target, with clear limits on
-              what a browser result can tell you about CS2.
+              An aim trace trainer for CS2 and Valorant: trace moving targets in your browser,
+              with clear limits on what a browser result can tell you about in-game aim.
             </p>
           </header>
 
           <section>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              What aim trace means (trace, not chase)
+            </h3>
             <p>
-              Tracking asks you to maintain aim on a moving target. This isolates mouse control;
-              it does not simulate recoil, movement accuracy, map angles or character abilities.
-            </p>
-            <p className="mt-3">
-              The mechanic is different from gridshot. Gridshot is one decisive click. Tracking
-              is a continuous loop: predict where the target&apos;s heading, adjust, predict
-              again, adjust again. You&apos;re never &quot;done&quot;, you&apos;re always
-              correcting.
-            </p>
-          </section>
-
-          <section>
-            <h3 className="text-xl font-semibold text-white mb-3">Using this trainer</h3>
-            <p>
-              Set your in-game sensitivity in the side panel. Click the canvas to start. The
-              target moves; hold the primary mouse button while keeping the crosshair on it.
-              Only held-input time contributes to tracking accuracy. Four movement patterns:
-            </p>
-            <ul className="list-disc list-inside space-y-2 mt-3">
-              <li>
-                <strong>Strafe</strong> &ndash; left/right peeking, the most common scenario in
-                CS2 and Valorant
-              </li>
-              <li>
-                <strong>Linear</strong> &ndash; predictable, useful for warm-up
-              </li>
-              <li>
-                <strong>Curve</strong> &ndash; smooth direction changes, harder
-              </li>
-              <li>
-                <strong>Random</strong> &ndash; changing direction unpredictably; not a simulation of a player peeking
-              </li>
-            </ul>
-            <p className="mt-3">
-              Start with strafe, get used to the feel, then move to curve and random when you
-              stop missing.
+              An aim trace is a tracking drill: instead of flicking to a target and clicking once,
+              you keep your crosshair continuously on a target that never stops moving. The rule
+              is trace, not chase. You move with the target at its speed, staying a beat ahead by
+              predicting its heading, rather than waiting for it to move and dragging after it.
+              Whether you search &quot;valorant aim trace&quot;, &quot;valo aim trace&quot;,
+              &quot;valor aim trace&quot;, &quot;valorant aimtrace&quot; or
+              &quot;valoaimtrace&quot;, you are looking for this same drill; the spellings differ,
+              the skill does not.
             </p>
           </section>
 
           <section>
             <h3 className="text-xl font-semibold text-white mb-3">
-              Sensitivity matters more here than for clicks
+              Run it here: Strafe first, two runs
             </h3>
             <p>
-              Overshooting alone does not prove that your sensitivity is too high.
-              First repeat the same drill with unchanged settings and input mode.
-              If you test a sensitivity change, change only one variable in a small step,
-              keep a baseline, and compare repeated runs across days. Browser results do
-              not by themselves establish your ideal in-game sensitivity.
-            </p>
-            <p className="mt-3">
-              Anticipation beats reaction. If you wait until the target moves to react,
-              you&apos;re already behind. Watch the target&apos;s pattern, predict where
-              it&apos;s going, move there a beat early.
+              The trainer is embedded at the top of this page: scroll up, pick your settings and
+              click the canvas to start. It runs four movement paths &mdash; strafe, linear,
+              curve and random &mdash; and scores your on-target time, with a sensitivity panel
+              that converts your CS2 or Valorant in-game sensitivity to cm/360. Start with
+              strafe and run it twice: the first run is a feel check, the second tells you
+              whether you can hold the target without chasing it.
             </p>
           </section>
 
           <section>
-            <h3 className="text-xl font-semibold text-white mb-3">Pairs well with</h3>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              Picking patterns and difficulty
+            </h3>
+            <p>
+              Strafe mirrors the left/right peeking you do in CS2 and Valorant, so treat it as
+              the default. Linear is predictable and works best as a warm-up. Curve forces
+              smooth direction changes and is harder. Random changes direction unpredictably;
+              it is a reaction and correction test, not a simulation of a player peeking.
+            </p>
+            <p className="mt-3">
+              For difficulty, change one variable at a time. Once a pattern feels easy and your
+              on-target time stops dropping, raise the speed or shrink the target size &mdash;
+              not both in the same run, or the comparison is meaningless.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">Reading on-target time</h3>
+            <p>
+              This trainer scores on-target time: only the moments your crosshair is held on the
+              moving target count. Read the two strafe runs against each other with identical
+              settings, and look at where you lost the target &mdash; direction changes usually
+              cost more than steady movement. If the second run is worse than the first, you are
+              chasing instead of tracing; slow the pattern down before adding difficulty.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              Sensitivity for tracing vs flicking
+            </h3>
+            <p>
+              Tracing usually tolerates a slightly lower sensitivity than flicking, because
+              smooth following benefits from more mouse travel per turn. Use the cm/360 readout
+              in the side panel to compare settings instead of guessing. When you test a change,
+              move one variable in a small step, keep a baseline, and compare repeated runs
+              across days. Browser results alone do not establish your ideal in-game
+              sensitivity.
+            </p>
+            <p className="mt-3">
+              Anticipation beats reaction here too. If you wait until the target moves to react,
+              you are already behind. Watch the pattern, predict where the target is going, and
+              arrive a beat early.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">Limits of a browser tracer</h3>
+            <p>
+              A browser aim trace does not simulate recoil, movement inaccuracy, map angles,
+              character abilities, or your game&apos;s netcode and input latency. Use it to
+              train the transferable part &mdash; smooth mouse control and predicting a
+              target&apos;s heading &mdash; and treat the numbers as a practice signal, not a
+              match-readiness verdict.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-semibold text-white mb-3">
+              Next drills: gridshot and flicking
+            </h3>
             <p>
               <Link href="/play/gridshot" className="text-blue-400 hover:underline">
                 Gridshot
               </Link>{' '}
-              for the click side,{' '}
+              trains the decisive click side, and{' '}
               <Link href="/play/flicking" className="text-blue-400 hover:underline">
                 flicking
               </Link>{' '}
-              for snap aim. You can combine them in a short routine, but the drill scores
-              are not directly comparable and do not establish match readiness.
+              trains snap aim. A short routine of tracing, gridshot and flicking covers
+              following, click timing and first-bullet accuracy. Drill scores are not directly
+              comparable and do not establish match readiness.
             </p>
           </section>
         </div>
