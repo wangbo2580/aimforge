@@ -50,6 +50,25 @@ export interface ProPlayer {
   // 每件外设一句话「为什么选它」（可选）— 增强内容深度
   gearNotes?: Partial<Record<'mouse' | 'mousepad' | 'keyboard' | 'monitor' | 'headset', string>>;
 
+  // 键盘高级设置（可选）— 触发键程与 rapid trigger（hall 效 / 光轴键盘常见）
+  keyboardSettings?: {
+    actuationPoint: string; // 触发键程
+    rapidTrigger: string; // Rapid Trigger 设置描述
+  };
+
+  // autoexec 配置全文（可选）— 覆盖 getPlayerConfig 的通用生成文本，服务 "{player} config" 搜索意图
+  autoexecConfig?: string;
+
+  // 补充 FAQ（可选）— 追加在 getPlayerFaqs 通用条目之后
+  extraFaqs?: { q: string; a: string }[];
+
+  // 与其它选手的结构化对比（可选）— playerSlug 必须存在于 proPlayers
+  comparisons?: {
+    playerSlug: string;
+    headline: string;
+    detail: string;
+  }[];
+
   // 社交媒体
   twitter?: string;
   twitch?: string;
@@ -258,12 +277,71 @@ export const proPlayers: ProPlayer[] = [
       offsetZ: -1.5,
       presetPos: 3,
     },
+    keyboardSettings: {
+      actuationPoint: 'Adjustable in Logitech G HUB; no verified fixed value is published',
+      rapidTrigger: 'Rapid Trigger enabled',
+    },
+    autoexecConfig: [
+      '// m0NESY CS2 settings — paste into your autoexec.cfg',
+      '// DPI is set in your mouse software / Windows, not here: 400 DPI',
+      '',
+      'sensitivity "2.3"',
+      'zoom_sensitivity_ratio_mouse "1.0"',
+      '',
+      'viewmodel_presetpos "3"',
+      'viewmodel_fov "68"',
+      'viewmodel_offset_x "2.5"',
+      'viewmodel_offset_y "0"',
+      'viewmodel_offset_z "-1.5"',
+      '',
+      '// Crosshair: import the share code in game instead of pasting it here.',
+      '// CSGO-fdBDn-SmBER-ZeejC-iw5tu-kHk9Q',
+    ].join('\n'),
+    extraFaqs: [
+      {
+        q: 'What eDPI and cm/360 does m0NESY use?',
+        a: 'm0NESY plays at 400 DPI × 2.3 sensitivity = 920 eDPI, which is about 45.2 cm per 360° turn at the default 0.022 yaw. Verify the math in our eDPI calculator before copying it.',
+      },
+      {
+        q: 'Does m0NESY use an autoexec config?',
+        a: 'His published snapshot fits a small autoexec: sensitivity 2.3, zoom_sensitivity_ratio_mouse 1.0, and the viewmodel cvars (FOV 68, offsets 2.5/0/-1.5, presetpos 3). The full copy-paste text is in the config section above.',
+      },
+      {
+        q: 'What keyboard settings does m0NESY use (actuation point and Rapid Trigger)?',
+        a: 'The snapshot lists a Logitech G Pro X TKL RAPID with Rapid Trigger enabled. No verified actuation-point value is published, so treat his actuation as adjustable in Logitech G HUB rather than a fixed number to copy.',
+      },
+      {
+        q: 'What viewmodel does m0NESY use?',
+        a: 'm0NESY runs viewmodel_fov 68 with offsets 2.5/0/-1.5 and viewmodel_presetpos 3, on a 1280x960 (4:3, stretched) resolution.',
+      },
+      {
+        q: "Is m0NESY's sensitivity faster than donk's or ZywOo's?",
+        a: "Slightly slower than donk and faster than ZywOo: donk plays 1000 eDPI (rifler entry), m0NESY 920 eDPI (aggressive AWPer), and ZywOo the standard AWPer benchmark of 800 eDPI. Compare cm/360° rather than copying eDPI across DPI settings.",
+      },
+    ],
+    comparisons: [
+      {
+        playerSlug: 'donk',
+        headline: 'm0NESY vs donk: 920 vs 1000 eDPI',
+        detail: "donk plays rifler entry at 1.25 sens on 800 DPI (1000 eDPI, about 41.6 cm/360°). m0NESY's 920 eDPI is slightly slower overall but tuned for scoped AWP work — donk trades precision margin for faster entry swings, m0NESY keeps more control for held and re-peeked sniper angles.",
+      },
+      {
+        playerSlug: 'zywoo',
+        headline: 'm0NESY vs ZywOo: 920 vs 800 eDPI',
+        detail: 'ZywOo plays 2.0 sens on 400 DPI (800 eDPI, about 52.0 cm/360°), the standard pro AWPer benchmark. m0NESY runs roughly 120 eDPI faster to match his aggressive peeking style; ZywOo\'s slower setup favours held-angle scoped precision.',
+      },
+    ],
     mouse: 'Logitech G Pro X2 SUPERSTRIKE',
     mousepad: 'SteelSeries QcK Heavy',
     keyboard: 'Logitech G Pro X TKL RAPID',
     monitor: 'ZOWIE XL2586X+',
     headset: 'Logitech G Pro X',
-    lastUpdated: '2026-06',
+    settingsSource: {
+      url: 'https://prosettings.net/players/m0nesy/',
+      checkedAt: '2026-10-09',
+      note: 'Settings and gear snapshot dated 2026-10-09. Keyboard actuation and Rapid Trigger are driver-level settings we cannot verify from public sources; the crosshair code is a historical public share code, not a live in-game capture.',
+    },
+    lastUpdated: '2026-10-09',
     twitter: 'm0NESY',
     twitch: 'm0nesy',
     achievements: ['HLTV Top 3', 'BLAST Premier Champion', 'G2 Star Player'],
@@ -1277,6 +1355,10 @@ export function getPlayerCrosshairDescription(player: ProPlayer): string {
 // 生成可直接粘贴的 autoexec.cfg —— 全部由已验证字段派生，保证准确
 // 服务 "{player} config" / "{player} cfg" 这类搜索意图
 export function getPlayerConfig(player: ProPlayer): string {
+  // 选手自带全套 autoexec 文本时优先使用（如 m0nesy），否则按已验证字段生成
+  if (player.autoexecConfig) {
+    return player.autoexecConfig;
+  }
   const lines: string[] = [
     `// ${player.name}'s CS2 settings — paste into your autoexec.cfg`,
     `// (config/cfg/autoexec — same thing: a file CS2 runs on launch)`,
@@ -1334,6 +1416,9 @@ export function getPlayerFaqs(player: ProPlayer): { q: string; a: string }[] {
       q: `What launch options does ${player.name} use?`,
       a: `${player.name}'s CS2 launch options are: ${player.launchOptions}`,
     });
+  }
+  if (player.extraFaqs) {
+    faqs.push(...player.extraFaqs);
   }
   return faqs;
 }
