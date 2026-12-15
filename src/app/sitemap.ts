@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/tools/mouse-double-click-test`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/guides`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/cs2-aim-training`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/csgo-training-commands`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/cs2-retakes`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/bhop-command-cs2`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/guides/cs2-dot-crosshair-code`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
