@@ -52,7 +52,10 @@ export default function QuickWarmupPage() {
               <Link href="/play/warmup" className="text-blue-400 hover:underline">
                 5-minute CS2 warm-up
               </Link>{' '}
-              or repeat the weakest drill once before queueing.
+              or repeat the weakest drill once before queueing. If you are wondering{' '}
+              <Link href="/guides/why-not-ranking-up-cs2" className="text-blue-400 hover:underline">
+                why not ranking up in cs2
+              </Link>, explore the guide for ideas on what to work on next.
             </p>
           </section>
         </div>

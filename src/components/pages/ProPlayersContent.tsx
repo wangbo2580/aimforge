@@ -278,6 +278,12 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
         </div>
       </section>
 
+      <p className="mb-8 text-center">
+        <Link href="/pro/brollan" className="text-blue-400 hover:underline">
+          brollan settings
+        </Link>
+      </p>
+
       <ContentTrainingCTA
         sourcePage="pro_players"
         title={t('pro_practice_cta')}

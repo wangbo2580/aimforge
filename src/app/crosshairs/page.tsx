@@ -135,7 +135,7 @@ export default function CrosshairsPage() {
               whether it covers distant targets at your actual display scale. For a pure dot you
               can paste straight into the console, see the{' '}
               <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-400 hover:underline">
-                CS2 dot crosshair code guide
+                cs2 dot crosshair code
               </Link>
               .
             </li>
