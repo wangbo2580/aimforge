@@ -318,8 +318,9 @@ export default function HomeClient() {
               </h2>
               <p>
                 Most results for &ldquo;aim trainer cs2&rdquo; start with an installer or a
-                Steam Workshop map. This one is a browser aim trainer: open the page, pick
-                a drill, and the first targets are on screen in a couple of seconds. No
+                Steam Workshop map. This one is a browser{' '}
+                <Link href="/tools/aim-trainer-cs2" className="text-blue-400 hover:underline">aim trainer</Link>:
+                open the page, pick a drill, and the first targets are on screen in a couple of seconds. No
                 download, no account required to practice, and nothing to uninstall when
                 you are done.
               </p>
