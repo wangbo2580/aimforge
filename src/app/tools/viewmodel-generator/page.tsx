@@ -11,7 +11,7 @@ const description = 'CS2 viewmodel generator with the default viewmodel code ans
 export const metadata: Metadata = {
   title: 'CS2 Viewmodel Generator — Default Viewmodel Code & FOV/X/Y/Z Values',
   description,
-  keywords: ['cs2 viewmodel generator', 'viewmodel generator cs2', 'viewmodel cs2 generator', 'viewmodel cs2 maker', 'cs2 viewmodel commands', 'viewmodel fov cs2', 'cs2 weapon position', 'cs2 pro viewmodel settings'],
+  keywords: ['cs2 viewmodel generator', 'viewmodel generator cs2', 'viewmodel cs2 generator', 'viewmodel cs2 maker', 'cs2 viewmodel commands', 'viewmodel fov cs2', 'cs2 weapon position', 'cs2 pro viewmodel settings', 'crashz viewmodel generator', 'viewmodel map cs2', 'reset viewmodel cs2 command'],
   alternates: { canonical: '/tools/viewmodel-generator' },
   openGraph: { title: 'CS2 Viewmodel Generator — Copy Ready Commands', description, type: 'website', url: 'https://www.cs2practice.com/tools/viewmodel-generator' },
 };
@@ -59,6 +59,96 @@ export default function ViewmodelGeneratorPage() {
         accuracyNote={<>The generated console values are the real output. The on-page weapon graphic is only a directional 2D illustration—it cannot reproduce the exact in-game model, animation, aspect ratio, skin or map lighting. Verify the final look inside CS2.</>}
         sections={[
           { id:'reset-checklist',title:'Viewmodel reset or autoexec override: identify which one happened',body:<><p>First write down your current values or keep your own cfg backup. The built-in reset chooses a preset; it is not a recovery of your previous custom setup. Apply the reset command in the generator, then test a rifle, pistol and grenade inside CS2.</p><p>If your viewmodel changes back after a restart, inspect the cfg files and launch configuration you intentionally use for another viewmodel command. Change one source at a time. Do not delete your entire config folder to solve a cosmetic setting.</p><p>If a file does not load at all, use the <Link className="text-blue-400 underline" href="/commands/config-troubleshooter">minimal cfg loading test</Link> before debugging offsets. A successfully copied command only proves it reached your clipboard, not that CS2 accepted it.</p></> },
+          {
+            id: 'viewmodel-commands-list',
+            title: 'All CS2 viewmodel commands (with default values)',
+            body: <>
+              <p>These are the console commands that control the CS2 viewmodel: the default value first, then what each one changes. The same four values are what this viewmodel generator exports as one copy-ready line.</p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm tabular-nums">
+                  <caption className="sr-only">CS2 viewmodel commands and their default values</caption>
+                  <thead className="border-b border-gray-700 text-white">
+                    <tr>
+                      <th scope="col" className="px-3 py-2">Command</th>
+                      <th scope="col" className="px-3 py-2">Default</th>
+                      <th scope="col" className="px-3 py-2">Range</th>
+                      <th scope="col" className="px-3 py-2">What it changes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    <tr><th scope="row" className="px-3 py-2 font-medium text-white"><code>viewmodel_fov</code></th><td className="px-3 py-2">68</td><td className="px-3 py-2">54–68</td><td className="px-3 py-2">How far the weapon and hands sit from the camera.</td></tr>
+                    <tr><th scope="row" className="px-3 py-2 font-medium text-white"><code>viewmodel_offset_x</code></th><td className="px-3 py-2">2.5</td><td className="px-3 py-2">-2.5 to 2.5</td><td className="px-3 py-2">Left/right position of the model.</td></tr>
+                    <tr><th scope="row" className="px-3 py-2 font-medium text-white"><code>viewmodel_offset_y</code></th><td className="px-3 py-2">0</td><td className="px-3 py-2">-2 to 2</td><td className="px-3 py-2">Depth: closer to or further from the camera.</td></tr>
+                    <tr><th scope="row" className="px-3 py-2 font-medium text-white"><code>viewmodel_offset_z</code></th><td className="px-3 py-2">-1.5</td><td className="px-3 py-2">-2 to 2</td><td className="px-3 py-2">Vertical position of the model.</td></tr>
+                    <tr><th scope="row" className="px-3 py-2 font-medium text-white"><code>viewmodel_presetpos</code></th><td className="px-3 py-2">1</td><td className="px-3 py-2">1–10, 0</td><td className="px-3 py-2">Selects a built-in preset; 0 switches to your custom offsets.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Before setting custom offsets, run <code>viewmodel_presetpos 0</code> so a built-in preset cannot overwrite them later. Every command above is a supported client setting allowed in official and competitive play. The <Link href="#tool" className="text-blue-400 underline">viewmodel generator above</Link> turns all of them into a single line of cs2 viewmodel commands you can paste at once.</p>
+            </>,
+          },
+          {
+            id: 'reset-viewmodel-defaults',
+            title: 'Reset viewmodel CS2 command: copy the default line',
+            body: <>
+              <p>To reset your viewmodel to the CS2 defaults, copy this line and paste it into the developer console (~):</p>
+              <div className="rounded-lg border border-gray-800 bg-gray-900 p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <code className="flex-1 break-words font-mono text-xs leading-6 text-green-400">{RECOMMENDED_COMMANDS}</code>
+                  <CopyButton text={RECOMMENDED_COMMANDS} label="Copy default viewmodel commands" trackingEvent="copy_command" trackingParams={{ tool_slug: 'viewmodel-generator', source: 'reset_defaults_block' }} />
+                </div>
+              </div>
+              <p>This is the reset viewmodel cs2 command line for the factory values: <code>viewmodel_fov 68</code>, <code>viewmodel_offset_x 2.5</code>, <code>viewmodel_offset_y 0</code>, <code>viewmodel_offset_z -1.5</code>, with <code>viewmodel_presetpos 0</code> in front so the values load cleanly as custom offsets. Console entries reset on restart, so paste the line into your autoexec if you want the defaults to survive a relaunch. It restores the shipped defaults — not your previous custom setup — so keep a copy of your old line before you overwrite anything.</p>
+            </>,
+          },
+          {
+            id: 'crashz-viewmodel-map-difference',
+            title: 'This generator vs. crashz\' viewmodel generator map',
+            body: <>
+              <p>Both routes end at the same four console values, but the workflow differs:</p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li><strong>This page (browser):</strong> the <Link href="#tool" className="text-blue-400 underline">viewmodel generator</Link> adjusts FOV and the X/Y/Z offsets with sliders in your browser, loads a pro preset from this site&apos;s dated player database as a starting point, and copies one command line that you paste into the CS2 console yourself.</li>
+                <li><strong>crashz&apos; viewmodel generator (workshop map):</strong> you load a workshop map inside CS2 and change the values through in-game panels; the map applies the commands for you and can save a config from inside the game.</li>
+              </ul>
+              <p>Use the crashz viewmodel generator map if you prefer adjusting directly in-game with true rendering, lighting and animation. Use this page to compare several pro presets quickly, keep an A/B snapshot of two setups in one tab, and copy the exact cs2 viewmodel commands into your own autoexec — the generator deliberately never writes or overwrites a config file behind your back.</p>
+            </>,
+          },
+          {
+            id: 'viewmodel-map-verify',
+            title: 'Viewmodel map cs2: how to check your viewmodel on a practice map',
+            body: <ol className="list-decimal space-y-2 pl-5">
+              <li>Copy the command line from the <Link href="#tool" className="text-blue-400 underline">generator above</Link> and paste it into the CS2 console (~). Console values apply immediately.</li>
+              <li>From the main menu, open Play → Workshop and select or download a viewmodel or practice map — crashz&apos; viewmodel generator is a common choice, but any aim map with open sightlines works for judging the viewmodel.</li>
+              <li>You can also load a workshop map from the console with <code>map workshop/&lt;publishedfileid&gt;/&lt;map_name&gt;</code>; the workshop page of each map shows the exact path to paste. For a plain offline check, <code>map de_mirage</code> with bots also works.</li>
+              <li>Stand at a fixed spot at your usual resolution, then cycle through a rifle, pistol, knife and grenade. Check what each weapon covers while idle and during reloads, and whether head-height angles stay visible.</li>
+              <li>If something important gets obscured, change one slider in the <Link href="#tool" className="text-blue-400 underline">generator</Link>, copy again, and retest. The on-page 2D preview only shows the direction of a change — the map check inside CS2 is the real verdict.</li>
+            </ol>,
+          },
+          {
+            id: 'autoexec-conflict-troubleshooting',
+            title: 'Saving to autoexec and finding what overwrites your viewmodel',
+            body: <>
+              <p>Console commands last until CS2 restarts. To keep a setup, back up your config first, paste the copied line into <code>autoexec.cfg</code> (typically under <code>game/csgo/cfg</code>, or your per-account <code>userdata</code> folder) on its own line, and run <code>exec autoexec</code> in the console once to confirm the file actually loads.</p>
+              <p>If the values revert or differ after a restart, find the competing source instead of deleting configs:</p>
+              <ol className="list-decimal space-y-2 pl-5">
+                <li>In the console, type a single command such as <code>viewmodel_fov</code> and compare the printed value with what you saved.</li>
+                <li>Run <code>exec autoexec</code> manually and check the value again. If it changes here, an older offset line or a <code>viewmodel_presetpos</code> command inside autoexec.cfg is overriding yours — clean up that file first.</li>
+                <li>If the value is only wrong after a full restart, another config that runs later is the culprit: a cfg written by <code>host_writeconfig</code>, a launch-option config, or a config saved by a workshop viewmodel map. Update or remove the stale lines there.</li>
+                <li>Change one file at a time and retest. After using any workshop map that saved a config, re-copy your line — the map may have written its own viewmodel values in the meantime.</li>
+              </ol>
+            </>,
+          },
+          {
+            id: 'viewmodel-map-faq',
+            title: 'FAQ: viewmodel maps, crashz and default values',
+            body: <>
+              <p><strong>Is crashz&apos; viewmodel generator better than this website?</strong> Neither sets more than the other — both produce the same console values. The workshop map adjusts in-game with true rendering; this viewmodel generator is faster for comparing pro presets and copying a line into your own autoexec.</p>
+              <p><strong>Do I need a viewmodel map in CS2 to change the viewmodel?</strong> No. The cs2 viewmodel commands work anywhere, including the main menu console and any offline map. A viewmodel map is just a comfortable place to judge the result.</p>
+              <p><strong>What is the default viewmodel in CS2?</strong> <code>viewmodel_fov 68</code> with offsets X 2.5, Y 0, Z -1.5. The reset line in the section above restores exactly these values.</p>
+              <p><strong>Does the reset command delete my custom setup?</strong> The in-game reset selects a built-in preset; it does not remember your previous custom values. Save your command line before experimenting.</p>
+              <p><strong>Where do the cs2 viewmodel commands go?</strong> Paste them into the developer console (~) for a temporary test, or into <code>autoexec.cfg</code> to keep them across restarts.</p>
+            </>,
+          },
           { id: 'commands', title: 'What each viewmodel command changes', body: <><p><code>viewmodel_fov</code> changes how much of the weapon and hands are visible. The X offset moves the model left or right, Y changes apparent depth, and Z moves it vertically. These controls are cosmetic and local to your own view.</p><p>The viewmodel CS2 generator above sets <code>viewmodel_presetpos 0</code> before the offsets. Without custom mode, selecting or loading a built-in preset can overwrite the individual values.</p><p>Whether you search for a “viewmodel generator cs2”, a “viewmodel cs2 generator” or a “viewmodel cs2 maker”, they all change the same four console values shown in the recommended block. Pair the position with your sensitivity from the <Link href="/tools/edpi-calculator" className="text-blue-400 hover:underline">eDPI calculator</Link>, compare the on-screen look with the <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">crosshair generator</Link>, and keep the setup stable while you test it with the drills on the <Link href="/" className="text-blue-400 hover:underline">CS2 Practice home page</Link>.</p></> },
           { id: 'visibility', title: 'Visibility, comfort and false performance claims', body: <><p>A less obstructive weapon position can make parts of the screen easier to see, but there is no universal competitive value. A setting can look clean in a screenshot and still feel distracting during movement, reloads or weapon switching.</p><p>Viewmodel settings do not change hit registration, recoil, spread, sensitivity or server-side mechanics. Treat them like crosshair settings: make a deliberate choice, then stop changing it long enough to evaluate.</p></> },
           { id: 'workflow', title: 'How to apply and verify the command', body: <ol className="list-decimal space-y-2 pl-5"><li>Enable the developer console in CS2 Settings → Game.</li><li>Press ~, paste the generated command line, and press Enter.</li><li>Switch between a rifle, pistol, knife and grenade on a practice map.</li><li>If the position blocks information or feels distracting, adjust one axis at a time.</li><li>Use the reset command shown under the generator if you want the built-in preset back.</li></ol> },
