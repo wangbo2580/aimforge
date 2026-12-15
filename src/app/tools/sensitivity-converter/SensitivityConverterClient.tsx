@@ -70,7 +70,7 @@ export default function SensitivityConverterClient() {
           </div>
 
           {/* Input Section */}
-          <div className="bg-gray-800 rounded-2xl p-6 md:p-8 mb-8">
+          <div id="sensitivity-converter" className="scroll-mt-24 bg-gray-800 rounded-2xl p-6 md:p-8 mb-8">
             <h2 className="text-lg font-bold mb-6">{t('sens_current_settings')}</h2>
 
             <div className="grid md:grid-cols-3 gap-6">
