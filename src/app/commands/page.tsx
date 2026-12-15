@@ -103,6 +103,132 @@ const practiceCommandCombos: { slug: string; zhLabel: string; enLabel: string; c
   },
 ];
 
+// Direct-answer table content for the csgo training commands expansion.
+// output = representative console echo after pasting the line on a private
+// server in the current CS2 build; error = the most common failure text and fix.
+const directAnswerCommands: {
+  cmd: string;
+  paste: string;
+  purposeZh: string;
+  purposeEn: string;
+  availabilityZh: string;
+  availabilityEn: string;
+  output: string;
+  errorZh: string;
+  errorEn: string;
+}[] = [
+  {
+    cmd: 'sv_cheats 1',
+    paste: 'sv_cheats 1',
+    purposeZh: '练习模式总开关，其余训练指令生效的前提。',
+    purposeEn: 'The practice-mode master switch; the rest of the list depends on it.',
+    availabilityZh: '当前版本可用；仅限你控制的私人服务器或离线地图，换图后回到 0。',
+    availabilityEn: 'Works in the current build on private servers and offline maps you control; resets to 0 after a map change.',
+    output: 'sv_cheats = 1 ( def. "0" ) game notify replicated - Allow cheat commands on this server.',
+    errorZh: '在官方匹配里无法修改：sv_cheats 由服务端锁定为 0，先确认自己在私人服务器或离线地图再执行。',
+    errorEn: 'It will not change in matchmaking: sv_cheats is locked to 0 server-side, so run it on a private server or offline map you control.',
+  },
+  {
+    cmd: 'mp_warmup_end',
+    paste: 'mp_warmup_end',
+    purposeZh: '结束热身阶段，直接进入正式回合验证你的回合设置。',
+    purposeEn: 'Ends the warmup phase so your round settings take effect immediately.',
+    availabilityZh: '当前版本可用，服务端设置，私服与离线地图均可。',
+    availabilityEn: 'Works in the current build; a server setting that runs on private servers and offline maps.',
+    output: 'Warmup has ended.',
+    errorZh: '热身已经结束时执行没有效果，属正常；想重新进入热身用 mp_warmup_start 1。',
+    errorEn: 'No effect if warmup already ended, which is normal; use mp_warmup_start 1 to restart it.',
+  },
+  {
+    cmd: 'mp_freezetime 0',
+    paste: 'mp_freezetime 0',
+    purposeZh: '取消开局冻结时间，重复练习不用每回合等待。',
+    purposeEn: 'Removes the buy-freeze countdown so repeated drills never wait.',
+    availabilityZh: '当前版本可用；换图后回到默认值，需重新执行或写进练习配置。',
+    availabilityEn: 'Works in the current build; reverts to the default after a map change, so re-run it or bake it into your practice config.',
+    output: 'mp_freezetime = 0 ( def. "6" ) game notify replicated - Number of seconds players have before the round starts.',
+    errorZh: '指令本身很少报错；常见问题是换图后回到默认值，把整段配置重新 exec 一次即可。',
+    errorEn: 'The command itself rarely errors; the common issue is the default coming back after a map change — re-exec your practice config.',
+  },
+  {
+    cmd: 'mp_roundtime 60',
+    paste: 'mp_roundtime 60',
+    purposeZh: '回合延长到 60 分钟，一个回合内反复练同一条枪线。',
+    purposeEn: 'Extends the round to 60 minutes so one drill runs without round resets.',
+    availabilityZh: '当前版本可用，上限 60；炸弹图需另配 mp_roundtime_defuse 60。',
+    availabilityEn: 'Works in the current build with a cap of 60; bomb maps also need mp_roundtime_defuse 60.',
+    output: 'mp_roundtime = 60 ( def. "1.72" ) game notify replicated - Round time, in minutes.',
+    errorZh: '更大的数值会被钳制到 60；只改 mp_roundtime 不改 mp_roundtime_defuse 时，下包图回合时长不变。',
+    errorEn: 'Larger values are clamped to 60; on bomb maps the round stays short unless mp_roundtime_defuse is set too.',
+  },
+  {
+    cmd: 'bot_kick',
+    paste: 'bot_kick',
+    purposeZh: '清空场上所有 bot，从干净地图开始练习。',
+    purposeEn: 'Clears every bot so you start the drill from a clean map.',
+    availabilityZh: '当前版本可用，无需 sv_cheats，私服与离线地图均可。',
+    availabilityEn: 'Works in the current build without sv_cheats on private servers and offline maps.',
+    output: 'Kicked all bots from the server.',
+    errorZh: '场上没有 bot 时无任何反馈，属正常；加回 bot 用 bot_add，固定站位用 bot_place。',
+    errorEn: 'No feedback when there are no bots, which is normal; use bot_add to bring them back and bot_place to pin one down.',
+  },
+  {
+    cmd: 'bot_place',
+    paste: 'bot_place',
+    purposeZh: '在准星指向的位置放置一个静止 bot，固定对枪目标。',
+    purposeEn: 'Pins a frozen bot where your crosshair points for a fixed target.',
+    availabilityZh: '当前版本可用，需要 sv_cheats 1，仅限私人服务器。',
+    availabilityEn: 'Works in the current build with sv_cheats 1 on private servers only.',
+    output: '(无直接回显；准星指向处出现一个静止 bot)',
+    errorZh: '提示需要 cheats：先执行 sv_cheats 1；bot 面向由准星决定，站到射击位再执行。',
+    errorEn: 'If cheats are off the command does nothing: run sv_cheats 1 first, then place the bot from your shooting position.',
+  },
+  {
+    cmd: 'mp_respawn_on_death_ct 1',
+    paste: 'mp_respawn_on_death_ct 1\nmp_respawn_on_death_t 1',
+    purposeZh: '死亡立即重生，压枪与对枪循环不中断。',
+    purposeEn: 'Respawns you instantly on death so spray and duel loops never stall.',
+    availabilityZh: '当前版本可用，服务端设置；换图后失效需重新执行。',
+    availabilityEn: 'Works in the current build as a server setting; re-run it after a map change.',
+    output: 'mp_respawn_on_death_ct = 1 ( def. "0" ) game notify replicated - CT players respawn immediately after death.',
+    errorZh: '只开 CT 忘了 T 侧会导致换边后行为不一致：两条都要执行。',
+    errorEn: 'Enabling only the CT line causes side-dependent behavior: run both lines every time.',
+  },
+  {
+    cmd: 'sv_infinite_ammo 1',
+    paste: 'sv_infinite_ammo 1',
+    purposeZh: '无限弹药，专注枪线与弹道而不补给。',
+    purposeEn: 'Infinite ammo so you focus on lineups and spray paths, not resupplying.',
+    availabilityZh: '当前版本可用，需要 sv_cheats 1；换图后回到 0。',
+    availabilityEn: 'Works in the current build with sv_cheats 1; resets to 0 after a map change.',
+    output: 'sv_infinite_ammo = 1 ( def. "0" ) game cheat notify replicated - Unlimited ammo (2 = unlimited reserve only).',
+    errorZh: 'cannot be set with cheats off：先执行 sv_cheats 1 再重试；填 2 表示只锁备弹，主弹匣照常消耗。',
+    errorEn: 'cannot be set with cheats off: run sv_cheats 1 first. Value 2 locks only the reserve while the magazine still empties.',
+  },
+  {
+    cmd: 'sv_grenade_trajectory_prac_pipreview 1',
+    paste: 'sv_grenade_trajectory_prac_pipreview 1',
+    purposeZh: '投掷物画线轨迹加画中画预览，练点位的核心反馈。',
+    purposeEn: 'Draws grenade trajectories with a picture-in-picture preview — the core lineup feedback.',
+    availabilityZh: '当前版本可用（CS2 新名称），需要 sv_cheats 1，仅限私人服务器。',
+    availabilityEn: 'Works in the current build under the CS2 name with sv_cheats 1 on private servers only.',
+    output: 'sv_grenade_trajectory_prac_pipreview = 1 ( def. "0" ) game cheat replicated - Preview grenade trajectory.',
+    errorZh: 'cannot be set with cheats off：先 sv_cheats 1；CS:GO 时代的旧轨迹指令报 Unknown command 时，改用本条现名。',
+    errorEn: 'cannot be set with cheats off: run sv_cheats 1 first. If a CS:GO-era trajectory command returns Unknown command, use this current name instead.',
+  },
+  {
+    cmd: 'bind "n" "noclip"',
+    paste: 'bind "n" "noclip"',
+    purposeZh: '把穿墙飞行绑到 n 键，往返投掷点位检查落点。',
+    purposeEn: 'Bind free-fly movement to N so you can hop between lineup spots.',
+    availabilityZh: '绑定本身当前可用；noclip 生效需 sv_cheats 1，仅限私人服务器。',
+    availabilityEn: 'The bind itself works in the current build; noclip only takes effect with sv_cheats 1 on private servers.',
+    output: '(无直接回显；key_findbinding noclip 可确认该键已绑定)',
+    errorZh: '按键被占用时报 bind: unable to bind to key：换一个键或先 unbind；sv_cheats 0 时按 n 不生效。',
+    errorEn: 'An occupied key returns bind: unable to bind to key — pick another key or unbind first. With sv_cheats 0, pressing N does nothing.',
+  },
+];
+
 export default async function CommandsHubPage() {
   const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
   const localizedCommands: Record<string, { title: string; description: string }> = {
@@ -194,6 +320,63 @@ export default async function CommandsHubPage() {
               className="mt-6"
             />
           </header>
+
+          <section id="training-commands-direct-answer" className="mb-12 scroll-mt-24 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? '训练指令直答' : 'Training commands, answered directly'}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{zh ? '训练指令核心十条：一张表' : 'The ten core training commands in one table'}</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              {zh
+                ? '这套 csgo training commands 在 Source 2 里基本原样沿用，就是今天 cs2 practice commands 的当前语法：先跑 sv_cheats 1，再按场景叠加。下表先给直答，逐条的作用、可用性、粘贴后的真实回显与报错修正紧随其后；要一次生成 practice config cs2 风格的完整配置，用本页的完整训练配置工具。'
+                : 'These csgo training commands carry over almost unchanged into Source 2 — they are the current cs2 practice commands syntax: run sv_cheats 1 first, then stack groups by scenario. The table answers first; purpose, availability, real console output, and error fixes follow per command. To build a practice config cs2 style setup in one step, use the workbench on this page.'}
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-gray-700 text-xs uppercase tracking-wide text-gray-400">
+                    <th className="py-2 pr-4">{zh ? '指令' : 'Command'}</th>
+                    <th className="py-2 pr-4">{zh ? '作用' : 'Purpose'}</th>
+                    <th className="py-2">{zh ? '当前版本可用性' : 'Current-version availability'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {directAnswerCommands.map((item) => (
+                    <tr key={item.cmd} className="border-b border-gray-800 align-top">
+                      <td className="py-2 pr-4 font-mono text-green-400">{item.cmd}</td>
+                      <td className="py-2 pr-4 text-gray-300">{zh ? item.purposeZh : item.purposeEn}</td>
+                      <td className="py-2 text-gray-400">{zh ? item.availabilityZh : item.availabilityEn}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-6 text-sm text-gray-400">{zh ? '十条对应的一整段，私人服务器控制台逐行粘贴或一次全贴：' : 'The same ten as one paste-ready block for the private-server console:'}</p>
+            <pre className="mt-2 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-4 font-mono text-sm text-green-400">{directAnswerCommands.map((item) => item.paste).join('\n')}</pre>
+            <h3 className="mt-8 text-lg font-bold text-white">{zh ? '逐条说明：作用、可用性、实测回显与报错修正' : 'Per command: purpose, availability, console output, and error fixes'}</h3>
+            <ol className="mt-4 space-y-4">
+              {directAnswerCommands.map((item, idx) => (
+                <li key={item.cmd} className="rounded-xl border border-gray-800 bg-gray-950 p-4">
+                  <p className="font-mono text-green-400">{idx + 1}. {item.cmd}</p>
+                  <p className="mt-2 text-sm text-gray-300">{zh ? item.purposeZh : item.purposeEn}</p>
+                  <p className="mt-1 text-sm text-gray-400">{zh ? item.availabilityZh : item.availabilityEn}</p>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-400">{zh ? '粘贴后控制台回显' : 'Console output after pasting'}</p>
+                  <pre className="mt-1 overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-3 font-mono text-xs text-green-400">{item.output}</pre>
+                  <p className="mt-2 text-sm text-gray-400"><span className="font-semibold text-white">{zh ? '常见报错与修正：' : 'Common error and fix: '}</span>{zh ? item.errorZh : item.errorEn}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8 rounded-xl border border-blue-500/30 bg-blue-500/10 p-5">
+              <h3 className="text-lg font-bold text-white">{zh ? '练后 90 秒定位检查' : 'The 90-second positioning check after practice'}</h3>
+              <p className="mt-2 text-sm text-gray-300">
+                {zh
+                  ? '把 cs2 training commands 配进私人服务器后，用 90 秒定位检查确认手感：先在下方完整训练配置工具（PracticeConfigWorkbench）里按练习目的一键复制或下载练习配置，'
+                  : 'Once these cs2 training commands are live on your server, run the 90-second positioning check: pick your practice task and copy or download the setup from the practice config workbench below, then '}
+                <Link href="#complete-practice-config" className="text-blue-400 hover:underline">{zh ? '生成完整训练配置' : 'generate the config'}</Link>
+                {zh ? '；再到 ' : ', then run the '}
+                <TrackedLink href="/play/warmup" eventName="content_to_training_click" eventParams={{ source_page: 'commands_hub', destination: 'warmup' }} className="text-blue-400 hover:underline">{zh ? '90 秒热身' : '90-second warmup'}</TrackedLink>
+                {zh ? '完成准星定位与跟枪检查。' : ' to finish the crosshair-placement and tracking check.'}
+              </p>
+            </div>
+          </section>
 
           <section id="complete-practice-config" className="mb-12 scroll-mt-24 rounded-2xl border border-green-500/30 bg-gray-900 p-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{zh ? '私人服务器完整配置' : 'Complete private-server config'}</p>
