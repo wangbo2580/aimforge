@@ -36,7 +36,11 @@ export default function PlayPage() {
         <div className="container mx-auto max-w-3xl space-y-8 text-gray-300">
           <section aria-labelledby="choose-goal">
             <h2 id="choose-goal" className="mb-3 text-3xl font-bold text-white">Choose what to practice</h2>
-            <p>Pick the issue you noticed in your last match. Each link opens a free browser drill you can start on that page.</p>
+            <p>Pick the issue you noticed in your last match. Each link below opens a free browser drill you can start on that page.</p>
+            <p className="mt-3">
+              Prefer to switch between modes on one page? Open the browser{' '}
+              <Link href="/tools/aim-trainer-cs2" className={resourceLink}>aim trainer</Link>.
+            </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               <li className="rounded-lg bg-gray-800 p-4">
                 <Link href="/play/warmup" className={startLink}>Warm up before a match</Link>

@@ -1,10 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { calculateCm360, convertSensitivity } from '@/lib/sensitivity-converter';
 import SensitivityConverterClient from './SensitivityConverterClient';
 
+const cs2SensAt800Dpi = [1, 1.25, 1.5, 2, 2.5];
+
 export const metadata: Metadata = {
-  title: 'Sensitivity Converter - CS2, Valorant, Apex, OW2 | CS2 Practice',
-  description: 'Free CS2 sensitivity converter and cm/360 calculator for Valorant, Apex, Overwatch 2 and more. Match physical turn distance, check DPI, and understand what conversion cannot preserve.',
+  title: 'CS2 to Valorant Sensitivity Converter (Both Ways) | CS2 Practice',
+  description: 'Convert CS2 to Valorant sensitivity and back. See both formulas, compare 800 and 1600 DPI settings by cm/360, or convert sensitivity for Apex, Overwatch 2 and more.',
   keywords: ['sensitivity converter', 'cs2 sensitivity converter', 'valorant sensitivity converter', 'mouse sensitivity converter', 'sens converter', 'mouse sensitivity calculator', 'cm/360 calculator', 'fps sensitivity converter', 'cs2 to valorant sensitivity', 'csgo to cs2 sensitivity'],
   alternates: {
     canonical: '/tools/sensitivity-converter',
@@ -23,6 +26,103 @@ export default function SensitivityConverterPage() {
 
       <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">
         <div className="container mx-auto max-w-3xl space-y-12 text-gray-300">
+
+          <section id="cs2-to-valorant" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">CS2 to Valorant sensitivity: quick answer</h2>
+            <p className="mt-4 leading-7">
+              <strong className="text-white">CS2 1.50 at 800 DPI converts to Valorant 0.471 at 800 DPI</strong>, or about 34.6 cm per full turn. At the same DPI, multiply your CS2 sensitivity by 0.022 ÷ 0.07 (about 0.314286). This matches your unscoped turn distance, not your zoom sensitivity.
+            </p>
+            <p className="mt-3 leading-7">
+              <Link href="#sensitivity-converter" className="font-medium text-blue-400 underline">
+                Open the sensitivity converter
+              </Link>{' '}
+              and select Counter-Strike 2 as the source. Enter your DPI and sensitivity, then read the Valorant result.
+            </p>
+          </section>
+
+          <section id="cs2-valorant-formula" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Conversion formula and how DPI affects it</h2>
+            <p className="mt-4 leading-7">
+              With default CS2 yaw (0.022) and Valorant yaw (0.07), <strong className="text-white">target sensitivity = source sensitivity × (source yaw ÷ target yaw) × (source DPI ÷ target DPI)</strong>. The converter uses one DPI for both games, so the DPI ratio cancels out when you keep the same mouse setting.
+            </p>
+            <p className="mt-3 leading-7">
+              If you also switch DPI, use the full formula. Going from CS2 1.50 at 800 DPI to Valorant at 1600 DPI gives 1.50 × (0.022 ÷ 0.07) × (800 ÷ 1600) ≈ 0.236. Doubling the target DPI halves the sensitivity needed to keep the same cm/360.
+            </p>
+          </section>
+
+          <section id="cs2-valorant-dpi-table" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">CS2 and Valorant sensitivity at 800 and 1600 DPI</h2>
+            <p className="mt-4 leading-7">
+              Each row matches the same unscoped turn distance across both games and both DPI settings before rounding. Use the column for your game and active mouse DPI.
+            </p>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full min-w-[34rem] border-collapse text-left text-sm tabular-nums">
+                <caption className="sr-only">Equivalent CS2 and Valorant sensitivities at 800 and 1600 DPI</caption>
+                <thead className="text-gray-400">
+                  <tr className="border-b border-gray-700">
+                    <th scope="col" className="px-3 py-2">CS2 · 800 DPI</th>
+                    <th scope="col" className="px-3 py-2">Valorant · 800 DPI</th>
+                    <th scope="col" className="px-3 py-2">CS2 · 1600 DPI</th>
+                    <th scope="col" className="px-3 py-2">Valorant · 1600 DPI</th>
+                    <th scope="col" className="px-3 py-2">cm/360</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cs2SensAt800Dpi.map((sens) => (
+                    <tr key={sens} className="border-b border-gray-800">
+                      <td className="px-3 py-2">{sens.toFixed(3)}</td>
+                      <td className="px-3 py-2">{convertSensitivity('cs2', 'valorant', sens, 800).toFixed(3)}</td>
+                      <td className="px-3 py-2">{(sens / 2).toFixed(3)}</td>
+                      <td className="px-3 py-2">{convertSensitivity('cs2', 'valorant', sens / 2, 1600).toFixed(3)}</td>
+                      <td className="px-3 py-2">{calculateCm360(sens, 800, 'cs2').toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="valorant-to-cs2" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Valorant to CS2 sensitivity: reverse conversion</h2>
+            <p className="mt-4 leading-7">
+              At the same DPI, <strong className="text-white">CS2 sensitivity = Valorant sensitivity × (0.07 ÷ 0.022)</strong>, or about 3.181818 times your Valorant sensitivity. For example, Valorant 0.350 at 800 DPI becomes CS2 1.114 at 800 DPI. If you use 1600 DPI in CS2 instead, halve the result to 0.557.
+            </p>
+            <p className="mt-3 leading-7">
+              To convert in the other direction with the tool, select Valorant as the source, enter your current DPI and sensitivity, and read the CS2 result. Apply the DPI ratio separately if your target DPI differs.
+            </p>
+          </section>
+
+          <section id="cs2-valorant-edpi" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Calculate eDPI and test the converted sensitivity</h2>
+            <p className="mt-4 leading-7">
+              <strong className="text-white">eDPI = mouse DPI × in-game sensitivity.</strong> At 800 DPI, CS2 1.50 is 1,200 eDPI and Valorant 0.471 is about 377 eDPI, even though both are about 34.6 cm/360. Use the{' '}
+              <Link href="/tools/edpi-calculator" className="font-medium text-blue-400 underline">CS2 eDPI calculator</Link>{' '}
+              to compare CS2 setups, and use cm/360 when comparing across games.
+            </p>
+            <p className="mt-3 leading-7">
+              First check your unscoped turn distance in the target game. Then enter the matching settings in the{' '}
+              <Link href="/play" className="font-medium text-blue-400 underline">browser aim trainer</Link>{' '}
+              and repeat the same tracking or flicking drill with the same field of view and duration. Compare accuracy and pace over several runs before changing another setting.
+            </p>
+          </section>
+
+          <section id="cs2-valorant-faq" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">CS2 ↔ Valorant conversion FAQ</h2>
+            <dl className="mt-4 space-y-4 leading-7">
+              <div>
+                <dt className="font-semibold text-white">Does the conversion include scoped or ADS multipliers?</dt>
+                <dd>No. Match unscoped cm/360 first, then tune zoom and ADS separately in the target game. Different scope fields of view can make the same physical turn distance feel different on screen.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Does CS2 in 4:3 change the formula?</dt>
+                <dd>No. Aspect ratio can change the visible horizontal field of view, but it does not change how far the mouse must move for a 360-degree turn when DPI, sensitivity and yaw stay the same.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">What if I play on 4:3 stretched?</dt>
+                <dd>Stretching can make horizontal movement look faster without changing the turn angle. Keep the same conversion if you only changed display scaling. If you also changed CS2&apos;s m_yaw, use your actual yaw in the formula; the converter assumes 0.022.</dd>
+              </div>
+            </dl>
+          </section>
 
           <section id="converter-first" className="scroll-mt-8">
             <h2 className="text-2xl font-bold text-white">The sens converter comes first — free, no signup</h2>
@@ -146,8 +246,8 @@ export default function SensitivityConverterPage() {
                 Enter your current game, sensitivity and mouse DPI in the converter above, and note your cm/360.
               </li>
               <li>
-                Read the converted value for your target game. If your DPI differs between games, change the DPI
-                field and convert again — cm/360 stays the anchor.
+                Read the converted value for your target game. If you use a different DPI in the target game,
+                multiply that result by your source DPI divided by your target DPI to preserve cm/360.
               </li>
               <li>
                 Type the result into the target game, then verify: do one full swipe turn and check that it matches

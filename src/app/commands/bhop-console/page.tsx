@@ -4,7 +4,6 @@ import Header from '@/components/layout/Header';
 import { cookies } from 'next/headers';
 import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
-import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 
 export const metadata: Metadata = {
   title: 'CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste',
@@ -54,6 +53,24 @@ sv_staminarecoveryrate 0
 sv_accelerate_use_weapon_speed 0
 sv_airaccelerate 2000`;
 
+const SNIPER_BHOP_COMMAND = 'sv_accelerate_use_weapon_speed 0';
+const AWP_BHOP_PRESET = `${UNLIMITED_SPEED_BLOCK}
+give weapon_awp`;
+
+const AWP_BHOP_COMMANDS = [
+  ['sv_cheats 1', 'Allows cheat-flagged commands in a session you control. Run this first.'],
+  ['sv_enablebunnyhopping 1', 'Lets you retain more speed across hops by lifting the usual bunny-hop speed restriction.'],
+  ['sv_autobunnyhopping 1', 'Repeats the jump when you land while holding your jump key.'],
+  ['sv_maxvelocity 7000', 'Raises the velocity ceiling; it does not set your actual speed.'],
+  ['sv_staminamax 0', 'Sets the maximum accumulated movement stamina penalty to zero.'],
+  ['sv_staminalandcost 0', 'Sets the stamina cost of landing to zero.'],
+  ['sv_staminajumpcost 0', 'Sets the stamina cost of jumping to zero.'],
+  ['sv_staminarecoveryrate 0', 'Sets the stamina penalty recovery rate to zero; the zero cap and costs above are what remove the penalty in this preset.'],
+  [SNIPER_BHOP_COMMAND, 'Stops movement acceleration from being scaled by the equipped weapon’s speed. It does not change zoom sensitivity or make all AWP movement identical to knife movement.'],
+  ['sv_airaccelerate 2000', 'Makes air strafing much more responsive than it is under standard settings; 2000 is not a speed multiplier.'],
+  ['give weapon_awp', 'Spawns an AWP in the local player’s session. Pick it up or switch to it if it is not equipped.'],
+] as const;
+
 const SCROLL_BIND = `bind "mwheelup" "+jump"
 bind "mwheeldown" "+jump"`;
 
@@ -64,7 +81,7 @@ const articleSchema = {
   description:
     'Bhop workshop map codes including sniper bhop, console commands for assisted bunny-hopping on private CS2 servers, auto bhop binds, subscribe steps and a safe reset workflow.',
   datePublished: '2026-05-18',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-15',
   author: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -135,7 +152,7 @@ const faqSchema = {
       name: 'What is sniper bhop?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Bhop maps and rulesets played with an AWP or another sniper equipped. On a server you host, sv_accelerate_use_weapon_speed 0 stops the heavier weapon from slowing the hop. It has no effect in matchmaking.',
+        text: 'Bhop maps and rulesets played with an AWP or another sniper equipped. On a server you host, sv_accelerate_use_weapon_speed 0 removes weapon-speed scaling from acceleration. You cannot apply that setting in matchmaking.',
       },
     },
     {
@@ -222,6 +239,116 @@ export default async function BhopConsolePage() {
 
           <div className="prose-invert text-gray-300 space-y-8">
             <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Sniper bhop code: copy this one line</h2>
+              <p>
+                On a local server you host, enable <code>sv_cheats 1</code>, then paste this line
+                to stop the equipped AWP&apos;s weapon-speed setting from scaling acceleration.
+                This line does not enable auto bhop or load a map.
+              </p>
+              <CodeBlock code={SNIPER_BHOP_COMMAND} label="Sniper bhop · private server only" />
+              <p>
+                Looking for a map code instead? There is no single sniper bhop ID. Open the{' '}
+                <a href={SNIPER_BHOP_SEARCH} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+                  Steam Workshop search for sniper bhop
+                </a>{' '}
+                and subscribe to a CS2-compatible upload.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Full AWP bhop preset for a private server</h2>
+              <p>
+                This example adds an AWP to the unrestricted-speed preset. After spawning in a
+                local session you host, paste the whole block into the developer console. Equip
+                the AWP and hold your jump key to test auto bhop. Use the map&apos;s own rules if
+                it already sets up movement for you.
+              </p>
+              <CodeBlock code={AWP_BHOP_PRESET} label="Copy the complete AWP bhop example" />
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">From Workshop subscription to playing in four steps</h2>
+              <ol className="list-decimal pl-6 space-y-2 mt-3">
+                <li>
+                  Open the <a href={SNIPER_BHOP_SEARCH} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">sniper bhop Workshop search</a>{' '}
+                  or pick a map from the list below. Check that the upload supports CS2 rather than legacy CS:GO.
+                </li>
+                <li>Open the map&apos;s Workshop page, click <strong className="text-white">Subscribe</strong>, and let Steam finish downloading it.</li>
+                <li>In CS2, go to <strong className="text-white">Play → Workshop Maps</strong> and select the map from your subscribed list.</li>
+                <li>Start the map. Try its movement settings first; only apply the preset if you host the session and want to override those settings.</li>
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">What each command does and how to undo it</h2>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                {AWP_BHOP_COMMANDS.map(([command, description]) => (
+                  <li key={command}>
+                    <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">{command}</code>{' '}
+                    — {description}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4">
+                Before pasting the preset, enter each <code>sv_</code> variable name without a value
+                and save the console output. To undo the preset in the same session, enter those
+                names with their saved values. For example, if auto bhop was previously off, run{' '}
+                <code>sv_autobunnyhopping 0</code>. Restore <code>sv_cheats</code> last (use{' '}
+                <code>sv_cheats 0</code> if it was off). To undo the weapon grant, drop the AWP or
+                end the session. If you did not save the values, start a fresh standard session
+                instead of guessing a reset block.
+              </p>
+              <p className="mt-3">
+                If you also used the optional binds below, restore your saved wheel and F6 binds.
+                Use <code>unbind &quot;F6&quot;</code>, <code>unbind &quot;mwheelup&quot;</code>, or{' '}
+                <code>unbind &quot;mwheeldown&quot;</code> only for keys that were previously unbound.
+                Remove any matching lines you added to your autoexec so they are not reapplied.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">When sniper bhop commands don&apos;t work</h2>
+              <ol className="list-decimal pl-6 space-y-3 mt-3">
+                <li>
+                  <strong className="text-white">Cheats are off or the command is rejected.</strong>{' '}
+                  Make sure you host the session. Enable the developer console in Settings → Game,
+                  then run <code>sv_cheats 1</code> first. You cannot enable this preset in matchmaking.
+                </li>
+                <li>
+                  <strong className="text-white">Values change after loading a map.</strong>{' '}
+                  Query <code>sv_cheats</code> and <code>sv_autobunnyhopping</code> after the map loads.
+                  A map or server config may override the preset. Reapply it only if you control
+                  the server and mean to replace the map&apos;s rules.
+                </li>
+                <li>
+                  <strong className="text-white">You jump once, but not again.</strong>{' '}
+                  Check that <code>sv_autobunnyhopping</code> is set to 1, then hold a key bound to{' '}
+                  <code>+jump</code>. Rolling the wheel sends separate inputs; it does not hold jump.
+                </li>
+                <li>
+                  <strong className="text-white">No AWP appears or speed is lower than expected.</strong>{' '}
+                  Run <code>give weapon_awp</code> after spawning in the local session, then check
+                  your inventory or the ground. Query <code>sv_maxvelocity</code> and{' '}
+                  <code>sv_airaccelerate</code> to see whether the preset took effect. A higher cap
+                  still will not build speed on its own; you need to air-strafe.
+                </li>
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Warm up your mouse control before aim practice</h2>
+              <p>
+                Start with a minute of smooth tracking in the{' '}
+                <Link href="/tools/aim-trainer-cs2" className="text-blue-400 hover:underline">
+                  CS2 aim trainer
+                </Link>{' '}
+                before opening the game. Focus on steady turns, then practice matching those turns
+                to your strafe keys on the map. The browser drill warms up mouse control; it does
+                not teach jump timing or reproduce AWP zoom sensitivity.
+              </p>
+            </section>
+
+            <section>
               <h2 className="text-2xl font-bold text-white mb-3">Real bhop workshop map codes (including sniper bhop)</h2>
               <p>
                 &ldquo;Bhop map codes&rdquo; are Steam Workshop entries, not strings you type into
@@ -257,7 +384,7 @@ export default async function BhopConsolePage() {
                   bhop upload, so we link the filtered search rather than guess an entry; the same
                   subscribe step applies. Pair it with{' '}
                   <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
-                  on your own server so the AWP doesn&apos;t slow the hop.
+                  on your own server to remove weapon-speed scaling from acceleration.
                 </li>
               </ul>
               <p className="mt-4">
@@ -271,34 +398,6 @@ export default async function BhopConsolePage() {
                 blocks on this page target CS2 (Source 2) convars — check each server&apos;s own
                 settings instead of assuming the presets carry over.
               </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">How to subscribe and open a bhop map</h2>
-              <ol className="list-decimal pl-6 space-y-2 mt-3">
-                <li>
-                  Click a map name above, then press{' '}
-                  <strong className="text-white">Subscribe</strong> on its Steam Workshop page.
-                </li>
-                <li>
-                  In CS2, open the Play menu and choose the Workshop tab; your subscribed maps
-                  appear there. Start the map from that list.
-                </li>
-                <li>
-                  Workshop bhop maps usually set their own movement settings server-side — you
-                  normally don&apos;t need the cheat blocks below on them.
-                </li>
-                <li>
-                  Hosting your own local server instead? Load any map, enable the console
-                  (Settings → Game → Enable Developer Console), then paste the auto bhop command
-                  block below with <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                  first.
-                </li>
-                <li>
-                  sv_cheats resets on every map change — re-run the block, or use the one-key auto
-                  bhop bind further down this page.
-                </li>
-              </ol>
             </section>
 
             <section>
@@ -368,63 +467,6 @@ export default async function BhopConsolePage() {
               </p>
             </section>
 
-            <p>
-              That is where the free tier stops — and it stops at a real boundary, not a paywall:
-              every map code, command block and bind on this page is free to use on your own
-              server. What the paid plan adds is guided movement drilling with progress tracking,
-              which no console block can print into your client. Current plan options and pricing
-              are rendered from the site&apos;s plan contract at the link below — no price is
-              hardcoded on this page.
-            </p>
-
-            <ContentTrainingCTA
-              className="mt-0"
-              sourcePage="bhop_console"
-              title="Warm up your mouse control before movement practice"
-              description="Bhop timing depends on controlled mouse turns. Use the quick warm-up first, then move into your private movement server."
-            />
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-3">What each command actually does</h2>
-              <ul className="list-disc pl-6 space-y-3 mt-3">
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_enablebunnyhopping 1</code>{' '}
-                  — removes the velocity cap that triggers when you land. Without this, the second
-                  jump in a chain slows you to walking speed. The single most important flag.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_autobunnyhopping 1</code>{' '}
-                  — auto-jumps while you hold the jump key. Without it, you have to tap-time the
-                  jump on every single landing frame.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminajumpcost 0</code>{' '}
-                  — sets the stamina penalty for jumping. 0 removes this cost and changes the movement task. Query the active server value before changing it.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminalandcost 0</code>{' '}
-                  — controls landing stamina cost. Zero removes that cost; it is not a competitive-server preset.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_staminamax 0</code>{' '}
-                  — removes the stamina ceiling, so consecutive jumps don&apos;t stack penalty.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_airaccelerate 12</code>{' '}
-                  — controls air acceleration. Our lower preset uses 12; server rules can differ.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_maxvelocity</code>{' '}
-                  — caps player velocity. Raising the cap does not guarantee a particular speed.
-                </li>
-                <li>
-                  <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
-                  — prevents heavier weapons (AWP, M249) from slowing your bhop. Set to 0 so you can
-                  practice with any loadout.
-                </li>
-              </ul>
-            </section>
-
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Does this work in matchmaking?</h2>
               <p>
@@ -467,33 +509,6 @@ export default async function BhopConsolePage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-white mb-3">When commands fail to apply</h2>
-              <ol className="list-decimal pl-6 space-y-3 mt-3">
-                <li>
-                  <strong className="text-white">Console says &ldquo;cannot be set with cheats off&rdquo;.</strong>{' '}
-                  Type <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                  first. Most of the bhop flags are cheat-flagged in CS2&apos;s convar system.
-                </li>
-                <li>
-                  <strong className="text-white">Settings reset on map change.</strong> sv_cheats
-                  resets to 0 between maps. Either rebind your bhop block to a key, or put it in a
-                  config file you exec on map start.
-                </li>
-                <li>
-                  <strong className="text-white">Auto-bhop not actually auto-jumping.</strong> Check
-                  that <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_autobunnyhopping</code>{' '}
-                  is set to 1 and that you&apos;re holding the jump key down — not tapping. The flag
-                  enables continuous jumping while held.
-                </li>
-                <li>
-                  <strong className="text-white">Speed feels slow even with 2000 air accel.</strong>{' '}
-                  Your <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_maxvelocity</code>{' '}
-                  is still 3500 or lower, capping it. Bump to 7000.
-                </li>
-              </ol>
-            </section>
-
-            <section>
               <h2 className="text-2xl font-bold text-white mb-3">FAQ</h2>
 
               <h3 className="text-xl font-semibold text-white mt-6 mb-2">What are bhop map codes in CS2?</h3>
@@ -508,8 +523,7 @@ export default async function BhopConsolePage() {
                 Bhop maps and rulesets played with an AWP or another sniper equipped. On a server
                 you host,{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_accelerate_use_weapon_speed 0</code>{' '}
-                keeps the heavier weapon from slowing the hop. It has no effect in matchmaking
-                either way.
+                removes weapon-speed scaling from acceleration. You cannot apply that setting in matchmaking.
               </p>
 
               <h3 className="text-xl font-semibold text-white mt-6 mb-2">Do these cs2 bhop codes work in CSGO?</h3>
