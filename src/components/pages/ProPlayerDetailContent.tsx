@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { ProPlayer, countryToFlag, getPlayerConfig, getPlayerFaqs, getPlayerCrosshairDescription, proPlayers } from '@/data/pro-players';
 import CopyButton from '@/components/ui/CopyButton';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
@@ -76,6 +77,15 @@ function GearRow({
   );
 }
 
+function SettingRow({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <div className="flex justify-between items-center py-2.5 border-b border-gray-700 last:border-b-0">
+      <span className="text-gray-400">{label}</span>
+      <span className={`font-bold ${accent ? 'text-blue-400' : 'text-white'}`}>{value}</span>
+    </div>
+  );
+}
+
 export default function ProPlayerDetailContent({ player, similarPlayers }: ProPlayerDetailContentProps) {
   const { isPro } = useEntitlements();
   const { t } = useTranslation();
@@ -115,6 +125,683 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
     .filter((p): p is ProPlayer => Boolean(p));
   const m0nesyProfile = proPlayers.find((p) => p.slug === 'm0nesy');
   const donkProfile = proPlayers.find((p) => p.slug === 'donk');
+
+  // m0NESY is rebuilt as a full "m0nesy settings" direct-answer page: the weekly data
+  // shows this URL ranking 20-33 for settings-cluster keywords while the old first
+  // screen only answered sensitivity, so the layout below answers the whole cluster
+  // up front (full settings table as the first screen) and follows the owner-approved
+  // 8-section order: quick answer, mouse, crosshair, autoexec, keyboard, video, gear,
+  // FAQ. Every other player page keeps the original layout untouched.
+  if (isM0nesy) {
+    const zywooProfile = proPlayers.find((p) => p.slug === 'zywoo');
+    const checkedDate = player.lastUpdated === '2026-06' ? (zh ? '2026 年 6 月' : 'June 2026') : player.lastUpdated;
+    const compareRows = [player, donkProfile, zywooProfile].filter((p): p is ProPlayer => Boolean(p));
+    const moreComparisonPlayers = comparisonPlayers.filter((p) => p.slug !== 'donk' && p.slug !== 'zywoo');
+    const tocLinks = [
+      { href: '#m0nesy-mouse', label: zh ? '鼠标' : 'Mouse' },
+      { href: '#m0nesy-crosshair', label: zh ? '准星' : 'Crosshair' },
+      { href: '#m0nesy-autoexec', label: 'autoexec' },
+      { href: '#m0nesy-keyboard', label: zh ? '键盘' : 'Keyboard' },
+      { href: '#m0nesy-video', label: zh ? '视频' : 'Video' },
+      { href: '#m0nesy-gear', label: zh ? '外设' : 'Gear' },
+      { href: '#m0nesy-faq', label: 'FAQ' },
+    ];
+
+    return (
+      <div className="container mx-auto max-w-4xl">
+        {/* Breadcrumb */}
+        <nav className="mb-6 text-sm">
+          <Link href="/pro" className="text-gray-400 hover:text-white">{t('pro_all_players')}</Link>
+          <span className="text-gray-600 mx-2">/</span>
+          <span className="text-white">{player.name}</span>
+        </nav>
+
+        {/* Player header */}
+        <header className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 mb-8 border border-gray-700">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+            <div>
+              <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
+              <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
+                {zh
+                  ? `${player.name} CS2 设置（2026）：灵敏度、DPI、eDPI、准星与配置`
+                  : `${player.name} CS2 settings (2026): sens, DPI, eDPI, crosshair & config`}
+              </h1>
+              <p className="text-gray-400 text-lg mt-2">{player.realName}</p>
+              <div className="flex items-center gap-4 mt-3">
+                <span className="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm font-medium">
+                  {player.team}
+                </span>
+                <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-sm">
+                  {player.role}
+                </span>
+              </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300">
+                {zh
+                  ? `全套设置快照核验于 ${checkedDate}；数值来自公开渠道，请把下面每个数值当作测试起点，逐项复制后在训练器实测。`
+                  : `Full settings snapshot checked ${checkedDate}. Values come from public channels — treat each value below as a test starting point: copy it, then measure it in the trainer.`}
+              </p>
+              <nav aria-label={zh ? '本页目录' : 'On this page'} className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {tocLinks.map((s) => (
+                  <a key={s.href} href={s.href} className="text-blue-400 hover:underline">{s.label}</a>
+                ))}
+              </nav>
+            </div>
+            <div className="flex gap-3">
+              {player.twitter && (
+                <a
+                  href={`https://twitter.com/${player.twitter}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                  title="Twitter"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              )}
+              {player.twitch && (
+                <a
+                  href={`https://twitch.tv/${player.twitch}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-gray-700 hover:bg-purple-600 rounded-lg transition-colors"
+                  title="Twitch"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+          {player.achievements.length > 0 && (
+            <div className="mt-6 pt-6 border-t border-gray-700">
+              <div className="flex flex-wrap gap-2">
+                {player.achievements.map((achievement, i) => (
+                  <span key={i} className="px-3 py-1 bg-yellow-600/20 text-yellow-400 rounded-full text-sm">
+                    {achievement}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </header>
+
+        {/* 1) Quick answer — the full settings table is the first screen */}
+        <section
+          id="m0nesy-quick-answer"
+          aria-label={zh ? 'm0NESY CS2 全套设置直答' : 'm0NESY CS2 settings quick answer'}
+          className="mb-8 rounded-xl border border-blue-500/40 bg-gradient-to-r from-blue-600/15 to-purple-600/15 p-6"
+        >
+          <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <span>⚡</span> {zh ? '1. 全套设置直答' : '1. Full settings — quick answer'}
+          </h2>
+          <p className="text-sm leading-relaxed text-gray-300">
+            {zh
+              ? `m0NESY 现役 CS2 全套设置：灵敏度 ${player.sensitivity}，${player.dpi} DPI，${player.edpi} eDPI，准星为青色经典静态准星、无中点，分辨率 ${player.resolution}（${player.aspectRatio}，${player.scalingMode}）。快照核验于 ${checkedDate}，下表即取即用。`
+              : `m0NESY plays CS2 at ${player.sensitivity} sensitivity on ${player.dpi} DPI (${player.edpi} eDPI), a ${crosshairDesc.toLowerCase()}, and ${player.resolution} ${player.aspectRatio} ${player.scalingMode.toLowerCase()}. Snapshot checked ${checkedDate} — the whole setup is in this table.`}
+          </p>
+          <table className="mt-4 w-full text-sm">
+            <tbody>
+              <tr className="border-b border-white/10">
+                <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">{zh ? '灵敏度 (Sensitivity)' : 'Sensitivity'}</th>
+                <td className="py-2.5 text-right font-bold text-white">{player.sensitivity}</td>
+              </tr>
+              <tr className="border-b border-white/10">
+                <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">DPI</th>
+                <td className="py-2.5 text-right font-bold text-white">{player.dpi}</td>
+              </tr>
+              <tr className="border-b border-white/10">
+                <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">eDPI</th>
+                <td className="py-2.5 text-right font-bold text-blue-400">{player.edpi}</td>
+              </tr>
+              <tr className="border-b border-white/10">
+                <th scope="row" className="py-2.5 pr-4 text-left align-top font-medium text-gray-300">{zh ? '准星代码' : 'Crosshair code'}</th>
+                <td className="py-2.5">
+                  <div className="flex items-center justify-end gap-2">
+                    <code className="text-green-400 text-xs break-all">{player.crosshairCode}</code>
+                    <CopyButton
+                      text={player.crosshairCode}
+                      trackingEvent="copy_crosshair"
+                      trackingParams={{ source: 'pro_player_page', player: player.slug }}
+                    />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">{zh ? '分辨率' : 'Resolution'}</th>
+                <td className="py-2.5 text-right font-bold text-white">
+                  {player.resolution} · {player.aspectRatio} {player.scalingMode}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <Link
+              href="/tools/edpi-calculator"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/edpi-calculator',
+                  tool: 'edpi_calculator',
+                })
+              }
+              className="text-blue-400 hover:underline"
+            >
+              {zh ? '用 eDPI 计算器核对 →' : 'Verify the eDPI in the calculator →'}
+            </Link>
+            <Link
+              href="/tools/aim-trainer-cs2"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/aim-trainer-cs2',
+                  tool: 'aim_trainer',
+                })
+              }
+              className="text-purple-400 hover:underline"
+            >
+              {zh ? '免费网页瞄准训练器实测 →' : 'Test it in the free aim trainer →'}
+            </Link>
+          </div>
+        </section>
+
+        {/* 2) Mouse — sensitivity, DPI, eDPI, cm/360° */}
+        <section id="m0nesy-mouse" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🖱️</span> {zh ? '2. 鼠标：灵敏度、DPI、eDPI、cm/360°' : '2. Mouse: sensitivity, DPI, eDPI, cm/360°'}
+          </h2>
+          <SettingRow label={t('pro_sensitivity')} value={String(player.sensitivity)} />
+          <SettingRow label="DPI" value={String(player.dpi)} />
+          <SettingRow label="eDPI" value={String(player.edpi)} accent />
+          <SettingRow label="cm/360°" value={`${player.cm360.toFixed(2)} cm`} />
+          <SettingRow label={t('pro_zoom_sens')} value={String(player.zoomSensitivity)} />
+          <p className="mt-4 text-sm text-gray-300 leading-relaxed">
+            {zh
+              ? `eDPI = DPI × 游戏内灵敏度 = ${player.dpi} × ${player.sensitivity} = ${player.edpi}，适合在同一游戏内比较鼠标速度；cm/360° 是手移动多少厘米让视角转满 360°，约 ${player.cm360.toFixed(1)} cm，跨游戏比较时看这个数字。`
+              : `eDPI = DPI × in-game sensitivity = ${player.dpi} × ${player.sensitivity} = ${player.edpi}, the standard way to compare mouse speed inside CS2. cm/360° is how many centimeters your hand travels for a full 360° turn — about ${player.cm360.toFixed(1)} cm here — and is the number to compare across games.`}
+          </p>
+          {player.settingsSource && (
+            <p className="mt-3 text-xs text-gray-400">
+              <a href={player.settingsSource.url} target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">Settings source</a>
+              {' '}· Checked {player.settingsSource.checkedAt}. {player.settingsSource.note}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <Link
+              href="/tools/edpi-calculator"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/edpi-calculator',
+                  tool: 'edpi_calculator',
+                })
+              }
+              className="text-blue-400 hover:underline"
+            >
+              {zh ? '用 eDPI 计算器核对自己的数值 →' : 'Check your own numbers in the eDPI calculator →'}
+            </Link>
+            <Link
+              href={`/settings?sens=${player.sensitivity}&dpi=${player.dpi}&source=pro_${player.slug}`}
+              onClick={() =>
+                trackEvent('pro_setup_apply', {
+                  player: player.slug,
+                  sensitivity: player.sensitivity,
+                  dpi: player.dpi,
+                })
+              }
+              className="text-purple-400 hover:underline"
+            >
+              {zh ? '把这套数值应用到浏览器 →' : 'Apply these numbers in the browser →'}
+            </Link>
+          </div>
+        </section>
+
+        {/* 3) Crosshair code — one-click copy */}
+        <section id="m0nesy-crosshair" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎯</span> {zh ? '3. 准星代码（一键复制）' : '3. Crosshair code (one-click copy)'}
+          </h2>
+          <CrosshairCodeNotice code={player.crosshairCode} />
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-20 h-20 shrink-0 bg-gray-900 rounded-lg flex items-center justify-center overflow-hidden">
+              <CrosshairCodePreview code={player.crosshairCode} size={76} background="transparent" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="bg-gray-900 rounded-lg p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <code className="text-green-400 text-sm break-all">{player.crosshairCode}</code>
+                  <CopyButton
+                    text={player.crosshairCode}
+                    trackingEvent="copy_crosshair"
+                    trackingParams={{ source: 'pro_player_page', player: player.slug }}
+                  />
+                </div>
+              </div>
+              <p className="text-gray-400 text-sm mt-2">{crosshairDesc}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <Link
+              href={`/tools/crosshair-generator?code=${encodeURIComponent(player.crosshairCode)}`}
+              onClick={() =>
+                trackEvent('pro_crosshair_edit_click', {
+                  player: player.slug,
+                  source: 'pro_player_page',
+                })
+              }
+              className="text-blue-400 hover:underline"
+            >
+              {zh ? '在准星生成器里微调 →' : 'Edit this crosshair in the generator →'}
+            </Link>
+            <Link
+              href="/crosshairs/pro"
+              onClick={() =>
+                trackEvent('pro_crosshair_library_click', {
+                  player: player.slug,
+                  destination: '/crosshairs/pro',
+                })
+              }
+              className="text-green-400 hover:underline"
+            >
+              {zh ? '对比全部职业选手准星 →' : 'Compare all pro crosshair codes →'}
+            </Link>
+          </div>
+          <p className="text-gray-500 text-xs mt-3">{t('pro_crosshair_tip')}</p>
+        </section>
+
+        {/* 4) autoexec config — one-click copy */}
+        <section id="m0nesy-autoexec" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>⚙️</span> {zh ? `4. ${player.name} autoexec 配置（一键复制）` : `4. ${player.name} autoexec config (one-click copy)`}
+          </h2>
+          <p className="text-sm text-gray-300 leading-relaxed mb-2">
+            {zh
+              ? `配置由上表核验过的设置生成：灵敏度、准星、视角模型一条不落。把内容存为 autoexec.cfg 放进 CS2 的 cfg 目录，并在启动项加 +exec autoexec。`
+              : `Generated from the verified settings above — mouse, crosshair and viewmodel commands in one paste. Save it as autoexec.cfg in CS2's cfg folder and add +exec autoexec to your launch options.`}
+          </p>
+          <CommandCodeBlock code={config} label="autoexec.cfg" commandSlug={`pro-${player.slug}`} />
+          <p className="text-gray-500 text-xs">{t('pro_config_tip')}</p>
+        </section>
+
+        {/* 5) Keyboard — actuation & Rapid Trigger */}
+        <section id="m0nesy-keyboard" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>⌨️</span> {zh ? '5. 键盘：触发键程与 Rapid Trigger 设置' : '5. Keyboard: actuation and Rapid Trigger settings'}
+          </h2>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            {zh
+              ? `快照记录的键盘是 ${player.keyboard}。这是磁轴（Hall 效应）键盘：触发键程与 Rapid Trigger 都在键盘驱动软件里调，CS2 控制台里没有对应命令。`
+              : `The snapshot lists ${player.keyboard}. It is a Hall-effect (analog switch) board, so actuation and Rapid Trigger are tuned in the keyboard driver app — CS2 has no console commands for either.`}
+          </p>
+          <dl className="mt-4 space-y-3 text-sm">
+            <div>
+              <dt className="font-semibold text-white">{zh ? '触发键程（actuation）' : 'Actuation'}</dt>
+              <dd className="mt-1 text-gray-300 leading-relaxed">
+                {zh
+                  ? '按键需要下压多远才触发输入。调浅触发更快，但太浅会让搭在键上的手指误触。'
+                  : 'How far a key must travel before the input registers. Shallower actuation fires taps sooner; too shallow and fingers resting on the keys fire inputs by accident.'}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-white">Rapid Trigger</dt>
+              <dd className="mt-1 text-gray-300 leading-relaxed">
+                {zh
+                  ? '按键回弹的瞬间立即重置，下一次下压不必回到满行程就能再次触发，左右急停与连点比固定键程键盘更快。'
+                  : 'Re-arms the key the instant it starts moving back up, so the next press fires without returning through full travel — counter-strafe taps and repeat presses register faster than on fixed-actuation boards.'}
+              </dd>
+            </div>
+          </dl>
+          <h3 className="mt-5 text-base font-semibold text-white">
+            {zh ? '从零设置的起点数值' : 'Starting points to set it up'}
+          </h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-gray-300 leading-relaxed">
+            <li>
+              {zh
+                ? '在驱动里把移动键（A/D）的基础触发键程设为 0.5–1.5 mm，死亡竞赛打几轮后再小步下调。'
+                : 'In the driver app, set base actuation for the movement keys (A/D) between 0.5 and 1.5 mm; play a few deathmatch rounds, then lower it in small steps.'}
+            </li>
+            <li>
+              {zh
+                ? '为移动键开启 Rapid Trigger，从中等默认值起步；出现误触或「松键没反应」再回调。'
+                : 'Enable Rapid Trigger for the movement keys and start from the default mid setting; retune only if you get accidental inputs or dropped releases.'}
+            </li>
+            <li>
+              {zh
+                ? '买枪、道具等按键保持默认键程并关闭 Rapid Trigger，避免买枪阶段误触。'
+                : 'Keep buy and utility keys on default actuation with Rapid Trigger off so nothing misfires during the buy phase.'}
+            </li>
+            <li>
+              {zh
+                ? '在瞄准训练里做左右急停对比：同一目标距离下比较急停后的第一发命中率，再决定是否沿用。'
+                : 'A/B it in aim training: compare first-bullet accuracy after strafe-stops at the same target distance before committing.'}
+            </li>
+          </ol>
+          <p className="mt-4 text-xs text-gray-500">
+            {zh
+              ? '公开直播与采访显示 m0NESY 使用磁轴键盘并开启 Rapid Trigger，但他每个键的具体数值没有官方公布——网上流传的精确数字多为猜测，按手感微调。'
+              : 'Public streams and interviews show m0NESY playing on a Hall-effect board with Rapid Trigger enabled, but his exact per-key values have never been officially published — treat precise numbers found elsewhere as guesses and tune by feel.'}
+          </p>
+        </section>
+
+        {/* 6) Video settings & viewmodel */}
+        <section id="m0nesy-video" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🖥️</span> {zh ? '6. 视频设置与 Viewmodel' : '6. Video settings and viewmodel'}
+          </h2>
+          <SettingRow label={t('pro_resolution')} value={player.resolution} />
+          <SettingRow label={t('pro_aspect_ratio')} value={player.aspectRatio} />
+          <SettingRow label={t('pro_scaling_mode')} value={player.scalingMode} />
+          {player.viewmodel && (
+            <div className="mt-4 pt-2">
+              <h3 className="text-base font-semibold text-white mb-1">{t('pro_viewmodel')}</h3>
+              <SettingRow label="viewmodel_fov" value={String(player.viewmodel.fov)} />
+              <SettingRow
+                label="viewmodel_offset_x / y / z"
+                value={`${player.viewmodel.offsetX} / ${player.viewmodel.offsetY} / ${player.viewmodel.offsetZ}`}
+              />
+              {player.viewmodel?.presetPos !== undefined && (
+                <SettingRow label="viewmodel_presetpos" value={String(player.viewmodel.presetPos)} />
+              )}
+            </div>
+          )}
+          <p className="mt-4 text-sm text-gray-300 leading-relaxed">
+            {player.scalingMode.toLowerCase() === 'stretched'
+              ? (zh
+                ? `拉伸模式会把 ${player.resolution} 横向铺满屏幕：人物模型显得更宽，代价是比 16:9 更窄的视野。想与 m0NESY 同屏对比，就按 ${player.resolution}（${player.aspectRatio}，${player.scalingMode}）原样设置。`
+                : `Stretched mode fills the 16:9 panel by widening ${player.resolution} horizontally: models read wider, at the cost of a narrower field of view than 16:9. To compare like-for-like with m0NESY, match ${player.resolution} (${player.aspectRatio}, ${player.scalingMode}) exactly.`)
+              : (zh
+                ? `按 ${player.resolution}（${player.aspectRatio}，${player.scalingMode}）设置即可与 m0NESY 同屏对比。`
+                : `Match ${player.resolution} (${player.aspectRatio}, ${player.scalingMode}) to compare like-for-like with m0NESY.`)}
+          </p>
+          <p className="mt-3 text-sm">
+            <Link
+              href="/tools/viewmodel-generator"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/viewmodel-generator',
+                  tool: 'viewmodel_generator',
+                })
+              }
+              className="text-blue-400 hover:underline"
+            >
+              {zh ? '在 Viewmodel 生成器里预览调整 →' : 'Preview and adjust it in the viewmodel generator →'}
+            </Link>
+          </p>
+        </section>
+
+        {/* 7) Gear list */}
+        <section id="m0nesy-gear" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎮</span> {zh ? `7. ${player.name} 外设清单` : `7. ${player.name} gear list`}
+          </h2>
+          <p className="text-sm text-gray-400 mb-4 leading-relaxed">
+            {zh
+              ? `${player.name} 公开使用的整套外设。每个链接打开 Amazon 搜索结果，方便对比在售型号、评价与库存后再决定。`
+              : `The full reported setup. Each link opens Amazon search results for the gear name so you can compare current listings, reviews and availability before buying.`}
+          </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            <GearRow label={t('pro_mouse')} value={player.mouse} gearType="mouse" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mouse} />
+            <GearRow label={t('pro_mousepad')} value={player.mousepad} gearType="mousepad" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mousepad} />
+            <GearRow label={t('pro_keyboard')} value={player.keyboard} gearType="keyboard" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.keyboard} />
+            <GearRow label={t('pro_monitor')} value={player.monitor} gearType="monitor" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.monitor} />
+            <div className="md:col-span-2">
+              <GearRow label={t('pro_headset')} value={player.headset} gearType="headset" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.headset} />
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 mt-4">
+            Product links go to Amazon. As an Amazon Associate we may earn from qualifying purchases at no extra cost to you. Gear data can change, so verify the exact model and seller before checkout.
+          </p>
+        </section>
+
+        {/* 8) FAQ + donk / ZywOo comparison — visible FAQ mirrors the FAQPage JSON-LD in the route */}
+        <section id="m0nesy-faq" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
+          <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+            <span>❓</span> {zh ? '8. 常见问题' : '8. FAQ'}
+          </h2>
+          {faqs.length > 0 && (
+            <div className="space-y-5">
+              {faqs.map((faq, i) => (
+                <div key={i}>
+                  <h3 className="text-base font-semibold text-white mb-1.5">{faq.q}</h3>
+                  <p className="break-all text-gray-300 leading-relaxed text-sm">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <h3 className="mt-8 text-lg font-semibold text-white">
+            {zh ? '与 donk、ZywOo 的灵敏度对比' : 'm0NESY vs. donk and ZywOo'}
+          </h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-700 text-left text-gray-400">
+                  <th scope="col" className="py-2 pr-4 font-medium">{zh ? '选手' : 'Player'}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{zh ? '灵敏度 @ DPI' : 'Sens @ DPI'}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">eDPI</th>
+                  <th scope="col" className="py-2 font-medium">cm/360°</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compareRows.map((p) => (
+                  <tr key={p.slug} className="border-b border-gray-800 last:border-b-0">
+                    <th scope="row" className="py-2.5 pr-4 text-left font-semibold">
+                      {p.slug === player.slug ? (
+                        <span className="text-white">{p.name}</span>
+                      ) : (
+                        <Link
+                          href={`/pro/${p.slug}`}
+                          onClick={() =>
+                            trackEvent('pro_similar_player_click', {
+                              from_player: player.slug,
+                              to_player: p.slug,
+                            })
+                          }
+                          className="text-blue-400 hover:underline"
+                        >
+                          {p.name}
+                        </Link>
+                      )}
+                    </th>
+                    <td className="py-2.5 pr-4 text-gray-300">{p.sensitivity} @ {p.dpi}</td>
+                    <td className="py-2.5 pr-4 text-gray-300">{p.edpi}</td>
+                    <td className="py-2.5 text-gray-300">{p.cm360.toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-gray-300 leading-relaxed">
+            {zh
+              ? `m0NESY 的 ${player.edpi} eDPI 在狙击手里属于偏快的一档：高于 ZywOo 这类 800 上下的标准狙击设置，仍保留开镜跟枪的精度；步枪手里与他最接近的是 donk。各选手快照核验时间不同，比较时以各自页面标注的日期为准。`
+              : `m0NESY's ${player.edpi} eDPI sits on the fast side of the AWPer range — above standard sniper setups around 800 eDPI like ZywOo's, while keeping scoped tracking precise. Among riflers, donk's eDPI is the closest to his. Each snapshot is checked at a different time, so compare using the dates on each page.`}
+          </p>
+          {moreComparisonPlayers.length > 0 && (
+            <p className="mt-3 text-sm text-gray-300">
+              {zh ? '更多对比：' : 'More comparisons: '}
+              {moreComparisonPlayers.map((p, i) => (
+                <span key={p.slug}>
+                  {i > 0 && ' · '}
+                  <Link
+                    href={`/pro/${p.slug}`}
+                    onClick={() =>
+                      trackEvent('pro_similar_player_click', {
+                        from_player: player.slug,
+                        to_player: p.slug,
+                      })
+                    }
+                    className="text-blue-400 hover:underline"
+                  >
+                    {p.name} — {p.edpi} eDPI
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+        </section>
+
+        {/* Closing conversion: copy above → verify eDPI → test in the trainer */}
+        <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">
+          <h2 className="text-lg font-bold text-white">
+            {zh ? '复制完就实测' : 'Copied it? Now test it'}
+          </h2>
+          <p className="mt-2 text-sm text-gray-300">
+            {zh
+              ? `把准星代码和 autoexec 粘进游戏，用 eDPI 计算器核对 ${player.edpi}，再到免费网页瞄准训练器用同一数值跑几轮，与你现在的设置对比命中率。`
+              : `Paste the crosshair code and autoexec into CS2, verify the ${player.edpi} eDPI with the calculator, then run a few rounds in the free web aim trainer with the exact same numbers and compare accuracy against your current setup.`}
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <Link
+              href="/tools/edpi-calculator"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/edpi-calculator',
+                  tool: 'edpi_calculator',
+                })
+              }
+              className="rounded-lg border border-blue-400/30 bg-gray-950/35 px-4 py-3 text-center font-semibold text-blue-100 transition-colors hover:border-blue-300 hover:bg-blue-500/10"
+            >
+              {zh ? `核对 ${player.edpi} eDPI` : `Check ${player.edpi} eDPI`}
+            </Link>
+            <Link
+              href="/tools/aim-trainer-cs2"
+              onClick={() =>
+                trackEvent('pro_settings_tool_click', {
+                  player: player.slug,
+                  destination: '/tools/aim-trainer-cs2',
+                  tool: 'aim_trainer',
+                })
+              }
+              className="rounded-lg bg-blue-600 px-4 py-3 text-center font-semibold transition-colors hover:bg-blue-500"
+            >
+              {zh ? '免费瞄准训练器实测' : 'Test in the free aim trainer'}
+            </Link>
+            <Link
+              href={`/settings?sens=${player.sensitivity}&dpi=${player.dpi}&source=pro_${player.slug}`}
+              onClick={() =>
+                trackEvent('pro_setup_apply', {
+                  player: player.slug,
+                  sensitivity: player.sensitivity,
+                  dpi: player.dpi,
+                })
+              }
+              className="rounded-lg border border-purple-400/30 bg-gray-950/35 px-4 py-3 text-center font-semibold text-purple-100 transition-colors hover:border-purple-300 hover:bg-purple-500/10"
+            >
+              {zh ? '应用到浏览器' : 'Apply in the browser'}
+            </Link>
+          </div>
+        </div>
+
+        {/* Pro-settings hub: donk and m0NESY interlink */}
+        <nav aria-label={zh ? '职业选手参数区' : 'Pro settings hub'} className="mb-8 pt-4 border-t border-gray-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+            {zh ? '职业选手参数区' : 'Pro settings hub'}
+          </p>
+          <div className="flex flex-wrap gap-4 text-sm">
+            {proPlayers
+              .filter((p) => (p.slug === 'donk' || p.slug === 'm0nesy') && p.slug !== player.slug)
+              .map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/pro/${p.slug}`}
+                  onClick={() =>
+                    trackEvent('pro_similar_player_click', {
+                      from_player: player.slug,
+                      to_player: p.slug,
+                    })
+                  }
+                  className="text-blue-400 hover:underline"
+                >
+                  {p.name} — {p.sensitivity} @ {p.dpi} DPI · {p.edpi} eDPI
+                </Link>
+              ))}
+          </div>
+        </nav>
+
+        <AdsterraAdSlot className="mb-8" />
+
+        {player.launchOptions && (
+          <div className="bg-gray-800 rounded-xl p-6 mb-8">
+            <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
+              <span>🚀</span> {player.name} {t('pro_launch_options')}
+            </h2>
+            <div className="bg-gray-900 rounded-lg p-4 flex items-center justify-between gap-3">
+              <code className="text-green-400 text-sm break-all font-mono">{player.launchOptions}</code>
+              <CopyButton
+                text={player.launchOptions}
+                trackingEvent="copy_launch_options"
+                trackingParams={{ source: 'pro_player_page', player: player.slug }}
+              />
+            </div>
+            <p className="text-gray-500 text-xs mt-3">
+              Steam → right-click CS2 → Properties → Launch Options → paste.
+            </p>
+          </div>
+        )}
+
+        {player.analysis && (
+          <div className="bg-gray-800 rounded-xl p-6 md:p-8 mb-8">
+            <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
+              <span>📖</span> {zh ? `关于 ${player.name} 的设置` : `About ${player.name}'s setup`}
+            </h2>
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-2">Playstyle</h3>
+                <p className="text-gray-300 leading-relaxed">{player.analysis.playstyle}</p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-2">Why These Settings</h3>
+                <p className="text-gray-300 leading-relaxed">{player.analysis.settingsContext}</p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-2">Who Should Try This</h3>
+                <p className="text-gray-300 leading-relaxed">{player.analysis.suitableFor}</p>
+              </div>
+              {player.analysis.careerHighlights && (
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Career Highlights</h3>
+                  <p className="text-gray-300 leading-relaxed">{player.analysis.careerHighlights}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Similar players */}
+        {similarPlayers.length > 0 && (
+          <div>
+            <h2 className="text-lg font-bold mb-4">{t('pro_similar_players')}</h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {similarPlayers.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/pro/${p.slug}`}
+                  onClick={() =>
+                    trackEvent('pro_similar_player_click', {
+                      from_player: player.slug,
+                      to_player: p.slug,
+                    })
+                  }
+                  className="bg-gray-800 rounded-xl p-4 hover:bg-gray-700 transition-colors"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <span>{countryToFlag(p.country)}</span>
+                    <span className="font-bold text-white">{p.name}</span>
+                  </div>
+                  <div className="text-sm text-gray-400">{p.team}</div>
+                  <div className="text-sm text-gray-500 mt-1">eDPI: {p.edpi}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto max-w-4xl">
