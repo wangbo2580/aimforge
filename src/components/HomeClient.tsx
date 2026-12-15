@@ -200,6 +200,9 @@ export default function HomeClient() {
                 <h3 className="font-bold mb-1 group-hover:text-blue-400">{t('resources_guides')}</h3>
                 <p className="text-sm text-gray-400">{t('resources_guides_desc')}</p>
               </Link>
+              <Link href="/tools/aim-trainer-cs2" className="text-blue-400 hover:underline">
+                aim trainer
+              </Link>
             </div>
 
             <div className="mt-8 rounded-2xl border border-green-500/30 bg-green-500/10 p-6">
