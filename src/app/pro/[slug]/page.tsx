@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import ProPlayerDetailContent from '@/components/pages/ProPlayerDetailContent';
 import { getPlayerBySlug, getAllPlayerSlugs, proPlayers, getPlayerFaqs } from '@/data/pro-players';
@@ -163,26 +164,149 @@ export default async function ProPlayerPage({ params }: Props) {
           >
             <h2 className="text-xs font-semibold uppercase tracking-wide text-blue-300">\              donk CS2 sensitivity — quick answer
             </h2>
-            <div className="mt-4 grid grid-cols-3 gap-4 text-center">
-              <div>
-                <div className="text-3xl font-extrabold text-white">{player.sensitivity}</div>
-                <div className="mt-1 text-sm text-gray-400">Sensitivity</div>
-              </div>
-              <div>
-                <div className="text-3xl font-extrabold text-white">{player.dpi}</div>
-                <div className="mt-1 text-sm text-gray-400">DPI</div>
-              </div>
-              <div>
-                <div className="text-3xl font-extrabold text-blue-400">{player.edpi}</div>
-                <div className="mt-1 text-sm text-gray-400">eDPI</div>
-              </div>
-            </div>
+            <table className="mt-4 w-full text-sm">
+              <caption className="sr-only">donk CS2 sensitivity, DPI, eDPI and crosshair code</caption>
+              <tbody>
+                <tr className="border-b border-white/10">
+                  <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">Sensitivity</th>
+                  <td className="py-2.5 text-right font-bold text-white">{player.sensitivity}</td>
+                </tr>
+                <tr className="border-b border-white/10">
+                  <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">DPI</th>
+                  <td className="py-2.5 text-right font-bold text-white">{player.dpi}</td>
+                </tr>
+                <tr className="border-b border-white/10">
+                  <th scope="row" className="py-2.5 pr-4 text-left font-medium text-gray-300">eDPI</th>
+                  <td className="py-2.5 text-right font-bold text-blue-400">{player.edpi}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-2.5 pr-4 text-left align-top font-medium text-gray-300">Crosshair code</th>
+                  <td className="py-2.5 text-right">
+                    <code className="text-green-400 text-xs break-all">{player.crosshairCode}</code>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
             <p className="mt-4 text-sm text-gray-300">
               donk plays CS2 at {player.sensitivity} sensitivity on {player.dpi} DPI — exactly{' '}
               {player.edpi} eDPI ({player.cm360.toFixed(1)} cm/360°), checked{' '}
               {player.lastUpdated === '2026-06' ? 'June 2026' : player.lastUpdated}.
             </p>
           </section>
+        )}
+        {player.slug === 'donk' && (
+          <div className="container mx-auto max-w-4xl space-y-8 mb-8">
+            <section
+              id="donk-sensitivity-converter"
+              aria-label="Convert donk sensitivity to your own DPI"
+              className="bg-gray-800 rounded-xl p-6 md:p-8"
+            >
+              <h2 className="text-xl font-bold text-white mb-3">Convert donk sensitivity to your DPI in 3 steps</h2>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                donk plays CS2 at {player.sensitivity} sensitivity on {player.dpi} DPI ({player.edpi} eDPI, about{' '}
+                {player.cm360.toFixed(1)} cm per 360°). You do not need his exact DPI to match donk sens — you need
+                the same turn distance. Three steps:
+              </p>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-gray-300 leading-relaxed">
+                <li>
+                  <Link href="/tools/sensitivity-converter" className="text-blue-400 hover:underline">
+                    Open the sensitivity converter
+                  </Link>
+                  , select CS2, and enter {player.dpi} DPI and {player.sensitivity} sensitivity. Note the turn
+                  distance of about {player.cm360.toFixed(1)} cm/360°.
+                </li>
+                <li>
+                  Divide donk&apos;s eDPI ({player.edpi}) by your own mouse DPI. At 400 DPI that gives{' '}
+                  {player.edpi / 400} sensitivity; at 1600 DPI it gives {(player.edpi / 1600).toFixed(2)}. donk
+                  sensitivity CS2 values scale cleanly this way because turn distance depends on the DPI ×
+                  sensitivity product, not either number alone.
+                </li>
+                <li>
+                  Enter your DPI and the new sensitivity back in the converter and confirm the turn distance is
+                  still about {player.cm360.toFixed(1)} cm/360°, then set that number in CS2. Set zoom sensitivity
+                  separately.
+                </li>
+              </ol>
+            </section>
+
+            <section id="donk-why-this-sensitivity" className="bg-gray-800 rounded-xl p-6 md:p-8">
+              <h2 className="text-xl font-bold text-white mb-3">
+                Why donk uses {player.sensitivity} @ {player.dpi} DPI: tracking style and view speed
+              </h2>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                {player.edpi} eDPI puts donk in the faster half of the pro rifle range — about{' '}
+                {player.cm360.toFixed(1)} cm per 360°. That view speed matches how he plays: entry swings, wide
+                shoulder peeks, and spray transfers need a crosshair that crosses a target quickly without a full
+                arm throw. It is still slow enough that his one-taps at range stay precise, which is exactly the
+                trade an entry fragger wants.
+              </p>
+              <p className="mt-3 text-sm text-gray-300 leading-relaxed">
+                If you play a slower, position-first style, donks sensitivity will feel fast; treat it as a test
+                baseline, not a prescription.
+              </p>
+            </section>
+
+            <section id="donk-cfg" className="bg-gray-800 rounded-xl p-6 md:p-8">
+              <h2 className="text-xl font-bold text-white mb-3">Copy donk&apos;s settings into your local cfg</h2>
+              <p className="text-sm text-gray-300 leading-relaxed mb-3">
+                Three lines cover his mouse settings — DPI is set in your mouse software, not the cfg:
+              </p>
+              <pre className="bg-gray-900 rounded-lg p-4 text-green-400 text-xs sm:text-sm whitespace-pre-wrap break-all leading-relaxed font-mono">
+{`// donk: ${player.dpi} DPI is set in your mouse software, not here
+sensitivity "${player.sensitivity}"
+zoom_sensitivity_ratio_mouse "${player.zoomSensitivity}"`}
+              </pre>
+            </section>
+
+            <section id="donk-sens-faq" className="bg-gray-800 rounded-xl p-6 md:p-8">
+              <h2 className="text-xl font-bold text-white mb-3">donk sens FAQ</h2>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-base font-semibold text-white mb-1">Which DPI steps does donk use?</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Public sources have consistently listed {player.dpi} DPI. Changes in donk&apos;s eDPI over time
+                    come from in-game sensitivity adjustments, not from switching between DPI stages.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-white mb-1">What crosshair does donk use?</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    A static green cross with length 3, thickness 2 and gap 1. The code in the table above is
+                    reconstructed from those published parameters in the current CS2 container — it is not a live
+                    in-game capture, so check how it looks after importing.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-white mb-1">
+                    Whether you searched donk sens, donks sensitivity, or sensitivity donk — what are the numbers?
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    All of those queries point to the same snapshot: {player.sensitivity} sensitivity at{' '}
+                    {player.dpi} DPI, {player.edpi} eDPI, about {player.cm360.toFixed(1)} cm/360°, checked{' '}
+                    {player.lastUpdated}. The crosshair code, cfg lines and gear details are elsewhere on this page.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section
+              id="donk-warmup-handoff"
+              className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 border border-blue-500/30"
+            >
+              <h2 className="text-lg font-bold text-white">Copied donk&apos;s settings? Run the 90-second check</h2>
+              <p className="mt-2 text-sm text-gray-300 leading-relaxed">
+                Paste the sensitivity into CS2 (or into the cfg lines above), then run the free browser warm-up and
+                enter the same numbers in its settings. Gridshot, Tracking and Flicking take about five minutes and
+                show whether donk&apos;s view speed fits your hand before you queue a real match.
+              </p>
+              <Link
+                href="/play/warmup"
+                className="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-500"
+              >
+                Open the /play/warmup check
+              </Link>
+            </section>
+          </div>
         )}
         <ProPlayerDetailContent player={player} similarPlayers={similarPlayers} />
       </main>
