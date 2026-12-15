@@ -215,7 +215,8 @@ export default function HomeClient() {
                     Copy a CS2 pro crosshair, then warm up with the same setup
                   </h3>
                   <p className="mt-2 text-sm text-gray-300">
-                    Browse pro and dot crosshair codes, edit the share code if needed, then test
+                    Browse pro and dot crosshair codes, including the{' '}
+                    <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-300 hover:underline">cs2 dot crosshair code</Link>, edit the share code if needed, then test
                     precision, tracking, and flicking before queueing.
                   </p>
                 </div>
@@ -552,7 +553,10 @@ export default function HomeClient() {
                 <Link href="/maps/aim-training" className="text-blue-400 hover:underline">
                   CS2 workshop aim maps
                 </Link>
-                .
+                , or build utility reps with{' '}
+                <Link href="/guides/grenade-practice-cs2" className="text-blue-400 hover:underline">cs2 grenade practice</Link>.
+                <span className="block mt-3">If you feel stuck, start with{' '}
+                <Link href="/guides/why-not-ranking-up-cs2" className="text-blue-400 hover:underline">why not ranking up in cs2</Link> for a broader checklist.</span>
               </p>
               <p className="mt-3">
                 Start with the 90-second check, set your sensitivity, and review the weakest signal.
@@ -565,7 +569,8 @@ export default function HomeClient() {
                 <Link href="/pro" className="text-blue-400 hover:underline">
                   pro database
                 </Link>{' '}
-                has 30+ players with full configs and one-click apply.
+                has 30+ players with full configs and one-click apply, including{' '}
+                <Link href="/pro/brollan" className="text-blue-400 hover:underline">brollan settings</Link>.
               </p>
             </div>
 
