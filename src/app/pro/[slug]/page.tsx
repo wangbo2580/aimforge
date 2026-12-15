@@ -31,11 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Length budget ~60 chars; longest player name + team still fits.
   // donk gets an exact-value title: the "donk sensitivity" cluster converts poorly on vague
   // titles, so the title states the exact number searchers want, plus the year for freshness.
+  // m0nesy ranks for the whole "m0nesy settings" cluster (positions 20-33) while the old
+  // title only answered sensitivity, so its title now leads with Settings and the full
+  // number set, matching the 8-section direct-answer layout rendered on the page.
   const isM0nesy = player.slug === 'm0nesy';
   const title = isDonk
     ? 'donk Sensitivity in CS2 (2026): 1.25 @ 800 DPI, 1000 eDPI'
     : isM0nesy
-    ? 'm0NESY CS2 Sensitivity (2026): 2.3 @ 400 DPI — 920 eDPI'
+    ? 'm0NESY CS2 Settings (2026): 2.3 Sens @ 400 DPI, 920 eDPI'
     : isS1mple
     ? `${player.name} CS2 Sensitivity: ${sens} @ ${dpi} DPI (${player.edpi} eDPI)`
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
@@ -44,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = isDonk
     ? "donk plays CS2 at 1.25 sens, 800 DPI (1000 eDPI, 41.6 cm/360°), checked 2026-10-09. Copy his crosshair and config, compare with yours, test in the free trainer."
     : isM0nesy
-    ? "m0NESY plays CS2 at 2.3 sens on 400 DPI (920 eDPI), checked 2026-10-09. Copy his crosshair and config, compare with your own setup, then test it in our trainer."
+    ? `m0NESY's full CS2 settings: ${player.sensitivity} sens @ ${player.dpi} DPI (${player.edpi} eDPI, ${player.resolution} ${player.scalingMode.toLowerCase()}). Copy the crosshair code and autoexec config, then test them free.`
     : isS1mple
     ? `Checked ${checkedLabel}: ${player.name} uses ${sens} sensitivity at ${dpi} DPI (${player.edpi} eDPI, ${cm360} cm/360°). Copy the crosshair and config, compare, then test the setup.`
     : `${player.name} uses ${sens} sens at ${dpi} DPI (${cm360} cm/360°) for ${player.team}. Copy the current crosshair and config, compare gear, then test the setup in a CS2 aim routine.`;
