@@ -229,6 +229,53 @@ const directAnswerCommands: {
   },
 ];
 
+const extendedPracticeGroups: {
+  titleZh: string;
+  titleEn: string;
+  lines: [command: string, purposeZh: string, purposeEn: string, access: 'host' | 'cheats'][];
+}[] = [
+  {
+    titleZh: '回合与重生',
+    titleEn: 'Rounds and respawns',
+    lines: [
+      ['sv_cheats 1', '开启后续调试辅助', 'Enable the practice helpers below', 'host'],
+      ['mp_freezetime 0', '取消开局冻结时间', 'Remove the start-of-round freeze', 'host'],
+      ['mp_roundtime 60', '延长通用回合计时', 'Extend the general round timer', 'host'],
+      ['mp_roundtime_defuse 60', '延长拆弹模式回合计时', 'Extend the bomb-defusal round timer', 'host'],
+      ['mp_limitteams 0', '取消队伍人数差限制', 'Remove the team-size difference limit', 'host'],
+      ['mp_autoteambalance 0', '关闭自动平衡队伍', 'Turn off automatic team balancing', 'host'],
+      ['mp_respawn_on_death_ct 1', '让 CT 死亡后重生', 'Respawn CT players after death', 'host'],
+      ['mp_respawn_on_death_t 1', '让 T 死亡后重生', 'Respawn T players after death', 'host'],
+    ],
+  },
+  {
+    titleZh: '购买、弹药与机器人',
+    titleEn: 'Buying, ammo, and bots',
+    lines: [
+      ['mp_buytime 9999', '延长购买时间', 'Extend the buy window', 'host'],
+      ['mp_buy_anywhere 1', '允许两队在购买区外购买', 'Let both teams buy outside buy zones', 'host'],
+      ['sv_infinite_ammo 1', '练习时不消耗弹药', 'Practice without depleting ammo', 'cheats'],
+      ['ammo_grenade_limit_total 5', '将可携带的投掷物总数设为 5', 'Set the total grenade carry limit to five', 'host'],
+      ['bot_kick', '先移除现有机器人', 'Remove existing bots first', 'host'],
+      ['bot_add_ct', '尝试添加一名 CT 机器人', 'Try to add one CT bot', 'host'],
+      ['bot_stop 1', '让机器人停止移动', 'Stop bots from moving', 'cheats'],
+    ],
+  },
+  {
+    titleZh: '投掷预览与弹着点',
+    titleEn: 'Grenade preview and bullet impacts',
+    lines: [
+      ['sv_grenade_trajectory_prac_pipreview 1', '开启投掷物画中画预览', 'Enable the picture-in-picture grenade preview', 'cheats'],
+      ['sv_showimpacts 1', '显示弹着点', 'Show bullet impact markers', 'cheats'],
+      ['sv_showimpacts_time 5', '让弹着点标记保留 5 秒', 'Keep impact markers visible for five seconds', 'cheats'],
+    ],
+  },
+];
+
+const extendedPracticeConfig = extendedPracticeGroups
+  .map(({ titleEn, lines }) => `// ${titleEn}\n${lines.map(([command]) => command).join('\n')}`)
+  .join('\n\n');
+
 export default async function CommandsHubPage() {
   const zh = (await cookies()).get('aimforge-locale')?.value === 'zh';
   const localizedCommands: Record<string, { title: string; description: string }> = {
@@ -383,6 +430,99 @@ export default async function CommandsHubPage() {
             <h2 className="mt-2 text-2xl font-bold text-white">{zh ? '复制一次，即可练枪线、投掷物和跑图' : 'Copy once for aim feedback, grenades, and map movement'}</h2>
             <PracticeConfigWorkbench zh={zh} />
           </section>
+
+          <div className="mb-12 space-y-8 rounded-2xl border border-blue-500/30 bg-gray-900 p-6 text-sm leading-relaxed text-gray-300">
+            <section id="extended-practice-command-list" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? '完整分组命令清单：十条核心之外的常用命令，整段可复制' : 'Full grouped command list: copy one block with more than the core ten'}</h2>
+              <p className="mt-3">{zh ? '这份 cs2 practice commands 清单在核心十条之外，补上了购买、队伍平衡、补充机器人和反馈时长设置。按回合、补给与机器人、反馈分组，可整段复制进练习配置。' : 'This cs2 practice commands block goes beyond the core ten with buy rules, team balancing, bot setup, and feedback duration. Copy all three groups into a single practice config.'}</p>
+              <p className="mt-2">{zh ? '只在你控制的离线地图或私人服务器中使用。先备份配置，在空白练习地图运行：整段会移除所有现有机器人并尝试添加一个 CT，不会改按键或主动重开回合。不想改机器人时，删掉对应三行。' : 'Use only on an offline map or private server you control. Back up your config and start on a fresh practice map: the full block removes all existing bots and tries to add one CT. It does not change binds or explicitly restart the round. Delete the three bot lines if you want to leave bots alone.'}</p>
+              <CommandCodeBlock
+                commandSlug="cheats-commands-list"
+                label={zh ? '复制完整 prac.cfg 指令块' : 'Copy the full prac.cfg block'}
+                code={extendedPracticeConfig}
+              />
+            </section>
+
+            <section id="extended-command-availability" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? '每条命令现行版本可用性标注' : 'Current CS2 availability, command by command'}</h2>
+              <p className="mt-3">{zh ? '下表标注 CS2 私人练习中的使用条件，不代表匹配可用。服务器模式可能限制购买、重生或机器人的行为；本站未在当前客户端逐条实测，请在自己的地图中核对效果。' : 'The labels describe use in private CS2 practice, not matchmaking. The selected game mode can limit buying, respawns, or bots. These lines have not been individually tested in the current client; verify the effects on your own map.'}</p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead><tr className="border-b border-gray-700 text-white">
+                    <th scope="col" className="py-2 pr-4">{zh ? '指令' : 'Command'}</th>
+                    <th scope="col" className="py-2 pr-4">{zh ? '作用' : 'What it does'}</th>
+                    <th scope="col" className="py-2">{zh ? 'CS2 使用条件' : 'CS2 requirement'}</th>
+                  </tr></thead>
+                  <tbody>
+                    {extendedPracticeGroups.flatMap(({ lines }) => lines.map(([command, purposeZh, purposeEn, access]) => (
+                      <tr key={command} className="border-b border-gray-800 align-top">
+                        <th scope="row" className="py-2 pr-4 font-normal text-green-400"><code>{command}</code></th>
+                        <td className="py-2 pr-4">{zh ? purposeZh : purposeEn}</td>
+                        <td className="py-2">{access === 'cheats' ? (zh ? '私人练习；需先开启 sv_cheats 1' : 'Private practice; requires sv_cheats 1') : (zh ? '私人练习；需服务器控制权' : 'Private practice; requires server control')}</td>
+                      </tr>
+                    )))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="exec-prac-setup" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? '保存为 prac.cfg 并在控制台 exec prac 加载的步骤' : 'Save as prac.cfg and load it with exec prac'}</h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-6">
+                <li>{zh ? '在 Steam 库中右键点击 Counter-Strike 2 → 管理 → 浏览本地文件，再打开 ' : 'In your Steam library, right-click Counter-Strike 2 → Manage → Browse local files, then open '}<code>game/csgo/cfg</code>{zh ? '。' : '.'}</li>
+                <li>{zh ? '把完整指令块粘贴到纯文本编辑器，每条保留一行，另存为 ' : 'Paste the full block into a plain-text editor, keep one command per line, and save it as '}<code>prac.cfg</code>{zh ? '。如果有文件类型选项，选“所有文件”；先备份已有同名文件。' : '. If the editor has a file type picker, choose “All files.” Back up any existing file with that name first.'}</li>
+                <li>{zh ? '在游戏设置中启用开发者控制台，进入自己主持的离线练习地图，再打开控制台输入 ' : 'Enable the developer console in game settings, load an offline practice map you host, then open the console and enter '}<code>exec prac</code>{zh ? '。如果是独立私服，把文件放在服务器的 cfg 目录，并通过有权限的服务端控制台执行，而不是在普通客户端执行。' : '. On a dedicated private server, place the file in the server’s cfg directory and run it from an authorized server console rather than a regular client.'}</li>
+                <li>{zh ? '查询 sv_infinite_ammo 确认设为 1，再试投一次道具。换图后若设置恢复默认，重新运行配置；注意每次加载都会再次执行机器人清场。' : 'Query sv_infinite_ammo to confirm it is set to 1, then throw a grenade to check the preview. Rerun the file if the next map resets your settings; every load runs the bot cleanup again.'}</li>
+              </ol>
+            </section>
+
+            <section id="exec-prac-troubleshooting" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? 'exec prac 报错与版本差异对照' : 'exec prac errors and CS:GO-to-CS2 differences'}</h2>
+              <dl className="mt-3 space-y-3">
+                <div><dt className="font-semibold text-white">{zh ? '找不到 prac.cfg（couldn’t exec / unable to read file）' : 'File not found (couldn’t exec / unable to read file)'}</dt><dd>{zh ? '确认文件在当前安装的 game/csgo/cfg 内，而不是旧 CS:GO 教程里直接位于安装根目录下的 csgo/cfg。显示文件扩展名，排除 prac.cfg.txt。独立服务器不会读取你电脑上的文件。' : 'Check the active install’s game/csgo/cfg folder, not the root-level csgo/cfg path shown in older CS:GO guides. Show file extensions and rule out prac.cfg.txt. A dedicated server cannot read the file on your PC.'}</dd></div>
+                <div><dt className="font-semibold text-white">{zh ? '文件读到了，但某条提示 Unknown command' : 'The file loads, but a line says Unknown command'}</dt><dd>{zh ? '如果是从 csgo training commands 或 csgo practice commands 教程迁来的文件，先找出报错的那一行。旧版 sv_grenade_trajectory 不是本清单的 CS2 画中画开关；要看练习预览，改用 sv_grenade_trajectory_prac_pipreview 1。' : 'If you migrated a file from a guide to csgo training commands or csgo practice commands, identify the exact line that failed. The old sv_grenade_trajectory is not CS2’s picture-in-picture switch; for the practice preview, use sv_grenade_trajectory_prac_pipreview 1.'}</dd></div>
+                <div><dt className="font-semibold text-white">{zh ? 'cannot be set with cheats off，或设置被拒绝' : 'cannot be set with cheats off, or a setting is rejected'}</dt><dd>{zh ? '确认地图已加载、你有服务器控制权，而且 sv_cheats 1 排在依赖它的指令之前。若设置稍后被覆盖，等地图和模式加载完再执行；回合计时等设置可能要等下一回合才体现。' : 'Make sure the map is loaded, you control the server, and sv_cheats 1 comes before the helpers that need it. If the settings are overwritten later, run the file after the map and mode are loaded. Settings such as the round timer may not show until the next round.'}</dd></div>
+              </dl>
+              <Link href="/commands/config-troubleshooter" className="mt-3 inline-block text-blue-400 underline">{zh ? '继续按症状排查配置' : 'Troubleshoot by symptom'}</Link>
+            </section>
+
+            <section id="practice-workbench-mapping" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? '清单条目与上方配置工作台选项的对应关系' : 'How the list maps to the practice config workbench above'}</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-6">
+                <li>{zh ? '所有预设：开启 sv_cheats 1 和 sv_infinite_ammo 1。' : 'All presets enable sv_cheats 1 and sv_infinite_ammo 1.'}</li>
+                <li>{zh ? '弹着点练习：sv_showimpacts 设为 1，关闭投掷物画中画预览，投掷物携带上限设为 4。' : 'Impact feedback sets sv_showimpacts to 1, turns off grenade picture-in-picture, and sets the grenade carry limit to 4.'}</li>
+                <li>{zh ? '投掷物练习：开启 sv_grenade_trajectory_prac_pipreview 1，设置 ammo_grenade_limit_total 5，关闭弹着点。' : 'Grenade practice sets sv_grenade_trajectory_prac_pipreview to 1 and ammo_grenade_limit_total to 5, and turns off impact markers.'}</li>
+                <li>{zh ? '组合练习：同时开启弹着点与投掷物预览，投掷物携带上限为 5。' : 'Combined practice enables both impact markers and grenade preview, with a grenade carry limit of 5.'}</li>
+                <li>{zh ? '“同时结束热身并重开当前回合”默认不勾选；勾选后附加 mp_warmup_end 和 mp_restartgame 1。这两条不会出现在上面的整段清单中。' : '“Also end warmup and restart the current round” is off by default. Checking it adds mp_warmup_end and mp_restartgame 1; neither line is in the full block above.'}</li>
+              </ul>
+              <p className="mt-3">{zh ? '购买、机器人、回合时长、队伍平衡、重生和弹着点保留时长都不在工作台选项中。需要时自行把相应行加到下载的配置；工作台的关闭代码只关闭辅助，不会撤销这些手动改动。' : 'Buy rules, bots, round length, team balancing, respawns, and impact marker duration are not workbench options. Add only the lines you need to the downloaded config. The workbench’s disable block does not undo those manual changes.'}</p>
+            </section>
+
+            <section id="extended-practice-command-faq" className="scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white">{zh ? '清单 FAQ 补充' : 'More practice command FAQs'}</h2>
+              <dl className="mt-3 space-y-4">
+                <div>
+                  <dt className="font-semibold text-white">{zh ? '旧的地图练习清单可以整段搬到 CS2 吗？' : 'Can I copy an old CS:GO map practice list straight into CS2?'}</dt>
+                  <dd>{zh ? '搜索 csgo practice map commands 或 csgo map practice commands 找到的清单可能混用不同版本的语法。先确认每条 csgo training command 的用途，再分组迁移；投掷物预览从上面的 CS2 指令开始。' : 'Lists found by searching “csgo practice map commands” or “csgo map practice commands” may mix versions. Check what each csgo training command did before migrating it; start with the CS2 preview command above for grenade feedback.'}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-white">{zh ? '私人服指令可以交给其他玩家执行吗？' : 'Can other players run the private-server config?'}</dt>
+                  <dd>{zh ? '如果你是通过 practice server commands csgo 找到这里的，先区分客户端和服务端权限：玩家能读取自己的本地配置，但不能靠它更改服务器规则。应由服务器管理员加载。' : 'If you got here by searching “practice server commands csgo,” the key distinction is client versus server permissions: players can load local files, but those files don’t grant permission to change server rules. Have the server operator load the setup.'}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-white">{zh ? '只想练一项，也要每次加载完整清单吗？' : 'Do I need to load the whole list for a single drill?'}</dt>
+                  <dd>{zh ? '不用。查找 cs commands for practice 时，先按目标选预设：只看弹着点就选弹着点练习，只练道具就选投掷物练习。想临时重投时，先手动投一次，再在自己的地图中运行 sv_rethrow_last_grenade，无需加绑定。' : 'No. When choosing cs commands for practice, match the preset to the drill: Impact feedback for shot markers, Grenade practice for lineups. To replay a throw on your own map, throw once manually, then run sv_rethrow_last_grenade without adding a bind.'}</dd>
+                </div>
+              </dl>
+              <p className="mt-5">
+                {zh ? '先到' : 'Start in '}
+                <Link href="#complete-practice-config" className="text-blue-400 underline">{zh ? '本页的训练配置工作台' : 'this page’s practice config workbench'}</Link>
+                {zh ? '选择预设并复制或下载配置。确认游戏内生效后，再到' : ' to pick a preset and copy or download the config. After verifying it in-game, head to the '}
+                <Link href="/" className="text-blue-400 underline">{zh ? '免费浏览器靶场' : 'free browser aim range'}</Link>
+                {zh ? '练习鼠标控制；浏览器靶场不会加载或验证 CS2 配置。' : ' to work on mouse control. The browser range does not load or verify CS2 configs.'}
+              </p>
+            </section>
+          </div>
 
           <section id="practice-command-pages" className="mb-12 grid scroll-mt-24 gap-4 md:grid-cols-3">
             <TrackedLink
