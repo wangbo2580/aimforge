@@ -57,6 +57,13 @@ export default function QuickWarmupPage() {
                 why not ranking up in cs2
               </Link>, explore the guide for ideas on what to work on next.
             </p>
+            <p className="mt-3">
+              To keep practicing in-game, use the{' '}
+              <Link href="/commands" className="text-blue-400 hover:underline">
+                cs2 practice map commands
+              </Link>{' '}
+              to set up a private practice map.
+            </p>
           </section>
         </div>
       </article>
