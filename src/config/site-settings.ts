@@ -3,8 +3,8 @@
 // lib/site-config.json for this site, so the ids are written once here and
 // every module loads them from this file instead of a platform-managed file.
 
-// analyticsTags: the analytics vendor tags (GA4, Microsoft Clarity, Cloudflare
-// Web Analytics, Plausible). Written exactly once, below;
+// analyticsTags: the analytics vendor tags (GA4, Google Tag Manager,
+// Microsoft Clarity, Cloudflare Web Analytics, Plausible). Written exactly once, below;
 // src/components/analytics/AnalyticsTags.tsx loads them and injects each tag
 // on the production build only, only when its key is present, so a later id
 // change needs no code change. Never restate them elsewhere.
@@ -18,6 +18,7 @@ export interface AnalyticsTagsConfig {
 
 export const analyticsTags: AnalyticsTagsConfig = {
   ga4: 'G-NLLBF3X02X',
+  gtm: 'GTM-PVDVPWKX',
   clarity: 'zl0zxf6dfl',
   cloudflare: '816065c3de56421195f3ab24eaba7b0d',
   plausible: {

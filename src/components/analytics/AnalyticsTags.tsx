@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { analyticsTags } from '@/config/site-settings';
+import * as siteConfig from '@/config/site-settings';
 
 type GtagFn = (...args: unknown[]) => void;
 type ClarityFn = GtagFn & { q?: unknown[] };
@@ -27,6 +27,7 @@ export default function AnalyticsTags() {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production') return;
     if (PREVIEW_HOST_PATTERN.test(window.location.hostname)) return;
 
+    const analyticsTags = siteConfig.analyticsTags;
     const w = window as AnalyticsWindow;
     const load = (src: string, attrs: Record<string, string> = {}) => {
       const script = document.createElement('script');
@@ -76,7 +77,7 @@ export default function AnalyticsTags() {
     }
 
     // Plausible — src and data-domain come from the settings, never written here.
-    if (analyticsTags.plausible) {
+    if (analyticsTags.plausible?.src && analyticsTags.plausible.domain) {
       load(analyticsTags.plausible.src, {
         'data-domain': analyticsTags.plausible.domain,
       });
