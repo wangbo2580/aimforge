@@ -4352,9 +4352,26 @@ CS2Practice 是一个基于浏览器的 CS2 Practice 训练站。所有练习都
 5 到 10 分钟足够完成热身，更长的练习往往训练的是疲劳而非准星。`,
 };
 
+// csgo-commands-for-practice：直答 "csgo commands for practice" 搜索（CS:GO 练习命令逐条解释，页面本体由内容任务提供）
+const csgoCommandsForPracticeGuide: Guide = {
+  slug: 'csgo-commands-for-practice',
+  title: 'CS:GO Commands for Practice: Every Command Explained',
+  titleZh: 'CS:GO 练习命令：逐条含义与用途分类',
+  description: 'The complete CS:GO practice commands list, explained one by one: server setup, infinite ammo and money, bots, grenade trajectory, noclip and fly. Copy-paste command block, step-by-step setup, and the CS:GO to CS2 command mapping.',
+  descriptionZh: '完整 CS:GO 练习命令清单，逐条解释含义：服务器设置、无限弹药与金钱、bots、投掷物轨迹、飞行与穿墙。含整段可复制的命令块、逐步设置说明，以及 CS:GO 到 CS2 的命令对应关系。',
+  category: 'beginner',
+  readTime: 8,
+  publishedAt: '2026-12-12',
+  updatedAt: '2026-12-12',
+  author: 'CS2 Practice Team',
+  content: `The full tutorial lives at [csgo commands for practice](/guides/csgo-commands-for-practice). For the complete practice config download, see the [commands hub](/commands).`,
+  contentZh: `完整教程见 [CS:GO 练习命令](/guides/csgo-commands-for-practice)。完整练习配置下载见[命令中心](/commands)。`,
+};
+
 // 追加注册进 guides 数组：列表页、/guides/[slug] 路由与 sitemap 单一数据源自动收录
 export const registeredGuides = guides;
 registeredGuides.push(cs2PracticeGuide);
+registeredGuides.push(csgoCommandsForPracticeGuide);
 
 export function getAllGuideSlugs(): string[] {
   return guides.map(g => g.slug);
