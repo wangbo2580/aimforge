@@ -15,12 +15,12 @@ const ANALYTICS_HOSTS = [
 
 const PRODUCTION_CSP = [
   // Inline + blob are needed by Next.js hydration and in-page workers; the
-  // syndication hosts keep the layout's existing AdSense loader working.
-  `script-src 'self' 'unsafe-inline' blob: ${ANALYTICS_HOSTS.join(' ')} https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net`,
+  // publisher script is restricted to the current Adsterra banner endpoint.
+  `script-src 'self' 'unsafe-inline' blob: ${ANALYTICS_HOSTS.join(' ')} https://bauval.org/22/`,
   // connect-src keeps the analytics endpoints explicit; the trailing https:
   // scheme source preserves the existing open HTTPS connect behavior (e.g. Supabase).
   `connect-src 'self' ${ANALYTICS_HOSTS.join(' ')} https:`,
-  `frame-src ${ANALYTICS_HOSTS.join(' ')} https://*.googlesyndication.com https://*.doubleclick.net https:`,
+  `frame-src ${ANALYTICS_HOSTS.join(' ')} https:`,
 ].join('; ');
 
 const nextConfig: NextConfig = {

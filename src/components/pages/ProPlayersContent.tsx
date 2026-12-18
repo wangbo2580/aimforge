@@ -1,5 +1,6 @@
 'use client';
 
+import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { useI18n, useTranslation } from '@/lib/i18n';
@@ -138,6 +139,8 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
           <p className="mt-2 text-sm text-gray-400">{text('Edit a current CS code or inspect a supported legacy format; old V1 units do not convert automatically.', '编辑当前 CS 代码或检查受支持的旧格式；旧 V1 数值不会自动转换。')}</p>
         </Link>
       </section>
+
+      <AdsterraAdSlot slotId="pro_after_tools" />
 
       {/* Featured Players */}
       <section className="mb-12">

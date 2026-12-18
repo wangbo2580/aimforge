@@ -40,7 +40,8 @@ export default function AnalyticsTags() {
     };
 
     // GA4 — gtag.js: bootstrap first, then the loader script.
-    if (analyticsTags.ga4) {
+    // GoogleAnalytics already configures a matching public ID and drains the event queue.
+    if (analyticsTags.ga4 && analyticsTags.ga4 !== process.env.NEXT_PUBLIC_GA_ID) {
       w.dataLayer = w.dataLayer || [];
       w.gtag = function () {
         w.dataLayer!.push(arguments);

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import Providers from '@/components/Providers';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
@@ -12,7 +11,6 @@ import SiteEventsReporter from '@/components/analytics/SiteEventsReporter';
 import SiteFooter from '@/components/layout/SiteFooter';
 
 const inter = Inter({ subsets: ['latin'] });
-const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.cs2practice.com'),
@@ -47,14 +45,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-gray-950 text-white antialiased`}>
-        {adsenseClientId && (
-          <Script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
         <AnalyticsTags />
         <PlausibleAnalytics />
         <GoogleAnalytics />

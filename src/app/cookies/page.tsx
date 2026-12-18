@@ -1,3 +1,4 @@
+import { AdChoice } from '@/components/ads/AdChoice';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -24,7 +25,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: November 15, 2026</p>
+            <p className="text-gray-400">Last updated: December 18, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
@@ -65,10 +66,14 @@ export default function CookiePolicyPage() {
               </p>
             </Section>
 
+            <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
             <Section title="5. Advertising and affiliate services">
               <p>
-                Free pages may load advertising services such as Google AdSense and Adsterra. These providers may use
-                cookies, pixels, or device identifiers to deliver, limit, measure, and—where permitted—personalise ads.
+                If you allow ads, selected free pages load <a className="underline" href="https://adsterra.com/privacy-policy/">Adsterra</a>.
+                It receives your IP address, browser and page information and may use cookies, pixels and device identifiers
+                for personalisation, frequency limits, ad delivery and measurement. We remember your choice in local storage
+                (cs2_ad_consent_v1) until you change it or clear it. Declining stops future banner requests. Global Privacy
+                Control overrides a saved approval. This preference applies to advertising only.
                 Some equipment links are Amazon affiliate links. Amazon and other merchants may use their own cookies to
                 attribute a qualifying purchase after you follow a link. CS2 Practice does not control third-party cookie
                 duration or the profiles those providers maintain.

@@ -11,6 +11,7 @@ interface EntState {
   signedIn: boolean;
   emailHint: string | null;
   loaded: boolean;
+  unavailable?: boolean;
 }
 
 const Ctx = createContext<EntState>({ isPro: false, signedIn: false, emailHint: null, loaded: false });
@@ -21,13 +22,19 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
     signedIn: false,
     emailHint: null,
     loaded: !isSupabaseConfigured(),
+    unavailable: !isSupabaseConfigured(),
   }));
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
     let active = true;
     fetch('/api/me')
-      .then((r) => (r.ok ? r.json() : { isPro: false, signedIn: false, emailHint: null }))
+      .then(async (r) => {
+        if (!r.ok) throw new Error('Account lookup unavailable');
+        const data = await r.json();
+        if (typeof data?.isPro !== 'boolean') throw new Error('Invalid entitlements');
+        return data;
+      })
       .then((d) => {
         if (active) setState({
           isPro: !!d.isPro,
@@ -37,7 +44,7 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
         });
       })
       .catch(() => {
-        if (active) setState({ isPro: false, signedIn: false, emailHint: null, loaded: true });
+        if (active) setState({ isPro: false, signedIn: false, emailHint: null, unavailable: true, loaded: true });
       });
     return () => {
       active = false;

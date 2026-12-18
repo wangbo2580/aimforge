@@ -310,6 +310,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </section>
 
+        <AdsterraAdSlot slotId="player_after_summary" />
+
         {/* 2) Mouse — sensitivity, DPI, eDPI, cm/360° */}
         <section id="m0nesy-mouse" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
@@ -784,8 +786,6 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </nav>
 
-        <AdsterraAdSlot className="mb-8" />
-
         {player.launchOptions && (
           <div className="bg-gray-800 rounded-xl p-6 mb-8">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -1081,6 +1081,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </div>
       </div>
+
+      <AdsterraAdSlot slotId="player_after_summary" />
 
       <section className="mb-8 rounded-xl border border-blue-500/25 bg-blue-500/10 p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
@@ -1582,8 +1584,6 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </div>
       )}
-
-      <AdsterraAdSlot className="mb-8" />
 
       {/* Practice CTA — sensitivity-cluster players convert inside the cluster block instead */}
       {!(isDonk || isM0nesy) && <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 mb-8 border border-blue-500/30">

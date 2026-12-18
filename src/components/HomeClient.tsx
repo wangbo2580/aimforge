@@ -1,5 +1,6 @@
 'use client';
 
+import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import { useI18n, useTranslation } from '@/lib/i18n';
@@ -111,6 +112,7 @@ export default function HomeClient() {
             >
               {t('home_drills_cta')}
             </Link>
+            <AdsterraAdSlot slotId="home_after_drills" />
             <p className="mx-auto mt-4 max-w-xl text-sm text-gray-500">
               {zh ? (
                 <>

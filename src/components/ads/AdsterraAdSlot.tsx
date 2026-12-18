@@ -1,196 +1,127 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { trackEvent } from '@/lib/analytics';
+import { AdChoice, useAdChoice } from './AdChoice';
 
-type AdsterraAdSlotProps = {
-  className?: string;
-  format?: 'native' | 'banner';
-  slotId?: string;
-};
+// Public placement identifiers, checked against the publisher dashboard on 2026-12-18.
+const desktop = { key: '990c69b703b175d4e350f1db4e92eb59', format: 'iframe', height: 90, width: 728, params: {} };
+const mobile = { key: 'e88a96a414fbf4b7b15b2bf3f783b5b3', format: 'iframe', height: 50, width: 320, params: {} };
 
-const nativeSrc = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SRC;
-const nativeContainerId = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID;
-const desktopBannerSrc = process.env.NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_SRC
-  || process.env.NEXT_PUBLIC_ADSTERRA_BANNER_SRC;
-const desktopBannerKey = process.env.NEXT_PUBLIC_ADSTERRA_DESKTOP_BANNER_KEY
-  || process.env.NEXT_PUBLIC_ADSTERRA_BANNER_KEY;
-const mobileBannerSrc = process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_SRC;
-const mobileBannerKey = process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_BANNER_KEY;
+type Props = { className?: string; slotId?: string };
 
-function normalizeScriptSrc(src: string) {
-  return src.startsWith('//') ? `https:${src}` : src;
-}
-
-function getBannerConfig(isMobile: boolean) {
-  if (isMobile && mobileBannerSrc && mobileBannerKey) {
-    return {
-      src: mobileBannerSrc,
-      key: mobileBannerKey,
-      width: 320,
-      height: 50,
-    };
-  }
-
-  if (desktopBannerSrc && desktopBannerKey) {
-    return {
-      src: desktopBannerSrc,
-      key: desktopBannerKey,
-      width: 728,
-      height: 90,
-    };
-  }
-
-  return null;
-}
-
-function hasConfig(format: 'native' | 'banner') {
-  if (format === 'native') {
-    return Boolean(nativeSrc && nativeContainerId);
-  }
-
-  return Boolean((desktopBannerSrc && desktopBannerKey) || (mobileBannerSrc && mobileBannerKey));
-}
-
-export default function AdsterraAdSlot({
-  className = '',
-  format = 'banner',
-  slotId,
-}: AdsterraAdSlotProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const slotRef = useRef<HTMLElement>(null);
-  const trackedSlotIdRef = useRef<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const { isPro } = useEntitlements(); // Pro 用户全站无广告（付费卖点）
-
-  useEffect(() => {
-    const media = window.matchMedia('(max-width: 640px)');
-    const updateViewport = () => {
-      setIsMobile(media.matches);
-      setIsMounted(true);
-    };
-
-    updateViewport();
-    media.addEventListener('change', updateViewport);
-
-    return () => {
-      media.removeEventListener('change', updateViewport);
-    };
-  }, []);
-
-  useEffect(() => {
-    const root = containerRef.current;
-    if (!root || !isMounted || isPro || !hasConfig(format)) {
-      return;
-    }
-
-    root.innerHTML = '';
-
-    if (format === 'native' && nativeSrc && nativeContainerId) {
-      const nativeContainer = document.createElement('div');
-      nativeContainer.id = nativeContainerId;
-      root.appendChild(nativeContainer);
-
-      const script = document.createElement('script');
-      script.async = true;
-      script.setAttribute('data-cfasync', 'false');
-      script.src = normalizeScriptSrc(nativeSrc);
-      root.appendChild(script);
-
-      return;
-    }
-
-    const banner = getBannerConfig(isMobile);
-    if (format === 'banner' && banner) {
-      const optionsScript = document.createElement('script');
-      optionsScript.type = 'text/javascript';
-      optionsScript.text = `window.atOptions = ${JSON.stringify({
-        key: banner.key,
-        format: 'iframe',
-        height: banner.height,
-        width: banner.width,
-        params: {},
-      })};`;
-      root.appendChild(optionsScript);
-
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = normalizeScriptSrc(banner.src);
-      root.appendChild(script);
-    }
-  }, [format, isMobile, isMounted, isPro]);
-
-  useEffect(() => {
-    const slot = slotRef.current;
-    if (
-      !slot
-      || !slotId
-      || !isMounted
-      || isPro
-      || !hasConfig(format)
-      || trackedSlotIdRef.current === slotId
-    ) {
-      return;
-    }
-
-    let viewTimer: number | null = null;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const isViewable = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-
-        if (isViewable && viewTimer === null) {
-          viewTimer = window.setTimeout(() => {
-            trackedSlotIdRef.current = slotId;
-            trackEvent('ad_slot_view', {
-              slot_id: slotId,
-              ad_format: format,
-              device_format: isMobile ? 'mobile' : 'desktop',
-              page_path: window.location.pathname,
-            });
-            viewTimer = null;
-            observer.disconnect();
-          }, 1000);
-        } else if (!isViewable && viewTimer !== null) {
-          window.clearTimeout(viewTimer);
-          viewTimer = null;
-        }
-      },
-      { threshold: 0.5 },
-    );
-
-    observer.observe(slot);
-
-    return () => {
-      observer.disconnect();
-      if (viewTimer !== null) {
-        window.clearTimeout(viewTimer);
-      }
-    };
-  }, [format, isMobile, isMounted, isPro, slotId]);
-
-  if (isPro || !hasConfig(format)) {
-    return null;
-  }
-
-  const minHeight = format === 'banner' && isMounted && isMobile && mobileBannerKey ? 50 : 90;
+export default function AdsterraAdSlot(props: Props) {
+  const path = usePathname();
+  const { isPro, loaded, unavailable } = useEntitlements();
+  const choice = useAdChoice();
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || process.env.NEXT_PUBLIC_ADSTERRA_PAUSED === '1'
+    || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
+    || typeof window === 'undefined' || window.location.origin !== 'https://www.cs2practice.com'
+    || window.top !== window || navigator.webdriver) return null;
 
   return (
-    <aside
-      className={`mx-auto my-10 w-full max-w-5xl rounded-xl border border-gray-800 bg-gray-900/40 px-4 py-3 ${className}`}
-      aria-label="Advertisement"
-      data-ad-slot={slotId}
-      ref={slotRef}
-    >
-      <div className="mb-2 text-center text-[11px] uppercase tracking-wide text-gray-600">
-        Advertisement
-      </div>
-      <div
-        className="flex items-center justify-center overflow-hidden"
-        ref={containerRef}
-        style={{ minHeight }}
-      />
+    <aside className={`mx-auto my-8 w-full max-w-5xl ${props.className ?? ''}`} aria-label="Advertisement">
+      {choice === 'ask' ? <AdChoice /> :
+        <Banner key={path} id={props.slotId ?? path.split('/')[1] + '_content'} />}
     </aside>
+  );
+}
+
+function Banner({ id }: { id: string }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const root = container.current;
+    if (!root) return;
+    let started = false;
+    let mounted = false;
+    let visible = false;
+    let reported = false;
+    let disposed = false;
+    let timer: number | undefined;
+    let timeout: number | undefined;
+    let banner: typeof desktop;
+    function report(name: string) {
+      trackEvent(name, { slot_id: id, ad_format: 'banner', device_format: banner.width === 728 ? 'desktop' : 'mobile', page_path: location.pathname });
+    }
+    function fail() {
+      if (disposed || mounted) return;
+      report('ad_slot_error');
+      setFailed(true);
+    }
+    function check() {
+      window.clearTimeout(timer);
+      if (disposed || document.hidden) return;
+      const width = root!.clientWidth;
+      if (!started && near && width >= 320) {
+        started = true;
+        banner = width >= 728 ? desktop : mobile;
+        // Same options and tag as Get Code. Never put the tag in a wrapper iframe.
+        const options = document.createElement('script');
+        options.text = 'atOptions = ' + JSON.stringify(banner) + ';';
+        const tag = document.createElement('script');
+        tag.setAttribute('data-cfasync', 'false');
+        tag.src = 'https://bauval.org/22/' + banner.key;
+        tag.onerror = fail;
+        timeout = window.setTimeout(fail, 15000);
+        report('ad_slot_request');
+        root!.append(options, tag);
+      }
+      if (started && width < banner.width) {
+        // No cropping or second request on resize.
+        setFailed(true);
+        return;
+      }
+      if (mounted && visible && !reported) {
+        timer = window.setTimeout(() => {
+          if (document.hidden || disposed || !visible || !root!.querySelector('iframe')) return;
+          reported = true;
+          report('ad_slot_view');
+        }, 1000);
+      }
+    }
+    let near = false;
+    const proximity = new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      check();
+    }, { rootMargin: '180px 0px' });
+    const exposure = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      check();
+    }, { threshold: 0.5 });
+    const changes = new MutationObserver(() => {
+      const frame = root.querySelector('iframe');
+      if (!frame || mounted || disposed) return;
+      mounted = true;
+      window.clearTimeout(timeout);
+      report('ad_slot_frame');
+      exposure.observe(frame);
+    });
+    const resize = new ResizeObserver(check);
+    changes.observe(root, { childList: true, subtree: true });
+    proximity.observe(root);
+    resize.observe(root);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      disposed = true;
+      document.removeEventListener('visibilitychange', check);
+      window.clearTimeout(timer);
+      window.clearTimeout(timeout);
+      proximity.disconnect();
+      exposure.disconnect();
+      changes.disconnect();
+      resize.disconnect();
+      root.replaceChildren();
+    };
+  }, [id, failed]);
+
+  if (failed) return null;
+  return (
+    <div data-ad-slot={id} className="@container text-center">
+      <div className="mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
+      <div ref={container} className="flex min-h-[50px] items-center justify-center @min-[728px]:min-h-[90px]" />
+    </div>
   );
 }
