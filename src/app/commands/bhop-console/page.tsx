@@ -4,6 +4,8 @@ import Header from '@/components/layout/Header';
 import { cookies } from 'next/headers';
 import ChineseCommandGuide from '@/components/commands/ChineseCommandGuide';
 import CopyButton from '@/components/ui/CopyButton';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
+import TrackedLink from '@/components/ui/TrackedLink';
 
 export const metadata: Metadata = {
   title: 'CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste',
@@ -73,6 +75,11 @@ const AWP_BHOP_COMMANDS = [
 
 const SCROLL_BIND = `bind "mwheelup" "+jump"
 bind "mwheeldown" "+jump"`;
+
+const QUICK_AUTO_BHOP_BLOCK = `sv_cheats 1
+sv_enablebunnyhopping 1
+sv_autobunnyhopping 1
+${SCROLL_BIND}`;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -238,6 +245,83 @@ export default async function BhopConsolePage() {
           </header>
 
           <div className="prose-invert text-gray-300 space-y-8">
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">CS2 bhop commands: copy the auto-jump setup</h2>
+              <p>
+                Start a local offline practice session. In Settings → Game, enable the developer
+                console, then open it after the map loads. Copy the whole block, paste it into the
+                console and press Enter. Hold Space (or your usual jump key) to test automatic hops.
+              </p>
+              <p className="mt-3">
+                Before pasting, record the current settings: enter each <code>sv_</code> name without
+                a value and query the wheel binds with <code>bind &quot;mwheelup&quot;</code> and{' '}
+                <code>bind &quot;mwheeldown&quot;</code>. The block replaces both wheel bindings;
+                omit those two lines if you want to keep weapon cycling or other wheel controls.
+              </p>
+              <CommandCodeBlock code={QUICK_AUTO_BHOP_BLOCK} label="Copy all five commands · local practice" commandSlug="bhop-console" />
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">What each command does and how to undo it</h2>
+              <p>
+                If you searched for &ldquo;bhop command cs2,&rdquo; <code>sv_autobunnyhopping 1</code>{' '}
+                is the auto-jump toggle. The other lines set up the server or change your inputs.
+              </p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li><code>sv_cheats 1</code> — Allows cheat-flagged settings on the server you host; restore the previous value last.</li>
+                <li><code>sv_enablebunnyhopping 1</code> — Relaxes the usual bunny-hop speed restriction; restore its saved value to undo it.</li>
+                <li><code>sv_autobunnyhopping 1</code> — Jumps again on landing while you hold jump; set it to <code>0</code> to stop auto-jump.</li>
+                <li><code>bind &quot;mwheelup&quot; &quot;+jump&quot;</code> — Makes an upward scroll send a jump input; restore your saved wheel-up bind.</li>
+                <li><code>bind &quot;mwheeldown&quot; &quot;+jump&quot;</code> — Makes a downward scroll send a jump input; restore your saved wheel-down bind.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Why auto bhop doesn&apos;t work in official matchmaking</h2>
+              <p>
+                Valve controls the server and keeps <code>sv_cheats</code> at <code>0</code>. Your
+                client console cannot turn it on or change the protected bhop settings. Scroll-wheel
+                jump is a separate client bind: it can still send manual jump inputs, but it won&apos;t
+                enable auto-hop or change server physics.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-white mb-3">Common console errors and how to turn auto bhop off</h2>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li><strong className="text-white">Cheat-protected command or no change:</strong> Load an offline map you host and run <code>sv_cheats 1</code> first. Query <code>sv_autobunnyhopping</code> after a map change in case the map reset it.</li>
+                <li><strong className="text-white">Unknown command or only one line takes effect:</strong> Check the spelling and try pasting one line at a time in order.</li>
+                <li><strong className="text-white">Only one jump:</strong> Confirm <code>sv_autobunnyhopping</code> is <code>1</code> and hold a key bound to <code>+jump</code>. A wheel notch is a brief input, not a held key.</li>
+              </ul>
+              <p className="mt-3">
+                To turn auto bhop off, run <code>sv_autobunnyhopping 0</code> while cheats are still
+                enabled. To restore the session, reapply your saved server values, then restore{' '}
+                <code>sv_cheats</code> last (use <code>sv_cheats 0</code> if it was off). If you
+                didn&apos;t save the server values, start a fresh standard offline session rather than
+                guessing. Wheel binds are separate: restore them from your backup or set the controls
+                in CS2 settings. Use <code>unbind &quot;mwheelup&quot;</code> or{' '}
+                <code>unbind &quot;mwheeldown&quot;</code> only if that direction was previously unbound.
+              </p>
+            </section>
+
+            <section className="rounded-xl border border-blue-500/30 p-5">
+              <h2 className="text-2xl font-bold text-white mb-3">Tried auto bhop? Warm up, then practice manual takeoffs</h2>
+              <p>
+                After a few assisted hops offline, try a free browser routine on /play. Use Tracking
+                to warm up smooth mouse turns, then return to CS2 with auto-jump off and time each
+                takeoff as you land. The browser drill warms up mouse control; it doesn&apos;t simulate
+                bunny hops or score jump timing.
+              </p>
+              <TrackedLink
+                href="/play"
+                eventName="content_to_training_click"
+                eventParams={{ source_page: '/commands/bhop-console', destination: '/play' }}
+                className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500"
+              >
+                Open free browser drills
+              </TrackedLink>
+            </section>
+
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Sniper bhop code: copy this one line</h2>
               <p>
