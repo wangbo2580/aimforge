@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
+import TrackedLink from '@/components/ui/TrackedLink';
 
 const title = 'CS2 Retakes: Servers, Practice Commands & Defuse Tips';
 const description =
@@ -26,6 +27,7 @@ const practiceCommands = [
 ];
 
 const headingClass = 'mb-4 text-2xl font-bold text-white';
+const subheadingClass = 'mb-3 mt-6 text-lg font-semibold text-white';
 const linkClass = 'text-blue-400 hover:underline';
 
 export default function Cs2RetakesPage() {
@@ -51,28 +53,35 @@ export default function Cs2RetakesPage() {
           </header>
 
           <section>
-            <h2 className={headingClass}>What is a retake, and why do pro teams practice it?</h2>
+            <h2 className={headingClass}>Quick answer: how to practice retakes in CS2</h2>
+            <p className="text-gray-300">
+              For your first CS2 retake session, check Play for Valve&apos;s Retakes mode. If it&apos;s not listed, search the Community Server Browser for <strong>retake</strong> and choose a populated, low-ping server. CS2 retake servers give you back-to-back post-plant rounds against other players. For repeatable retake practice in CS2, load a map with a friend and use the CS2 retake commands below to reset the same setup. Pick one thing to watch for across five attempts, such as whether you start the defuse in time.
+            </p>
+          </section>
+
+          <section>
+            <h2 className={headingClass}>What a retake trains</h2>
             <div className="space-y-4 text-gray-300">
               <p>
                 A CS2 retake is a shortened round that starts after the bomb has been planted. The attacking team holds the site and runs down the timer; the defending team reclaims it and tries to defuse. Because a retake round skips the opening phase, you get far more post-plant reps per hour than in a full match.
               </p>
               <p>
-                Professional teams practice retakes because most lost rounds are decided after the plant: a late peek, an untraded angle, or a defender who starts the defuse one second too early. A structured cs2 retake practice block isolates those decisions, so you can fix them without replaying thirty seconds of maneuvering before the situation you actually want to train.
+                Professional teams practice retakes to isolate decisions that can cost a post-plant round: a late peek, an untraded angle, or a defender who starts the defuse too early. A focused block lets you work on those decisions without replaying the opening of the round.
+              </p>
+              <p>
+                On CT, practice calling the plant spot and kit status before committing to the site. On T, practice playing for the timer rather than taking an unnecessary duel. Count whether you made the decision you meant to make, not just whether you won the round.
               </p>
             </div>
           </section>
 
-          <section>
-            <h2 className={headingClass}>Three routes into retake practice</h2>
-            <ul className="list-disc space-y-3 pl-6 text-gray-300">
-              <li><strong>Community retake servers.</strong> The fastest route: join a public cs2 retake server other players already run, get a fresh post-plant spawn every round, and play against real opponents. The section below walks through finding one in the server browser.</li>
-              <li><strong>Workshop retake maps.</strong> Search the Steam Workshop for retake maps, subscribe, and play them offline or with friends. Spawns are fixed, so you can rehearse one site over and over, but there are no matchmaking-style opponents.</li>
-              <li><strong>Your own private server.</strong> Host a local server, paste the site&apos;s practice config, and set up the exact scenario that keeps beating you — same plant spot, same route, every round. The next two sections show how.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className={headingClass}>How to find CS2 retake servers</h2>
+          <section id="retake-practice-options" className="scroll-mt-24">
+            <h2 className={headingClass}>Three ways to run retakes</h2>
+            <ol className="list-decimal space-y-3 pl-6 text-gray-300">
+              <li><strong>Official Retakes servers.</strong> If Valve&apos;s Retakes mode appears under Play, select it and queue. You get automatic post-plant rounds without installing a map or running console commands. If it isn&apos;t listed, use a community server or a private setup.</li>
+              <li><strong>Community servers or Workshop maps.</strong> Join a populated community retake server for fresh post-plant spawns and human opponents. To rehearse one site instead, search the Steam Workshop for a CS2 retake map, subscribe, and load it offline or with friends. Look for a map with fixed starts and fast resets; it won&apos;t provide a matchmaking queue.</li>
+              <li><strong>Local practice config.</strong> Host a local or private server and use a practice config to recreate the exact CS2 retake that keeps beating you: same plant spot, starting route, and equipment each round. Use the setup below when you want to change just one variable.</li>
+            </ol>
+            <h3 className={subheadingClass}>How to find CS2 retake servers in the community browser</h3>
             <ol className="list-decimal space-y-3 pl-6 text-gray-300">
               <li>Open <strong>Play</strong> in CS2 and use the globe icon to open the Community Server Browser. You can also open Steam and choose <strong>View → Game Servers</strong>.</li>
               <li>Select Counter-Strike 2 and look for <strong>retake</strong> or <strong>retakes</strong> in the server name or tags. Start with a populated server that has an open slot and low ping. Check the map rotation and rules before settling in.</li>
@@ -81,7 +90,11 @@ export default function Cs2RetakesPage() {
           </section>
 
           <section>
-            <h2 className={headingClass}>Local CS2 retake practice commands</h2>
+            <h2 className={headingClass}>Retake setup pointers</h2>
+            <p className="text-gray-300">
+              For a repeatable drill, agree on the plant spot, the CT starting point, and kit availability before you start. Keep them fixed for the first five reps so you can tell whether a change in your play helped.
+            </p>
+            <h3 className={subheadingClass}>Local CS2 retake practice commands</h3>
             <div className="space-y-4 text-gray-300">
               <p>
                 Enable the developer console under <strong>Settings → Game</strong>, then load a bomb-defusal map in a local or private session you control. For a two-player drill, put one player on each team and run these commands in order. They change your practice session, not official matchmaking or a public server you joined.
@@ -97,35 +110,29 @@ export default function Cs2RetakesPage() {
                 ))}
               </ul>
               <p>
-                This setup does not start Retakes mode. Have the T plant at the same spot each round while the CT starts from a chosen route. Reset with <code>mp_restartgame 1</code> after each attempt. For varied spawns and automatic post-plant rounds, use a community retake server instead. See the <Link href="/commands" className={linkClass}>CS2 practice commands hub</Link> for more private-server options.
+                This setup does not start Retakes mode. Have the T plant at the same spot each round while the CT starts from a chosen route. Reset with <code>mp_restartgame 1</code> after each attempt. For varied spawns and automatic post-plant rounds, use a community retake server instead. See the <TrackedLink href="/commands" eventName="content_to_commands_click" eventParams={{ source_page: path, destination: '/commands' }} className={linkClass}>complete CS2 practice commands and config</TrackedLink> for more private-server options.
               </p>
             </div>
-          </section>
 
-          <section>
-            <h2 className={headingClass}>Paste the practice config into your own server</h2>
+            <h3 className={subheadingClass}>Paste the practice config into your own server</h3>
             <div className="space-y-4 text-gray-300">
               <p>
                 A self-hosted server is the only place where practice commands like <code>sv_cheats 1</code> are allowed, and it is where this site&apos;s practice config is meant to run. Generate it on the <Link href="/commands#complete-practice-config" className={linkClass}>practice config page</Link>, pick a preset, and copy the setup block.
               </p>
               <p>
-                Then, on a server you control: load a bomb-defusal map, enable the developer console under <strong>Settings → Game</strong>, and paste the config in. It turns on cheat-flag helpers for that session — infinite ammo, bullet impact marks, and grenade trajectory preview, depending on the preset — and ships with a matching block that switches everything back off when you finish. No bindings are changed, and none of this affects official matchmaking or a public retake server cs2 communities operate.
+                Then, on a server you control: load a bomb-defusal map, enable the developer console under <strong>Settings → Game</strong>, and paste the config in. It turns on cheat-flag helpers for that session — infinite ammo, bullet impact marks, and grenade trajectory preview, depending on the preset — and ships with a matching block that switches everything back off when you finish. No bindings are changed, and none of this affects official matchmaking or a public CS2 retake server operated by the community.
               </p>
               <p>
                 For a two-player retake drill, combine the config with the local setup commands above: one player plants at a fixed spot, the other retakes from a chosen route, and <code>mp_restartgame 1</code> resets the round.
               </p>
             </div>
-          </section>
 
-          <section>
-            <h2 className={headingClass}>Review one retake round the same way each time</h2>
+            <h3 className={subheadingClass}>Review one retake round the same way each time</h3>
             <p className="text-gray-300">
-              After each attempt, before the next round starts, run the same four questions: Where did I spawn, and was my crosshair already at head height for the first angle? Did I clear that angle before committing to the bomb? Was my first shot fired while standing still? Did I start the defuse at the right time for the kit I had? Name the first mistake out loud, fix exactly that one in the next round, and leave everything else unchanged. One fix per round is what makes cs2 retake practice stick; changing three things at once tells you nothing about which change worked.
+              After each attempt, before the next round starts, run the same four questions: Where did I spawn, and was my crosshair already at head height for the first angle? Did I clear that angle before committing to the bomb? Was my first shot fired while standing still? Did I start the defuse at the right time for the kit I had? Name the first mistake out loud, fix exactly that one in the next round, and leave everything else unchanged. One fix per round is what makes CS2 retake practice stick; changing three things at once tells you nothing about which change worked.
             </p>
-          </section>
 
-          <section>
-            <h2 className={headingClass}>Win the first duel without losing the defuse</h2>
+            <h3 className={subheadingClass}>Win the first duel without losing the defuse</h3>
             <ul className="list-disc space-y-3 pl-6 text-gray-300">
               <li><strong>Decide who defuses early.</strong> Call the plant spot and who has a kit. Under standard CS2 rules, a defuse takes five seconds with a kit and ten without. Budget time to reach the bomb as well as to hold Use; the last elimination does not stop the timer.</li>
               <li><strong>Clear one angle at a time.</strong> Pre-aim the first likely position at head height and stop moving before firing your first rifle shot. With a teammate, time your peeks so the second player can trade instead of taking a separate duel.</li>
@@ -135,16 +142,18 @@ export default function Cs2RetakesPage() {
           </section>
 
           <section>
-            <h2 className={headingClass}>Pick a warm-up for the mistake you keep making</h2>
+            <h2 className={headingClass}>Try it now: retake-style entry drill in the browser</h2>
+            <p className="text-gray-300">
+              Open the <TrackedLink href="/play/routines/rifle-entry" eventName="content_to_training_click" eventParams={{ source_page: path, destination: '/play/routines/rifle-entry' }} className={linkClass}>free Rifle Entry routine</TrackedLink> in the browser. On the first target, wait until the crosshair is on it before clicking. Reset your aim for the second target instead of rushing the next click. Then try that same rhythm on your first two angles in CS2. The free browser trainer isolates click timing and target switching; it doesn&apos;t simulate map angles, trades, or the defuse timer.
+            </p>
+            <h3 className={subheadingClass}>Pick a warm-up for the mistake you keep making</h3>
             <ul className="list-disc space-y-3 pl-6 text-gray-300">
-              <li><Link href="/play/routines/rifle-entry" className={linkClass}>Rifle Entry routine</Link> — work on first-click timing and resetting your aim for a second target.</li>
+              <li><TrackedLink href="/play/quick-warmup" eventName="content_to_training_click" eventParams={{ source_page: path, destination: '/play/quick-warmup' }} className={linkClass}>90-second quick warm-up</TrackedLink> — use this for a short check if you&apos;re about to join a server.</li>
               <li><Link href="/play/routines/spray-transfer" className={linkClass}>Spray Transfer routine</Link> — practice following a moving target and settling onto the next one. Practice actual weapon recoil in CS2.</li>
               <li><Link href="/guides/cs2-aim-training" className={linkClass}>CS2 aim training guide</Link> — build a daily routine and track whether the habit carries over in-game.</li>
             </ul>
-          </section>
 
-          <section>
-            <h2 className={headingClass}>Run the 90-second positioning check after practice</h2>
+            <h3 className={subheadingClass}>Run the 90-second positioning check after practice</h3>
             <div className="space-y-4 text-gray-300">
               <p>
                 Retake mistakes are usually positioning mistakes: the crosshair sat low, or the first angle was never pre-aimed. After your retake session, run the 90-second positioning check in your browser — no CS2 or account needed — to see whether your default crosshair placement holds when you are not thinking about a specific round.
@@ -156,12 +165,28 @@ export default function Cs2RetakesPage() {
           </section>
 
           <section>
+            <h2 className={headingClass}>Retakes vs. other practice modes</h2>
+            <ul className="list-disc space-y-3 pl-6 text-gray-300">
+              <li><strong>Retakes:</strong> Use them when you lose rounds after the plant. You get repeated decisions about utility, trades, and whether there&apos;s time to defuse.</li>
+              <li><strong>Deathmatch:</strong> Use it for frequent rifle duels and first-shot mechanics. It gives you more engagements, but there&apos;s no post-plant objective to play around.</li>
+              <li><strong>Prefire maps or browser aim drills:</strong> Use a prefire map to rehearse a route and common angles, or use a browser drill to isolate mouse control. Neither replaces reacting to live opponents and the bomb timer.</li>
+              <li><strong>Competitive or Premier:</strong> Use full matches to see whether the habit holds when your team has to earn the plant and play with the utility and equipment left over.</li>
+            </ul>
+          </section>
+
+          <section>
             <h2 className={headingClass}>FAQ</h2>
             <div className="space-y-6 text-gray-300">
               <div>
                 <h3 className="mb-2 text-lg font-semibold text-white">How do I join a CS2 retake server?</h3>
                 <p>
-                  Open <strong>Play</strong> in CS2, use the globe icon to open the community server browser, and look for <strong>retake</strong> in the server name or tags. Pick a server with free slots and low ping. If you already have a cs2 retake servers IP from a community directory, open the developer console and type <code>connect ADDRESS:PORT</code>, replacing the placeholder with the listed address and port. The full steps are in the section above.
+                  Open <strong>Play</strong> in CS2, use the globe icon to open the community server browser, and look for <strong>retake</strong> in the server name or tags. Pick a server with free slots and low ping. If you already have a server address from a community directory, open the developer console and type <code>connect ADDRESS:PORT</code>, replacing the placeholder with the listed address and port. See <a href="#retake-practice-options" className={linkClass}>Three ways to run retakes</a> for the full steps.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-2 text-lg font-semibold text-white">Do CS2 retake commands start Retakes mode?</h3>
+                <p>
+                  No. The commands here set up a manual drill on a server you control. Your partner still plants the bomb and you reset between attempts. For automatic post-plant rounds, use a Retakes playlist or a community server running the mode.
                 </p>
               </div>
               <div>

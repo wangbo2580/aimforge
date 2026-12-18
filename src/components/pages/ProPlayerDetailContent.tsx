@@ -14,6 +14,7 @@ import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
+import TrackedLink from '@/components/ui/TrackedLink';
 
 interface ProPlayerDetailContentProps {
   player: ProPlayer;
@@ -133,6 +134,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
   // 8-section order: quick answer, mouse, crosshair, autoexec, keyboard, video, gear,
   // FAQ. Every other player page keeps the original layout untouched.
   if (isM0nesy) {
+    const sensAt800 = player.edpi / 800;
+    const sensAt1600 = player.edpi / 1600;
     const zywooProfile = proPlayers.find((p) => p.slug === 'zywoo');
     const checkedDate = player.lastUpdated === '2026-06' ? (zh ? '2026 年 6 月' : 'June 2026') : player.lastUpdated;
     const compareRows = [player, donkProfile, zywooProfile].filter((p): p is ProPlayer => Boolean(p));
@@ -355,6 +358,65 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
             >
               {zh ? '把这套数值应用到浏览器 →' : 'Apply these numbers in the browser →'}
             </Link>
+          </div>
+
+          <div className="mt-6 space-y-6 border-t border-gray-700 pt-6 text-sm leading-relaxed text-gray-300">
+            <section>
+              <h3 className="mb-2 text-base font-semibold text-white">
+                {zh ? 'm0NESY 在 800 和 1600 DPI 下的灵敏度：直答' : "m0NESY's sens at 800 DPI and 1600 DPI: the direct answer"}
+              </h3>
+              <p>
+                {zh
+                  ? `要匹配 m0NESY 的 CS2 灵敏度，800 DPI 用 ${sensAt800}，1600 DPI 用 ${sensAt1600}。这两组都是 ${player.edpi} eDPI 的等效设置；公开快照记录的是 ${player.dpi} DPI 下的 ${player.sensitivity}，并非他使用另外两个 DPI 档位。`
+                  : `To match m0NESY's CS2 sensitivity, use ${sensAt800} at 800 DPI or ${sensAt1600} at 1600 DPI. Both match m0NESY's ${player.edpi} eDPI. The public snapshot lists ${player.sensitivity} at ${player.dpi} DPI; the other two are equivalents, not settings he is reported to use.`}
+              </p>
+            </section>
+
+            <section>
+              <h3 className="mb-2 text-base font-semibold text-white">
+                {zh ? '换算示例' : 'Worked example'}: {player.sensitivity} @ {player.dpi} → {player.edpi} eDPI → {sensAt800} @ 800 → {sensAt1600} @ 1600
+              </h3>
+              <p>
+                {zh
+                  ? `先用原灵敏度乘以原 DPI：${player.sensitivity} × ${player.dpi} = ${player.edpi} eDPI。再用 eDPI 除以目标 DPI：${player.edpi} ÷ 800 = ${sensAt800}，${player.edpi} ÷ 1600 = ${sensAt1600}。`
+                  : `Multiply the original sensitivity by its DPI: ${player.sensitivity} × ${player.dpi} = ${player.edpi} eDPI. Then divide by your target DPI: ${player.edpi} ÷ 800 = ${sensAt800}, and ${player.edpi} ÷ 1600 = ${sensAt1600}.`}
+              </p>
+              <p className="mt-2">
+                <TrackedLink
+                  href="/tools/sensitivity-converter"
+                  eventName="pro_settings_tool_click"
+                  eventParams={{ player: player.slug, destination: '/tools/sensitivity-converter', tool: 'sensitivity_converter' }}
+                  className="text-blue-400 hover:underline"
+                >
+                  {zh ? '打开灵敏度换算器' : 'Open the sensitivity converter'}
+                </TrackedLink>
+                {zh
+                  ? `，选择 CS2，逐组输入 DPI 和灵敏度，核对未开镜转满一圈的距离是否都约为 ${player.cm360.toFixed(1)} 厘米。`
+                  : `, select CS2, and enter each DPI and sensitivity pair separately to check that all three give about ${player.cm360.toFixed(1)} cm per full unscoped turn.`}
+              </p>
+            </section>
+
+            <section>
+              <h3 className="mb-2 text-base font-semibold text-white">
+                {zh ? 'eDPI 相同，手感不一定相同' : 'Same eDPI, different feel'}
+              </h3>
+              <p>
+                {zh
+                  ? '偏航系数不变时，相同的 eDPI 意味着相同的未开镜转身距离。但更高的 DPI 会让同样一小段鼠标位移产生更多计数，配合更低的游戏内灵敏度，每个计数对应的转角更小，细微调整的手感可能不同。eDPI 不包含开镜倍率；对比 DPI 档位时，先保持开镜灵敏度不变。'
+                  : 'At the same yaw setting, matching eDPI preserves the unscoped turn distance. Higher DPI produces more counts over the same mouse movement, and the lower in-game sensitivity turns less per count, so tiny adjustments can feel different. eDPI does not include the zoom multiplier; keep zoom sensitivity fixed when comparing DPI settings.'}
+              </p>
+            </section>
+
+            <section>
+              <h3 className="mb-2 text-base font-semibold text-white">
+                {zh ? `常见问题：${player.edpi} eDPI 对狙击手来说算快吗？` : `FAQ: is ${player.edpi} eDPI fast for an AWPer?`}
+              </h3>
+              <p>
+                {zh
+                  ? '算偏快，但并不极端。以页面下方的 ZywOo 设置为例，相比他的 800 eDPI，这套设置用更短的鼠标移动就能转过相同角度。如果开镜甩枪时经常划过目标，可以保持开镜倍率不变，再用稍低的 eDPI 做同一项练习，对比两组命中率。'
+                  : "It's on the fast side, but not extreme. Compared with ZywOo's 800 eDPI in the table below, it takes less mouse travel to turn through the same angle. If you often overshoot on scoped flicks, keep the zoom multiplier fixed and compare your accuracy on the same drill at a slightly lower eDPI."}
+              </p>
+            </section>
           </div>
         </section>
 
