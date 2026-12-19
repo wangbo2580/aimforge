@@ -6,10 +6,10 @@ import ViewmodelGeneratorClient from './ViewmodelGeneratorClient';
 import CopyButton from '@/components/ui/CopyButton';
 import { buildToolSchemas } from '@/lib/tool-schema';
 
-const description = 'CS2 viewmodel generator with the default viewmodel code answered up front: viewmodel_fov 68 and viewmodel_offset_x/y/z 2.5/0/-1.5 in a copy-ready command line. A viewmodel generator cs2 players paste straight into the console, with pro presets and reset steps — a viewmodel cs2 generator for weapon position that runs in any browser.';
+const description = 'Copy a ready CS2 viewmodel command: viewmodel_fov 68, offsets 2.5/0/-1.5. Start from pro presets, tune FOV and X/Y/Z, then paste into the console.';
 
 export const metadata: Metadata = {
-  title: 'CS2 Viewmodel Generator — Default Viewmodel Code & FOV/X/Y/Z Values',
+  title: 'CS2 Viewmodel Generator — Default Code (FOV 68) & Pro Presets',
   description,
   keywords: ['cs2 viewmodel generator', 'viewmodel generator cs2', 'viewmodel cs2 generator', 'viewmodel cs2 maker', 'cs2 viewmodel commands', 'viewmodel fov cs2', 'cs2 weapon position', 'cs2 pro viewmodel settings', 'crashz viewmodel generator', 'viewmodel map cs2', 'reset viewmodel cs2 command'],
   alternates: { canonical: '/tools/viewmodel-generator' },
