@@ -99,6 +99,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
   const isDonk = player.slug === 'donk';
   const isS1mple = player.slug === 's1mple';
   const isM0nesy = player.slug === 'm0nesy';
+  const isBrollan = player.slug === 'brollan';
   const isSensitivityClusterPlayer = isDonk || isM0nesy;
   const recommendedRoutine = roleText.includes('awp')
     ? {
@@ -878,13 +879,17 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
       <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 mb-8 border border-gray-700">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            {isDonk || isS1mple || isM0nesy ? (
+            {isDonk || isS1mple || isM0nesy || isBrollan ? (
               <div className="mb-2">
                 <span className="text-3xl" aria-label={player.country}>{countryToFlag(player.country)}</span>
                 <h1 className="mt-2 text-3xl font-bold leading-tight text-white md:text-4xl">
-                  {zh
-                    ? `${player.name} CS2 灵敏度：${player.sensitivity} @ ${player.dpi} DPI（${player.edpi} eDPI）`
-                    : `${player.name} CS2 Sensitivity: ${player.sensitivity} @ ${player.dpi} DPI (${player.edpi} eDPI)`}
+                  {isBrollan
+                    ? (zh
+                      ? `${player.name} CS2 设置（2026）：灵敏度、DPI 与准星`
+                      : `${player.name} CS2 Settings: Sensitivity, DPI & Crosshair`)
+                    : (zh
+                      ? `${player.name} CS2 灵敏度：${player.sensitivity} @ ${player.dpi} DPI（${player.edpi} eDPI）`
+                      : `${player.name} CS2 Sensitivity: ${player.sensitivity} @ ${player.dpi} DPI (${player.edpi} eDPI)`)}
                 </h1>
               </div>
             ) : (
