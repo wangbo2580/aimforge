@@ -92,6 +92,22 @@ export default async function ProPlayerPage({ params }: Props) {
     .filter(p => p.team === player.team || Math.abs(p.edpi - player.edpi) < 200)
     .slice(0, 3);
 
+  // "More pro settings" internal links: same-team players first, then same-role peers,
+  // so every /pro/<player> page passes crawl equity to its neighbours in the cluster.
+  const otherPlayers = proPlayers.filter(p => p.slug !== player.slug);
+  const relatedPlayers = [
+    ...otherPlayers.filter(p => p.team === player.team),
+    ...otherPlayers.filter(p => p.team !== player.team && p.role === player.role),
+  ].slice(0, 6);
+  // Brollan's page was the one not-indexed URL in Search Console; pin him into the
+  // related sets of high-traffic role-peer pages (NiKo, donk, device) so /pro/brollan
+  // receives at least three descriptive internal links.
+  const BROLLAN_PEER_PAGES = ['niko', 'donk', 'device'];
+  if (BROLLAN_PEER_PAGES.includes(player.slug) && !relatedPlayers.some(p => p.slug === 'brollan')) {
+    const brollan = otherPlayers.find(p => p.slug === 'brollan');
+    if (brollan) relatedPlayers.unshift(brollan);
+  }
+
   // Person JSON-LD for the player
   const sameAs: string[] = [];
   if (player.twitter) sameAs.push(`https://twitter.com/${player.twitter}`);
@@ -304,6 +320,25 @@ zoom_sensitivity_ratio_mouse "${player.zoomSensitivity}"`}
               </Link>
             </section>
           </div>
+        )}
+        {relatedPlayers.length > 0 && (
+          <nav
+            aria-label="More pro settings"
+            className="container mx-auto max-w-4xl mb-8 pt-4 border-t border-gray-700"
+          >
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+              More pro settings
+            </h2>
+            <ul className="flex flex-wrap gap-4 text-sm">
+              {relatedPlayers.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/pro/${p.slug}`} className="text-blue-400 hover:underline">
+                    {p.name} sensitivity &amp; crosshair
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
         <ProPlayerDetailContent player={player} similarPlayers={similarPlayers} />
       </main>
