@@ -1423,6 +1423,44 @@ export function getPlayerFaqs(player: ProPlayer): { q: string; a: string }[] {
   return faqs;
 }
 
+// 相关选手（纯函数，结果确定性）：优先同队，其次同角色，最多 limit 人，排除当前选手。
+// Brollan 页面是 Search Console 中唯一未收录的 URL，因此在 MOUZ 相关以及
+// 高流量同角色页面（niko / donk / device）的相关集合里硬性钉入 brollan，
+// 保证 /pro/brollan 至少获得 3 个站内链接。
+export interface RelatedProPlayer {
+  slug: string;
+  name: string;
+  team: string;
+  role: string;
+}
+
+const BROLLAN_PIN_PAGES = ['niko', 'donk', 'device', 'm0nesy', 'zywoo', 'sh1ro', 'rain', 'frozen'];
+
+export function getRelatedProPlayers(slug: string, limit = 6): RelatedProPlayer[] {
+  const current = proPlayers.find(p => p.slug === slug);
+  if (!current) return [];
+
+  const others = proPlayers.filter(p => p.slug !== slug);
+  const related: ProPlayer[] = [
+    ...others.filter(p => p.team === current.team),
+    ...others.filter(p => p.team !== current.team && p.role === current.role),
+  ];
+
+  // 钉入 brollan：MOUZ 队友页面 + 指定的高流量同角色页面；启发式没有带出他时手动加入
+  const shouldPinBrollan = slug !== 'brollan' && BROLLAN_PIN_PAGES.includes(slug);
+  if (shouldPinBrollan && !related.some(p => p.slug === 'brollan')) {
+    const brollan = others.find(p => p.slug === 'brollan');
+    if (brollan) related.unshift(brollan);
+  }
+
+  return related.slice(0, limit).map(p => ({
+    slug: p.slug,
+    name: p.name,
+    team: p.team,
+    role: p.role,
+  }));
+}
+
 // 国家代码转国旗
 export function countryToFlag(countryCode: string): string {
   const flags: Record<string, string> = {
