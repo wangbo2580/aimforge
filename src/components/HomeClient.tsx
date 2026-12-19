@@ -9,6 +9,7 @@ import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import AiCoachDisclosure from '@/components/billing/AiCoachDisclosure';
 import { useGameStore } from '@/store/game-store';
+import HomeAimTrainingAnswers from '@/components/home/HomeAimTrainingAnswers';
 
 export default function HomeClient() {
   const { t } = useTranslation();
@@ -65,6 +66,11 @@ export default function HomeClient() {
             </h1>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
               {t('home_subtitle')}
+            </p>
+            <p className="mb-6 text-sm text-gray-500">
+              {zh
+                ? '先开始训练；cs2 aim training 的直接答案、10 分钟练习顺序与实测示例在工具下方。'
+                : 'Start training first; the direct cs2 aim training answers, a 10-minute routine and a measured example are right below the tool.'}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
@@ -132,6 +138,14 @@ export default function HomeClient() {
                 </>
               )}
             </p>
+          </div>
+        </section>
+
+        {/* Direct answers below the trainer (strat-2026-12-19-1ce8063b).
+            Rendered after the hero so the trainer start links stay above the fold. */}
+        <section className="px-4 pt-4 pb-16">
+          <div className="container mx-auto max-w-3xl text-gray-300">
+            <HomeAimTrainingAnswers />
           </div>
         </section>
 
