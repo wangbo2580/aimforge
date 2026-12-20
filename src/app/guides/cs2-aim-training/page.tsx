@@ -10,9 +10,12 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: [
+    'cs2 aim trainer',
     'cs2 aim training',
     'cs2 aim training routine',
     'cs2 practice routine',
+    'aim trainer cs2',
+    'practice cs2',
     'daily warmup routine cs2',
     'how to practice aim in cs2',
   ],
@@ -43,6 +46,87 @@ export default function Cs2AimTrainingPage() {
           <h1 className="text-3xl md:text-4xl font-bold text-white">
             <span lang="en">CS2 Aim Training Routine</span>：一周练枪计划
           </h1>
+
+          <p lang="en" className="text-lg text-gray-200">
+            Short answer: a cs2 aim trainer session only needs 10 minutes a day — 4 minutes of clicking, 3 of tracking, 3 of flicking — and the full breakdown is right below the trainer links.
+          </p>
+
+          {/* Tool entry: open-and-play, no download */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>Start training now — no download, runs in your browser</h2>
+            <p>Every drill below opens instantly in your browser as a free cs2 aim trainer. Click one and you are training within seconds — no CS2 launch, no Workshop maps, nothing to install.</p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              <li className="rounded-lg bg-gray-800 p-4"><Link href="/play/gridshot" className={linkClass}>Gridshot · click timing &amp; precision</Link><p className="mt-1 text-sm">Static targets for tap timing and first-shot accuracy.</p></li>
+              <li className="rounded-lg bg-gray-800 p-4"><Link href="/play/tracking" className={linkClass}>Tracking · smooth crosshair control</Link><p className="mt-1 text-sm">Follow moving targets for sprays and transfers.</p></li>
+              <li className="rounded-lg bg-gray-800 p-4"><Link href="/play/flicking" className={linkClass}>Flicking · fast target acquisition</Link><p className="mt-1 text-sm">Snap to targets for entry duels and AWP flicks.</p></li>
+              <li className="rounded-lg bg-gray-800 p-4"><Link href="/play/warmup" className={linkClass}>Routine presets · guided 5-minute warm-up</Link><p className="mt-1 text-sm">A preset flow that chains all three skills in order.</p></li>
+            </ul>
+          </section>
+
+          {/* Section 1: the verdict — how to split 10 minutes */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>The short answer: how to spend 10 minutes a day</h2>
+            <p>You do not need an hour of aim training cs2 style to improve. Ten focused minutes a day beats one unfocused hour. Split them like this:</p>
+            <ul className={listClass}>
+              <li><strong>0:00–4:00 · Clicking (Gridshot):</strong> wake up click timing on static targets at a comfortable pace.</li>
+              <li><strong>4:00–7:00 · Tracking:</strong> smooth crosshair control on moving targets, one fixed speed.</li>
+              <li><strong>7:00–10:00 · Flicking:</strong> fast acquisition drills — land on the target, then stabilize before you click.</li>
+            </ul>
+            <p>Run this split 5–6 days a week and finish with a short CS2 practice session in an offline map or deathmatch to verify one in-game action per day. Consistency matters more than volume: same time, same settings, same drills.</p>
+          </section>
+
+          {/* Section 2: what each skill trains and for how long */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>What clicking, tracking and flicking each train — and how long</h2>
+            <ul className={listClass}>
+              <li><strong>Clicking / tap timing (Gridshot) — 4 min:</strong> trains stop-then-shoot discipline and first-shot accuracy. This is the skill behind rifle one-taps. Focus on clicking the instant the crosshair is on the target, not before.</li>
+              <li><strong>Tracking — 3 min:</strong> trains smooth mouse control for sprays and target-to-target transfers. Keep one movement pattern per week so your corrections are comparable day to day.</li>
+              <li><strong>Flicking — 3 min:</strong> trains fast acquisition for entry duels and AWP flicks. Land, stabilize, click — do not chase raw speed until your accuracy holds above 80%.</li>
+            </ul>
+            <p>Beginners can shift the split toward clicking (5/3/2); players preparing for rifling-heavy cs2 practice can keep the even 4/3/3. Browser drills train mouse control; counter-strafe timing, recoil and bullet landing must still be verified inside CS2.</p>
+          </section>
+
+          {/* Section 3: a ready-to-run sample flow */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>A ready-to-run example session (copy this today)</h2>
+            <p>This is a complete practice cs2 session you can start right now. Every step is a clickable in-site preset:</p>
+            <ol className="list-decimal pl-5 space-y-2">
+              <li><strong>0:00–4:00</strong> — open <Link href="/play/gridshot" className={linkClass}>/play/gridshot</Link>. Large targets, comfortable pace, confirm the crosshair is on target before each click.</li>
+              <li><strong>4:00–7:00</strong> — open <Link href="/play/tracking" className={linkClass}>/play/tracking</Link>. One speed setting, smooth follow, small corrections on direction changes.</li>
+              <li><strong>7:00–10:00</strong> — open <Link href="/play/flicking" className={linkClass}>/play/flicking</Link>. Flick to the target, stabilize, then click. Slow down until accuracy holds.</li>
+              <li><strong>Optional +5:00</strong> — short on time or new to this? Run the <Link href="/play/warmup" className={linkClass}>warm-up routine preset</Link> instead; it chains all three skills in one guided flow. For a rifle-specific day, use the <Link href="/play/routines/rifle-entry" className={linkClass}>Rifle Entry routine</Link>; for AWP days, the <Link href="/play/routines/awp-flick" className={linkClass}>AWP Flick routine</Link>.</li>
+            </ol>
+            <p>Total: 10–15 minutes, no download, no setup. Set your real sensitivity and DPI in the settings panel first so the practice matches your in-game aim.</p>
+          </section>
+
+          {/* Section 4: three self-check signals */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>How to know it is working: three signals you can check yourself</h2>
+            <ul className={listClass}>
+              <li><strong>Signal 1 — Accuracy holds while speed rises:</strong> your hit rate on the same drill stays at or above last week&apos;s while your score climbs. If accuracy drops as you speed up, slow back down — speed without accuracy is not progress.</li>
+              <li><strong>Signal 2 — Your worst runs get less bad:</strong> compare your three runs per drill. When the gap between your best and worst run shrinks, your mouse control is stabilizing — the most reliable sign of improvement.</li>
+              <li><strong>Signal 3 — One in-game action transfers:</strong> pick one action per week (for example, stopping fully before the first shot in a rifle entry). Count successes out of 5 attempts in CS2 practice or deathmatch. If that count rises, the browser training is paying off.</li>
+            </ul>
+            <p>Check these weekly, not daily. Day-to-day scores bounce with sleep and focus; week-over-week trends are what count.</p>
+          </section>
+
+          {/* Section 5: common mistakes and fixes */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>Common aim training cs2 mistakes — and the fix for each</h2>
+            <ul className={listClass}>
+              <li><strong>Chasing score instead of accuracy:</strong> clicking as fast as possible and training misses. Fix: cap your pace so accuracy stays above 80%, then speed up gradually.</li>
+              <li><strong>Changing sensitivity every week:</strong> every change resets your muscle memory. Fix: lock one sensitivity (use the <Link href="/tools/sensitivity-converter" className={linkClass}>sensitivity converter</Link> if you are matching from another game) and keep it for at least two weeks.</li>
+              <li><strong>Practicing everything at once:</strong> mixing six drills per session so nothing gets reps. Fix: one focus per day — the 4/3/3 split above already rotates the load.</li>
+              <li><strong>Treating browser scores as in-game proof:</strong> counter-strafe timing, recoil and hit registration only exist in CS2. Fix: end each session with 2 minutes verifying one action in-game.</li>
+              <li><strong>Skipping days and doubling up:</strong> missed days stacked into marathon sessions train fatigue, not aim. Fix: miss a day, just resume the schedule — never double.</li>
+            </ul>
+          </section>
+
+          {/* Section 6: next step */}
+          <section lang="en" className="space-y-3">
+            <h2 className={headingClass}>Next step: open the training page and start</h2>
+            <p>Reading is done — the rest is reps. Open the <Link href="/play" className={linkClass}>training page</Link>, pick today&apos;s drill from the 4/3/3 split, and run your first 10-minute session now. It is free, it runs in your browser, and your results are saved locally so next week&apos;s comparison is automatic. If you are unsure where to start, the <Link href="/play/warmup" className={linkClass}>5-minute warm-up routine</Link> is the fastest entry point.</p>
+          </section>
 
           <section className="space-y-3">
             <h2 className={headingClass}>这份路线解决什么（指南自己的开场）</h2>
