@@ -1,11 +1,7 @@
 'use client';
 
-// 客户端权益上下文：整站 fetch 一次 /api/me。
-// ⚠️ 未配置 Supabase 时完全不 fetch，默认 isPro=false → 现有广告/UI 行为零变化。
-
+// /api/me uses server-side configuration even when a build lacks the browser SDK settings.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { isSupabaseConfigured } from '@/lib/supabase/client';
-
 import type { AdMode } from '@/lib/ad-policy';
 
 interface EntState {
@@ -24,18 +20,19 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
     isPro: false,
     signedIn: false,
     emailHint: null,
-    loaded: !isSupabaseConfigured(),
-    unavailable: !isSupabaseConfigured(),
+    loaded: false,
   }));
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) return;
     let active = true;
     fetch('/api/me', { cache: 'no-store' })
       .then(async (r) => {
         if (!r.ok) throw new Error('Account lookup unavailable');
         const data = await r.json();
-        if (typeof data?.isPro !== 'boolean') throw new Error('Invalid entitlements');
+        if (typeof data?.isPro !== 'boolean' || typeof data.signedIn !== 'boolean'
+          || !['ask', 'off', 'notice'].includes(data.adMode)) {
+          throw new Error('Invalid entitlements');
+        }
         return data;
       })
       .then((d) => {

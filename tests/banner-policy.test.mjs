@@ -28,3 +28,13 @@ test('the only warm-up slot is inside the finished result', () => {
   assert.ok(after.indexOf('<AdsterraAdSlot') < after.indexOf('<GameCanvas'));
   assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /AdsterraAdSlot/);
 });
+
+test('server account check is independent of browser Supabase build settings', () => {
+  const source = read('src/lib/entitlements/context.tsx');
+  assert.doesNotMatch(source, /isSupabaseConfigured|NEXT_PUBLIC_SUPABASE|supabase\/client/);
+  assert.ok(source.includes("fetch('/api/me', { cache: 'no-store' })"));
+  assert.ok(source.includes("typeof data.signedIn !== 'boolean'"));
+  assert.ok(source.includes("!['ask', 'off', 'notice'].includes(data.adMode)"));
+  assert.match(source, /unavailable: true/);
+  assert.ok(slot.includes("adMode === 'off'"));
+});
