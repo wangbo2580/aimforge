@@ -27,6 +27,115 @@ export default function SensitivityConverterPage() {
       <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">
         <div className="container mx-auto max-w-3xl space-y-12 text-gray-300">
 
+          <section id="valorant-cs2-conversion" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Valorant to CS2 sensitivity converter: the answer, both ways</h2>
+            <p className="mt-4 leading-7">
+              <strong className="text-white">Valorant to CS2: multiply by 3.181818.</strong> <strong className="text-white">CS2 to Valorant: multiply by 0.314286.</strong>{' '}
+              That is the whole conversion at the same mouse DPI. The sensitivity converter above is bidirectional: pick
+              Counter-Strike 2 or Valorant in the first input box as your source game, type your current sensitivity and DPI,
+              and it instantly shows the matching number for the other game — plus Apex, Overwatch 2 and more — with the
+              cm/360 readout underneath.
+            </p>
+            <p className="mt-3 leading-7">
+              To run the conversion the other way, just change the game in the first dropdown. There is no separate
+              “reverse” tool and no second page: one input set, every direction.
+            </p>
+          </section>
+
+          <section id="dpi-edpi-inputs" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">How to fill in DPI and eDPI correctly</h2>
+            <p className="mt-4 leading-7">
+              The <strong className="text-white">DPI box takes your mouse&apos;s hardware DPI</strong> — the number set in your mouse
+              software or on the mouse itself (800 and 1600 are the most common). It is not your screen resolution and
+              not Windows pointer speed; a browser cannot read your real DPI, so type it in yourself.
+            </p>
+            <p className="mt-3 leading-7">
+              <strong className="text-white">eDPI = DPI × in-game sensitivity.</strong> It is handy for comparing two setups inside one game
+              (CS2 2.0 at 800 DPI = 1600 eDPI), but it does not transfer between games. For a CS2 mouse sensitivity
+              that matches your Valorant aim, compare cm/360 instead — the sensitivity calculator prints it right under
+              the inputs so you can check both games land on the same turn distance.
+            </p>
+          </section>
+
+          <section id="conversion-examples" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Worked examples both directions (check your results against these)</h2>
+            <div className="mt-4 space-y-4 leading-7">
+              <div>
+                <h3 className="font-semibold text-white">Valorant → CS2</h3>
+                <p>
+                  Valorant 0.4 at 800 DPI converts to <strong className="text-white">CS2 1.273 at 800 DPI</strong>, about 45.8 cm/360.
+                  Valorant 0.25 at 800 DPI becomes CS2 0.795, about 73.3 cm/360. If you then raise your DPI to 1600
+                  in CS2, halve the result: 0.636 and 0.397.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-white">CS2 → Valorant (cs2 sensitivity to valorant)</h3>
+                <p>
+                  CS2 1.5 at 800 DPI converts to <strong className="text-white">Valorant 0.471 at 800 DPI</strong>, about 34.6 cm/360.
+                  CS2 2.5 at 800 DPI becomes Valorant 0.786, about 20.8 cm/360. At 1600 DPI in Valorant, halve those:
+                  0.236 and 0.393.
+                </p>
+              </div>
+              <p>
+                Self-check: enter these exact numbers in the sensitivity converter above. If your results match to three
+                decimals and the cm/360 figures line up, your inputs are correct and the same method will hold for your
+                own settings.
+              </p>
+            </div>
+          </section>
+
+          <section id="in-game-setting" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">After converting: which setting to change in game</h2>
+            <p className="mt-4 leading-7">
+              Change exactly one thing: the <strong className="text-white">“Mouse Sensitivity” number</strong> in the target game&apos;s
+              settings. In CS2 that is Settings → Keyboard/Mouse → Mouse Sensitivity; in Valorant it is Settings →
+              General → Mouse → Sensitivity. Type the converted value, click apply, and leave everything else alone.
+            </p>
+            <p className="mt-3 leading-7">
+              Leave your DPI at its usual stage, keep Windows pointer speed at 6/11 with acceleration off, and do not
+              touch zoom sensitivity, scoped multipliers or ADS settings yet — the conversion matches your unscoped
+              turn distance only. Adjust zoom after the hipfire conversion feels right.
+            </p>
+          </section>
+
+          <section id="conversion-mistakes" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Common input mistakes and how they skew the result</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-6 leading-7">
+              <li>
+                <strong className="text-white">Screen resolution in the DPI box</strong> (1920 instead of 800): the cm/360
+                readout becomes meaningless, though the sensitivity-to-sensitivity ratio still converts correctly at equal
+                DPI — the error shows up the moment your DPI differs between games.
+              </li>
+              <li>
+                <strong className="text-white">Wrong source game selected</strong>: converting “from CS2” when you play Valorant
+                multiplies by 0.314 instead of 3.182 — a roughly 10× error in turn speed. Always check the first dropdown.
+              </li>
+              <li>
+                <strong className="text-white">Different DPI per game not accounted for</strong>: the converter assumes one DPI for
+                both sides. If you run 800 DPI in Valorant but 1600 in CS2, halve the CS2 result yourself.
+              </li>
+              <li>
+                <strong className="text-white">Rounding too early</strong>: entering a Valorant sens already rounded to 2 decimals
+                before converting compounds the error. Convert from your exact current value, round only the final number.
+              </li>
+              <li>
+                <strong className="text-white">Acceleration on</strong>: with Windows or in-game acceleration enabled, no number
+                converts cleanly — the result only matches at one swipe speed. Turn it off before converting.
+              </li>
+            </ul>
+          </section>
+
+          <section id="practice-converted-sens" className="scroll-mt-8">
+            <h2 className="text-2xl font-bold text-white">Next step: take the converted sensitivity into training</h2>
+            <p className="mt-4 leading-7">
+              A converted number is a hypothesis until your hand confirms it. Open the{' '}
+              <Link href="/play" className="font-medium text-blue-400 underline">free browser aim trainer</Link>{' '}
+              and run the same tracking or flicking drill at the same DPI and converted cm/360 for a few rounds. Then
+              queue a real match: if your flicks land where muscle memory expects them, the conversion is done — if not,
+              recheck the mistakes list above before changing the number.
+            </p>
+          </section>
+
           <section id="cs2-to-valorant" className="scroll-mt-8">
             <h2 className="text-2xl font-bold text-white">CS2 to Valorant sensitivity: quick answer</h2>
             <p className="mt-4 leading-7">
