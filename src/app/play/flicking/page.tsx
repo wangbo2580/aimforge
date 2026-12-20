@@ -133,6 +133,11 @@ export default async function FlickingPage() {
                 pro database
               </Link>{' '}
               contains selected player-setting snapshots, not a complete or live record of every champion.
+              For a full daily practice plan, see the{' '}
+              <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline">
+                cs2 aim trainer
+              </Link>{' '}
+              guide.
             </p>
             <TrackedLink
               href="/play/quick-warmup"
