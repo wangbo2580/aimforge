@@ -774,8 +774,8 @@ export default function HomeClient() {
                     Measurable accuracy improvement from deliberate daily practice usually shows
                     within 2-4 weeks. For the full method, read the{' '}
                     <Link href="/guides/cs2-aim-training" className="text-blue-400 hover:underline">
-                      cs2 aim training guide
-                    </Link>.
+                      cs2 aim trainer
+                    </Link> guide.
                   </p>
                 </div>
               </div>
