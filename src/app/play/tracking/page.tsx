@@ -4,9 +4,9 @@ import TrackingClient from '@/components/play/TrackingClient';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'Aim Trace Trainer — Free CS2 & Valorant Tracking Practice',
+  title: 'Aim Trace Trainer — Free Valorant & CS2 Tracking, No Download',
   description:
-    'Trace moving targets in your browser: strafe, linear, curve and random paths with on-target time scoring. Free aim trace practice for CS2 and Valorant.',
+    'Free aim trace trainer in your browser for Valorant and CS2: strafe, linear, curve and random paths, on-target time scoring and sensitivity. No download.',
   keywords: [
     'aim trace',
     'aim trace trainer',
