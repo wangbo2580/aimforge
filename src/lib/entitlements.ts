@@ -8,20 +8,24 @@ export interface Entitlements {
   userId: string | null;
   email: string | null;
   isPro: boolean;
+  lookupFailed?: boolean;
 }
 
 export async function getEntitlements(): Promise<Entitlements> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    return { userId: null, email: null, isPro: false };
+    return { userId: null, email: null, isPro: false, lookupFailed: true };
   }
 
   const supabase = await createClient();
   const {
-    data: { user },
+    data: { user }, error: authError,
   } = await supabase.auth.getUser();
-  if (!user) return { userId: null, email: null, isPro: false };
+  if (!user) return {
+    userId: null, email: null, isPro: false,
+    lookupFailed: !!authError && authError.name !== 'AuthSessionMissingError',
+  };
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('plan, plan_expires_at')
     .eq('id', user.id)
@@ -32,5 +36,5 @@ export async function getEntitlements(): Promise<Entitlements> {
     !profile?.plan_expires_at || new Date(profile.plan_expires_at).getTime() > Date.now();
   const isPro = plan === 'pro' && notExpired;
 
-  return { userId: user.id, email: user.email ?? null, isPro };
+  return { userId: user.id, email: user.email ?? null, isPro, lookupFailed: !!profileError || !profile };
 }

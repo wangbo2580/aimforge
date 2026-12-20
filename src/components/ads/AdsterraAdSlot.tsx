@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { trackEvent } from '@/lib/analytics';
@@ -14,22 +14,39 @@ type Props = { className?: string; slotId?: string };
 
 export default function AdsterraAdSlot(props: Props) {
   const path = usePathname();
-  const { isPro, loaded, unavailable } = useEntitlements();
+  const { isPro, loaded, unavailable, signedIn, adMode } = useEntitlements();
   const choice = useAdChoice();
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || process.env.NEXT_PUBLIC_ADSTERRA_PAUSED === '1'
-    || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
+    || adMode === 'off' || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
     || typeof window === 'undefined' || window.location.origin !== 'https://www.cs2practice.com'
     || window.top !== window || navigator.webdriver) return null;
 
+  const id = props.slotId ?? path.split('/')[1] + '_content';
+  const notice = choice === 'ask' && adMode === 'notice' && signedIn === false && !path.startsWith('/play');
   return (
     <aside className={`mx-auto my-8 w-full max-w-5xl ${props.className ?? ''}`} aria-label="Advertisement">
-      {choice === 'ask' ? <AdChoice /> :
-        <Banner key={path} id={props.slotId ?? path.split('/')[1] + '_content'} />}
+      {choice === 'granted' ? <Banner key={path} id={id} delivery="consent" /> :
+        notice ? <NoticeBanner key={path} id={id} /> : <AdChoice key={path} slotId={id} />}
     </aside>
   );
 }
 
-function Banner({ id }: { id: string }) {
+function NoticeBanner({ id }: { id: string }) {
+  const [ready, setReady] = useState(false);
+  const show = useCallback(() => setReady(true), []);
+  return (
+    <>
+      <AdChoice slotId={id} onNoticeReady={show} />
+      <div className="mt-5 @container">
+        <div className="min-h-[74px] @min-[728px]:min-h-[114px]">
+          {ready && <Banner id={id} delivery="notice" />}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Banner({ id, delivery }: { id: string; delivery: 'consent' | 'notice' }) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -44,7 +61,7 @@ function Banner({ id }: { id: string }) {
     let timeout: number | undefined;
     let banner: typeof desktop;
     function report(name: string) {
-      trackEvent(name, { slot_id: id, ad_format: 'banner', device_format: banner.width === 728 ? 'desktop' : 'mobile', page_path: location.pathname });
+      trackEvent(name, { slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: banner.width === 728 ? 'desktop' : 'mobile', page_path: location.pathname });
     }
     function fail() {
       if (disposed || mounted) return;
@@ -115,7 +132,7 @@ function Banner({ id }: { id: string }) {
       resize.disconnect();
       root.replaceChildren();
     };
-  }, [id, failed]);
+  }, [id, failed, delivery]);
 
   if (failed) return null;
   return (

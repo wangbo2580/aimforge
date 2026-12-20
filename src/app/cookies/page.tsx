@@ -25,7 +25,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: December 18, 2026</p>
+            <p className="text-gray-400">Last updated: December 20, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
@@ -69,11 +69,23 @@ export default function CookiePolicyPage() {
             <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
             <Section title="5. Advertising and affiliate services">
               <p>
-                If you allow ads, selected free pages load <a className="underline" href="https://adsterra.com/privacy-policy/">Adsterra</a>.
-                It receives your IP address, browser and page information and may use cookies, pixels and device identifiers
-                for personalisation, frequency limits, ad delivery and measurement. We remember your choice in local storage
-                (cs2_ad_consent_v1) until you change it or clear it. Declining stops future banner requests. Global Privacy
-                Control overrides a saved approval. This preference applies to advertising only.
+                Selected free pages use <a className="underline" href="https://adsterra.com/privacy-policy/">Adsterra</a>.
+                Adsterra and its partners receive your IP address, browser and page information and may use cookies, pixels,
+                device identifiers and activity across websites for targeted advertising, frequency limits and measurement.
+                This can include sharing data for targeted ads. Our hosting provider estimates your country and state
+                from your connection to select an ad setting.
+              </p>
+              <p>
+                For signed-out visitors in Indiana, Tennessee, Texas and Virginia, banners can load automatically after an
+                on-screen notice outside the play area. Use the opt-out button there or above at any time, without an account.
+                Elsewhere, or if your region is unclear, we ask before loading banners. Silence never saves an approval.
+                We remember explicit choices in local storage (cs2_ad_consent_v1) until changed or cleared.
+                If storage is blocked, your choice may apply only to the current page session.
+                Declining stops future banner requests in this browser. Global Privacy Control and Do Not Track override
+                an approval. This preference controls banners only. We use cookie-free Plausible events to count prompt
+                views and choices.
+              </p>
+              <p>
                 Some equipment links are Amazon affiliate links. Amazon and other merchants may use their own cookies to
                 attribute a qualifying purchase after you follow a link. CS2 Practice does not control third-party cookie
                 duration or the profiles those providers maintain.

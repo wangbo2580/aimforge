@@ -1,6 +1,8 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { useEntitlements } from '@/lib/entitlements/context';
 import { useI18n } from '@/lib/i18n';
 
 const storageKey = 'cs2_ad_consent_v1';
@@ -9,11 +11,12 @@ type Choice = 'granted' | 'denied';
 let memory: Choice | undefined;
 
 function readChoice() {
-  if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return 'gpc';
+  if (navigator.doNotTrack === '1' || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return 'gpc';
   try {
     const value = memory ?? window.localStorage.getItem(storageKey);
     if (value === 'granted' || value === 'denied') return value;
-  } catch { /* Storage is optional. */ }
+    if (value !== null) return 'unavailable';
+  } catch { return 'unavailable'; }
   return 'ask';
 }
 
@@ -25,9 +28,15 @@ function subscribe(update: () => void) {
     }
   }
   window.addEventListener('storage', sync);
+  window.addEventListener('pageshow', syncPage);
+  function syncPage() {
+    try { if (localStorage.getItem(storageKey) === 'denied') memory = 'denied'; } catch { /* Tab only. */ }
+    update();
+  }
   window.addEventListener(eventName, update);
   return () => {
     window.removeEventListener('storage', sync);
+    window.removeEventListener('pageshow', syncPage);
     window.removeEventListener(eventName, update);
   };
 }
@@ -42,24 +51,89 @@ export function useAdChoice() {
   return useSyncExternalStore(subscribe, readChoice, () => 'pending' as const);
 }
 
-export function AdChoice({ settings = false }: { settings?: boolean }) {
-  const { locale } = useI18n();
-  const zh = locale === 'zh';
+function trackChoice(event: string, props: { slot_id?: string }) {
+  try {
+    window.plausible?.(event, { props: { slot_id: props.slot_id ?? 'settings' }, interactive: false });
+  } catch { /* A blocked counter must never affect the choice. */ }
+}
+
+type ChoiceProps = { settings?: boolean; slotId?: string; onNoticeReady?: () => void };
+let dismissed = false;
+
+export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProps) {
+  const zh = useI18n().locale === 'zh';
   const choice = useAdChoice();
-  if (choice === 'gpc') return settings ? <p>Global Privacy Control · {zh ? '广告已关闭' : 'Ads off'}</p> : null;
-  const style = 'min-h-10 rounded-md border border-slate-500 bg-slate-800 px-4 font-semibold text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-blue-300';
-  return (
-    <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-4 rounded-xl border border-slate-700 bg-slate-900 p-4 text-left text-sm text-slate-200">
+  const { adMode, isPro } = useEntitlements();
+  const notice = !!onNoticeReady;
+  const mode = settings ? 'settings' : notice ? 'notice' : 'prompt';
+  const panel = useRef<HTMLDivElement>(null);
+  const viewed = useRef(false);
+  const [floating, setFloating] = useState(false);
+  useEffect(() => {
+    if (!settings && !notice && !dismissed && !location.pathname.startsWith('/play')
+      && window.matchMedia?.('(min-width: 1024px) and (min-height: 640px)').matches) {
+      const id = window.requestAnimationFrame(() => setFloating(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+  }, [settings, notice]);
+
+  useEffect(() => {
+    const root = panel.current;
+    if (!root || settings || typeof IntersectionObserver === 'undefined') return;
+    let visible = false;
+    let timer: number | undefined;
+    function check() {
+      window.clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      if (!viewed.current) {
+        viewed.current = true;
+        trackChoice('ad_' + mode + '_view', { slot_id: slotId });
+      }
+      // A notice is never a saved grant. Wait until it is actually on screen.
+      if (onNoticeReady) timer = window.setTimeout(onNoticeReady, 2500);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.75;
+      check();
+    }, { threshold: 0.75 });
+    observer.observe(root);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [settings, floating, mode, onNoticeReady, slotId]);
+
+  function select(value: Choice) {
+    choose(value);
+    trackChoice('ad_' + mode + (value === 'granted' ? '_allow' : '_decline'), { slot_id: slotId });
+  }
+  if (choice === 'gpc' || (settings && adMode === 'off' && !isPro)) {
+    return settings ? <p>{zh ? '广告已关闭，浏览器隐私信号或账户状态优先。' : 'Ads off due to privacy signals or account status.'}</p> : null;
+  }
+  const style = 'min-h-10 rounded-md border border-slate-500 bg-slate-800 px-3 font-semibold text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-blue-300';
+  const card = (
+    <div ref={panel} role="region" aria-label="Ad choices"
+      className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-left text-sm text-slate-200 ${floating ? 'fixed bottom-4 left-4 z-30 w-[min(48rem,calc(100vw-2rem))] shadow-lg' : 'mx-auto max-w-4xl'}`}>
       <p className="flex-1 basis-80">
-        {zh ? '是否允许 Adsterra 使用 Cookie、IP 和设备信息投放、个性化和衡量横幅广告？拒绝不影响免费训练。' :
-          'May Adsterra use cookies, your IP address and device data to serve, personalise and measure banner ads? Training stays free either way.'}
-        {' '}<a href="/cookies#ads" className="underline">{zh ? '广告设置' : 'Ad settings'}</a>
-        {settings && <strong className="block mt-2" aria-live="polite">{choice === 'granted' ? 'Ads allowed' : choice === 'denied' ? 'Ads declined' : 'No choice saved'}</strong>}
+        <strong>{notice ? (zh ? '广告将自动展示，可随时关闭。' : 'Ads load automatically. Opt out anytime.') :
+          (zh ? '允许个性化广告，支持免费训练？' : 'Allow personalised ads to support free training?')}</strong>{' '}
+        {zh ? 'Adsterra 和合作方可能使用 Cookie、IP、设备信息及跨站浏览记录投放和衡量广告。' :
+          'Adsterra and partners may use cookies, IP, device data and cross-site activity to serve and measure ads.'}
+        {' '}<a href={settings ? '/privacy' : '/cookies#ads'} className="underline">{zh ? '详情' : 'Details'}</a>
+        {settings && <strong className="mt-2 block" aria-live="polite">{choice === 'granted' ? 'Ads allowed' : choice === 'denied' ? 'Ads declined' : 'No choice saved'}</strong>}
       </p>
-      <div className="flex gap-3">
-        <button type="button" className={style} onClick={() => choose('granted')}>{zh ? '允许' : 'Allow ads'}</button>
-        <button type="button" className={style} onClick={() => choose('denied')}>{zh ? '拒绝' : 'Decline'}</button>
+      <div className="flex flex-wrap justify-center gap-2">
+        {!notice && <button type="button" className={style} onClick={() => select('granted')}>{zh ? '允许' : 'Allow ads'}</button>}
+        <button type="button" className={style} onClick={() => select('denied')}>{notice || settings ? (zh ? '关闭广告，拒绝出售或共享' : 'Opt out of ads / Do not sell or share') : (zh ? '拒绝' : 'Decline')}</button>
+        {floating && <button type="button" className="min-h-10 px-2 underline" onClick={() => {
+          dismissed = true;
+          setFloating(false);
+          trackChoice('ad_prompt_dismiss', { slot_id: slotId });
+        }}>{zh ? '稍后' : 'Later'}</button>}
       </div>
     </div>
   );
+  return floating ? createPortal(card, document.body) : card;
 }

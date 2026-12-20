@@ -6,7 +6,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 
+import type { AdMode } from '@/lib/ad-policy';
+
 interface EntState {
+  adMode?: AdMode;
   isPro: boolean;
   signedIn: boolean;
   emailHint: string | null;
@@ -28,7 +31,7 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
     let active = true;
-    fetch('/api/me')
+    fetch('/api/me', { cache: 'no-store' })
       .then(async (r) => {
         if (!r.ok) throw new Error('Account lookup unavailable');
         const data = await r.json();
@@ -37,6 +40,7 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
       })
       .then((d) => {
         if (active) setState({
+          adMode: d.adMode === 'off' ? 'off' : d.signedIn === false && d.adMode === 'notice' ? 'notice' : 'ask',
           isPro: !!d.isPro,
           signedIn: !!d.signedIn,
           emailHint: typeof d.emailHint === 'string' ? d.emailHint : null,
