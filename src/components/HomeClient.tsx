@@ -596,7 +596,7 @@ export default function HomeClient() {
                 Aim is half the picture &mdash; the other half is what you&apos;re looking through.
                 Plenty of players gain accuracy just by switching to a{' '}
                 <Link href="/crosshairs/dot" className="text-blue-400 hover:underline">
-                  dot crosshair
+                  cs2 dot crosshair code
                 </Link>{' '}
                 (grab the{' '}
                 <Link href="/crosshairs" className="text-blue-400 hover:underline">

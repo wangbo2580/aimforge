@@ -352,7 +352,7 @@ export default function CrosshairsClient() {
                 setups. Grab dot codes from the grid above with the{' '}
                 <strong className="text-white">Dot</strong> filter, or head to the dedicated{' '}
                 <Link href="/crosshairs/dot" className="text-blue-400 hover:underline">
-                  CS2 dot crosshair codes page
+                  cs2 dot crosshair code
                 </Link>{' '}
                 for the full set: pure-dot codes, a build-from-scratch guide, CSGO copy-paste
                 compatibility, and when a dot actually helps your aim.
