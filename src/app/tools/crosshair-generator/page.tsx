@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import CrosshairGeneratorClient from './CrosshairGeneratorClient';
+import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 
 export const metadata: Metadata = {
   title: 'CSGO Crosshair Generator - CS2 & CS:GO Crosshair Codes, Pro Presets | CS2 Practice',
@@ -104,6 +105,132 @@ export default function CrosshairGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <CrosshairGeneratorClient />
+      <article lang="en" aria-label="CS:GO console crosshair commands" className="container mx-auto max-w-3xl space-y-8 px-4 pb-12 leading-7 text-gray-300">
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Example crosshair values and the commands they produce</h2>
+          <p className="mb-3">
+            Start from the csgo crosshair generator above, then compare your result with this common starting point:
+            a small classic static green crosshair with a tight gap and no center dot. The same settings written as
+            CS:GO console variables look like this:
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-800 text-white">
+                <tr>
+                  <th scope="col" className="px-3 py-2">Panel setting</th>
+                  <th scope="col" className="px-3 py-2">Example value</th>
+                  <th scope="col" className="px-3 py-2">Console command</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-800">
+                <tr><th scope="row" className="px-3 py-2 font-medium">Style</th><td className="px-3 py-2">Classic static</td><td className="px-3 py-2"><code>cl_crosshairstyle 4</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Length</th><td className="px-3 py-2">2</td><td className="px-3 py-2"><code>cl_crosshairsize 2</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Thickness</th><td className="px-3 py-2">1</td><td className="px-3 py-2"><code>cl_crosshairthickness 1</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Gap</th><td className="px-3 py-2">-2</td><td className="px-3 py-2"><code>cl_crosshairgap -2</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Center dot</th><td className="px-3 py-2">Off</td><td className="px-3 py-2"><code>cl_crosshairdot 0</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Outline</th><td className="px-3 py-2">On, thickness 1</td><td className="px-3 py-2"><code>cl_crosshair_drawoutline 1</code> + <code>cl_crosshair_outlinethickness 1</code></td></tr>
+                <tr><th scope="row" className="px-3 py-2 font-medium">Color</th><td className="px-3 py-2">Green</td><td className="px-3 py-2"><code>cl_crosshaircolor 1</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <CommandCodeBlock
+            code={'cl_crosshairstyle 4\ncl_crosshairsize 2\ncl_crosshairthickness 1\ncl_crosshairgap -2\ncl_crosshairdot 0\ncl_crosshair_drawoutline 1\ncl_crosshair_outlinethickness 1\ncl_crosshaircolor 1'}
+            label="Example CS:GO crosshair console commands"
+            commandSlug="crosshair_generator_example"
+          />
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Copy the panel values into CS:GO console commands</h2>
+          <p className="mb-3">
+            Each control in this crosshair csgo generator maps to one console variable, so you can transcribe the
+            panel by hand. Read the values from the editor, then write one line per setting in the pattern below.
+            Replace the numbers with your own values, copy the block, open the CS:GO developer console with{' '}
+            <code>~</code>, paste it in, and press Enter:
+          </p>
+          <CommandCodeBlock
+            code={'cl_crosshairstyle <0-4>\ncl_crosshairsize <length>\ncl_crosshairthickness <thickness>\ncl_crosshairgap <gap>\ncl_crosshairdot <0 or 1>\ncl_crosshair_drawoutline <0 or 1>\ncl_crosshair_outlinethickness <0-3>\ncl_crosshaircolor <0-5>'}
+            label="CS:GO crosshair command template"
+            commandSlug="crosshair_generator_template"
+          />
+          <p>
+            Angle brackets are placeholders: delete them and type the number from the panel. For a custom color,
+            use <code>cl_crosshaircolor 5</code> and add <code>cl_crosshaircolor_r</code>, <code>cl_crosshaircolor_g</code>
+            and <code>cl_crosshaircolor_b</code> with the RGB values from the color picker.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">Common CS:GO crosshair commands reference</h2>
+          <p className="mb-3">
+            Use this table as a quick lookup while tuning in the csgo crosshair creator above.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-800 text-white">
+                <tr>
+                  <th scope="col" className="px-3 py-2">Command</th>
+                  <th scope="col" className="px-3 py-2">What it does</th>
+                  <th scope="col" className="px-3 py-2">Typical range</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-800">
+                <tr><td className="px-3 py-2"><code>cl_crosshairstyle</code></td><td className="px-3 py-2">Crosshair style; <code>4</code> is classic static</td><td className="px-3 py-2">0–4</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshairsize</code></td><td className="px-3 py-2">Line length; <code>0</code> makes a dot-only crosshair</td><td className="px-3 py-2">0–10</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshairthickness</code></td><td className="px-3 py-2">Line width</td><td className="px-3 py-2">0–6</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshairgap</code></td><td className="px-3 py-2">Gap between lines and center; negative pulls inward</td><td className="px-3 py-2">-5–5</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshairdot</code></td><td className="px-3 py-2">Center dot on or off</td><td className="px-3 py-2">0 or 1</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshair_drawoutline</code></td><td className="px-3 py-2">Dark outline around lines</td><td className="px-3 py-2">0 or 1</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshair_outlinethickness</code></td><td className="px-3 py-2">Outline width</td><td className="px-3 py-2">0–3</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshaircolor</code></td><td className="px-3 py-2">Preset color; <code>5</code> enables custom RGB</td><td className="px-3 py-2">0–5</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshair_t</code></td><td className="px-3 py-2">T-style crosshair without the top line</td><td className="px-3 py-2">0 or 1</td></tr>
+                <tr><td className="px-3 py-2"><code>cl_crosshairgap_useweaponvalue</code></td><td className="px-3 py-2">Let each weapon widen the gap</td><td className="px-3 py-2">0 or 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">CS:GO and CS2 codes are not interchangeable</h2>
+          <p>
+            A csgo crosshair share code uses the historical V1 container and old pixel units; a current CS2 code
+            uses the September 30 container with different fields. Pasting one into the other game either fails or
+            produces a different shape, and this page does not convert the numbers one-for-one. If you play both
+            games, the safe path is console commands for the shared settings: verify them separately in each game at
+            your playing resolution. Share codes only go into CS2 via Settings → Crosshair/Scopes → Share or Import,
+            never into the console.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">After tuning: test the crosshair in a practice map</h2>
+          <p>
+            The preview here is approximate. Apply the commands, load a practice map at your usual resolution and
+            aspect ratio, and check the crosshair against both bright and dark backgrounds. Tap a few single shots
+            at long range first: if the lines cover the target, shorten the length before touching the gap. Then
+            strafe and spray to confirm a static crosshair stays still, or a dynamic one expands the way you expect.
+            Change one setting at a time, re-copy the updated command block, and check again in game.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-white">FAQ: CS:GO crosshair commands</h2>
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold text-white">Why did my pasted commands do nothing?</h3>
+              <p className="text-sm text-gray-400">The developer console must be enabled first: open Settings → Game → Enable Developer Console. Then paste the lines one block at a time with the <code>cl_crosshair</code> prefix intact, without quotes or a CSGO- share code mixed in.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-white">Do these commands work as a CS2 crosshair generator output?</h3>
+              <p className="text-sm text-gray-400">Partly. Shared cvars like <code>cl_crosshairstyle</code> and <code>cl_crosshairdot</code> are recognized in both games, but some names and units changed in CS2. For a full CS2 setup, use the current editor&rsquo;s share code instead of pasting the legacy command block.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-white">My crosshair resets after restarting — why?</h3>
+              <p className="text-sm text-gray-400">Console changes do not persist. Put the final lines into your <code>autoexec.cfg</code> so they load at startup, and make sure no other startup config overrides them.</p>
+            </div>
+          </div>
+        </section>
+      </article>
       <p className="container mx-auto max-w-3xl px-4 py-6 text-gray-300">
         Want the code straight away? Read the{' '}
         <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-400 hover:underline">

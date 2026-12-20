@@ -161,6 +161,14 @@ export default function ProPlayersPage() {
               shows the visual preview of each one side by side. Useful when you&apos;re testing
               what shape and color works at your monitor brightness.
             </p>
+            <p className="mt-3">
+              For one worked example of a single rifler&apos;s full setup — sensitivity,
+              crosshair, viewmodel and gear with the source date — see the{' '}
+              <Link href="/pro/brollan" className="text-blue-400 hover:underline">
+                brollan cs2 settings
+              </Link>{' '}
+              breakdown.
+            </p>
           </section>
 
           <section>
