@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "test:billing": "node --experimental-strip-types --import ./tests/ts-loader.mjs --test tests/creem-billing-signature.test.ts tests/creem-billing-state.test.ts tests/creem-billing-webhook.test.ts tests/creem-review-readiness.test.ts tests/site-footer-upgrade.test.ts tests/plan-status.test.ts",
     "test:game": "node --experimental-strip-types --test tests/game-runtime.test.ts tests/training-comparison.test.ts tests/weekly-report-comparison.test.ts tests/difficulty-coach.test.ts"
   },
   "dependencies": {

@@ -7,9 +7,9 @@ import CopyButton from '@/components/ui/CopyButton';
 import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 
 export const metadata: Metadata = {
-  title: 'CS2 ESP Command: See Through Walls in a Practice Server',
+  title: 'CS2 sv_cheats Visibility Overlay for Private Servers',
   description:
-    'The CS2 esp command for practice: copy-paste console lines to see players through walls in a local server, then reset it when you\'re done.',
+    'Practice off-angles and pre-aim with the built-in ent_skeleton overlay on your own private CS2 server. Includes setup and reset commands.',
   keywords: [
     'cs2 sv_cheats practice commands',
     'ent_skeleton cs2',

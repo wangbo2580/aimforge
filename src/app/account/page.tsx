@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
+import { isPlanActive } from '@/lib/plan-status';
 import AccountClient from './AccountClient';
 import Header from '@/components/layout/Header';
 import AccountHeading from './AccountHeading';
@@ -38,9 +39,14 @@ export default async function AccountPage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('plan, email, name, avatar_url')
+    .select('plan, plan_expires_at, email, name, avatar_url')
     .eq('id', user.id)
     .single();
+
+  // Same rule as getEntitlements(): a `pro` row whose paid period has ended is a
+  // free account, so the page never advertises "Pro active" or a billing control
+  // to a lapsed member.
+  const proActive = isPlanActive(profile?.plan, profile?.plan_expires_at);
 
   return (<><Header />
     <div className="container mx-auto max-w-2xl px-4 py-12">
@@ -53,7 +59,7 @@ export default async function AccountPage() {
           name: profile?.name ?? '',
           avatarUrl: profile?.avatar_url ?? (user.user_metadata?.avatar_url as string | undefined) ?? '',
         }}
-        plan={(profile?.plan as 'free' | 'pro') ?? 'free'}
+        plan={proActive ? 'pro' : 'free'}
       />
     </div>
   </>);

@@ -4,6 +4,7 @@
 import { adModeForRequest, type EdgeLocation } from '@/lib/ad-policy';
 import { NextResponse } from 'next/server';
 import { getEntitlements } from '@/lib/entitlements';
+import { getBillingProvider } from '@/lib/billing/repository';
 
 function accountEmailHint(value: string | null): string | null {
   if (!value) return null;
@@ -17,10 +18,21 @@ export async function GET(request: Request) {
   // OpenNext exposes the current Worker's request.cf through request-local context.
   const context = (globalThis as unknown as Record<symbol, { cf?: EdgeLocation } | undefined>)[Symbol.for('__cloudflare-context__')];
   const account = ent.lookupFailed ? 'unknown' : ent.isPro ? 'pro' : ent.userId ? 'signed-in' : 'guest';
+  // Only Pro users have a billing record worth looking up; a lookup failure must never
+  // break the entitlement response the whole UI depends on.
+  let billingProvider: 'creem' | 'paypal' | null = null;
+  if (ent.isPro && ent.userId) {
+    try {
+      billingProvider = await getBillingProvider(ent.userId);
+    } catch {
+      billingProvider = null;
+    }
+  }
   return NextResponse.json({
     adMode: adModeForRequest(request.headers, context?.cf, account, process.env.CS2_DISABLE_NOTICE_ADS === '1'),
     isPro: ent.isPro,
     signedIn: Boolean(ent.userId),
     emailHint: accountEmailHint(ent.email),
+    billingProvider,
   }, { headers: { 'Cache-Control': 'private, no-store, max-age=0', Vary: 'Cookie, Sec-GPC, DNT' } });
 }

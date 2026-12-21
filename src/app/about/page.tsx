@@ -104,7 +104,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">How it&apos;s built</h2>
               <p className="text-gray-300">
                 CS2 Practice runs on Next.js and uses the HTML Canvas API for rendering the training modes.
-                The drills and click processing run in your browser. Optional account features use Supabase for authentication and the training history you explicitly choose to save. Earlier Pro subscriptions were processed by PayPal. Paid checkout is temporarily unavailable while payment integration is in progress. The site is hosted on Vercel for fast worldwide delivery.
+                The drills and click processing run in your browser. Optional account features use Supabase for authentication and the training history you explicitly choose to save. Pro subscriptions are processed by Creem, our Merchant of Record; earlier subscriptions were processed by PayPal. The site is hosted on Cloudflare for fast worldwide delivery.
               </p>
               <AiCoachDisclosure className="text-gray-300 mt-3" />
               <p className="text-gray-300 mt-3">
