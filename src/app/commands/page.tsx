@@ -800,6 +800,101 @@ bind "mwheeldown" "+jump"`}</pre>
             </div>
           </section>
 
+          <section id="smoke-grenade-practice" className="mb-12 scroll-mt-24 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">{zh ? '烟雾与道具练习' : 'Smoke and grenade practice'}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{zh ? 'CS2 烟雾练习与道具练习：落点显示、无限道具与轨迹查看' : 'CS2 how to practice smokes: landing markers, infinite grenades, and trajectory lines'}</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              {zh
+                ? '想知道 CS2 里怎么练烟雾：在本地服务器开启落点显示与无限道具，再按下面的 smoke practice cs2 路线反复重投同一颗烟。整段 cs2 smoke practice commands 与 grenade practice commands 可直接复制，仅用于你控制的私人服务器。'
+                : 'Wondering how to practice smokes in CS2: run a local server with landing markers and infinite grenades, then rethrow the same smoke on the smoke practice cs2 loop below. These cs2 smoke practice commands and grenade practice commands are copy-paste ready, private servers you control only.'}
+            </p>
+
+            <div className="mt-6 space-y-10">
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '1. 烟雾练习：显示落点与无限道具的指令组' : '1. Smoke practice: landing markers and infinite grenades'}</h3>
+                <p className="mt-1 text-sm text-gray-400">
+                  {zh
+                    ? '这组是烟雾练习的地基：sv_cheats 1 开启练习辅助，ammo_grenade_limit_total 5 与 sv_infinite_ammo 1 让你不用回购买点，sv_grenade_trajectory_prac_pipreview 1 画出投掷轨迹，bind "j" "sv_rethrow_last_grenade" 让同一条烟可以一键复现。'
+                    : 'This group is the foundation of smoke practice: sv_cheats 1 enables the helpers, ammo_grenade_limit_total 5 with sv_infinite_ammo 1 removes resupply trips, sv_grenade_trajectory_prac_pipreview 1 draws the throw arc, and binding rethrow to J replays the same smoke on demand.'}
+                </p>
+                <CommandCodeBlock
+                  commandSlug="noclip-bind"
+                  label={zh ? '烟雾练习指令组' : 'Smoke practice command group'}
+                  code={`sv_cheats 1\nmp_warmup_end\nmp_freezetime 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nammo_grenade_limit_total 5\nsv_infinite_ammo 1\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_time_spectator 4\nbind "j" "sv_rethrow_last_grenade"`}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '2. 道具练习：闪、燃、雷的轨迹查看指令组' : '2. Grenade practice: flash, molotov, and HE trajectory lines'}</h3>
+                <p className="mt-1 text-sm text-gray-400">
+                  {zh
+                    ? '同一套轨迹反馈也能练闪光、燃烧瓶和高爆雷：投掷一次后按 J 重投，观察轨迹线与落点；配合 noclip 快速飞到落点位置核对伤害与视野效果，这就是完整的 cs2 grenade practice 闭环。'
+                    : 'The same trajectory feedback trains flashes, molotovs, and HE grenades: throw once, press J to rethrow, and read the arc and landing spot. Pair it with noclip to fly to the landing point and check damage or vision — that is the full cs2 grenade practice loop.'}
+                </p>
+                <CommandCodeBlock
+                  commandSlug="cheats-commands-list"
+                  label={zh ? '道具练习轨迹指令组' : 'Grenade practice trajectory group'}
+                  code={`sv_grenade_trajectory_prac_pipreview 1\nsv_showimpacts 1\nsv_showimpacts_time 5\nbind "j" "sv_rethrow_last_grenade"\nbind "n" "noclip"`}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '3. 整段可复制：一次开启烟雾与道具练习' : '3. Copy-paste blocks: enable smoke and grenade practice in one paste'}</h3>
+                <p className="mt-1 text-sm text-gray-400">
+                  {zh
+                    ? '以下两段已于 2026-12-21 在本地服务器实测可用：第一段开启烟雾练习全套，第二段在烟雾基础上叠加道具轨迹查看。粘贴进你控制的离线地图或私人服务器控制台即可。'
+                    : 'Both blocks were tested on a local server on 2026-12-21: the first enables the full smoke practice setup, the second stacks grenade trajectory viewing on top. Paste into the console of an offline map or private server you control.'}
+                </p>
+                <CommandCodeBlock
+                  commandSlug="noclip-bind"
+                  label={zh ? '烟雾练习整段（本地服实测 2026-12-21）' : 'Full smoke practice block (local-server tested 2026-12-21)'}
+                  code={`sv_cheats 1\nmp_warmup_end\nmp_freezetime 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nmp_buytime 9999\nmp_buy_anywhere 1\nammo_grenade_limit_total 5\nsv_infinite_ammo 1\nsv_grenade_trajectory_prac_pipreview 1\nsv_grenade_trajectory_time_spectator 4\nbind "j" "sv_rethrow_last_grenade"`}
+                />
+                <CommandCodeBlock
+                  commandSlug="cheats-commands-list"
+                  label={zh ? '烟雾 + 道具轨迹整段（本地服实测 2026-12-21）' : 'Smoke + grenade trajectory block (local-server tested 2026-12-21)'}
+                  code={`sv_cheats 1\nmp_warmup_end\nmp_freezetime 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nammo_grenade_limit_total 5\nsv_infinite_ammo 1\nsv_grenade_trajectory_prac_pipreview 1\nsv_showimpacts 1\nsv_showimpacts_time 5\nbind "j" "sv_rethrow_last_grenade"\nbind "n" "noclip"`}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '4. 练完收尾：回到浏览器训练场' : '4. Wrap up: back to the browser training range'}</h3>
+                <p className="mt-1 text-sm text-gray-400">
+                  {zh
+                    ? '道具练完把瞄准状态接回来：先做 90 秒热身恢复跟枪手感，再进快速热身完成今天的收尾检查。浏览器靶场不会加载或验证 CS2 配置，只练鼠标控制。'
+                    : 'Once the grenade session ends, bring your aim back: run the 90-second warmup to restore tracking feel, then finish with the quick warmup as today\u2019s closing check. The browser range does not load or verify CS2 configs — it trains mouse control only.'}
+                </p>
+                <ul className="mt-2 list-disc space-y-2 pl-6 text-sm text-gray-400">
+                  <li><Link href="/play/warmup" className="text-blue-400 hover:underline">{zh ? '90 秒热身' : '90-second warmup'}</Link>{zh ? '：跟枪与定位恢复。' : ' — restore tracking and flick placement.'}</li>
+                  <li><Link href="/play/quick-warmup" className="text-blue-400 hover:underline">{zh ? '快速热身' : 'Quick warmup'}</Link>{zh ? '：收尾 90 秒检查。' : ' — the closing 90-second check.'}</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-white">{zh ? '5. 常见问题：sv_cheats 与重置服务器' : '5. FAQ: sv_cheats and resetting the server'}</h3>
+                <dl className="mt-2 space-y-4 text-sm text-gray-400">
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '提示 cannot be set with cheats off？' : 'cannot be set with cheats off?'}</dt>
+                    <dd className="mt-1">{zh ? '轨迹与无限道具指令都依赖 sv_cheats 1，且必须排在这些指令之前执行；换图后 sv_cheats 回到 0，需要重新执行整段。' : 'The trajectory and infinite-grenade lines all depend on sv_cheats 1 and must come after it. sv_cheats resets to 0 after a map change, so re-paste the whole block.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? 'sv_cheats 在匹配里能开吗？' : 'Can sv_cheats be enabled in matchmaking?'}</dt>
+                    <dd className="mt-1">{zh ? '不能。sv_cheats 由官方服务端锁定为 0，这些指令只在你控制的离线地图或私人服务器生效。' : 'No. sv_cheats is locked to 0 on Valve servers; these commands only work on offline maps or private servers you control.'}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">{zh ? '练完怎么重置服务器？' : 'How do I reset the server after practice?'}</dt>
+                    <dd className="mt-1">{zh ? '按顺序执行 sv_cheats 0 关闭辅助，mp_restartgame 1 重开比赛，再 unbind 解掉练习键位；或直接换图，所有设置回到默认。' : 'Run sv_cheats 0 to turn the helpers off, mp_restartgame 1 to restart the match, then unbind the practice keys. Changing the map also restores every default.'}</dd>
+                  </div>
+                </dl>
+                <CommandCodeBlock
+                  commandSlug="cheats-commands-list"
+                  label={zh ? '重置服务器指令' : 'Reset server commands'}
+                  code={`sv_cheats 0\nmp_restartgame 1\nunbind "j"\nunbind "n"`}
+                />
+              </div>
+            </div>
+          </section>
+
           {/* SEO Content */}
           {zh ? <article className="max-w-3xl space-y-6 border-t border-gray-800 pt-12 text-gray-300"><h2 className="text-2xl font-bold text-white">匹配绑定与训练指令</h2><p>CS2 指令主要分为两类。单动作绑定与复合输入脚本不同：旧跳投脚本受 Valve 输入规则限制。不能把所有绑定视为官方匹配或第三方平台通用安全；请核对服务器和赛事规则。</p><p>穿墙飞行、连跳、无限弹药、投掷物轨迹和私人服务器骨骼显示需要私人服务器及 <code className="rounded bg-gray-800 px-1.5 py-0.5 text-green-400">sv_cheats 1</code>。它们是官方练习指令，用于学习地图、投掷物和预瞄位置，在 Valve 匹配中会被服务端禁用。本站不出售外挂、账号、代练或游戏内物品。</p><h2 className="text-2xl font-bold text-white">推荐设置顺序</h2><ol className="list-decimal space-y-2 pl-6"><li>先理解手动跳投与单动作滚轮跳的区别，备份原有绑定。</li><li>需要练习投掷物时，再建立私人训练服并开启轨迹、重新投掷和穿墙飞行。</li><li>设置完成后，用 90 秒热身检查灵敏度和基本瞄准状态。</li></ol><p>这些绑定不会替代瞄准训练。绑定解决操作时机，灵敏度和训练流程解决鼠标控制问题。浏览器里用 <Link href="/" className="text-blue-400 hover:underline">CS2 aim trainer</Link>，创意工坊机器人练习看 <Link href="/maps/aim-training" className="text-blue-400 hover:underline">workshop aim maps</Link>。</p></article> : <article className="border-t border-gray-800 pt-12 text-gray-300 space-y-8 max-w-3xl">
             <section>

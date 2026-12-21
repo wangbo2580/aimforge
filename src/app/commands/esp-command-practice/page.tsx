@@ -7,9 +7,9 @@ import CopyButton from '@/components/ui/CopyButton';
 import PracticeCommandDisclosure from '@/components/commands/PracticeCommandDisclosure';
 
 export const metadata: Metadata = {
-  title: 'CS2 sv_cheats Visibility Overlay for Private-Server Practice (2026)',
+  title: 'CS2 ESP Command: See Through Walls in a Practice Server',
   description:
-    'Official CS2 sv_cheats commands for an offline map or a private server you control. ent_skeleton draws a debug skeleton, r_aoproxy_show is a fallback, and r_drawothermodels was removed from Source 2. Not a cheat product and not for Valve matchmaking.',
+    'The CS2 esp command for practice: copy-paste console lines to see players through walls in a local server, then reset it when you\'re done.',
   keywords: [
     'cs2 sv_cheats practice commands',
     'ent_skeleton cs2',
