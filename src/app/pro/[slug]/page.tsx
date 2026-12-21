@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // number set, matching the 8-section direct-answer layout rendered on the page.
   const isM0nesy = player.slug === 'm0nesy';
   const title = isDonk
-    ? 'donk CS2 Sensitivity, DPI & eDPI (2026) — His Setup + Crosshair'
+    ? 'donk CS2 Sensitivity: 1.25 @ 800 DPI (1000 eDPI) + Crosshair'
     : isM0nesy
     ? 'm0NESY CS2 Settings (2026): 2.3 Sens @ 400 DPI, 920 eDPI'
     : isS1mple
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${player.name} CS2 Settings (2026): Sens, DPI & Crosshair`;
 
   const description = isDonk
-    ? "donk's exact CS2 sens, DPI and eDPI from public sources, plus a 3-step conversion to your DPI, his crosshair code and a free range to test it."
+    ? "donk plays CS2 at 1.25 sensitivity on 800 DPI — 1000 eDPI, 41.6 cm/360°. Convert it to your DPI in 3 steps, copy his crosshair code and test it in the free range."
     : isM0nesy
     ? `m0NESY's full CS2 settings: ${player.sensitivity} sens @ ${player.dpi} DPI (${player.edpi} eDPI, ${player.resolution} ${player.scalingMode.toLowerCase()}). Copy the crosshair code and autoexec config, then test them free.`
     : isS1mple
