@@ -324,7 +324,7 @@ export default function HomeClient() {
                 {zh ? '成绩已经出来了 — 下一步是让它持续进步' : 'You have your result — the next step is making it stick'}
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-gray-300">
-                {zh ? '免费计划包含全部靶场与 AI 总结。Pro 保留完整跨设备训练历史、持续追问和每周弱项报告，价格以升级页面的计划为准。' : 'The free plan includes every drill and the AI summary. Pro keeps your complete cross-device history, ongoing follow-ups, and a weekly weak-point report. Current plan pricing is shown on the upgrade page.'}
+                {zh ? '全部靶场和 AI 总结免费。Pro 可用跨两天的同条件训练记录生成七日计划，跟练后再按原条件复测。' : 'Every drill and your AI summary are free. With Pro, use comparable runs from two days to build a seven-day practice plan, follow guided sessions and retest under the same conditions.'}
               </p>
               <UpgradeLink
                 href="/upgrade"
@@ -333,7 +333,7 @@ export default function HomeClient() {
               >
                 {zh ? '查看 Pro 计划与价格' : 'See Pro plans and pricing'}
               </UpgradeLink>
-              <p className="mt-3 text-sm text-gray-400">{t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}</p>
+              {CHECKOUT_DISABLED && (<p className="mt-3 text-sm text-gray-400">{t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}</p>)}
             </div>
           </section>
         )}
@@ -740,9 +740,9 @@ export default function HomeClient() {
               >
                 See Pro plans and pricing
               </UpgradeLink>
-              <p className="mt-3 text-sm text-gray-400">
+              {CHECKOUT_DISABLED && (<p className="mt-3 text-sm text-gray-400">
                 {t('checkout_integration_in_progress')} — {t('checkout_paused_detail')}
-              </p>
+              </p>)}
             </div>
 
             <div>
