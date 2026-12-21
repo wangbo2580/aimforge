@@ -8,9 +8,9 @@ import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 import TrackedLink from '@/components/ui/TrackedLink';
 
 export const metadata: Metadata = {
-  title: 'CS2 Bhop Codes: Sniper Bhop Maps + Auto Bhop Commands, Copy-Paste',
+  title: 'CS2 Bhop Commands: Console Setup for Bunny Hop Practice',
   description:
-    'Sniper bhop map codes in one click plus the exact auto bhop console block — copy, paste, hop. For your own CS2 server, with the scroll-jump bind included.',
+    'The CS2 bhop console commands in copy-paste blocks: enable auto bunny hop, bind jump, load a local practice server and start hopping.',
   keywords: [
     'sniper bhop codes',
     'bhop map codes',
