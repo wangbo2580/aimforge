@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'Is cs2practice free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Every tool and guide on cs2practice is free. There is no account, no paywall, and no download — everything runs in your browser.',
+        text: 'Core drills and guides are free in your browser without signing in. An account is optional for saving results. Pro adds a personal program and more history.',
       },
     },
     {

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Is it really free?',
-    a: 'Yes. Core drills, warm-up routines, local stats, an initial AI summary, and one follow-up are free. A free account can optionally keep the latest three runs as a cloud baseline. Pro adds complete cross-device history, longer-term trends, personal plans, weekly reports, unlimited follow-ups, and an ad-free site.',
+    a: 'Yes. Core drills, warm-up routines, local stats, an initial AI summary, and one follow-up are free. A free account can optionally keep up to three runs per mode as a cloud baseline. Pro adds complete cross-device history, longer-term trends, personal plans, weekly reports, unlimited follow-ups, and an ad-free site.',
   },
   {
     q: 'How is this different from Aim Lab or Kovaak\'s?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Do I need an account?',
-    a: 'No. Core training, settings, and local stats work without an account. If you choose “Save result and build baseline,” a free account keeps your latest three runs in the cloud. Pro keeps complete cross-device history for trends, plans, and weekly reports. You can turn saving off or delete account history at any time.',
+    a: 'No. Core training, settings, and local stats work without an account. If you choose “Save result and build baseline,” a free account keeps up to three runs per mode in the cloud. Pro keeps complete cross-device history for trends, plans, and weekly reports. You can turn saving off or delete account history at any time.',
   },
   {
     q: 'Does my CS2 sensitivity transfer correctly?',
@@ -83,7 +83,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">What CS2 Practice is</h2>
               <p className="text-gray-300">
                 A free, browser-based aim trainer with no download required.
-                Core settings and stats stay in your browser. An account is optional. If you choose to save a baseline, a free account keeps the latest three runs; Pro keeps complete cross-device history for longer-term analysis.
+                Core settings and stats stay in your browser. An account is optional. If you choose to save a baseline, a free account keeps up to three runs per mode; Pro keeps complete cross-device history for longer-term analysis.
               </p>
               <p className="text-gray-300 mt-3">
                 Current features:
@@ -146,7 +146,7 @@ export default function AboutPage() {
               <h2 className="text-xl font-semibold mb-3">Privacy</h2>
               <p className="text-gray-300">
                 Training and local records stay in your browser by default. Only when you actively enable
-                account baseline saving does a free account keep the latest three runs; Pro keeps the
+                account baseline saving does a free account keep up to three runs per mode; Pro keeps the
                 complete history you enable. Google Analytics measures page and product usage, and training
                 metrics are sent to the AI provider only when you request AI analysis. I do not sell your
                 training data or use dark patterns.

@@ -21,11 +21,11 @@ export default function CloudSyncManager() {
 
   useEffect(() => {
     if (!loaded || !signedIn || !user?.id || preference !== 'enabled' || trainingHistory.length === 0) return;
-    const newestRun = String(trainingHistory[0]?.timestamp ?? trainingHistory.length);
+    const newestRun = [user.id, isPro, trainingHistory[0]?.timestamp ?? trainingHistory.length].join('|');
     if (lastAttemptedRun.current === newestRun) return;
-    lastAttemptedRun.current = newestRun;
     const timer = window.setTimeout(async () => {
-      const result = await syncLocalHistory();
+      lastAttemptedRun.current = newestRun;
+      const result = await syncLocalHistory(isPro);
       if ('cloudTotal' in result) {
         trackAccountActivation({
           userId: user.id,
@@ -41,14 +41,14 @@ export default function CloudSyncManager() {
       }
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [loaded, preference, signedIn, trainingHistory, user?.id]);
+  }, [loaded, preference, signedIn, trainingHistory, user?.id, isPro]);
 
   if (!loaded || !isPro || preference !== 'unset') return null;
 
   const enable = async () => {
     setSyncing(true);
     setPreference('enabled');
-    await syncLocalHistory();
+    await syncLocalHistory(isPro);
     setSyncing(false);
   };
 

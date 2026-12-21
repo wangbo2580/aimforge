@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getEntitlements } from '@/lib/entitlements';
 import { readAimEvidence } from '@/lib/game/aim-evidence';
 
-const FREE_BASELINE_LIMIT = 3;
+import { BASELINE_LIMIT, PER_MODE_LIMIT, recordedLifetime, selectBaseline } from '@/lib/sync/free-baseline';
 const PRO_HISTORY_LIMIT = 500;
 const VALID_TRAINING_TYPES = new Set(['gridshot', 'tracking', 'flicking']);
 const VALID_TARGET_SIZES = new Set(['micro', 'small', 'medium', 'large']);
@@ -87,23 +87,26 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
-  const requested = Number(new URL(request.url).searchParams.get('limit') ?? FREE_BASELINE_LIMIT);
-  const maxLimit = entitlements.isPro ? 100 : FREE_BASELINE_LIMIT;
-  const limit = Math.max(1, Math.min(maxLimit, Number.isFinite(requested) ? Math.floor(requested) : FREE_BASELINE_LIMIT));
+  const requested = Number(new URL(request.url).searchParams.get('limit') ?? BASELINE_LIMIT);
+  const maxLimit = entitlements.isPro ? 100 : BASELINE_LIMIT;
+  const limit = Math.max(1, Math.min(maxLimit, Number.isFinite(requested) ? Math.floor(requested) : BASELINE_LIMIT));
   const supabase = await createClient();
   const { data, error, count } = await supabase
     .from('training_runs')
     .select('client_run_id,training_type,score,accuracy,avg_reaction_time,duration,input_mode,aim_engine,target_size,target_count,move_pattern,speed,target_distance,target_lifetime_ms,difficulty_level,engine_version,scoring_version,comparison_key,sensitivity_factor,sensitivity_game,sensitivity_value,sensitivity_dpi,sensitivity_edpi,sensitivity_cm360,calibration_multiplier,run_validity,performed_at', { count: 'exact' })
     .eq('user_id', entitlements.userId)
     .order('performed_at', { ascending: false })
-    .limit(limit);
+    .limit(entitlements.isPro ? limit : PRO_HISTORY_LIMIT);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({
-    runs: data ?? [],
+    runs: (entitlements.isPro ? data ?? [] : selectBaseline(data ?? []).slice(0, limit)).map(row => ({
+      ...row, target_lifetime_ms: recordedLifetime(row.training_type, row.target_lifetime_ms,
+        row.engine_version, row.scoring_version, row.comparison_key),
+    })),
     cloudTotal: count ?? 0,
     scope: entitlements.isPro ? 'full_history' : 'baseline',
-    limit: entitlements.isPro ? PRO_HISTORY_LIMIT : FREE_BASELINE_LIMIT,
+    limit: entitlements.isPro ? PRO_HISTORY_LIMIT : BASELINE_LIMIT,
   });
 }
 
@@ -124,19 +127,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
-  let body: { runs?: IncomingRun[] };
+  if (user.id !== entitlements.userId || entitlements.lookupFailed) {
+    return NextResponse.json({ error: 'account_unavailable' }, { status: 503 });
+  }
+  let body: { runs?: IncomingRun[]; baselineScope?: string };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: 'bad_request' }, { status: 400 });
   }
 
-  const historyLimit = entitlements.isPro ? PRO_HISTORY_LIMIT : FREE_BASELINE_LIMIT;
-  const allRuns = Array.isArray(body.runs) ? body.runs.slice(0, PRO_HISTORY_LIMIT) : [];
+  // Existing opt-ins retain their original three-record scope until re-enabled.
+  const perMode = body?.baselineScope === 'per-mode';
+  const historyLimit = entitlements.isPro ? PRO_HISTORY_LIMIT : perMode ? BASELINE_LIMIT : PER_MODE_LIMIT;
+  const allRuns = Array.isArray(body?.runs) ? body.runs.slice(0, PRO_HISTORY_LIMIT) : [];
   const runs = [...allRuns]
-    .filter((run) => finiteNumber(run.timestamp) !== null)
+    .filter((run) => run && finiteNumber(run.timestamp) !== null)
     .sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0))
-    .slice(0, historyLimit);
+    .slice(0, entitlements.isPro || perMode ? PRO_HISTORY_LIMIT : PER_MODE_LIMIT);
   const candidateRows = runs
     .filter((r) => {
       const timestamp = finiteNumber(r.timestamp);
@@ -172,7 +180,8 @@ export async function POST(request: Request) {
       move_pattern: allowedString(r.config?.movePattern, VALID_MOVE_PATTERNS),
       speed: allowedString(r.config?.speed, VALID_SPEEDS),
       target_distance: allowedString(r.config?.targetDistance, VALID_TARGET_DISTANCES),
-      target_lifetime_ms: finiteNumber(r.config?.targetLifetimeMs),
+      target_lifetime_ms: recordedLifetime(r.trainingType, finiteNumber(r.config?.targetLifetimeMs),
+        r.engineVersion, r.scoringVersion, allowedString(r.comparisonKey)),
       difficulty_level: allowedString(r.config?.difficultyLevel, VALID_DIFFICULTIES),
       engine_version: allowedString(r.engineVersion),
       scoring_version: allowedString(r.scoringVersion),
@@ -194,8 +203,9 @@ export async function POST(request: Request) {
       run_validity: allowedString(r.runValidity, VALID_RUN_VALIDITY),
       performed_at: new Date(r.timestamp as number).toISOString(),
     }));
-  const rows = Array.from(new Map(candidateRows.map((row) => [row.client_run_id, row])).values());
-  const failed = runs.length - rows.length;
+  const unique = Array.from(new Map(candidateRows.map((row) => [row.client_run_id, row])).values());
+  const failed = runs.length - unique.length;
+  const rows = entitlements.isPro || !perMode ? unique : selectBaseline(unique);
 
   if (rows.length === 0) {
     const { count: cloudTotal } = await supabase.from('training_runs').select('*', { count: 'exact', head: true }).eq('user_id', user.id);
@@ -227,9 +237,8 @@ export async function POST(request: Request) {
   }
 
   if (!entitlements.isPro) {
-    // Never destroy a lapsed subscriber's previously paid full history. Free-only
-    // accounts keep a rolling three-run baseline; former Pro history stays stored
-    // but the free API still exposes only the latest three runs.
+    // Never prune former Pro history. A legacy device must not collapse
+    // an already-expanded baseline saved from a different device.
     const { count: subscriptionCount, error: subscriptionHistoryError } = await supabase
       .from('subscriptions')
       .select('*', { count: 'exact', head: true })
@@ -238,11 +247,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: subscriptionHistoryError.message }, { status: 500 });
     }
 
-    const preserveFormerProHistory = (subscriptionCount ?? 0) > 0;
+    const preserveFormerProHistory = subscriptionCount == null || subscriptionCount > 0;
     if (!preserveFormerProHistory) {
       const { data: retainedRows, error: retentionError } = await supabase
         .from('training_runs')
-        .select('id')
+        .select('id,client_run_id,training_type,performed_at,run_validity,comparison_key,sensitivity_dpi,scoring_version')
         .eq('user_id', user.id)
         .order('performed_at', { ascending: false })
         .order('id', { ascending: false });
@@ -250,7 +259,12 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: retentionError.message }, { status: 500 });
       }
 
-      const idsToDelete = (retainedRows ?? []).slice(FREE_BASELINE_LIMIT).map((row) => row.id);
+      const retained = retainedRows ?? [];
+      const incoming = new Set(newRows.map(r => r.client_run_id));
+      const expanded = perMode || retained.filter(r => !incoming.has(r.client_run_id)).length > PER_MODE_LIMIT;
+      const keep = expanded ? selectBaseline(retained) : retained.slice(0, PER_MODE_LIMIT);
+      const kept = new Set(keep.map(r => r.id));
+      const idsToDelete = retained.filter(row => !kept.has(row.id)).map(row => row.id);
       if (idsToDelete.length > 0) {
         const { error: deleteError } = await supabase
           .from('training_runs')

@@ -19,6 +19,7 @@ const ROUTE_URL = 'https://www.cs2practice.com/api/_site/events';
 type StoredInsert = { sql: string; values: unknown[] };
 
 type D1Stub = {
+  batch(): Promise<unknown[]>;
   prepare(sql: string): {
     bind(...values: unknown[]): { run(): Promise<{ success?: boolean }> };
   };
@@ -32,11 +33,9 @@ type SiteEventPayload = {
   analyticsTags: string[];
 };
 
-// The route resolves its D1 database from process.env.DB. Plain assignment to
-// process.env stringifies values, so the stub is planted as a data property
-// and the original descriptor (if any) is restored afterwards.
+// Use the Worker environment supplied by the test loader.
 async function withDbBinding<T>(value: unknown, run: () => Promise<T>): Promise<T> {
-  const env = process.env as unknown as Record<string, unknown>;
+  const env = ((globalThis as typeof globalThis & { __testWorkerEnv?: Record<string, unknown> }).__testWorkerEnv ??= {});
   const previous = Object.getOwnPropertyDescriptor(env, 'DB');
   Object.defineProperty(env, 'DB', { value, configurable: true, writable: true, enumerable: true });
   try {
@@ -49,6 +48,7 @@ async function withDbBinding<T>(value: unknown, run: () => Promise<T>): Promise<
 
 function stubD1(log: StoredInsert[]): D1Stub {
   return {
+    async batch() { return []; },
     prepare(sql: string) {
       return {
         bind(...values: unknown[]) {

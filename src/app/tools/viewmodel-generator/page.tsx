@@ -160,6 +160,7 @@ export default function ViewmodelGeneratorPage() {
           { id: 'viewmodel-crosshair-sens', title: 'How the viewmodel relates to your crosshair and sensitivity', body: <><p>Mechanically, there is no link. The viewmodel is a local, cosmetic render of your own hands and weapon: it does not change spread, recoil, movement speed, or what other players see. Your aim numbers live elsewhere — sensitivity and DPI set how far a mouse movement turns, and the crosshair is only a reference dot at screen center.</p><p>That is why each setting has its own tool: keep the position you settled on here, then lock in DPI × sensitivity with the <Link href="/tools/edpi-calculator" className="text-blue-400 hover:underline">eDPI calculator</Link> and rebuild the reference dot with the <Link href="/tools/crosshair-generator" className="text-blue-400 hover:underline">crosshair generator</Link>. Change one of the three at a time; changing all at once makes it impossible to tell which change you actually liked.</p></> },
           { id: 'viewmodel-faq', title: 'Frequently asked questions', body: <><p><strong>Do viewmodel changes persist after restarting CS2?</strong> Only if the commands are in a config file that loads, such as your autoexec. Console entries reset on restart.</p><p><strong>Why did my custom offsets snap back?</strong> Something selected a built-in preset afterwards. The generator writes <code>viewmodel_presetpos 0</code> before the offsets for this reason; run the line again and check for other configs that set a preset.</p><p><strong>Does a bigger viewmodel FOV improve aim?</strong> No. It changes how much of the weapon you see, not hit registration or spread. Pick a comfortable value and stop changing it.</p><p><strong>Are viewmodel commands allowed in official and competitive play?</strong> Yes — <code>viewmodel_fov</code> and the offsets are standard, supported client settings, not cheats.</p><p><strong>Can I share my setup with a friend?</strong> Yes: the generated command line is the whole setup. They paste it into their console or autoexec the same way.</p></> },
           {
+            zhOnly: true,
             id: 'when-to-adjust-viewmodel',
             title: '什么时候该改视角、为什么',
             body: <>
@@ -168,6 +169,7 @@ export default function ViewmodelGeneratorPage() {
             </>,
           },
           {
+            zhOnly: true,
             id: 'pro-viewmodel-comparison',
             title: '职业选手视角预设对比表（s1mple / donk / m0NESY）',
             body: <>
@@ -205,6 +207,7 @@ export default function ViewmodelGeneratorPage() {
             </>,
           },
           {
+            zhOnly: true,
             id: 'viewmodel-aspect-ratio',
             title: '4:3 与 16:9 分辨率下的视角差异',
             body: <>
@@ -213,6 +216,7 @@ export default function ViewmodelGeneratorPage() {
             </>,
           },
           {
+            zhOnly: true,
             id: 'viewmodel-troubleshooting-order',
             title: '改完看不到预期效果的排查顺序',
             body: <ol className="list-decimal space-y-2 pl-5">
@@ -223,6 +227,7 @@ export default function ViewmodelGeneratorPage() {
             </ol>,
           },
           {
+            zhOnly: true,
             id: 'viewmodel-aim-setup',
             title: '视角和准星、灵敏度怎么配合',
             body: <>
@@ -231,6 +236,7 @@ export default function ViewmodelGeneratorPage() {
             </>,
           },
           {
+            zhOnly: true,
             id: 'viewmodel-reset-autoexec-faq',
             title: '常见问题：重置与 autoexec 冲突',
             body: <>

@@ -64,7 +64,7 @@ export default function BaselineSaveCard({ source, onResume, resumeMode }: { sou
       sessions_saved: history.length,
       mode: snapshot.mode,
     });
-    const result = await syncLocalHistory();
+    const result = await syncLocalHistory(isPro);
     if ('error' in result) {
       setStatus('error');
       trackEvent('baseline_save_error', {
@@ -147,8 +147,8 @@ export default function BaselineSaveCard({ source, onResume, resumeMode }: { sou
             ) : null}
             <p className="mt-2 text-xs leading-5 text-gray-400">
               {text(
-                'This browser keeps up to 100 local runs. Only when you choose cloud backup does a free account keep your latest 3 runs across devices. Pro adds complete history, long-term trends, plans, weekly reports, and an ad-free site.',
-                '当前浏览器最多保留 100 次本地训练记录。只有你主动选择云端备份时，免费账号才会跨设备保留最近 3 次训练；Pro 提供完整历史、长期趋势、训练计划、每周报告和无广告体验。'
+                'This browser keeps up to 100 local runs. Only when you choose cloud backup does a free account keep up to three runs per mode across devices. Pro adds complete history, long-term trends, plans, weekly reports, and an ad-free site.',
+                '当前浏览器最多保留 100 次本地训练记录。只有你主动选择云端备份时，免费账号才会跨设备保留每种模式至多 3 次训练；Pro 提供完整历史、长期趋势、训练计划、每周报告和无广告体验。'
               )}
             </p>
           </div>

@@ -14,7 +14,6 @@ import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
-import { buildFeedbackContext, submitFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
 import { CHECKOUT_DISABLED } from '@/lib/checkout-status';
 import {
@@ -141,7 +140,7 @@ function buildProPlanPreview(weakMode: TrainingType, role: CoachRole) {
     {
       day: 'Day 7',
       title: 'Weekly report and next weak point',
-      detail: 'Summarize progress, identify the next bottleneck, and generate the next week plan.',
+      detail: 'Summarize progress, identify the next bottleneck, and choose a focus for next week.',
     },
   ];
 }
@@ -169,7 +168,6 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const [showSettings, setShowSettings] = useState(false);
   const [aiDiagnosis, setAiDiagnosis] = useState<AimCoachDiagnosis | null>(null);
   const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
-  const [interestStatus, setInterestStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const [stepReviewResult, setStepReviewResult] = useState<TrainingResult | null>(null);
   const [selectedRole, setSelectedRole] = useState<CoachRole>('rifler');
@@ -325,7 +323,6 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     setActiveIndex(0);
     setAiDiagnosis(null);
     setAiStatus('idle');
-    setInterestStatus('idle');
     setShareStatus('idle');
     setStepReviewResult(null);
     setPendingSensitivityProfile(null);
@@ -546,39 +543,6 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       routine_id: routine.id,
       weak_mode: summary.weakMode,
     });
-  };
-
-  const handleProInterest = async () => {
-    setInterestStatus('sending');
-    trackEvent('ai_coach_pro_interest', {
-      routine_id: routine.id,
-      source: 'warmup_complete_card',
-      local_runs: trainingHistory.length,
-    });
-
-    try {
-      const success = await submitFeedback({
-        category: 'missing_feature',
-        message: 'I want AI Coach Pro: personal warm-up plan, weekly progress report, and role-based CS2 routines.',
-        context: buildFeedbackContext('ai_coach_pro_interest', {
-          routineId: routine.id,
-          selectedOption: 'ai_coach_pro',
-          sessionsSaved: trainingHistory.length,
-          localRuns: trainingHistory.length,
-        }),
-      });
-      setInterestStatus(success ? 'success' : 'error');
-      trackEvent('ai_coach_pro_interest_submit', {
-        routine_id: routine.id,
-        success,
-      });
-    } catch {
-      setInterestStatus('error');
-      trackEvent('ai_coach_pro_interest_submit', {
-        routine_id: routine.id,
-        success: false,
-      });
-    }
   };
 
   if (isFinished) {
@@ -809,88 +773,44 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </div>
             </section>
 
-            {!isPro && <section className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-6">
+            <section className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                AI Coach Pro
+                {text('CS2 Practice Pro', 'CS2 Practice Pro')}
               </p>
-              <h2 className="mt-2 text-xl font-bold text-white">Want a personal warm-up plan?</h2>
-              <p className="mt-2 text-sm text-gray-300">
-                Turn your recent weak points into a weekly report, role-based routines, and an
-                adaptive 7-day plan built from your training history.
+              <h2 className="mt-2 text-xl font-bold text-white">
+                {text('Practice one skill. Retest it in a week.', '选一个专项练习，一周后按原条件复测')}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-gray-300">
+                {text('Save three matching runs in one mode across two UTC dates to build a seven-day plan. You can collect your baseline for free.', '同一模式、相同设置，跨两个 UTC 日期保存三次有效训练后可生成七日计划。建立基线免费。')}
               </p>
-              <button
-                type="button"
-                onClick={handleProInterest}
-                disabled={interestStatus === 'sending' || interestStatus === 'success'}
-                className="mt-4 w-full rounded-lg bg-yellow-500 px-4 py-2.5 text-sm font-bold text-gray-950 transition-colors hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {interestStatus === 'success'
-                  ? 'Interest recorded'
-                  : interestStatus === 'sending'
-                  ? 'Recording...'
-                  : 'I want this'}
-              </button>
-              <UpgradeLink
-                href="/upgrade"
-                source="warmup_complete_card"
-                trackingParams={{ routine_id: routine.id }}
-                onClick={() =>
-                  trackEvent('pro_beta_details_click', {
-                    source: 'warmup_complete_card',
-                    routine_id: routine.id,
-                  })
-                }
-                className="mt-3 block text-center text-sm font-semibold text-yellow-200 underline decoration-yellow-500/50 underline-offset-4 hover:text-yellow-100"
-              >
-                See Pro benefits
-              </UpgradeLink>
-              {interestStatus === 'error' && (
-                <p className="mt-2 text-xs text-red-300">Could not record this. Try again later.</p>
+              {isPro ? (
+                <Link href="/account/program" className="mt-4 block rounded-lg bg-yellow-500 px-4 py-3 text-center font-bold text-gray-950 hover:bg-yellow-400">
+                  {text('Open my training plan', '查看我的训练计划')}
+                </Link>
+              ) : (
+                <UpgradeLink
+                  href="/upgrade#personal-program"
+                  source="warmup_complete_card"
+                  variant="program_priced_v2"
+                  trackingParams={{ routine_id: routine.id, weak_mode: summary.weakMode }}
+                  className="mt-4 block rounded-lg bg-yellow-500 px-4 py-3 text-center font-bold text-gray-950 hover:bg-yellow-400"
+                >
+                  <CheckoutPausedLabel label={text('View Pro plans · $4.99/mo or $39.99/yr', '查看 Pro 方案 · 每月 $4.99 或每年 $39.99')} />
+                </UpgradeLink>
               )}
-            </section>}
+              <Link href={`/play/${summary.weakMode}`} className="mt-3 block text-center text-sm font-semibold text-yellow-200 underline underline-offset-4">
+                {text(`Practice ${summary.weakModeLabel} free`, `免费练习 ${summary.weakModeLabel}`)}
+              </Link>
+            </section>
           </div>
 
           <section className="mt-6 rounded-2xl border border-yellow-500/30 bg-gray-900 p-6">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-yellow-300">
-                  {isPro ? 'Your Pro plan' : 'Pro preview'}
-                </p>
-                <h2 className="mt-2 text-2xl font-black text-white">
-                  Your first 7-day plan would start with {summary.weakModeLabel.toLowerCase()}
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm text-gray-300">
-                  This is the exact product gap users keep asking for: a plan after the score
-                  screen, a weekly report, and routines that match how they play CS2.
-                </p>
-              </div>
-              <UpgradeLink
-                href={isPro ? '/account/report' : '/upgrade'}
-                source="warmup_result_plan_preview"
-                trackingParams={{
-                  routine_id: routine.id,
-                  weak_mode: summary.weakMode,
-                  selected_role: selectedRole,
-                }}
-                onClick={() => {
-                  trackEvent('training_plan_unlock_click', {
-                    routine_id: routine.id,
-                    weak_mode: summary.weakMode,
-                    selected_role: selectedRole,
-                    source: 'warmup_result_plan_preview',
-                  });
-                  trackEvent('weekly_report_interest_click', {
-                    routine_id: routine.id,
-                    weak_mode: summary.weakMode,
-                    selected_role: selectedRole,
-                    source: 'warmup_result_plan_preview',
-                  });
-                }}
-                className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-center text-sm font-black text-gray-950 transition-colors hover:bg-yellow-400"
-              >
-                {isPro ? 'View weekly report' : <CheckoutPausedLabel />}
-              </UpgradeLink>
-            </div>
+            <h2 className="text-2xl font-black text-white">
+              {text('Sample week', '一周训练示例')} · {summary.weakModeLabel}
+            </h2>
+            <p className="mt-2 text-sm text-gray-300">
+              {text('Pick a role to explore example drills. Your saved plan uses your own matching runs.', '选择角色查看练习示例。实际保存的训练方案以你的同条件成绩为准。')}
+            </p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {ROLE_OPTIONS.map((role) => (

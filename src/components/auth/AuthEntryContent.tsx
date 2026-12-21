@@ -28,8 +28,8 @@ export default function AuthEntryContent({
         </h1>
         <p className="mb-3 leading-7 text-gray-400">
           {zh
-            ? '核心训练无需账号。Google 是目前唯一的登录方式；只有你主动保存基线时，免费账号才会保留最近 3 次训练。'
-            : 'Core training works without an account. Google is the only sign-in method; a free account keeps your latest 3 runs only when you choose to save a baseline.'}
+            ? '核心训练无需账号。Google 是目前唯一的登录方式；只有你主动保存基线时，免费账号才会保留每种模式至多 3 次训练。'
+            : 'Core training works without an account. Google is the only sign-in method; a free account keeps up to three runs per mode only when you choose to save a baseline.'}
         </p>
         <p className="mb-6 text-sm leading-6 text-gray-500">
           {zh
@@ -57,8 +57,8 @@ export default function AuthEntryContent({
         </h1>
         <p className="mt-3 leading-7 text-gray-300">
           {zh
-            ? '核心训练无需账号。如果你选择保存这次成绩，请使用 Google（目前唯一的登录方式）继续；免费账号会把你主动保存的最近 3 次训练作为基线。'
-            : 'Core training works without an account. If you choose to save this result, continue with Google, our only sign-in method; a free account keeps your latest 3 saved runs as a baseline.'}
+            ? '核心训练无需账号。如果你选择保存这次成绩，请使用 Google（目前唯一的登录方式）继续；免费账号会把你主动保存的每种模式至多 3 次训练作为基线。'
+            : 'Core training works without an account. If you choose to save this result, continue with Google, our only sign-in method; a free account keeps up to three runs per mode as a baseline.'}
         </p>
         <ul className="mt-5 space-y-2 text-sm text-gray-300">
           <li>• {zh ? '训练与本地记录默认留在当前浏览器。' : 'Training and local records stay in this browser by default.'}</li>

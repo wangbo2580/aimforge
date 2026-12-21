@@ -18,7 +18,7 @@ export function useCloudBaseline(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     const controller = new AbortController();
-    fetch('/api/sync/runs?limit=3', { signal: controller.signal })
+    fetch('/api/sync/runs?limit=9', { signal: controller.signal })
       .then((response) => response.json())
       .then((data) => {
         if (!Array.isArray(data.runs)) return;

@@ -321,11 +321,7 @@ export class GameEngine {
 
   // 处理鼠标移动
   onMouseMove(movementX: number, movementY: number) {
-    // 忽略异常大的移动值（可能是浏览器bug或窗口切换）
-    if (Math.abs(movementX) > 200 || Math.abs(movementY) > 200) {
-      return;
-    }
-
+    if (this.gameState !== 'playing') return;
     this.camera = rotateCamera(this.camera, movementX, movementY, this.sensitivityFactor);
   }
 

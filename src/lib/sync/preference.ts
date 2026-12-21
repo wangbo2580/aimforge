@@ -5,6 +5,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 export type CloudSyncPreference = 'enabled' | 'disabled' | 'unset';
 
 const STORAGE_KEY = 'cs2practice-cloud-sync';
+export const PER_MODE_CONSENT_KEY = 'cs2practice-baseline-scope';
 const CHANGE_EVENT = 'cs2practice-cloud-sync-change';
 
 export function readCloudSyncPreference(): CloudSyncPreference {
@@ -14,6 +15,8 @@ export function readCloudSyncPreference(): CloudSyncPreference {
 }
 
 export function writeCloudSyncPreference(value: Exclude<CloudSyncPreference, 'unset'>) {
+  if (value === 'enabled') window.localStorage.setItem(PER_MODE_CONSENT_KEY, 'per-mode');
+  else window.localStorage.removeItem(PER_MODE_CONSENT_KEY);
   window.localStorage.setItem(STORAGE_KEY, value);
   window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: value }));
 }

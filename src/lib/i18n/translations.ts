@@ -110,7 +110,7 @@ export const translations = {
     settings_clear_confirm: 'Are you sure you want to clear all training records? This cannot be undone.',
     settings_about: 'About',
     settings_version: 'Version',
-    settings_local_note: 'Training and local records stay in this browser by default. If you actively enable account baseline saving, free keeps the latest 3 runs and Pro keeps the complete history you enable.',
+    settings_local_note: 'Training and local records stay in this browser by default. If you actively enable account baseline saving, free keeps up to three runs per mode and Pro keeps the complete history you enable.',
     settings_language: 'Language',
 
     // cm/360 hints
@@ -451,7 +451,7 @@ export const translations = {
     settings_clear_confirm: '确定要清除所有训练记录吗？此操作不可恢复。',
     settings_about: '关于',
     settings_version: '版本',
-    settings_local_note: '训练与本地记录默认留在当前浏览器。只有你主动开启账号基线保存时，免费账号才保留最近 3 次；Pro 保留你启用的完整历史。',
+    settings_local_note: '训练与本地记录默认留在当前浏览器。只有你主动开启账号基线保存时，免费账号才保留每种模式至多 3 次；Pro 保留你启用的完整历史。',
     settings_language: '语言',
 
     // cm/360 hints

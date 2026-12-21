@@ -1,3 +1,4 @@
+import LocaleSection from '@/components/LocaleSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -10,8 +11,8 @@ import { crosshairToConVars, DEFAULT_CROSSHAIR } from '@/lib/crosshair-sharecode
 import DotCrosshairList from './DotCrosshairList';
 
 export const metadata: Metadata = {
-  title: 'CS2 / CS:GO 点准星代码：一键复制、导入与调参',
-  description: '复制 CS2 点准星分享码或 CS:GO 控制台命令，查看导入步骤，对比纯点、小十字和空心准星，再到生成器调整粗细、颜色与描边。',
+  title: 'CS2 Dot Crosshair Codes — Copy, Import & Adjust',
+  description: 'Preview and copy CS2 dot crosshair codes, import them into your game and compare thin green and thick cyan dots. Includes legacy CS:GO console commands.',
   keywords: ['csgo dot crosshair copy paste', 'cs2 dot crosshair code', 'cs2 dot crosshair', 'csgo dot crosshair code', 'crosshair copy paste', 'dot crosshair code'],
   alternates: { canonical: '/crosshairs/dot' },
 };
@@ -45,6 +46,7 @@ const subheadingClass = 'text-lg font-semibold text-white';
 export default function DotCrosshairsPage() {
   return <div className="min-h-screen flex flex-col">
     <Header />
+    <LocaleSection zh={
     <main lang="zh-CN" className="container mx-auto max-w-3xl space-y-10 px-4 py-12 text-gray-300">
       <nav aria-label="面包屑导航" className="text-sm"><Link className={linkClass} href="/crosshairs">准星库</Link> / 点准星</nav>
       <header>
@@ -153,5 +155,50 @@ export default function DotCrosshairsPage() {
         <p>普通准星是客户端设置，不需要开启作弊选项。导入后可在竞技、优先和死亡竞赛等模式里使用。</p>
       </section>
     </main>
+    }>
+    <main lang="en" className="container mx-auto max-w-3xl space-y-10 px-4 py-12 leading-7 text-gray-300">
+      <nav aria-label="Breadcrumb" className="text-sm"><Link className={linkClass} href="/crosshairs">Crosshairs</Link> / Dot</nav>
+      <header>
+        <h1 className="text-4xl font-bold text-white">CS2 Dot Crosshair Codes</h1>
+        <p className="mt-4">Pick a dot below and copy its share code. In CS2, open Settings → Game → Crosshair → Share or Import. Copy your current code somewhere safe before importing the new one.</p>
+      </header>
+      <section aria-labelledby="dot-presets">
+        <h2 id="dot-presets" className={headingClass}>Preview and copy a preset</h2>
+        <DotCrosshairList items={dots} />
+      </section>
+      <section id="cs2-dot-code" className="space-y-4">
+        <h2 className={headingClass}>Which dot should I try?</h2>
+        <p>Test both against a light wall and a dark doorway at your usual game resolution. Browser previews are enlarged. For more contrast, try an outline in the <Link href="/tools/crosshair-generator" className={linkClass}>crosshair generator</Link>.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {featuredDots.map(({ id, code }) => (
+            <div key={id} className="space-y-3 rounded-xl border border-gray-700 bg-gray-900 p-4">
+              <CrosshairCodePreview code={code} size={56} />
+              <h3 className={subheadingClass}>{id === 'green-dot' ? 'Thin green dot' : 'Thick cyan dot'}</h3>
+              <p>{id === 'green-dot' ? 'Try this for small, distant targets. Check that you can find it again after a turn.' : 'Try this if you lose the center when moving. Check whether the dot covers a distant head.'}</p>
+              <code className="block select-all break-all text-sm text-green-400">{code}</code>
+              <CopyButton text={code} label="Copy CS2 code" trackingEvent="copy_crosshair" trackingParams={{ crosshair_id: id, source_page: 'dot_code_quick_copy' }} />
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className={headingClass}>Test and restore your crosshair</h2>
+        <p>Use a <Link href="/maps/aim-training" className={linkClass}>CS2 workshop aim map</Link> to compare visibility in game. Keep your sensitivity and position fixed. To undo the change, import your saved code in the same menu.</p>
+        <p>For a separate browser warm-up, try the <Link href="/" className={linkClass}>free CS2 aim trainer</Link>. It does not import your in-game crosshair.</p>
+      </section>
+      <AdsterraAdSlot slotId="dot_crosshairs_after_list" />
+      <section id="csgo-dot-code" className="space-y-3">
+        <h2 className={headingClass}>Legacy CS:GO dot crosshair commands</h2>
+        <p>For legacy CS:GO, paste one command set into the developer console. In CS2 use the share codes above.</p>
+        {featuredDots.map(({ id, commands }) => (
+          <details key={id} className="rounded-lg border border-gray-700 p-4">
+            <summary className="cursor-pointer">{id === 'green-dot' ? 'Green dot' : 'Cyan dot'}</summary>
+            <code className="my-3 block select-all break-all text-sm">{commands}</code>
+            <CopyButton text={commands} label="Copy commands" />
+          </details>
+        ))}
+      </section>
+    </main>
+    </LocaleSection>
   </div>;
 }

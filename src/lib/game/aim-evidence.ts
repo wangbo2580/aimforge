@@ -35,7 +35,7 @@ export class AimEvidenceSampler {
     const ex=point.yaw-t.target.yaw,ey=point.pitch-t.target.pitch;
     const along=(ex*dx+ey*dy)/d;
     const side=Math.abs(ex*dy-ey*dx)/d;
-    const kind=Math.hypot(ex,ey)<=t.radius?'centered':side>t.radius?'lateral':along>t.radius?'over':'under';
+    const kind=Math.hypot(ex,ey)<=t.radius?'centered':side>t.radius || side>Math.abs(along)?'lateral':along>0?'over':'under';
     this.totals.samples++;this.totals[kind]++;
     if(t.path>0){this.totals.pathSamples++;this.totals.efficiencySum+=Math.min(1,Math.hypot(point.yaw-t.start.yaw,point.pitch-t.start.pitch)/t.path);}
     this.abandon();
@@ -46,6 +46,12 @@ export function aimEvidenceCue(values: unknown[]) {
   const valid=values.map(readAimEvidence).filter((v):v is AimEvidence=>v!==null);
   const total=valid.reduce((sum,v)=>({samples:sum.samples+v.samples,over:sum.over+v.over,under:sum.under+v.under,lateral:sum.lateral+v.lateral}),{samples:0,over:0,under:0,lateral:0});
   if(total.samples<20)return {kind:'insufficient' as const,...total};
-  const strongest=([...(['over','under','lateral'] as const)]).sort((a,b)=>total[b]-total[a])[0];
-  return {kind:total[strongest]/total.samples>=0.3?strongest:'controlled' as const,...total};
+  const [first, second] = (['over','under','lateral'] as const).slice().sort((a,b)=>total[b]-total[a]);
+  if (total[first] / total.samples >= 0.3 && total[first] > total[second]) {
+    return { kind: first, ...total };
+  }
+  const misses = total.over + total.under + total.lateral;
+  return misses / total.samples >= 0.3
+    ? { kind: 'mixed' as const, ...total }
+    : { kind: 'controlled' as const, ...total };
 }

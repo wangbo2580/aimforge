@@ -1,6 +1,6 @@
 // 游戏输入处理 Hook
 
-import { useEffect, useCallback, RefObject } from 'react';
+import { useEffect, useCallback, useRef, RefObject } from 'react';
 
 interface GameInputCallbacks {
   onMouseMove?: (movementX: number, movementY: number) => void;
@@ -16,27 +16,38 @@ export function useGameInput(
   callbacks: GameInputCallbacks,
   enabled: boolean = true
 ) {
+  // Guard only the first motion at a lock transition. Real fast flicks may be
+  // delivered in large, coalesced packets throughout the rest of a run.
+  const lockChangedAt = useRef(-Infinity);
+  useEffect(() => {
+    const markLock = () => { lockChangedAt.current = performance.now(); };
+    document.addEventListener('pointerlockchange', markLock);
+    return () => document.removeEventListener('pointerlockchange', markLock);
+  }, []);
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
       if (!enabled) return;
+      const target = elementRef.current;
+      if (!target || (document.pointerLockElement !== target && e.target !== target)) return;
+      const justLocked = performance.now() - lockChangedAt.current < 50;
+      lockChangedAt.current = -Infinity;
+      if (justLocked && Math.max(Math.abs(e.movementX), Math.abs(e.movementY)) > 200) return;
       callbacks.onMouseMove?.(e.movementX, e.movementY);
     },
-    [callbacks, enabled]
+    [callbacks, enabled, elementRef]
   );
 
-  const handleClick = useCallback(() => {
-    if (!enabled) return;
-    callbacks.onClick?.();
-  }, [callbacks, enabled]);
-
-  const handleMouseDown = useCallback(() => {
-    if (!enabled) return;
+  const handleMouseDown = useCallback((e: MouseEvent) => {
+    if (!enabled || e.button !== 0) return;
+    const target = elementRef.current;
+    if (!target || (document.pointerLockElement !== target && e.target !== target)) return;
+    // Score exactly once at trigger press, never at release or on a UI click.
     callbacks.onMouseDown?.();
-  }, [callbacks, enabled]);
+    callbacks.onClick?.();
+  }, [callbacks, enabled, elementRef]);
 
-  const handleMouseUp = useCallback(() => {
-    if (!enabled) return;
-    callbacks.onMouseUp?.();
+  const handleMouseUp = useCallback((e: MouseEvent) => {
+    if (enabled && e.button === 0) callbacks.onMouseUp?.();
   }, [callbacks, enabled]);
 
   const handleKeyDown = useCallback(
@@ -65,7 +76,6 @@ export function useGameInput(
 
     // 鼠标事件绑定到 document（Pointer Lock 模式下）
     document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('click', handleClick);
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('mouseup', handleMouseUp);
     document.addEventListener('keydown', handleKeyDown);
@@ -73,7 +83,6 @@ export function useGameInput(
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('click', handleClick);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('keydown', handleKeyDown);
@@ -83,7 +92,6 @@ export function useGameInput(
     elementRef,
     enabled,
     handleMouseMove,
-    handleClick,
     handleMouseDown,
     handleMouseUp,
     handleKeyDown,

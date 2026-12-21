@@ -1,3 +1,4 @@
+import LocaleSection from '@/components/LocaleSection';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import CrosshairGeneratorClient from './CrosshairGeneratorClient';
@@ -238,6 +239,7 @@ export default function CrosshairGeneratorPage() {
         </Link>{' '}
         for a copy-paste dot crosshair via console commands.
       </p>
+      <LocaleSection zh={
       <article lang="zh-CN" aria-label="CS:GO 准星迁移指南" className="container mx-auto max-w-3xl space-y-8 px-4 pb-12 leading-7 text-gray-300">
         <section>
           <h2 className="mb-3 text-xl font-bold text-white">老 CS:GO 准星代码现在还能用吗</h2>
@@ -304,6 +306,7 @@ export default function CrosshairGeneratorPage() {
           </p>
         </section>
       </article>
+      }>
       <article lang="en" aria-label="CS:GO to CS2 crosshair guide" className="container mx-auto max-w-3xl space-y-8 px-4 pb-12 leading-7 text-gray-300">
         <section>
           <h2 className="mb-3 text-xl font-bold text-white">Do CS:GO crosshair codes work in CS2?</h2>
@@ -346,6 +349,7 @@ export default function CrosshairGeneratorPage() {
           </p>
         </section>
       </article>
+      </LocaleSection>
     </>
   );
 }

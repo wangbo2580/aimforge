@@ -288,7 +288,7 @@ export default function HomeClient() {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">AI Coach Pro</p>
                 <h2 className="mt-3 text-3xl font-black text-white">{zh ? '从一次训练，变成持续进步' : 'Turn isolated runs into measurable progress'}</h2>
-                <p className="mt-3 text-gray-300">{zh ? '训练与本地记录默认留在浏览器。只有你主动保存基线时，免费账号才在云端保留最近 3 次；Pro 保留你启用的完整历史，并提供持续追问、长期趋势和每周计划。' : 'Training and local records stay in your browser by default. Only when you actively save a baseline does a free account keep the latest 3 runs in the cloud; Pro keeps the complete history you enable for ongoing coaching, trends, and weekly plans.'}</p>
+                <p className="mt-3 text-gray-300">{zh ? '训练与本地记录默认留在浏览器。只有你主动保存基线时，免费账号才在云端保留每种模式至多 3 次；Pro 保留你启用的完整历史，并提供持续追问、长期趋势和每周计划。' : 'Training and local records stay in your browser by default. Only when you actively save a baseline does a free account keep up to three runs per mode in the cloud; Pro keeps the complete history you enable for ongoing coaching, trends, and weekly plans.'}</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-gray-700 bg-gray-900 p-5"><p className="font-bold text-white">{zh ? '免费训练闭环' : 'Free training loop'}</p><p className="mt-2 text-sm text-gray-400">{zh ? '训练 → AI 总结 → 免费追问一次' : 'Train → AI summary → one free follow-up'}</p></div>
@@ -587,7 +587,7 @@ export default function HomeClient() {
                 Start with the 90-second check, set your sensitivity, and review the weakest signal.
                 Continue into the 5-minute warm-up only when you need more reps. Training and local
                 records stay in your browser by default. If you actively choose to save a baseline,
-                a free account stores the latest three runs; Pro stores the complete history you enable.
+                a free account stores up to three runs per mode; Pro stores the complete history you enable.
                 The trainer works best with a mouse and desktop browser; mobile access is available,
                 but it is not intended to feel identical to desktop mouse input.
                 If you want to copy a pro&apos;s exact setup, the{' '}

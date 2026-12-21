@@ -28,7 +28,9 @@ test('attribution reaches valid training and retests, expires, and keeps acquisi
   const original=Object.getOwnPropertyDescriptor(globalThis,'window');
   const storage=new Map<string,string>();
   const events:{name:string;params:Record<string,unknown>}[]=[];
-  Object.defineProperty(globalThis,'window',{configurable:true,value:{sessionStorage:{getItem:(k:string)=>storage.get(k)??null,setItem:(k:string,v:string)=>storage.set(k,v),removeItem:(k:string)=>storage.delete(k)},gtag:(_cmd:string,name:string,params:Record<string,unknown>)=>events.push({name,params})}});
+  Object.defineProperty(globalThis,'window',{configurable:true,value:{
+      location: { pathname: '/', search: '', hostname: 'localhost' },
+      fetch: async () => ({ ok: true }),sessionStorage:{getItem:(k:string)=>storage.get(k)??null,setItem:(k:string,v:string)=>storage.set(k,v),removeItem:(k:string)=>storage.delete(k)},gtag:(_cmd:string,name:string,params:Record<string,unknown>)=>events.push({name,params})}});
   try{
     trackLandingTaskCtaClick({source_page:'/tools/viewmodel-generator',query_cluster:'viewmodel-generator',destination:'/play/flicking',ui_source:'tool_footer'});
     for(const name of ['valid_training_completed','personal_program_retest_saved','next_session_cta_click']){

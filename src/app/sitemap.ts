@@ -77,5 +77,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const mapPages: MetadataRoute.Sitemap = mapRoutes.map(path => ({url:`${BASE_URL}${path}`,lastModified:new Date(MAP_REVIEW_DATE),changeFrequency:'monthly',priority:0.75}));
-  return [...staticRoutes, ...proPlayerRoutes, ...guideRoutes, ...commandRoutes, ...mapPages];
+  const entries = [...staticRoutes, ...proPlayerRoutes, ...guideRoutes, ...commandRoutes, ...mapPages];
+  return Array.from(new Map(entries.map(entry => [entry.url, entry])).values());
 }

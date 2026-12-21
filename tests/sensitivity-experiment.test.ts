@@ -3,7 +3,7 @@ import {acceptsExperimentTrial,experimentSummary,experimentFactor,type Sensitivi
 import {buildTrainingComparisonKey} from '../src/lib/training-comparison.ts';
 import type {ProgramRun} from '../src/lib/personal-program';
 const start=Date.parse('2026-09-14T12:00:00Z');
-const baseline:ProgramRun={id:'base',trainingType:'flicking',score:90,accuracy:90,avgReactionTime:500,bestReactionTime:200,totalTargets:100,hits:90,misses:10,clickMisses:10,expiredTargets:0,duration:30,timestamp:start-1000,config:{duration:30,targetSize:'medium',targetLifetimeMs:2000,targetDistance:'medium'},inputMode:'raw',aimEngine:'angular',engineVersion:'angular-v2',scoringVersion:'flicking-v1',sensitivityFactor:0.044,sensitivityProfile:{game:'cs2',sensitivity:2,dpi:800,cm360:26,calibrationMultiplier:1},runValidity:'valid'};
+const baseline:ProgramRun={id:'base',trainingType:'flicking',score:90,accuracy:90,avgReactionTime:500,bestReactionTime:200,totalTargets:100,hits:90,misses:10,clickMisses:10,expiredTargets:0,duration:30,timestamp:start-1000,config:{duration:30,targetSize:'medium',targetLifetimeMs:2000,targetDistance:'medium'},inputMode:'raw',aimEngine:'angular',engineVersion:'angular-v2',scoringVersion:'flicking-v2',sensitivityFactor:0.044,sensitivityProfile:{game:'cs2',sensitivity:2,dpi:800,cm360:26,calibrationMultiplier:1},runValidity:'valid'};
 baseline.comparisonKey=buildTrainingComparisonKey({...baseline,engineVersion:baseline.engineVersion!,scoringVersion:baseline.scoringVersion!});
 baseline.viewportWidth=1280;baseline.viewportHeight=720;baseline.devicePixelRatio=1;
 function experiment():SensitivityExperiment{return {id:'e',createdAt:start,baseline,factorB:0.0396,hardware:'test',trials:[],revision:0};}

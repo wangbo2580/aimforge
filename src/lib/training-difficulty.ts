@@ -41,7 +41,10 @@ export function getDifficultyPreset(trainingType: TrainingType, level: Exclude<D
 
 export function resolveTrainingConfigForMode(config: TrainingConfig, trainingType: TrainingType): TrainingConfig {
   const level = config.difficultyLevel ?? 'standard';
-  if (level === 'custom') return config;
+  if (level === 'custom') {
+    if (trainingType === 'tracking' || config.targetLifetimeMs != null) return config;
+    return { ...config, targetLifetimeMs: trainingType === 'flicking' ? 2000 : 3000 };
+  }
   return {
     ...config,
     ...PRESETS[trainingType][level],

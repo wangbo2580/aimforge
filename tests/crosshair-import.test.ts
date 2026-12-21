@@ -176,6 +176,8 @@ test('event params are closed enums and analytics drops pasted codes', () => {
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: {
+      location: { pathname: '/', search: '', hostname: 'localhost' },
+      fetch: async () => ({ ok: true }),
       gtag: (_command: string, name: string, params: Record<string, unknown>) => gtag.push({ name, params }),
       plausible: (name: string, options?: { props?: Record<string, unknown> }) => plausible.push({ name, props: options?.props }),
     },

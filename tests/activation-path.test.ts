@@ -9,7 +9,7 @@ import type { TrainingResult } from '../src/types/game';
 
 const now = Date.parse('2026-09-19T12:00:00Z');
 function run(patch: Partial<TrainingResult> = {}): TrainingResult {
-  const value: TrainingResult = { trainingType:'flicking', timestamp:now, duration:30, config:{duration:30,targetSize:'medium',targetDistance:'medium',targetLifetimeMs:2000}, score:70, accuracy:70, hits:7, clickMisses:3, expiredTargets:0, misses:3,totalTargets:10,avgReactionTime:400,bestReactionTime:200,inputMode:'raw',aimEngine:'angular',engineVersion:'angular-v2',scoringVersion:'flicking-v1',sensitivityFactor:0.044,runValidity:'valid',sensitivityProfile:{game:'cs2',sensitivity:2,dpi:800,cm360:26,calibrationMultiplier:1},...patch };
+  const value: TrainingResult = { trainingType:'flicking', timestamp:now, duration:30, config:{duration:30,targetSize:'medium',targetDistance:'medium',targetLifetimeMs:2000}, score:70, accuracy:70, hits:7, clickMisses:3, expiredTargets:0, misses:3,totalTargets:10,avgReactionTime:400,bestReactionTime:200,inputMode:'raw',aimEngine:'angular',engineVersion:'angular-v2',scoringVersion:'flicking-v2',sensitivityFactor:0.044,runValidity:'valid',sensitivityProfile:{game:'cs2',sensitivity:2,dpi:800,cm360:26,calibrationMultiplier:1},...patch };
   value.comparisonKey=buildTrainingComparisonKey({...value,engineVersion:value.engineVersion!,scoringVersion:value.scoringVersion!});
   return value;
 }
@@ -47,7 +47,7 @@ test('low-confidence or incomplete evidence receives no measured weakness cue',(
   assert.equal(firstSessionGuidance(run({timestamp:now+1000}),now).focus,'input-check');
 });
 test('tracking cue requires sustained input and consistent measured accuracy',()=>{
-  const tracking=run({trainingType:'tracking',scoringVersion:'tracking-v1',config:{duration:30,targetSize:'medium',speed:'medium',movePattern:'strafe'},totalActiveTime:24000,trackingTime:16800,accuracy:70});
+  const tracking=run({trainingType:'tracking',scoringVersion:'tracking-v2',config:{duration:30,targetSize:'medium',speed:'medium',movePattern:'strafe'},totalActiveTime:24000,trackingTime:16800,accuracy:70});
   assert.deepEqual(firstSessionGuidance(tracking,now),{focus:'tracking-control',observed:70});
   assert.equal(firstSessionGuidance({...tracking,totalActiveTime:1000},now).focus,'input-check');
 });

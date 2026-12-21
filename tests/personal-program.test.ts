@@ -6,7 +6,7 @@ import {buildTrainingComparisonKey} from '../src/lib/training-comparison.ts';
 const now=Date.parse('2026-09-14T12:00:00Z');
 function run(id:number,patch:Partial<ProgramRun>={}):ProgramRun{
   const value:ProgramRun={id:String(id),trainingType:'flicking',score:70,accuracy:70,avgReactionTime:500,bestReactionTime:300,totalTargets:10,hits:7,misses:3,clickMisses:3,expiredTargets:0,duration:30,timestamp:now-(4-id)*86400000,config:{duration:30,targetSize:'medium',targetLifetimeMs:2000,targetDistance:'medium',difficultyLevel:'custom'},inputMode:'raw',aimEngine:'angular',engineVersion:'angular-v2',scoringVersion:'click-v2',sensitivityFactor:0.044,sensitivityProfile:{game:'cs2',sensitivity:2,dpi:800,cm360:26,calibrationMultiplier:1},runValidity:'valid',...patch};
-  value.scoringVersion=patch.scoringVersion ?? `${value.trainingType}-v1`;
+  value.scoringVersion=patch.scoringVersion ?? `${value.trainingType}-v2`;
   value.comparisonKey=buildTrainingComparisonKey({...value,engineVersion:value.engineVersion!,scoringVersion:value.scoringVersion!});return value;
 }
 const seed=[run(1),run(2),run(3)];

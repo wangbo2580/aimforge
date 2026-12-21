@@ -2,9 +2,9 @@ export const AIM_ENGINE_VERSION = 'angular-v2';
 export const MAX_SIMULATION_DELTA_SECONDS = 0.05;
 
 export const SCORING_VERSION = {
-  gridshot: 'gridshot-v1',
-  tracking: 'tracking-v1',
-  flicking: 'flicking-v1',
+  gridshot: 'gridshot-v2',
+  tracking: 'tracking-v2',
+  flicking: 'flicking-v2',
 } as const;
 
 export function clampSimulationDeltaSeconds(rawDeltaSeconds: number): number {

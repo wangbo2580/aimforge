@@ -1,3 +1,4 @@
+import LocaleSection from '@/components/LocaleSection';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -11,6 +12,7 @@ export interface ToolFaq {
 }
 
 export interface ToolSection {
+  zhOnly?: boolean;
   id: string;
   title: string;
   body: ReactNode;
@@ -106,7 +108,8 @@ export default function ToolPageShell({
           <AdsterraAdSlot slotId={`${slug}_after_tool`} />
 
           <article className="mx-auto mt-14 max-w-3xl space-y-12 text-gray-300">
-            {sections.map((section, index) => (
+            {sections.map((section, index) => {
+              const content = (
               <section
                 key={section.id}
                 id={index === 0 ? 'how-it-works' : section.id}
@@ -115,7 +118,9 @@ export default function ToolPageShell({
                 <h2 className="text-2xl font-bold text-white">{section.title}</h2>
                 <div className="mt-4 space-y-4 leading-7 text-gray-300">{section.body}</div>
               </section>
-            ))}
+              );
+              return section.zhOnly ? <LocaleSection key={section.id} zh={content} /> : content;
+            })}
 
             <section id="faq" className="scroll-mt-8">
               <h2 className="text-2xl font-bold text-white">Frequently asked questions</h2>

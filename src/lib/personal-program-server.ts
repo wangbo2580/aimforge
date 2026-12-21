@@ -1,3 +1,4 @@
+import { recordedLifetime } from './sync/free-baseline';
 import 'server-only';
 import { createClient } from '@/lib/supabase/server';
 import type { ProgramRun } from '@/lib/personal-program';
@@ -19,7 +20,7 @@ export async function readProgramRuns(userId: string) {
     totalTargets:row.total_targets,hits:row.hits,misses:row.misses,clickMisses:row.click_misses,
     expiredTargets:row.expired_targets,trackingTime:row.tracking_time,totalActiveTime:row.total_active_time,
     duration:row.duration,timestamp:Date.parse(row.performed_at),
-    config:{duration:row.duration,targetSize:row.target_size,targetCount:row.target_count,movePattern:row.move_pattern,speed:row.speed,targetDistance:row.target_distance,targetLifetimeMs:row.target_lifetime_ms,difficultyLevel:'custom'},
+    config:{duration:row.duration,targetSize:row.target_size,targetCount:row.target_count,movePattern:row.move_pattern,speed:row.speed,targetDistance:row.target_distance,targetLifetimeMs:recordedLifetime(row.training_type,row.target_lifetime_ms,row.engine_version,row.scoring_version,row.comparison_key) ?? undefined,difficultyLevel:'custom'},
     inputMode:row.input_mode,aimEngine:row.aim_engine,engineVersion:row.engine_version,scoringVersion:row.scoring_version,comparisonKey:row.comparison_key,sensitivityFactor:row.sensitivity_factor,runValidity:row.run_validity,
     sensitivityProfile:row.sensitivity_game ? {game:row.sensitivity_game,sensitivity:row.sensitivity_value,dpi:row.sensitivity_dpi,edpi:row.sensitivity_edpi,cm360:row.sensitivity_cm360,calibrationMultiplier:row.calibration_multiplier} : undefined,
   } as ProgramRun));

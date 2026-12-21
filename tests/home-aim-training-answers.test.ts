@@ -27,6 +27,7 @@ test('home answers contain the seven required sections in order', () => {
 });
 
 test('home answers link to all five practice modes', () => {
+  assert.match(source, /<Link href=\{step\.href\}/);
   for (const href of [
     '/play/quick-warmup',
     '/play/tracking',
@@ -34,7 +35,7 @@ test('home answers link to all five practice modes', () => {
     '/play/gridshot',
     '/play/routines/spray-transfer',
   ]) {
-    assert.match(source, new RegExp(`href=["'{]${href.replace(/\//g, '\\/')}`), `missing mode link ${href}`);
+    assert.ok(source.includes("href: '" + href + "'"), 'missing mode link ' + href);
   }
 });
 

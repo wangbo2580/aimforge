@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n';
 const faqsEn = [
   {
     q: 'Is cs2practice free?',
-    a: 'Yes. Every tool and guide on cs2practice is free. There is no account, no paywall, and no download — everything runs in your browser.',
+    a: 'Core drills and guides are free in your browser without signing in. An account is optional for saving results. Pro adds a personal program and more history.',
   },
   {
     q: 'Do I need to install anything to use cs2practice?',
@@ -33,7 +33,7 @@ const faqsEn = [
 const faqsZh = [
   {
     q: 'cs2practice 是免费的吗？',
-    a: '是的。站上的所有工具和指南都免费，不需要注册账号，没有付费墙，也不用下载——一切都在浏览器里运行。',
+    a: '基础训练和指南免费，无需登录或下载。保存云端基线需要账号，个人训练计划和完整云端历史属于 Pro。',
   },
   {
     q: '使用 cs2practice 需要安装什么吗？',
@@ -82,8 +82,8 @@ export default function Cs2practiceContent() {
         </h1>
         <p className="text-xl text-gray-400 leading-relaxed">
           {isZh
-            ? 'cs2practice 是一个免费的在线 CS2 练枪网站：包含浏览器瞄准训练器（Gridshot、追踪、甩枪）、AI 热身流程、灵敏度指南与转换工具、职业选手设置数据库和输入诊断工具。全部免费、无需注册、无需下载。'
-            : 'cs2practice is a free online CS2 practice site: a browser-based aim trainer (Gridshot, Tracking, Flicking), AI warm-up routines, sensitivity guides and converters, a pro settings database, and input diagnostic tools. Everything is free — no account, no download.'}
+            ? 'cs2practice 是一个免费的在线 CS2 练枪网站：包含浏览器瞄准训练器（Gridshot、追踪、甩枪）、AI 热身流程、灵敏度指南与转换工具、职业选手设置数据库和输入诊断工具。基础练习免费，无需注册或下载。'
+            : 'cs2practice is a free online CS2 practice site: a browser-based aim trainer (Gridshot, Tracking, Flicking), AI warm-up routines, sensitivity guides and converters, a pro settings database, and input diagnostic tools. Start a free drill without an account or download.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -139,8 +139,8 @@ export default function Cs2practiceContent() {
         </ul>
         <p className="my-4 text-gray-300 leading-relaxed">
           {isZh
-            ? '训练器之外，站点还包括灵敏度指南与转换器、eDPI 计算器、鼠标 DPI / 回报率 / 双击测试、准星生成器、职业选手设置数据库，以及覆盖压枪、段位机制、热身计划的训练指南。所有内容免费，不需要注册账号。'
-            : 'Beyond the trainer, the site includes sensitivity guides and a converter, an eDPI calculator, mouse DPI / polling-rate / double-click tests, a crosshair generator, a pro settings database, and written guides covering spray control, the ranking system, and warm-up routines. Everything is free and requires no account.'}
+            ? '训练器之外，站点还包括灵敏度指南与转换器、eDPI 计算器、鼠标 DPI / 回报率 / 双击测试、准星生成器、职业选手设置数据库，以及覆盖压枪、段位机制、热身计划的训练指南。这些工具无需登录即可使用。'
+            : 'Beyond the trainer, the site includes sensitivity guides and a converter, an eDPI calculator, mouse DPI / polling-rate / double-click tests, a crosshair generator, a pro settings database, and written guides covering spray control, the ranking system, and warm-up routines. You can use these tools without an account.'}
         </p>
       </section>
 

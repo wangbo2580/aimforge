@@ -52,10 +52,10 @@ export default function HomeAimTrainingAnswers() {
           CS2 aim training: the direct answer on what to practise and for how long
         </h2>
         <p>
-          For most players, cs2 aim training means five things in this order: a short
-          click warm-up, tracking, flicking, static clicking (Gridshot), and spray
+          For the kind of aim training CS2 rewards, try five drills in order. Start with a short
+          click warm-up, then move to tracking, flicking, static clicking (Gridshot), and spray
           transfers. Each isolates one mechanical skill, so you always know which one a
-          score is measuring. Aim practice cs2 does not need to be long: 10 minutes per
+          score is measuring. For aim practice CS2 players can fit between matches, 10 minutes per
           session is the working range here, with 5 minutes as the floor and about 20 as
           the ceiling before fatigue starts training the wrong habits. Those ranges come
           from the site&apos;s own routine lengths (a 90-second check, a 5-minute warm-up)
@@ -176,7 +176,7 @@ export default function HomeAimTrainingAnswers() {
               Which mode should a complete beginner open first?
             </p>
             <p className="mt-1">
-              Start with the{' '}
+              In the free CS2 aim trainer, start with the{' '}
               <Link href="/play/quick-warmup" className={linkClass}>quick warm-up</Link>. It
               runs click, tracking and flick sets and names your weakest signal, which
               tells you which single mode to repeat. Aim trainer cs2 beginners who skip

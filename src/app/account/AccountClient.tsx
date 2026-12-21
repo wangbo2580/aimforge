@@ -114,7 +114,7 @@ export default function AccountClient({ user, plan }: Props) {
     const timerId = window.setTimeout(async () => {
       setPreference('enabled');
       setSyncing(true);
-      const result = await syncLocalHistory();
+      const result = await syncLocalHistory(plan === 'pro');
       if (!active) return;
       setSyncing(false);
       if ('error' in result) {
@@ -175,7 +175,7 @@ export default function AccountClient({ user, plan }: Props) {
     setPreference('enabled');
     setSyncing(true);
     setSyncMsg('');
-    const r = await syncLocalHistory();
+    const r = await syncLocalHistory(plan === 'pro');
     setSyncing(false);
     setSyncMsg(formatSyncResult(r));
     if ('cloudTotal' in r) {
@@ -439,10 +439,10 @@ export default function AccountClient({ user, plan }: Props) {
           {preference === 'enabled'
             ? plan === 'pro'
               ? text('Full-history cloud sync is on. New runs are saved automatically for cross-device trends and reports.', '完整历史云同步已开启。新训练会自动保存，用于跨设备趋势和报告。')
-              : text('Free baseline saving is on. Your latest 3 runs are kept in your account and updated after training.', '免费基线保存已开启。账号会保留最近 3 次训练，并在训练后自动更新。')
+              : text('Free baseline saving is on. New opt-ins keep up to three runs per mode across training days. For older devices, switch saving off and back on to expand the original three-run limit.', '免费基线保存已开启。新开启的设备每个模式最多保留 3 次训练，优先保留跨日记录。旧设置仍为合计 3 次，关闭再开启即可扩展。')
             : plan === 'pro'
             ? text('Cloud sync is off. Enable it to upload this device history and keep future runs.', '云同步已关闭。开启后会上传本设备历史并保存后续训练。')
-            : text('Enable your free baseline to save the latest 3 runs. Pro keeps your complete cross-device history.', '开启免费基线后会保存最近 3 次训练；Pro 会保留完整的跨设备历史。')}
+            : text('Enable your free baseline to save up to three runs per mode. Pro keeps your complete cross-device history.', '开启免费基线后会保存每种模式至多 3 次训练；Pro 会保留完整的跨设备历史。')}
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
           {preference !== 'enabled' ? (

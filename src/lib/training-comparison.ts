@@ -9,6 +9,7 @@ export interface ComparableTrainingRun {
   engineVersion?: string;
   scoringVersion?: string;
   sensitivityFactor?: number;
+  sensitivityProfile?: Pick<NonNullable<TrainingResult['sensitivityProfile']>, 'dpi'>;
   comparisonKey?: string | null;
 }
 
@@ -31,6 +32,10 @@ export function buildTrainingComparisonKey(input: ComparisonInput): string {
     `sensitivity:${Number.isFinite(input.sensitivityFactor) ? Number(input.sensitivityFactor).toFixed(8) : 'unknown'}`,
   ];
 
+  // Preserve previous keys for historical results, never join them to v2.
+  if (input.scoringVersion.endsWith('-v2')) {
+    base.push(`dpi:${input.sensitivityProfile?.dpi ?? 'unknown'}`);
+  }
   if (input.trainingType === 'gridshot') {
     base.push(`targets:${input.config.targetCount ?? 3}`, `lifetime:${input.config.targetLifetimeMs ?? 3000}`);
   } else if (input.trainingType === 'tracking') {

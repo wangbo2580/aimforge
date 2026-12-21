@@ -53,7 +53,7 @@ export default function ProgramClient() {
     if(!base||!profile)return;
     const sensitivity=restoreProgramSensitivity(base);
     if(!sensitivity){setError('invalid_sensitivity_snapshot');return;}
-    const key=buildTrainingComparisonKey({trainingType:mode,config:task.config,duration:task.config.duration,inputMode:base.inputMode,aimEngine:'angular',engineVersion:AIM_ENGINE_VERSION,scoringVersion:SCORING_VERSION[mode],sensitivityFactor:sensitivityToAngularDegrees(sensitivity)});
+    const key=buildTrainingComparisonKey({trainingType:mode,config:task.config,duration:task.config.duration,inputMode:base.inputMode,aimEngine:'angular',engineVersion:AIM_ENGINE_VERSION,scoringVersion:SCORING_VERSION[mode],sensitivityProfile:profile,sensitivityFactor:sensitivityToAngularDegrees(sensitivity)});
     if(key!==task.comparisonKey){setError('engine_or_calibration_changed: create a new matching baseline');return;}
     const store=useGameStore.getState();original.current={settings:store.settings,config:store.trainingConfig};
     store.updateSettings({sensitivity});store.updateTrainingConfig({...task.config,difficultyLevel:'custom'});

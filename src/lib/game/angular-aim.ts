@@ -1,4 +1,4 @@
-import { Target, TargetSize } from '@/types/game';
+import type { Target, TargetSize } from '@/types/game';
 import { getCanvasLogicalSize } from './canvas';
 
 export interface AngularCamera {
@@ -35,7 +35,7 @@ export function rotateCamera(
   movementY: number,
   degreesPerInputUnit: number
 ): AngularCamera {
-  if (Math.abs(movementX) > 200 || Math.abs(movementY) > 200) {
+  if (![movementX, movementY, degreesPerInputUnit].every(Number.isFinite)) {
     return camera;
   }
 

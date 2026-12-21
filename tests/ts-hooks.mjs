@@ -18,6 +18,10 @@ function firstSourceFile(base) {
 }
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === 'cloudflare:workers') {
+    const stub = 'export const env = (globalThis.__testWorkerEnv ??= {});';
+    return { url: 'data:text/javascript,' + encodeURIComponent(stub), shortCircuit: true };
+  }
   let target = null;
   // Optional `?cache-buster` lets a test re-evaluate a module's import-time constants.
   const [specifierPath, query = ''] = specifier.split('?');

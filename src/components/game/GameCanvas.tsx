@@ -150,6 +150,7 @@ export default function GameCanvas({
             aimEngine: 'angular',
             engineVersion: AIM_ENGINE_VERSION,
             scoringVersion,
+            sensitivityProfile: buildSensitivityProfile(settings.sensitivity),
             sensitivityFactor,
           });
           const frameQuality = frameQualityRef.current.summarize();
@@ -434,16 +435,21 @@ export default function GameCanvas({
   }, [gameState, resumeTraining]);
 
   useEffect(() => {
-    const pauseWhenHidden = () => {
-      if (document.visibilityState !== 'hidden' || gameState !== 'playing') return;
+    const pauseOnFocusLoss = () => {
+      if (gameState !== 'playing') return;
       resumePendingRef.current = false;
       engineRef.current?.pause();
       setGameState('paused');
       exitLock();
     };
 
+    const pauseWhenHidden = () => { if (document.hidden) pauseOnFocusLoss(); };
     document.addEventListener('visibilitychange', pauseWhenHidden);
-    return () => document.removeEventListener('visibilitychange', pauseWhenHidden);
+    window.addEventListener('blur', pauseOnFocusLoss);
+    return () => {
+      document.removeEventListener('visibilitychange', pauseWhenHidden);
+      window.removeEventListener('blur', pauseOnFocusLoss);
+    };
   }, [gameState, exitLock]);
 
   // 输入处理 - 始终启用（不仅仅是锁定时）
