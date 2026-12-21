@@ -1,3 +1,7 @@
+import { CS2_QUICK_WARMUP_STEPS, CS2_WARMUP_STEPS, RIFLE_ENTRY_STEPS, AWP_FLICK_STEPS,
+  SPRAY_TRANSFER_STEPS, getAdaptiveStepConfig } from '../src/lib/training-routines.ts';
+import { resolveTrainingConfigForMode } from '../src/lib/training-difficulty.ts';
+import { SCORING_VERSION } from '../src/lib/game/runtime.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { trainingCapability, pointerLockOutcomeEvent } from '../src/lib/training-capability.ts';
@@ -53,4 +57,20 @@ test('tracking cue requires sustained input and consistent measured accuracy',()
 });
 test('qualified offers reject non-finite or fractional day counts',()=>{
   for(const days of [Infinity,NaN,2.5,-1])assert.equal(isQualifiedHistoryOffer({trigger:'cross_day_history_ready',training_day_count:days,has_cross_day_comparison:true}),false);
+});
+
+test('all warm-up and role drills can restore their exact settings, including 90s', () => {
+  for (const step of [...CS2_QUICK_WARMUP_STEPS, ...CS2_WARMUP_STEPS, ...RIFLE_ENTRY_STEPS,
+    ...AWP_FLICK_STEPS, ...SPRAY_TRANSFER_STEPS]) {
+    const adaptive = getAdaptiveStepConfig(step, []);
+    assert.ok(adaptive.duration && adaptive.targetSize, step.id);
+    const config = resolveTrainingConfigForMode({
+      ...adaptive, duration: adaptive.duration, targetSize: adaptive.targetSize, difficultyLevel: 'custom',
+    }, step.type);
+    const value = run({ trainingType: step.type, scoringVersion: SCORING_VERSION[step.type],
+      duration: config.duration, config });
+    const setup = buildResumeSetup(value);
+    assert.ok(setup, step.id);
+    assert.deepEqual(setup.config, config);
+  }
 });

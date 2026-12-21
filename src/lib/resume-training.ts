@@ -8,7 +8,7 @@ export type ResumableRun = Pick<TrainingResult, 'trainingType'> & Partial<Traini
 /** Restore recorded values, never guess a sensitivity or silently reuse today's settings. */
 export function buildResumeSetup(run: ResumableRun) {
   const { config, duration, sensitivityProfile: p } = run;
-  if (!config || !p || !duration || duration !== config.duration || ![15, 30, 60, 120].includes(duration)) return null;
+  if (!config || !p || !duration || duration !== config.duration || ![15, 30, 60, 90, 120].includes(duration)) return null;
   if (run.engineVersion !== AIM_ENGINE_VERSION || run.scoringVersion !== SCORING_VERSION[run.trainingType]) return null;
   if (run.runValidity === 'incomplete' || run.aimEngine !== 'angular' || !['raw', 'pointer-lock'].includes(run.inputMode ?? '')) return null;
   if (!['cs2', 'valorant', 'custom'].includes(p.game) || ![p.dpi, p.cm360, p.sensitivity, p.calibrationMultiplier, run.sensitivityFactor].every(n => typeof n === 'number' && Number.isFinite(n) && n > 0)) return null;

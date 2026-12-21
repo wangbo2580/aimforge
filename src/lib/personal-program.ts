@@ -41,7 +41,7 @@ export function eligibleProgramRun(run: ProgramRun, now: number, oldestTimestamp
   if (!run.comparisonKey || !run.engineVersion || !run.scoringVersion || !finite(run.sensitivityFactor) || run.sensitivityFactor <= 0) return false;
   if (run.engineVersion !== AIM_ENGINE_VERSION || run.scoringVersion !== SCORING_VERSION[run.trainingType]) return false;
   if (!finite(run.accuracy) || run.accuracy < 0 || run.accuracy > 100 || !finite(run.score) || run.score < 0) return false;
-  if (![15, 30, 60, 120].includes(run.duration) || run.duration !== run.config.duration || !['large','medium','small','micro'].includes(run.config.targetSize)) return false;
+  if (![15, 30, 60, 90, 120].includes(run.duration) || run.duration !== run.config.duration || !['large','medium','small','micro'].includes(run.config.targetSize)) return false;
   if (run.trainingType === 'tracking') {
     if (!['linear','strafe','curve','random'].includes(run.config.movePattern ?? '') || !['slow','medium','fast','extreme'].includes(run.config.speed ?? '')) return false;
     if (!finite(run.totalActiveTime) || !finite(run.trackingTime) || run.totalActiveTime < run.duration * 600 || run.totalActiveTime > run.duration * 1100 || run.trackingTime < 0 || run.trackingTime > run.totalActiveTime) return false;

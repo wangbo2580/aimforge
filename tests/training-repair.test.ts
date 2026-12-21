@@ -1,3 +1,4 @@
+import { sensitivityExperimentKey } from '../src/lib/sensitivity-coach.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -78,4 +79,18 @@ test('warm-up shows a priced program link instead of prefilled feedback', () => 
   assert.ok(source.includes('href="/upgrade#personal-program"'));
   assert.ok(source.includes('program_priced_v2'));
   assert.ok(!source.includes('I want AI Coach Pro:'));
+  assert.ok(source.includes('onNavigate={repeatFocus}'));
+  assert.ok(source.includes('warmup_sensitivity_history_match'));
+  assert.ok(!source.includes('sensitivity_test_complete'));
+});
+
+test('warm-up history matches require the same known DPI in v2', () => {
+  const run = { trainingType: 'flicking', duration: 30, config: { targetSize: 'medium' },
+    scoringVersion: SCORING_VERSION.flicking, engineVersion: 'angular-v2' };
+  const forDpi = (dpi?: number) => sensitivityExperimentKey({
+    ...run, sensitivityProfile: { dpi },
+  } as Parameters<typeof sensitivityExperimentKey>[0]);
+  assert.equal(forDpi(), null);
+  assert.ok(forDpi(400));
+  assert.notEqual(forDpi(400), forDpi(800));
 });

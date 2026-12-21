@@ -65,6 +65,12 @@ export function sensitivityExperimentKey(run: TrainingResult): string | null {
     `engine:${run.engineVersion}`,
     `score:${run.scoringVersion}`,
   ];
+  // Compare sensitivity changes under the same mouse DPI only.
+  if (run.scoringVersion.endsWith('-v2')) {
+    const dpi = run.sensitivityProfile?.dpi;
+    if (typeof dpi !== 'number' || !Number.isFinite(dpi) || dpi <= 0) return null;
+    base.push(`dpi:${dpi}`);
+  }
 
   if (run.trainingType === 'gridshot') {
     base.push(`targets:${run.config.targetCount ?? 3}`, `lifetime:${run.config.targetLifetimeMs ?? 3000}`);

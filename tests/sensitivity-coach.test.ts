@@ -63,6 +63,9 @@ function run(overrides: Partial<TrainingResult> = {}): TrainingResult {
     aimEngine: 'angular',
     engineVersion: 'angular-v2',
     scoringVersion: 'gridshot-v2',
+    sensitivityProfile: buildSensitivityProfile({
+      game: 'cs2', dpi: 800, sensitivity: 2, mYaw: 0.022, calibrationMultiplier: 1,
+    }),
     sensitivityFactor: 0.044,
     runValidity: 'valid',
     ...overrides,

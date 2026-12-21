@@ -1,4 +1,4 @@
-import { TrainingConfig, TrainingResult, TrainingType } from '@/types/game';
+import type { TrainingConfig, TrainingResult, TrainingType } from '@/types/game';
 
 export interface TrainingRoutineStep {
   id: string;

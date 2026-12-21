@@ -68,7 +68,7 @@ export default function TrainingConfig({ trainingType }: TrainingConfigProps) {
         <span className="text-sm font-medium text-white">{effectiveConfig.duration}s</span>
       </div>
       <div className="mt-2 flex gap-2">
-        {[15, 30, 60, 120].map((duration) => (
+        {[15, 30, 60, 90, 120].map((duration) => (
           <button key={duration} type="button" aria-pressed={effectiveConfig.duration === duration} onClick={() => updateTrainingConfig({ duration })} className={`flex-1 rounded-lg py-2 text-sm font-medium transition-colors ${effectiveConfig.duration === duration ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
             {duration}s
           </button>

@@ -12,6 +12,7 @@ import SensitivityCoachCard from '@/components/game/SensitivityCoachCard';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
+import { buildResumeSetup } from '@/lib/resume-training';
 import { trackEvent } from '@/lib/analytics';
 import { AimCoachDiagnosis, AimCoachInput, buildLocalAimCoachDiagnosis, formatAnalysisScope } from '@/lib/aim-coach';
 import { useI18n } from '@/lib/i18n';
@@ -392,14 +393,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   useEffect(() => {
     if (!isFinished || sensitivityComparisons.length === 0 || sensitivityComparisonTrackedRef.current) return;
     sensitivityComparisonTrackedRef.current = true;
-    trackEvent('sensitivity_comparison_view', {
-      routine_id: routine.id,
-      compared_modes: sensitivityComparisons.map((comparison) => comparison.mode).join(','),
-      comparison_count: sensitivityComparisons.length,
-      current_cm360: coachSensitivityProfile.cm360,
-      current_edpi: coachSensitivityProfile.edpi,
-    });
-    trackEvent('sensitivity_test_complete', {
+    trackEvent('warmup_sensitivity_history_match', {
       routine_id: routine.id,
       compared_modes: sensitivityComparisons.map((comparison) => comparison.mode).join(','),
       comparison_count: sensitivityComparisons.length,
@@ -546,6 +540,20 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   };
 
   if (isFinished) {
+    const weakRun = [...results].reverse().find(run =>
+      run.trainingType === summary.weakMode && run.runValidity === 'valid');
+    const repeatSetup = weakRun ? buildResumeSetup(weakRun) : null;
+    const repeatFocus = () => {
+      if (repeatSetup) {
+        updateSettings({ sensitivity: repeatSetup.sensitivity });
+        updateTrainingConfig(repeatSetup.config);
+      }
+      trackEvent('warmup_focus_practice_click', {
+        routine_id: routine.id,
+        mode: summary.weakMode,
+        restored_setup: Boolean(repeatSetup),
+      });
+    };
     return (
       <div className="min-h-screen bg-gray-950">
         <Header />
@@ -798,9 +806,14 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   <CheckoutPausedLabel label={text('View Pro plans · $4.99/mo or $39.99/yr', '查看 Pro 方案 · 每月 $4.99 或每年 $39.99')} />
                 </UpgradeLink>
               )}
-              <Link href={`/play/${summary.weakMode}`} className="mt-3 block text-center text-sm font-semibold text-yellow-200 underline underline-offset-4">
-                {text(`Practice ${summary.weakModeLabel} free`, `免费练习 ${summary.weakModeLabel}`)}
+              <Link href={`/play/${summary.weakMode}`} onNavigate={repeatFocus} className="mt-3 block rounded-lg border border-yellow-400/60 px-3 py-3 text-center text-sm font-semibold text-yellow-200 hover:bg-yellow-400/10">
+                {repeatSetup
+                  ? text(`Repeat ${summary.weakModeLabel} free · ${repeatSetup.config.duration}s`, `免费复练 ${summary.weakModeLabel} · ${repeatSetup.config.duration} 秒`)
+                  : text(`Practice ${summary.weakModeLabel} free`, `免费练习 ${summary.weakModeLabel}`)}
               </Link>
+              {repeatSetup && <p className="mt-2 text-xs text-gray-300">
+                {text('Restores this drill’s difficulty and sensitivity. Use the same mouse DPI and input mode for a fair comparison.', '恢复本轮难度和灵敏度。请使用相同鼠标 DPI 和输入方式复测。')}
+              </p>}
             </section>
           </div>
 
