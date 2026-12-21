@@ -9,8 +9,13 @@ test('approved banner host, no AdSense auto loader or timer refresh', () => {
   for (const source of [slot, read('next.config.ts')]) assert.ok(source.includes('https://bauval.org/22/'));
   assert.doesNotMatch(slot, /highperformanceformat|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
-  assert.match(slot, /width >= 728 \? desktop : mobile/);
-  assert.match(slot, /width >= 320/);
+  assert.match(slot, /near && width >= desktop.width/);
+  assert.match(slot, /el.clientWidth >= desktop.width/);
+  assert.doesNotMatch(slot, /width: 320|const mobile/);
+  assert.match(slot, /if \(!claim\(\)\)/);
+  for (const state of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_frame', 'script_timeout']) {
+    assert.ok(slot.includes(state));
+  }
 });
 
 test('permission, host and entitlement checks precede a banner', () => {
