@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { reportSiteEvent } from '@/lib/site-events';
+import { MeasurementSettings } from '@/components/analytics/MeasurementSettings';
 import { createPortal } from 'react-dom';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { useI18n } from '@/lib/i18n';
@@ -53,7 +55,7 @@ export function useAdChoice() {
 
 function trackChoice(event: string, props: { slot_id?: string }) {
   try {
-    window.plausible?.(event, { props: { slot_id: props.slot_id ?? 'settings' }, interactive: false });
+    reportSiteEvent(event, { slot_id: props.slot_id ?? 'settings' });
   } catch { /* A blocked counter must never affect the choice. */ }
 }
 
@@ -81,26 +83,26 @@ export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProp
     const root = panel.current;
     if (!root || settings || typeof IntersectionObserver === 'undefined') return;
     let visible = false;
-    let timer: number | undefined;
+
     function check() {
-      window.clearTimeout(timer);
+
       if (!visible || document.hidden) return;
       if (!viewed.current) {
         viewed.current = true;
         trackChoice('ad_' + mode + '_view', { slot_id: slotId });
       }
       // A notice is never a saved grant. Wait until it is actually on screen.
-      if (onNoticeReady) timer = window.setTimeout(onNoticeReady, 2500);
+      if (onNoticeReady) onNoticeReady();
     }
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.75;
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
       check();
-    }, { threshold: 0.75 });
+    }, { threshold: 0.01 });
     observer.observe(root);
     document.addEventListener('visibilitychange', check);
     return () => {
       observer.disconnect();
-      window.clearTimeout(timer);
+
       document.removeEventListener('visibilitychange', check);
     };
   }, [settings, floating, mode, onNoticeReady, slotId]);
@@ -133,6 +135,7 @@ export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProp
           trackChoice('ad_prompt_dismiss', { slot_id: slotId });
         }}>{zh ? '稍后' : 'Later'}</button>}
       </div>
+      {!settings && !notice && <MeasurementSettings inline />}
     </div>
   );
   return floating ? createPortal(card, document.body) : card;

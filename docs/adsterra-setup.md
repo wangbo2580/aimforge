@@ -1,6 +1,6 @@
 # CS2 Practice banner operations
 
-Verified 2026-12-21 for cs2practice.com. Only 29592176 (728×90) is active. 29592177 (320×50) is inactive. Do not request or prompt for a placement below 728 CSS pixels of available container width. A new size requires publisher approval and a separate change. The desktop Get Code host and path remain current.
+Publisher status last checked 2026-12-21 for cs2practice.com. Only 29592176 (728×90) is active. 29592177 (320×50) is inactive. Do not request or prompt for a placement below 728 CSS pixels of available container width. A new size requires publisher approval and a separate change. The desktop Get Code host and path remain current.
 
 ## Release controls
 
@@ -15,10 +15,18 @@ Use Adsterra Statistics, Domain cs2practice.com only. Group by placement and cou
 
 Check account filters for adult, gambling, deceptive downloads and unexpected navigation. Keep the single active desktop placement. Publisher terms https://adsterra.com/publishers-terms-managed/ sections 4.7–4.9 and traffic restrictions apply.
 
-## Regional banner pilot (2026-12-20)
+## Regional delivery and measurement (2026-12-23)
 
-- /api/me reads request-local Cloudflare metadata via OpenNext. Do not enable the pilot from visitor-supplied country or region headers. Responses are private and uncached. Missing metadata defaults to a question. An account lookup failure disables banners.
-- No previous choice and signed out in US-IN, US-TN, US-TX or US-VA, outside /play: keep the opt-out visible and wait for at least 75% of the notice to be visible in the foreground for 2.5 continuous seconds. Silence never creates a consent record. The delay is a UX choice, not a legal threshold. This is limited to general audience content. Do not expand to child-directed pages, known children, sensitive categories or precise geolocation.
-- In other regions, on /play routes, for signed-in free visitors or when local storage cannot be read, require explicit approval before the first provider request. Prior refusal wins everywhere. An explicit approval continues to apply on later visits subject to the safeguards above. Set CS2_DISABLE_NOTICE_ADS=1 in the Worker environment to revert the pilot to prior permission. Refresh existing tabs to pick up policy changes.
-- Plausible event totals by slot_id: ad_prompt_view, ad_prompt_allow, ad_prompt_decline, ad_prompt_dismiss, ad_notice_view and ad_notice_decline. Later returns the desktop prompt to its inline position. It can still receive a choice, so do not subtract dismissals again. Estimate unanswered displays as views less explicit prompt decisions, not a count of distinct visitors. Compare ad_slot_request and ad_slot_view against Adsterra's actual placement reports. Use matched days, countries and device mix.
-- Publisher terms section 4.9 requires disclosure and a cookie consent message. No confirmed tracking-free switch for these tags. No blanket waiver or provider-specific approval inferred. References for opt-out rights: Texas Business & Commerce Code ch. 541, Indiana Code 24-15, Tennessee Code 47-18-3301 et seq., Virginia Code 59.1-577. Recheck applicable restrictions before expansion.
+The Worker reads trusted request.cf geography in /api/me. The country exceptions in src/lib/ad-policy.ts are operational settings, not a global legal determination. Recheck them on changes to vendor purposes or local rules. With no reliable location ask first. Never infer a grant from silence. CS2_DISABLE_NOTICE_ADS=1 restores prior ad permission globally. The switch has no effect on analytics.
+
+On supported pages for eligible free visitors the notice can initiate one tag when visible, including the training directory and completed warm-up. Keep the opt-out accessible. A saved refusal, GPC or DNT stops the banner. No ad in an active drill. In consent regions wait for the explicit ad choice.
+
+Basic first-party page counts, Cloudflare and a single site-specific Plausible loader do not depend on the ad choice. GA4, GTM and Clarity use a separate switch at /cookies#measurement. Never replay pre-consent events in opt-in regions.
+
+Read the existing shipsite_events table by UTC window, name, path and JSON props.slot_id, delivery_mode and reason. Exclude probes. Compare ad_prompt_view/allow/decline, ad_notice_view/decline, ad_slot_eligible/request/script_loaded/frame/view/error/aborted. GA4 receives the bounded ad_failure_* names when enabled. script_error does not distinguish network failures, HTTP rejection and content blockers. A masked transfer size does not prove an empty file. Frame load events do not prove fill. Use Adsterra reporting for revenue.
+
+References
+- https://adsterra.com/publishers-terms-managed/ sections 4.7–4.9 and 5.2
+- https://europa.eu/youreurope/business/growing/digitalising/online-privacy/index_en.htm
+- https://oag.ca.gov/privacy/ccpa
+- https://learn.microsoft.com/en-gb/clarity/setup-and-installation/clarity-consent-api-v2

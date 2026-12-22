@@ -173,7 +173,7 @@ export function reportSiteEvent(
 
   // The site's own action names already came through its vendor channels.
   // Mirror only the new measurement events; never feed an observed action back.
-  if (!SITE_KEY_EVENTS.has(name) && process.env.NEXT_PUBLIC_BUILD_ENV === 'production') {
+  if (name !== 'page_view' && !SITE_KEY_EVENTS.has(name) && process.env.NEXT_PUBLIC_BUILD_ENV === 'production') {
     try { page.gtag?.('event', name, clean); } catch { /* optional vendor */ }
     try { page.plausible?.(name, { props: clean }); } catch { /* optional vendor */ }
   }

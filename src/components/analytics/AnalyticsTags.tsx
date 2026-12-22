@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useMeasurement } from './MeasurementSettings';
 import * as siteConfig from '@/config/site-settings';
 
 type GtagFn = (...args: unknown[]) => void;
@@ -14,7 +15,7 @@ interface AnalyticsWindow extends Window {
 
 // Preview deployment hosts — the vendor tags never load there, even if a
 // preview happened to be built with NEXT_PUBLIC_BUILD_ENV=production.
-const PREVIEW_HOST_PATTERN = /\.vercel\.app$|\.netlify\.app$|\.pages\.dev$/;
+const SITE_ORIGIN = 'https://www.cs2practice.com';
 
 // Loads the analytics vendor tags written once in
 // src/config/site-settings.ts. It renders nothing: on mount, on the
@@ -23,9 +24,11 @@ const PREVIEW_HOST_PATTERN = /\.vercel\.app$|\.netlify\.app$|\.pages\.dev$/;
 // Every vendor bootstrap is ordinary code here, never script text, and the
 // only addresses in this file are the vendors' own loader URLs.
 export default function AnalyticsTags() {
+  const { enabled, loaded, ask } = useMeasurement();
+  const started = useRef(false);
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production') return;
-    if (PREVIEW_HOST_PATTERN.test(window.location.hostname)) return;
+    if (window.location.origin !== SITE_ORIGIN) return;
 
     const analyticsTags = siteConfig.analyticsTags;
     const w = window as AnalyticsWindow;
@@ -39,16 +42,38 @@ export default function AnalyticsTags() {
       document.head.appendChild(script);
     };
 
-    // GA4 — gtag.js: bootstrap first, then the loader script.
-    // GoogleAnalytics already configures a matching public ID and drains the event queue.
-    if (analyticsTags.ga4 && analyticsTags.ga4 !== process.env.NEXT_PUBLIC_GA_ID) {
-      w.dataLayer = w.dataLayer || [];
-      w.gtag = function () {
-        w.dataLayer!.push(arguments);
-      };
-      w.gtag?.('js', new Date());
-      w.gtag?.('config', analyticsTags.ga4);
-      load(`https://www.googletagmanager.com/gtag/js?id=${analyticsTags.ga4}`);
+    if (analyticsTags.cloudflare && !document.querySelector('script[data-cf-beacon]')) {
+      load('https://static.cloudflareinsights.com/beacon.min.js', {
+        'data-cf-beacon': JSON.stringify({ token: analyticsTags.cloudflare }),
+      });
+    }
+    if (!loaded) return;
+    if (!enabled) {
+      window.__cs2AnalyticsQueue = [];
+      if (started.current) {
+        w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+        w.clarity?.('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
+        // Stop already-running SDKs after a persisted withdrawal.
+        try { if (localStorage.getItem('cs2_measurement_v1') === 'no') location.reload(); } catch { /* denied above */ }
+      }
+      return;
+    }
+    if (started.current) return;
+    started.current = true;
+    const ga = process.env.NEXT_PUBLIC_GA_ID || analyticsTags.ga4;
+    w.dataLayer = w.dataLayer || [];
+    // eslint-disable-next-line prefer-rest-params -- gtag queues the native Arguments object, not an array.
+    w.gtag = function () { w.dataLayer!.push(arguments); };
+    w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied',
+      ad_personalization: 'denied', ad_user_data: 'denied' });
+    if (ga) {
+      w.gtag('js', new Date());
+      const identity = window.__cs2AnalyticsIdentity;
+      if (identity) w.gtag('set', 'user_properties', { login_state: identity.loginState });
+      w.gtag('config', ga, { user_id: identity?.userId ?? null, allow_google_signals: false });
+      if (!ask) for (const [event, props] of window.__cs2AnalyticsQueue ?? []) w.gtag('event', event, props);
+      window.__cs2AnalyticsQueue = [];
+      load('https://www.googletagmanager.com/gtag/js?id=' + ga);
     }
 
     // Google Tag Manager — the gtm.start event, then the loader script.
@@ -64,26 +89,15 @@ export default function AnalyticsTags() {
         w.clarity ||
         (function () {
           ((w.clarity as ClarityFn).q = (w.clarity as ClarityFn).q || []).push(
+            // eslint-disable-next-line prefer-rest-params -- preserve the Clarity bootstrap queue format.
             arguments,
           );
         } as ClarityFn);
+      w.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
       load(`https://www.clarity.ms/tag/${analyticsTags.clarity}`);
     }
 
-    // Cloudflare Web Analytics — the beacon with its token attribute.
-    if (analyticsTags.cloudflare) {
-      load('https://static.cloudflareinsights.com/beacon.min.js', {
-        'data-cf-beacon': JSON.stringify({ token: analyticsTags.cloudflare }),
-      });
-    }
-
-    // Plausible — src and data-domain come from the settings, never written here.
-    if (analyticsTags.plausible?.src && analyticsTags.plausible.domain) {
-      load(analyticsTags.plausible.src, {
-        'data-domain': analyticsTags.plausible.domain,
-      });
-    }
-  }, []);
+  }, [loaded, enabled, ask]);
 
   return null;
 }

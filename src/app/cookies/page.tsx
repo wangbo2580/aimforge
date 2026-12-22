@@ -1,3 +1,4 @@
+import { MeasurementSettings } from '@/components/analytics/MeasurementSettings';
 import { AdChoice } from '@/components/ads/AdChoice';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -62,10 +63,14 @@ export default function CookiePolicyPage() {
                 Google Analytics to understand device and browser characteristics and product interactions. Google
                 Analytics may use cookies or similar identifiers and can receive your IP address and approximate
                 location. We use these measurements to operate, secure, and improve the service, not to read your local
-                training history.
+                training history. Cloudflare and our own site count visits without setting analytics cookies.
+                Google Tag Manager, Google Analytics and Microsoft Clarity (including session recordings)
+                load automatically where permitted, or after you opt in where required. You can change
+                this setting independently of banners. We save it in local storage (cs2_measurement_v1).
               </p>
             </Section>
 
+            <div id="measurement" className="scroll-mt-24"><MeasurementSettings /></div>
             <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
             <Section title="5. Advertising and affiliate services">
               <p>
@@ -76,13 +81,13 @@ export default function CookiePolicyPage() {
                 from your connection to select an ad setting.
               </p>
               <p>
-                For signed-out visitors in Indiana, Tennessee, Texas and Virginia, banners can load automatically after an
-                on-screen notice outside the play area. Use the opt-out button there or above at any time, without an account.
-                Elsewhere, or if your region is unclear, we ask before loading banners. Silence never saves an approval.
+                On eligible free pages, including completed warm-ups, banners load automatically with an on-screen
+                notice where permitted. You can opt out there or above without signing in. In regions requiring
+                prior permission or when location is unclear, we ask first. Silence never saves an approval.
                 We remember explicit choices in local storage (cs2_ad_consent_v1) until changed or cleared.
                 If storage is blocked, your choice may apply only to the current page session.
                 Declining stops future banner requests in this browser. Global Privacy Control and Do Not Track override
-                an approval. This preference controls banners only. We use cookie-free Plausible events to count prompt
+                an approval. This preference controls banners only. We use first-party and cookie-free Plausible events to count prompt
                 views and choices.
               </p>
               <p>

@@ -1,30 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { adModeForRequest } from '../src/lib/ad-policy.ts';
+import { adModeForRequest, measurementModeForRequest } from '../src/lib/ad-policy.ts';
 
-const texas = { country: 'US', regionCode: 'TX' };
 const policy = (edge, headers = {}, account = 'guest', disabled = false) =>
   adModeForRequest(new Headers(headers), edge, account, disabled);
+const stats = (edge, headers = {}) => measurementModeForRequest(new Headers(headers), edge);
 
-test('a trusted edge location is required for the notice pilot', () => {
-  for (const regionCode of ['TX', 'IN', 'TN', 'VA']) {
-    assert.equal(policy({country: 'US', regionCode}), 'notice');
+test('automatic delivery for free users does not depend on login or the former pilot', () => {
+  for (const country of ['US', 'AU', 'NZ', 'HK', 'IN']) {
+    assert.equal(policy({country}), 'notice');
+    assert.equal(policy({country}, {}, 'signed-in'), 'notice');
+    assert.equal(stats({country}), 'automatic');
   }
-  for (const edge of [undefined, {}, {country: 'US'}, {regionCode: 'TX'}, {country: 'IN', regionCode: 'TN'},
-    {country: 'US', regionCode: 'CA'}, {country: 'US', regionCode: 'FL'}, {country: 'GB'}, {country: 'DE'},
-    {...texas, isEUCountry: '1'}, {...texas, isEUCountry: true}]) {
-    assert.equal(policy(edge, {'cf-ipcountry': 'US', 'cf-region-code': 'TX'}), 'ask');
-  }
-  assert.equal(policy(texas, {'cf-ipcountry': 'GB'}), 'ask');
-  assert.equal(policy(texas, {}, 'guest', true), 'ask');
+  assert.equal(policy({country:'CA', regionCode:'ON'}), 'notice');
+  assert.equal(policy({country:'CA', regionCode:'QC'}), 'ask');
+  assert.equal(policy({country:'US', regionCode:'CA'}), 'notice');
+  assert.equal(policy({country:'US'}, {}, 'guest', true), 'ask');
 });
 
-test('privacy signals and unresolved accounts take precedence', () => {
+test('unresolved and conflicting geography cannot enable automatic tags', () => {
+  for (const edge of [undefined, {}, {country:'T1'}, {country:'XX'}, {country:'ZZ'},
+    {country:'US',isEUCountry:'1'}, {country:'US',isEUCountry:true}, {country:'CA'}]) {
+    assert.equal(policy(edge, {'cf-ipcountry':'US'}), 'ask');
+    assert.equal(stats(edge), 'ask');
+  }
+  assert.equal(policy({country:'US'}, {'cf-ipcountry':'DE'}), 'ask');
+  for (const country of ['GB','PL','DE','TR','CN','CH','VN','BR','FR','IS','NO','NL','ES']) {
+    assert.equal(policy({country}), 'ask');
+    assert.equal(stats({country}), 'ask');
+  }
+});
+
+test('analytics and ads are independent, privacy signals and Pro override ads', () => {
+  const us = {country:'US'};
   for (const h of [{'Sec-GPC':'1'}, {DNT:'1'}]) {
-    assert.equal(policy(texas, h), 'off');
+    assert.equal(policy(us, h), 'off');
+    assert.equal(stats(us,h), 'automatic');
     assert.equal(policy(undefined, h), 'off');
   }
-  assert.equal(policy(texas, {}, 'pro'), 'off');
-  assert.equal(policy(texas, {}, 'unknown'), 'off');
-  assert.equal(policy(texas, {}, 'signed-in'), 'ask');
+  assert.equal(policy(us, {}, 'pro'), 'off');
+  assert.equal(policy(us, {}, 'unknown'), 'off');
+  assert.equal(policy({country:'SG'}), 'ask');
+  assert.equal(stats({country:'SG'}), 'automatic');
 });

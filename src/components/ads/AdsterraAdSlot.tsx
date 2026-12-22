@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
-import { trackEvent } from '@/lib/analytics';
+import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
 
 // Only 728x90 is active in the publisher dashboard (2026-12-21).
@@ -13,7 +13,7 @@ type Props = { className?: string; slotId?: string };
 
 export default function AdsterraAdSlot(props: Props) {
   const path = usePathname();
-  const { isPro, loaded, unavailable, signedIn, adMode } = useEntitlements();
+  const { isPro, loaded, unavailable, adMode } = useEntitlements();
   const choice = useAdChoice();
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || process.env.NEXT_PUBLIC_ADSTERRA_PAUSED === '1'
     || adMode === 'off' || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
@@ -21,13 +21,13 @@ export default function AdsterraAdSlot(props: Props) {
     || window.top !== window || navigator.webdriver) return null;
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
-  return <SizedSlot key={path} id={id} className={props.className} path={path} choice={choice} adMode={adMode} signedIn={signedIn} />;
+  return <SizedSlot key={path} id={id} className={props.className} path={path} choice={choice} adMode={adMode} />;
 }
 
 // Measure the slot, not the screen. A narrow desktop column must not prompt
 // for a banner it cannot serve. Do not reload an impression on resize.
-function SizedSlot({ id, className, path, choice, adMode, signedIn }: {
-  id: string; className?: string; path: string; choice: string; adMode?: string; signedIn: boolean;
+function SizedSlot({ id, className, path, choice, adMode }: {
+  id: string; className?: string; path: string; choice: string; adMode?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const requested = useRef(false);
@@ -46,7 +46,7 @@ function SizedSlot({ id, className, path, choice, adMode, signedIn }: {
     requested.current = true;
     return true;
   }, []);
-  const notice = choice === 'ask' && adMode === 'notice' && signedIn === false && !path.startsWith('/play');
+  const notice = choice === 'ask' && adMode === 'notice';
   return (
     <div ref={box} className={`mx-auto w-full max-w-5xl ${className ?? ''}`}>
       {fits && <aside className="my-8" aria-label="Advertisement">
@@ -63,11 +63,7 @@ function NoticeBanner({ id, claim }: { id: string; claim: () => boolean }) {
   return (
     <>
       <AdChoice slotId={id} onNoticeReady={show} />
-      <div className="mt-5 @container">
-        <div className="min-h-[114px]">
-          {ready && <Banner id={id} claim={claim} delivery="notice" />}
-        </div>
-      </div>
+      {ready && <Banner id={id} claim={claim} delivery="notice" />}
     </>
   );
 }
@@ -88,9 +84,19 @@ function Banner({ id, delivery, claim }: { id: string; claim: () => boolean; del
     const banner = desktop;
     let settled = false;
     let scriptReady = false;
+    const scriptUrl = 'https://bauval.org/22/' + banner.key;
+    const onPolicy = (event: SecurityPolicyViolationEvent) => {
+      if (event.disposition !== 'enforce' || !started || disposed || settled) return;
+      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://bauval.org') fail('tag_csp');
+      else if (event.effectiveDirective === 'frame-src' || event.effectiveDirective.startsWith('script-src')) {
+        report('ad_slot_policy_signal', event.effectiveDirective);
+      }
+    };
     let eligible = false;
     function report(name: string, reason?: string) {
-      trackEvent(name, { slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: 'desktop', page_path: location.pathname, reason });
+      reportSiteEvent(name, { slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: 'desktop', reason });
+      // GA4 has no custom reason dimension. Use a bounded event name for diagnosis.
+      if (name === 'ad_slot_error' && reason) reportSiteEvent('ad_failure_' + reason, { slot_id: id });
     }
     function fail(reason: string) {
       if (disposed || mounted || settled) return;
@@ -118,16 +124,26 @@ function Banner({ id, delivery, claim }: { id: string; claim: () => boolean; del
         options.text = 'atOptions = ' + JSON.stringify(banner) + ';';
         const tag = document.createElement('script');
         tag.setAttribute('data-cfasync', 'false');
-        tag.src = 'https://bauval.org/22/' + banner.key;
-        tag.onerror = () => fail('script_error');
+        tag.src = scriptUrl;
+        // Execute the publisher tag in insertion order, after its inline options.
+        tag.async = false;
+        tag.referrerPolicy = 'strict-origin-when-cross-origin';
+        tag.onerror = () => {
+          window.setTimeout(() => fail(navigator.onLine === false ? 'offline' : 'script_error'), 0);
+        };
         tag.onload = () => {
           if (disposed || settled) return;
           scriptReady = true;
           report('ad_slot_script_loaded');
+          const entries = performance.getEntriesByName?.(scriptUrl) || [];
+          const timing = entries.at(-1) as PerformanceResourceTiming | undefined;
+          // Cross-origin size fields are also zero when timing data is masked.
+          if (timing && timing.transferSize > 0 && timing.decodedBodySize === 0) fail('empty_body');
         };
         timeout = window.setTimeout(() => fail(scriptReady ? 'no_frame' : 'script_timeout'), 15000);
         report('ad_slot_request');
-        root!.append(options, tag);
+        root!.appendChild(options);
+        root!.appendChild(tag);
       }
       if (started && width < banner.width) {
         // No cropping or second request on resize.
@@ -157,16 +173,21 @@ function Banner({ id, delivery, claim }: { id: string; claim: () => boolean; del
       mounted = true;
       window.clearTimeout(timeout);
       report('ad_slot_frame');
+      frame.addEventListener('load', () => {
+        if (!disposed) report('ad_frame_load_event');
+      }, { once: true });
       exposure.observe(frame);
     });
     const resize = new ResizeObserver(check);
     changes.observe(root, { childList: true, subtree: true });
+    document.addEventListener('securitypolicyviolation', onPolicy);
     proximity.observe(root);
     resize.observe(root);
     document.addEventListener('visibilitychange', check);
     return () => {
       if (started && !mounted && !settled && !document.hidden) report('ad_slot_aborted', 'unmounted');
       disposed = true;
+      document.removeEventListener('securitypolicyviolation', onPolicy);
       document.removeEventListener('visibilitychange', check);
       window.clearTimeout(timer);
       window.clearTimeout(timeout);
@@ -180,7 +201,7 @@ function Banner({ id, delivery, claim }: { id: string; claim: () => boolean; del
 
   if (failed) return null;
   return (
-    <div data-ad-slot={id} className="@container text-center">
+    <div data-ad-slot={id} className="@container mt-5 text-center">
       <div className="mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
       <div ref={container} className="flex min-h-[90px] items-center justify-center" />
     </div>

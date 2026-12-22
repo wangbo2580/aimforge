@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Providers from '@/components/Providers';
-import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PlausibleAnalytics from '@/components/PlausibleAnalytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import RetentionTracker from '@/components/RetentionTracker';
 import AnalyticsTags from '@/components/analytics/AnalyticsTags';
 import SiteEventsReporter from '@/components/analytics/SiteEventsReporter';
+import { MeasurementSettings } from '@/components/analytics/MeasurementSettings';
 import SiteFooter from '@/components/layout/SiteFooter';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -45,13 +45,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-gray-950 text-white antialiased`}>
-        <AnalyticsTags />
         <PlausibleAnalytics />
-        <GoogleAnalytics />
         <Providers>
+          <AnalyticsTags />
           <RetentionTracker />
           <SiteEventsReporter />
           {children}
+          <MeasurementSettings inline footer />
           <SiteFooter />
           <FeedbackButton />
         </Providers>

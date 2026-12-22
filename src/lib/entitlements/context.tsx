@@ -6,6 +6,7 @@ import type { AdMode } from '@/lib/ad-policy';
 
 interface EntState {
   adMode?: AdMode;
+  measurementMode?: 'automatic' | 'ask';
   isPro: boolean;
   signedIn: boolean;
   emailHint: string | null;
@@ -37,7 +38,8 @@ export function EntitlementsProvider({ children }: { children: ReactNode }) {
       })
       .then((d) => {
         if (active) setState({
-          adMode: d.adMode === 'off' ? 'off' : d.signedIn === false && d.adMode === 'notice' ? 'notice' : 'ask',
+          adMode: d.adMode,
+          measurementMode: d.measurementMode === 'automatic' ? 'automatic' : 'ask',
           isPro: !!d.isPro,
           signedIn: !!d.signedIn,
           emailHint: typeof d.emailHint === 'string' ? d.emailHint : null,

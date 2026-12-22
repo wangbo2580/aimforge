@@ -1,7 +1,7 @@
 // 给客户端读当前用户权益（是否登录 / 是否 Pro）。用于隐藏广告、切 Pro UI。
 // 真正的权益校验仍在各 Pro API 服务端做，这里只用于 UI。
 
-import { adModeForRequest, type EdgeLocation } from '@/lib/ad-policy';
+import { measurementModeForRequest, adModeForRequest, type EdgeLocation } from '@/lib/ad-policy';
 import { NextResponse } from 'next/server';
 import { getEntitlements } from '@/lib/entitlements';
 import { getBillingProvider } from '@/lib/billing/repository';
@@ -29,6 +29,7 @@ export async function GET(request: Request) {
     }
   }
   return NextResponse.json({
+    measurementMode: measurementModeForRequest(request.headers, context?.cf),
     adMode: adModeForRequest(request.headers, context?.cf, account, process.env.CS2_DISABLE_NOTICE_ADS === '1'),
     isPro: ent.isPro,
     signedIn: Boolean(ent.userId),
