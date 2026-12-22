@@ -11,7 +11,7 @@ import { TrackingEngine } from '@/lib/game/tracking-engine';
 import { FlickingEngine } from '@/lib/game/flicking-engine';
 import { TrainingType, TrainingResult, GameState } from '@/types/game';
 import { sensitivityToAngularDegrees } from '@/lib/sensitivity';
-import { useTranslation } from '@/lib/i18n';
+import { useI18n } from '@/lib/i18n';
 import { soundManager } from '@/lib/sound-manager';
 import { trackEvent } from '@/lib/analytics';
 import ResultScreen from './ResultScreen';
@@ -25,8 +25,10 @@ import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
 import { matchingRetestContext } from '@/lib/retest-measurement';
 import TrainingInputGate from '@/components/training/TrainingInputGate';
 import { readTrainingCapability, pointerLockOutcomeEvent } from '@/lib/training-capability';
+import type { FirstShot } from '@/lib/game/first-shot';
 
 interface GameCanvasProps {
+  flickPreset?: 'close' | 'far';
   trainingType: TrainingType;
   onComplete?: (result: TrainingResult) => void;
   renderResultScreen?: boolean;
@@ -47,6 +49,7 @@ export default function GameCanvas({
   trainingType,
   onComplete,
   renderResultScreen = true,
+  flickPreset,
   routineContext,
 }: GameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -59,6 +62,7 @@ export default function GameCanvas({
 
   const [gameState, setGameState] = useState<GameState>('idle');
   const [countdown, setCountdown] = useState(3);
+  const [firstShots, setFirstShots] = useState<FirstShot[]>([]);
   const [result, setResult] = useState<TrainingResult | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('unknown');
   const [showFallbackPrompt, setShowFallbackPrompt] = useState(false);
@@ -66,8 +70,11 @@ export default function GameCanvas({
 
   const { settings, trainingConfig, addTrainingResult } = useGameStore();
   const effectiveTrainingConfig = useMemo(
-    () => resolveTrainingConfigForMode(trainingConfig, trainingType),
-    [trainingConfig, trainingType]
+    () => flickPreset && trainingType === 'flicking'
+      ? { ...trainingConfig, difficultyLevel: 'custom' as const, duration: 60,
+          targetSize: 'medium' as const, targetLifetimeMs: 2000, targetDistance: flickPreset }
+      : resolveTrainingConfigForMode(trainingConfig, trainingType),
+    [trainingConfig, trainingType, flickPreset]
   );
   const {
     isLocked,
@@ -78,7 +85,7 @@ export default function GameCanvas({
     error: pointerLockError,
     failureReason,
   } = usePointerLock(canvasRef);
-  const { t } = useTranslation();
+  const { t, locale } = useI18n();
 
   // 计算敏感度因子
   const getSensitivityFactor = useCallback(() => {
@@ -100,7 +107,7 @@ export default function GameCanvas({
         engine = new TrackingEngine(canvas, effectiveTrainingConfig);
         break;
       case 'flicking':
-        engine = new FlickingEngine(canvas, effectiveTrainingConfig);
+        engine = new FlickingEngine(canvas, effectiveTrainingConfig, locale);
         break;
       case 'gridshot':
       default:
@@ -180,6 +187,8 @@ export default function GameCanvas({
             ...draftResult,
             ...evaluateRunValidity(draftResult),
           };
+          const shots = engine instanceof FlickingEngine ? engine.takeFirstShots() : [];
+          setFirstShots(trainingResult.runValidity === 'incomplete' ? [] : shots);
           setResult(trainingResult);
           if (trainingResult.runValidity !== 'incomplete') {
             addTrainingResult(trainingResult);
@@ -237,7 +246,7 @@ export default function GameCanvas({
     });
 
     engineRef.current = engine;
-  }, [trainingType, effectiveTrainingConfig, getSensitivityFactor, settings, addTrainingResult, onComplete, exitLock, inputMode, routineContext]);
+  }, [trainingType, effectiveTrainingConfig, getSensitivityFactor, settings, addTrainingResult, onComplete, exitLock, inputMode, routineContext, locale]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -259,6 +268,7 @@ export default function GameCanvas({
   // 开始游戏（带倒计时）
   const startGame = useCallback(() => {
     if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
+    setFirstShots([]);
     setResult(null);
     setGameState('countdown');
     setCountdown(3);
@@ -505,6 +515,7 @@ export default function GameCanvas({
 
   // 重新开始
   const handleRestart = () => {
+    setFirstShots([]);
     setResult(null);
     setInputMode('unknown');
     setShowFallbackPrompt(false);
@@ -613,7 +624,7 @@ export default function GameCanvas({
             <h2 className="text-3xl font-bold mb-4">{getModeTitle()}</h2>
             <p className="text-gray-300 mb-2">{t('game_click_to_start')}</p>
             <p className="mx-auto mb-6 max-w-md text-sm text-gray-400">
-              Raw mouse input will be requested first. If your browser blocks it, you will see a clear fallback warning.
+              {locale === 'zh' ? '优先请求原始鼠标输入。如果浏览器拒绝，会提示备用方式。' : 'Raw mouse input will be requested first. If your browser blocks it, you will see a clear fallback warning.'}
             </p>
             <div className="text-sm text-gray-400">
               <p>{t('game_esc_pause')}</p>
@@ -686,6 +697,8 @@ export default function GameCanvas({
       {/* 结果屏幕 */}
       {result && renderResultScreen && (
         <ResultScreen
+          fixedPreset={Boolean(flickPreset)}
+          firstShots={firstShots}
           result={result}
           onRestart={handleRestart}
           onBack={handleBack}

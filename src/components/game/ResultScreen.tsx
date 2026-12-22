@@ -19,7 +19,8 @@ import {
 } from '@/lib/feedback';
 import BaselineSaveCard from '@/components/training/BaselineSaveCard';
 import PersonalProgramPreview from '@/components/training/PersonalProgramPreview';
-import AimEvidenceCard from '@/components/training/AimEvidenceCard';
+import FirstShotMap from './FirstShotMap';
+import type { FirstShot } from '@/lib/game/first-shot';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 import { buildCoachDecision } from '@/lib/coach-decision';
 
@@ -72,6 +73,8 @@ function IncompleteResult({ result, onRestart, onBack }: Pick<ResultScreenProps,
 }
 
 interface ResultScreenProps {
+  firstShots?: FirstShot[];
+  fixedPreset?: boolean;
   result: TrainingResult;
   onRestart: () => void;
   onBack: () => void;
@@ -91,6 +94,8 @@ export default function ResultScreen({
 }
 
 function ResultScreenContent({
+  firstShots,
+  fixedPreset,
   result,
   onRestart,
   onBack,
@@ -522,6 +527,11 @@ function ResultScreenContent({
         </div>
 
         {/* Put the actionable next step before the detailed score breakdown. */}
+        {result.trainingType === 'flicking' && firstShots && (
+          <FirstShotMap shots={firstShots} zh={locale === 'zh'} evidence={result.aimEvidence}
+            expired={result.expiredTargets ?? 0} onRepeat={onRestart} />
+        )}
+
         <PersonalProgramPreview result={result} onRepeat={!routineAction ? onRestart : undefined} />
 
         {/* 评级 */}
@@ -569,7 +579,9 @@ function ResultScreenContent({
               {result.runValidity === 'valid' ? text('High-confidence run', '高可信训练') : text('Browser-practice confidence', '浏览器练习可信度')}
             </span>
           </div>
-          <AimEvidenceCard values={result.runValidity==='valid'?[result.aimEvidence]:[]}/>
+          {fixedPreset && <Link className="mt-3 block text-violet-200 underline" href="/play/flicking">
+            {text('This test keeps difficulty fixed. Adjust it in the flick trainer.', '此测试固定难度。前往甩枪训练调整。')}
+          </Link>}
           <h3 className="mt-3 text-xl font-black text-white">{coachHeadline}</h3>
           <p className="mt-2 text-sm leading-6 text-blue-100">{coachEvidence}</p>
           <div className="mt-4 rounded-lg bg-gray-950/60 p-4">
@@ -582,7 +594,7 @@ function ResultScreenContent({
                 : text('Repeat this exact setup. Do not change multiple variables yet.', '使用完全相同的设置再练一次，暂时不要同时改变多个变量。'))}
             </p>
           </div>
-          {coachDecision.suggestedConfig && coachSuggestionState === 'pending' && (
+          {!fixedPreset && coachDecision.suggestedConfig && coachSuggestionState === 'pending' && (
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               <button
                 type="button"
@@ -654,7 +666,7 @@ function ResultScreenContent({
         </div>
 
         <div className="mb-6">
-          <BaselineSaveCard source="result_screen" onResume={!routineAction ? onRestart : undefined} resumeMode={result.trainingType} />
+          <BaselineSaveCard source="result_screen" onResume={!routineAction && !fixedPreset ? onRestart : undefined} resumeMode={result.trainingType} />
         </div>
 
         {/* AI 深度诊断：训练完才出现，点击才调 AI，一局仅一次（成本可控）。 */}

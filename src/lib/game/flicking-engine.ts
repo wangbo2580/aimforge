@@ -1,14 +1,15 @@
 // Flicking训练引擎 - 快速甩枪训练
 
-import { Target, GameState, TrainingConfig, TARGET_SIZES } from '@/types/game';
+import { type Target, type GameState, type TrainingConfig, TARGET_SIZES } from '@/types/game';
 import {
-  AngularCamera,
+  type AngularCamera,
   isTargetCentered,
   projectTarget,
   rotateCamera,
 } from './angular-aim';
 import { getCanvasLogicalSize } from './canvas';
 import { clampSimulationDeltaSeconds } from './runtime';
+import { FirstShotRound } from './first-shot';
 import { AimEvidenceSampler } from './aim-evidence';
 
 export interface FlickingCallbacks {
@@ -61,12 +62,17 @@ export class FlickingEngine {
   private totalTargets: number = 0;
   private reactionTimes: number[] = [];
   private flickDistances: number[] = [];
+  private localRound = new FirstShotRound();
+  private awaitingFrame = false;
   private aimEvidence = new AimEvidenceSampler();
 
   // 回调
   private callbacks: FlickingCallbacks = {};
 
-  constructor(canvas: HTMLCanvasElement, config: TrainingConfig) {
+  private readonly zh: boolean;
+
+  constructor(canvas: HTMLCanvasElement, config: TrainingConfig, locale = 'en') {
+    this.zh = locale === 'zh';
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d')!;
     this.config = config;
@@ -101,6 +107,7 @@ export class FlickingEngine {
     this.totalTargets = 0;
     this.reactionTimes = [];
     this.flickDistances = [];
+    this.localRound = new FirstShotRound();
     this.aimEvidence = new AimEvidenceSampler();
     this.remainingTime = this.config.duration;
     this.currentTarget = null;
@@ -118,6 +125,8 @@ export class FlickingEngine {
   pause() {
     // A pause interrupts the path and timing contract for the current target.
     this.aimEvidence.abandon();
+    this.localRound.abandon();
+    this.awaitingFrame = false;
     this.isRunning = false;
     this.gameState = 'paused';
     if (this.animationId) {
@@ -204,6 +213,12 @@ export class FlickingEngine {
     const ctx = this.ctx;
     const projected = projectTarget(this.canvas, this.camera, target);
     if (!projected.visible) return;
+    if (this.awaitingFrame) {
+      this.awaitingFrame = false;
+      this.localRound.show(this.totalTargets, this.camera,
+        { yaw: target.yaw!, pitch: target.pitch! }, target.angularRadius!,
+        performance.now() - this.startTime);
+    }
     const { x, y, radius } = projected;
 
     // 计算剩余时间比例 (2秒超时)
@@ -264,18 +279,18 @@ export class FlickingEngine {
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 24px Inter, system-ui, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`分数: ${this.score}`, 20, 40);
+    ctx.fillText(`${this.zh ? '分数' : 'Score'}: ${this.score}`, 20, 40);
 
     ctx.textAlign = 'center';
     const { width } = getCanvasLogicalSize(this.canvas);
     ctx.fillText(`${Math.ceil(this.remainingTime)}s`, width / 2, 40);
 
     ctx.textAlign = 'right';
-    ctx.fillText(`准确率: ${accuracy.toFixed(1)}%`, width - 20, 40);
+    ctx.fillText(`${this.zh ? '准确率' : 'Accuracy'}: ${accuracy.toFixed(1)}%`, width - 20, 40);
 
     // 显示平均甩枪距离
     ctx.font = '16px Inter, system-ui, sans-serif';
-    ctx.fillText(`平均距离: ${avgFlick.toFixed(0)}px`, width - 20, 65);
+    ctx.fillText(`${this.zh ? '平均距离' : 'Avg flick'}: ${avgFlick.toFixed(1)}°`, width - 20, 65);
   }
 
   private spawnTarget() {
@@ -305,6 +320,8 @@ export class FlickingEngine {
           : 1.7,
     };
 
+    this.localRound.abandon();
+    this.awaitingFrame = true;
     this.totalTargets++;
     this.aimEvidence.begin(this.camera, {yaw:this.currentTarget.yaw!,pitch:this.currentTarget.pitch!}, this.currentTarget.angularRadius!);
   }
@@ -317,6 +334,14 @@ export class FlickingEngine {
 
   onClick(): boolean {
     if (this.gameState !== 'playing' || !this.currentTarget) return false;
+    const now = performance.now();
+    if (now - this.currentTarget.createdAt > (this.config.targetLifetimeMs ?? 2000)) {
+      this.update();
+      return false;
+    }
+    // A second press can arrive before the new target has ever been drawn.
+    if (this.awaitingFrame) this.awaitingFrame = false;
+    else this.localRound.press(this.camera, now - this.startTime);
     this.aimEvidence.firstClick(this.camera);
 
     if (isTargetCentered(this.currentTarget, this.camera)) {
@@ -355,6 +380,10 @@ export class FlickingEngine {
     }
   }
 
+  takeFirstShots() {
+    return this.gameState === 'finished' ? this.localRound.take() : [];
+  }
+
   getResults() {
     const avgReactionTime = this.reactionTimes.length > 0
       ? this.reactionTimes.reduce((a, b) => a + b, 0) / this.reactionTimes.length
@@ -391,6 +420,7 @@ export class FlickingEngine {
   }
 
   destroy() {
+    this.localRound = new FirstShotRound();
     this.isRunning = false;
     if (this.animationId) {
       cancelAnimationFrame(this.animationId);
