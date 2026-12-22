@@ -1,0 +1,39 @@
+{
+  "name": "cs2practice",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-16",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "REPLACE_FROM_BUILD_ENV"
+    }
+  ],
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_BUCKET_CACHE_PURGE",
+        "class_name": "BucketCachePurge"
+      },
+      {
+        "name": "NEXT_CACHE_DO_QUEUE_HANDLER",
+        "class_name": "DOQueueHandler"
+      },
+      {
+        "name": "NEXT_CACHE_DO_SHARDED_TAG_CACHE",
+        "class_name": "DOShardedTagCache"
+      }
+    ]
+  }
+}
