@@ -1,6 +1,6 @@
 # CS2 Practice banner operations
 
-Publisher status last checked 2026-12-21 for cs2practice.com. Only 29592176 (728×90) is active. 29592177 (320×50) is inactive. Do not request or prompt for a placement below 728 CSS pixels of available container width. A new size requires publisher approval and a separate change. The desktop Get Code host and path remain current.
+Publisher status last checked 2026-12-23 for cs2practice.com. Only 29592176 (728×90) is active. 29592177 (320×50) is inactive. Do not request or prompt for a placement below 728 CSS pixels of available container width. A new size requires publisher approval and a separate change. On 2026-12-23 the owner selected the previous desktop tag at www.highperformanceformat.com after a browser HTTP 403 on the current dashboard tag. Keep one request per slot. The dashboard still lists bauval.org. Confirm delivery separately in publisher statistics.
 
 ## Release controls
 

@@ -84,10 +84,10 @@ function Banner({ id, delivery, claim }: { id: string; claim: () => boolean; del
     const banner = desktop;
     let settled = false;
     let scriptReady = false;
-    const scriptUrl = 'https://bauval.org/22/' + banner.key;
+    const scriptUrl = 'https://www.highperformanceformat.com/' + banner.key + '/invoke.js';
     const onPolicy = (event: SecurityPolicyViolationEvent) => {
       if (event.disposition !== 'enforce' || !started || disposed || settled) return;
-      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://bauval.org') fail('tag_csp');
+      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://www.highperformanceformat.com') fail('tag_csp');
       else if (event.effectiveDirective === 'frame-src' || event.effectiveDirective.startsWith('script-src')) {
         report('ad_slot_policy_signal', event.effectiveDirective);
       }

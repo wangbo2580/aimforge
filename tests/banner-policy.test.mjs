@@ -5,9 +5,16 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const slot = read('src/components/ads/AdsterraAdSlot.tsx');
 
-test('approved banner host, no AdSense auto loader or timer refresh', () => {
-  for (const source of [slot, read('next.config.ts')]) assert.ok(source.includes('https://bauval.org/22/'));
-  assert.doesNotMatch(slot, /highperformanceformat|setInterval|document\.write|createElement\(['"]iframe/);
+test('legacy desktop banner URL matches the CSP and has no refresh or AdSense loader', () => {
+  const host = 'https://www.highperformanceformat.com';
+  const key = '990c69b703b175d4e350f1db4e92eb59';
+  assert.ok(slot.includes("key: '" + key + "'"));
+  assert.ok(slot.includes("'" + host + "/' + banner.key + '/invoke.js'"));
+  assert.ok(slot.includes("event.blockedURI === '" + host + "'"));
+  const config = read('next.config.ts');
+  assert.ok(config.includes(host + '/' + key + '/invoke.js'));
+  assert.ok(!config.includes('bauval.org'));
+  assert.doesNotMatch(slot, /bauval|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
   assert.match(slot, /near && width >= desktop.width/);
   assert.match(slot, /el.clientWidth >= desktop.width/);

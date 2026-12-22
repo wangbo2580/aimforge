@@ -16,7 +16,7 @@ const ANALYTICS_HOSTS = [
 const PRODUCTION_CSP = [
   // Inline + blob are needed by Next.js hydration and in-page workers; the
   // publisher script is restricted to the current Adsterra banner endpoint.
-  `script-src 'self' 'unsafe-inline' blob: ${ANALYTICS_HOSTS.join(' ')} https://bauval.org/22/`,
+  `script-src 'self' 'unsafe-inline' blob: ${ANALYTICS_HOSTS.join(' ')} https://www.highperformanceformat.com/990c69b703b175d4e350f1db4e92eb59/invoke.js`,
   // connect-src keeps the analytics endpoints explicit; the trailing https:
   // scheme source preserves the existing open HTTPS connect behavior (e.g. Supabase).
   `connect-src 'self' ${ANALYTICS_HOSTS.join(' ')} https:`,
