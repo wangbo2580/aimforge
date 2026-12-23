@@ -103,7 +103,19 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       frame = next;
       report('ad_slot_frame');
       window.clearTimeout(timeout);
-      timeout = window.setTimeout(() => fail('frame_timeout'), 20000);
+      timeout = window.setTimeout(() => {
+        if (disposed || settled) return;
+        // A tag can draw inside its original about:blank document without
+        // navigating it. Never tear down that creative or count it as a load.
+        if (next.isConnected && next.contentDocument?.body) {
+          const elements = next.contentDocument.body.querySelectorAll('iframe, img, video, canvas, a[href]');
+          for (const element of elements) {
+            const rect = element.getBoundingClientRect();
+            if (rect.width >= banner.width / 2 && rect.height >= banner.height / 2) return;
+          }
+        }
+        fail('frame_timeout');
+      }, 20000);
     }
     // Capture load before insertion, even if it precedes the mutation callback.
     function onLoad(event: Event) {
