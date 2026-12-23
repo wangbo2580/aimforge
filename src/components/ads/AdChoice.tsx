@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { reportSiteEvent } from '@/lib/site-events';
-import { MeasurementSettings } from '@/components/analytics/MeasurementSettings';
 import { createPortal } from 'react-dom';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { useI18n } from '@/lib/i18n';
@@ -59,14 +58,13 @@ function trackChoice(event: string, props: { slot_id?: string }) {
   } catch { /* A blocked counter must never affect the choice. */ }
 }
 
-type ChoiceProps = { settings?: boolean; slotId?: string; onNoticeReady?: () => void };
+type ChoiceProps = { settings?: boolean; slotId?: string; notice?: boolean };
 let dismissed = false;
 
-export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProps) {
+export function AdChoice({ settings = false, slotId, notice = false }: ChoiceProps) {
   const zh = useI18n().locale === 'zh';
   const choice = useAdChoice();
   const { adMode, isPro } = useEntitlements();
-  const notice = !!onNoticeReady;
   const mode = settings ? 'settings' : notice ? 'notice' : 'prompt';
   const panel = useRef<HTMLDivElement>(null);
   const viewed = useRef(false);
@@ -92,7 +90,6 @@ export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProp
         trackChoice('ad_' + mode + '_view', { slot_id: slotId });
       }
       // A notice is never a saved grant. Wait until it is actually on screen.
-      if (onNoticeReady) onNoticeReady();
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio > 0;
@@ -105,7 +102,7 @@ export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProp
 
       document.removeEventListener('visibilitychange', check);
     };
-  }, [settings, floating, mode, onNoticeReady, slotId]);
+  }, [settings, floating, mode, slotId]);
 
   function select(value: Choice) {
     choose(value);
@@ -115,27 +112,32 @@ export function AdChoice({ settings = false, slotId, onNoticeReady }: ChoiceProp
     return settings ? <p>{zh ? '广告已关闭，浏览器隐私信号或账户状态优先。' : 'Ads off due to privacy signals or account status.'}</p> : null;
   }
   const style = 'min-h-10 rounded-md border border-slate-500 bg-slate-800 px-3 font-semibold text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-blue-300';
+  if (notice) return (
+    <div ref={panel} className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-3 text-xs text-gray-400">
+      <span>{zh ? 'Adsterra 使用 Cookie 投放个性化广告。' : 'Adsterra uses cookies for personalised ads.'}</span>
+      <a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
+      <button className="underline" onClick={() => select('denied')}>{zh ? '关闭广告' : 'Opt out of ads'}</button>
+    </div>
+  );
   const card = (
     <div ref={panel} role="region" aria-label="Ad choices"
       className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-left text-sm text-slate-200 ${floating ? 'fixed bottom-4 left-4 z-30 w-[min(48rem,calc(100vw-2rem))] shadow-lg' : 'mx-auto max-w-4xl'}`}>
       <p className="flex-1 basis-80">
-        <strong>{notice ? (zh ? '广告将自动展示，可随时关闭。' : 'Ads load automatically. Opt out anytime.') :
-          (zh ? '允许个性化广告，支持免费训练？' : 'Allow personalised ads to support free training?')}</strong>{' '}
+        <strong>{(zh ? '允许个性化广告，支持免费训练？' : 'Allow personalised ads to support free training?')}</strong>{' '}
         {zh ? 'Adsterra 和合作方可能使用 Cookie、IP、设备信息及跨站浏览记录投放和衡量广告。' :
           'Adsterra and partners may use cookies, IP, device data and cross-site activity to serve and measure ads.'}
         {' '}<a href={settings ? '/privacy' : '/cookies#ads'} className="underline">{zh ? '详情' : 'Details'}</a>
         {settings && <strong className="mt-2 block" aria-live="polite">{choice === 'granted' ? 'Ads allowed' : choice === 'denied' ? 'Ads declined' : 'No choice saved'}</strong>}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
-        {!notice && <button type="button" className={style} onClick={() => select('granted')}>{zh ? '允许' : 'Allow ads'}</button>}
-        <button type="button" className={style} onClick={() => select('denied')}>{notice || settings ? (zh ? '关闭广告，拒绝出售或共享' : 'Opt out of ads / Do not sell or share') : (zh ? '拒绝' : 'Decline')}</button>
+        <button type="button" className={style} onClick={() => select('granted')}>{zh ? '允许' : 'Allow ads'}</button>
+        <button type="button" className={style} onClick={() => select('denied')}>{settings ? (zh ? '关闭广告，拒绝出售或共享' : 'Opt out of ads / Do not sell or share') : (zh ? '拒绝' : 'Decline')}</button>
         {floating && <button type="button" className="min-h-10 px-2 underline" onClick={() => {
           dismissed = true;
           setFloating(false);
           trackChoice('ad_prompt_dismiss', { slot_id: slotId });
         }}>{zh ? '稍后' : 'Later'}</button>}
       </div>
-      {!settings && !notice && <MeasurementSettings inline />}
     </div>
   );
   return floating ? createPortal(card, document.body) : card;

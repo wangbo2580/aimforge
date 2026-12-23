@@ -64,9 +64,11 @@ export default function CookiePolicyPage() {
                 Analytics may use cookies or similar identifiers and can receive your IP address and approximate
                 location. We use these measurements to operate, secure, and improve the service, not to read your local
                 training history. Cloudflare and our own site count visits without setting analytics cookies.
-                Google Tag Manager, Google Analytics and Microsoft Clarity (including session recordings)
-                load automatically where permitted, or after you opt in where required. You can change
-                this setting independently of banners. We save it in local storage (cs2_measurement_v1).
+                Google Analytics and Google Tag Manager load automatically where permitted or after opt-in.
+                Google Analytics cookies can last up to one year after renewal. Microsoft Clarity session
+                recordings require a separate opt-in. Clarity cookies can persist for a day (_clsk) or a year (_clck).
+                Changes apply in this browser. We store your choices in cs2_measurement_v1 and cs2_replay_v1
+                until changed or cleared. Global Privacy Control and Do Not Track override these settings.
               </p>
             </Section>
 

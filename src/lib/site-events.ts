@@ -1,3 +1,4 @@
+import { basicAllowed, validSource } from './measurement.ts';
 // site_events — the site's own measurement record.
 //
 // ONE helper reports every event to POST /api/_site/events at the exact
@@ -152,7 +153,7 @@ export function reportSiteEvent(
   options: SiteEventOptions = {},
 ): void {
   if (typeof window === 'undefined') return;
-  if (!name) return;
+  if (!name || !basicAllowed()) return;
 
   // analyticsTags are read at send time from the event's options per the
   // wiring contract (docs/shipsite/changes/site-events/wiring.md); unset
@@ -203,7 +204,7 @@ function pageViewProps(): SiteEventProps {
       | undefined;
     if (navigation?.type === 'reload') entrance = false;
     if (entrance) props.entrance = true;
-    const utmSource = new URLSearchParams(window.location.search).get('utm_source');
+    const utmSource = validSource(new URLSearchParams(window.location.search).get('utm_source'));
     if (utmSource) props.utm_source = utmSource;
   } catch {
     // Measurement must never affect the page.

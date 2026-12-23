@@ -1,3 +1,4 @@
+import { basicAllowed } from './measurement.ts';
 // 统一的 GA4 事件追踪 helper
 // 用法: trackEvent('copy_crosshair', { player: 's1mple' })
 //
@@ -237,7 +238,7 @@ function trackPlausibleInteractiveEvent(eventName: string, params: TrackEventPar
 }
 
 export function trackEvent(eventName: string, params: TrackEventParams = {}): void {
-  if (typeof window === 'undefined') return;
+  if (!basicAllowed()) return;
 
   try {
     const eventParams = normalizeEventParams(addLandingTaskAttribution(eventName, params));
@@ -283,7 +284,7 @@ export function trackEventAwaitable(
   params: TrackEventParams = {},
   timeoutMs = 400,
 ): Promise<void> {
-  if (typeof window === 'undefined') return Promise.resolve();
+  if (!basicAllowed()) return Promise.resolve();
 
   const boundedTimeout = Math.min(500, Math.max(300, timeoutMs));
   const eventParams = normalizeEventParams(params);
@@ -320,20 +321,11 @@ export function trackEventAwaitable(
 export function setAnalyticsUser(userId: string | null, loginState: LoginState): void {
   if (typeof window === 'undefined') return;
 
-  const identity = { userId, loginState } satisfies AnalyticsIdentity;
-  window.__cs2AnalyticsIdentity = identity;
-
+  // Only a coarse login state may be shared with the measurement provider.
+  if (!basicAllowed()) return;
+  window.__cs2AnalyticsIdentity = { userId: null, loginState: userId ? loginState : 'anonymous' };
   try {
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('set', 'user_properties', { login_state: loginState });
-
-    const measurementId = process.env.NEXT_PUBLIC_GA_ID;
-    if (measurementId) {
-      window.gtag('config', measurementId, {
-        user_id: userId,
-        send_page_view: false,
-      });
-    }
+    window.gtag?.('set', 'user_properties', { login_state: loginState });
   } catch (err) {
     console.warn('[analytics] gtag identity update failed:', err);
   }

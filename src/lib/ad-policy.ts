@@ -1,12 +1,14 @@
 export type AdMode = 'off' | 'ask' | 'notice';
-export type MeasurementMode = 'ask' | 'automatic';
+export type MeasurementMode = 'ask' | 'automatic' | 'off';
 export type EdgeLocation = { country?: string; regionCode?: string; isEUCountry?: string | boolean };
 
 // Applies to the current third-party tags, not first-party aggregate page counts.
 // Fail closed for unlocated requests, Tor exits, inconsistent or missing edge data.
 const europe = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH GG JE IM GI AX GF GP MQ RE YT BL MF';
 const measurementConsent = new Set((europe + ' AL RS ME MK BA XK TR CN VN RU BY KZ MD UA BR TH MY ID KR ZA SA QA EG DZ MA TN NG KE CO PE UY EC').split(' '));
-const bannerConsent = new Set([...measurementConsent, ...'SG JP PH MN AE AZ AM UZ BH KW OM JO LK GH'.split(' ')]);
+// Japan APPI art. 31 applies to anticipated matching to personal data. The
+// public banner receives no account context. Keep the prompt for signed-in users.
+const bannerConsent = new Set([...measurementConsent, ...'SG PH MN AE AZ AM UZ BH KW OM JO LK GH'.split(' ')]);
 
 function region(headers: Headers, edge?: EdgeLocation): string | undefined {
   const country = edge?.country;
@@ -18,6 +20,7 @@ function region(headers: Headers, edge?: EdgeLocation): string | undefined {
 }
 
 export function measurementModeForRequest(headers: Headers, edge?: EdgeLocation): MeasurementMode {
+  if (headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return 'off';
   const country = region(headers, edge);
   return !country || measurementConsent.has(country) ? 'ask' : 'automatic';
 }
@@ -28,5 +31,5 @@ export function adModeForRequest(
 ): AdMode {
   if (account === 'pro' || account === 'unknown' || headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return 'off';
   const country = region(headers, edge);
-  return noticeDisabled || !country || bannerConsent.has(country) ? 'ask' : 'notice';
+  return noticeDisabled || !country || (country === 'JP' && account === 'signed-in') || bannerConsent.has(country) ? 'ask' : 'notice';
 }

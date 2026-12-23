@@ -37,6 +37,7 @@ export default function SiteFooter() {
           <Link href="/cookies" className={linkClass}>
             Cookies
           </Link>
+          <Link href="/cookies#measurement" className={linkClass}>Analytics settings</Link>
           <Link href="/cookies#ads" className={linkClass}>Ad settings / Opt out</Link>
         </nav>
         <p className="mx-auto mt-4 max-w-3xl text-xs leading-5 text-gray-600">

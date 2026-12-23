@@ -5,9 +5,12 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const slot = read('src/components/ads/AdsterraAdSlot.tsx');
 
-test('legacy desktop banner URL matches the CSP and has no refresh or AdSense loader', () => {
+test('original responsive banner URLs matches the CSP and has no refresh or AdSense loader', () => {
   const host = 'https://www.highperformanceformat.com';
   const key = '990c69b703b175d4e350f1db4e92eb59';
+  const mobile = 'e88a96a414fbf4b7b15b2bf3f783b5b3';
+  assert.ok(slot.includes(mobile));
+  assert.ok(read('next.config.ts').includes(host + '/' + mobile + '/invoke.js'));
   assert.ok(slot.includes("key: '" + key + "'"));
   assert.ok(slot.includes("'" + host + "/' + banner.key + '/invoke.js'"));
   assert.ok(slot.includes("event.blockedURI === '" + host + "'"));
@@ -16,10 +19,14 @@ test('legacy desktop banner URL matches the CSP and has no refresh or AdSense lo
   assert.ok(!config.includes('bauval.org'));
   assert.doesNotMatch(slot, /bauval|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
-  assert.match(slot, /near && width >= desktop.width/);
-  assert.match(slot, /el.clientWidth >= desktop.width/);
-  assert.doesNotMatch(slot, /width: 320|const mobile/);
-  assert.match(slot, /if \(!claim\(\)\)/);
+  assert.doesNotMatch(slot, /IntersectionObserver|ad_slot_view|onNoticeReady|tag\.async = false/);
+  assert.match(slot, /width >= desktop\.width \? desktop : mobile/);
+  assert.match(slot, /available >= mobile\.width/);
+  assert.match(slot, /width: 320/);
+  assert.ok(slot.indexOf('root.appendChild(options)') < slot.indexOf('root.appendChild(tag)'));
+  assert.ok(slot.includes('window.atOptions = '));
+  assert.ok(slot.includes('frame_timeout'));
+  assert.ok(slot.includes('ad_frame_load_event'));
   for (const state of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_frame', 'script_timeout']) {
     assert.ok(slot.includes(state));
   }
@@ -49,4 +56,21 @@ test('server account check is independent of browser Supabase build settings', (
   assert.ok(source.includes("!['ask', 'off', 'notice'].includes(data.adMode)"));
   assert.match(source, /unavailable: true/);
   assert.ok(slot.includes("adMode === 'off'"));
+});
+
+test('GA4 records a single canonical view separately from replay and ads', async () => {
+  const { pageDetails, isPublicPath } = await import('../src/lib/measurement.ts');
+  assert.deepEqual(pageDetails('/play', '?utm_source=bing&email=private#hash', 'https://example.org/?token=private'), {
+    page_location: 'https://www.cs2practice.com/play', page_referrer: 'https://example.org', campaign_source: 'bing'
+  });
+  assert.equal(pageDetails('/', '?utm_source=me%40secret.com', '').campaign_source, undefined);
+  for (const path of ['/admin/feedback', '/account', '/auth/callback', '/upgrade', '/billing', '/login']) {
+    assert.equal(isPublicPath(path), false);
+  }
+  const ga = read('src/components/analytics/AnalyticsTags.tsx');
+  assert.ok(ga.indexOf('send_page_view: false') < ga.indexOf("gtag('js'"));
+  assert.ok(ga.includes('previous.current !== path'));
+  assert.ok(ga.includes('recording && publicPage'));
+  assert.ok(!ga.includes('user_id:'));
+  assert.ok(!read('src/components/ads/AdChoice.tsx').includes('MeasurementSettings'));
 });

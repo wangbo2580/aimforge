@@ -35,11 +35,13 @@ test('analytics and ads are independent, privacy signals and Pro override ads', 
   const us = {country:'US'};
   for (const h of [{'Sec-GPC':'1'}, {DNT:'1'}]) {
     assert.equal(policy(us, h), 'off');
-    assert.equal(stats(us,h), 'automatic');
+    assert.equal(stats(us,h), 'off');
     assert.equal(policy(undefined, h), 'off');
   }
   assert.equal(policy(us, {}, 'pro'), 'off');
   assert.equal(policy(us, {}, 'unknown'), 'off');
+  assert.equal(policy({country:'JP'}), 'notice');
+  assert.equal(policy({country:'JP'}, {}, 'signed-in'), 'ask');
   assert.equal(policy({country:'SG'}), 'ask');
   assert.equal(stats({country:'SG'}), 'automatic');
 });

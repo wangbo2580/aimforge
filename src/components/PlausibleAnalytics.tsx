@@ -1,10 +1,11 @@
 'use client';
 
+import { basicAllowed } from '@/lib/measurement';
 import Script from 'next/script';
 import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
-const live = () => window.location.origin === 'https://www.cs2practice.com';
+const live = () => basicAllowed() && window.location.origin === 'https://www.cs2practice.com';
 
 const PLAUSIBLE_SCRIPT_URL =
   'https://plausible.shipsolo.io/js/pa-0_FILSs_urAK3a-vAP3ib.js';
