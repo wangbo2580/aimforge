@@ -113,7 +113,7 @@ export default function CrosshairGeneratorClient() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 py-12 px-4">
+      <main className="flex-1 py-6 sm:py-10 px-4">
         <div className="container mx-auto max-w-5xl">
           {/* Hero */}
           <div className="mb-8">
@@ -169,7 +169,8 @@ export default function CrosshairGeneratorClient() {
             </div>
           </div>
 
-          {/* 生成器置顶：首屏可玩 */}
+          <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
+
           <CurrentCrosshairEditor />
 
           {/* 职业哥准星预设一键载入 */}
@@ -323,7 +324,6 @@ export default function CrosshairGeneratorClient() {
           </div>
 
           </details>
-          <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
 
           {/* SEO content */}
           <div className="prose-invert max-w-3xl space-y-8 text-gray-300">

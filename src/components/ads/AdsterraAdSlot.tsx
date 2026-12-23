@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
@@ -32,15 +32,19 @@ function SizedSlot({ id, className, choice, automatic }: {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [ready, setReady] = useState(false);
-  useEffect(() => {
+  const allowed = automatic || choice === 'granted';
+  useLayoutEffect(() => {
     const el = box.current!;
     const measure = () => {
       const rect = el.getBoundingClientRect();
       const center = rect.left + rect.width / 2;
       const room = Math.min(center, document.documentElement.clientWidth - center) * 2;
-      const available = rect.width >= 280 && room >= mobile.width ? Math.max(el.clientWidth, mobile.width) : el.clientWidth;
+      // A full-width column may have more than 20px of page padding on each
+      // side. Allow the mobile banner to use those gutters, never the offscreen area.
+      const measured = rect.width >= 240 ? Math.max(el.clientWidth, mobile.width) : el.clientWidth;
+      const available = Math.min(measured, Math.floor(room));
       setWidth(available);
-      if (available >= mobile.width) setReady(true);
+      if (allowed && available >= mobile.width) setReady(true);
     };
     measure();
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
@@ -50,13 +54,13 @@ function SizedSlot({ id, className, choice, automatic }: {
       observer?.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, []);
+  }, [allowed]);
   const notice = automatic && (choice === 'ask' || choice === 'unavailable');
   return (
     <div ref={box} className={['mx-auto w-full max-w-5xl', className].join(' ')}>
-      {ready && <aside hidden={width < mobile.width} className="my-8" aria-label="Advertisement">
+      {(ready || width >= mobile.width) && <aside hidden={width < mobile.width} className="my-6 sm:my-8" aria-label="Advertisement">
         {choice !== 'granted' && <AdChoice slotId={id} notice={notice} />}
-        {(notice || choice === 'granted') && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
+        {ready && (notice || choice === 'granted') && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
       </aside>}
     </div>
   );
@@ -64,26 +68,49 @@ function SizedSlot({ id, className, choice, automatic }: {
 
 // Pick one tag on mount. Resizing never reloads an impression.
 function Banner({ id, width, delivery }: { id: string; width: number; delivery: 'consent' | 'notice' }) {
-  const [banner] = useState(() => width >= desktop.width ? desktop : mobile);
+  const [banner] = useState(() => {
+    // An initial landscape phone should still fit after rotating to portrait.
+    if (window.matchMedia('(pointer: coarse) and (max-height: 500px)').matches) return mobile;
+    return width >= desktop.width ? desktop : mobile;
+  });
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const root = container.current;
-    if (!root) return;
+    if (!root || root.firstChild) return;
     let disposed = false;
     let settled = false;
     let scriptReady = false;
+    let ended = false;
+    const started = performance.now();
     let frame: HTMLIFrameElement | null = null;
     let timeout: number | undefined;
     const scriptUrl = 'https://www.highperformanceformat.com/' + banner.key + '/invoke.js';
     const device = banner.width === 320 ? 'mobile' : 'desktop';
     function report(name: string, reason?: string) {
-      const props = { slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: device, reason };
-      reportSiteEvent(name, props);
-      if (name === 'ad_slot_error') reportSiteEvent('ad_failure_' + reason, props);
+      // Diagnostics use the existing privacy-gated reporter and no visitor IDs.
+      // Keep the last observed phase even when the next page has already mounted.
+      try {
+        const props = {
+          slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: device, reason,
+          phase: frame ? 'frame' : scriptReady ? 'script' : 'request',
+          elapsed_ms: Math.round(performance.now() - started),
+        };
+        reportSiteEvent(name, props);
+        if (name === 'ad_slot_error') reportSiteEvent('ad_failure_' + reason, props);
+      } catch { /* Analytics must not stop a banner from loading. */ }
+    }
+    function recordExit(reason: 'pagehide' | 'unmounted') {
+      if (ended || settled || disposed) return;
+      ended = true;
+      window.clearTimeout(timeout);
+      report(frame ? 'ad_slot_exit_after_frame' : 'ad_slot_aborted', reason);
+    }
+    function onPageHide(event: PageTransitionEvent) {
+      if (!event.persisted) recordExit('pagehide');
     }
     function fail(reason: string) {
-      if (disposed || settled) return;
+      if (disposed || ended || settled) return;
       settled = true;
       window.clearTimeout(timeout);
       report('ad_slot_error', reason);
@@ -97,21 +124,30 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       }
     }
     function observeFrame() {
-      if (disposed || settled) return;
+      if (disposed || ended || settled) return;
       const next = root!.querySelector('iframe');
       if (!next || next === frame) return;
       frame = next;
       report('ad_slot_frame');
       window.clearTimeout(timeout);
       timeout = window.setTimeout(() => {
-        if (disposed || settled) return;
+        if (disposed || ended || settled) return;
         // A tag can draw inside its original about:blank document without
         // navigating it. Never tear down that creative or count it as a load.
+        if (next.isConnected && !next.contentDocument) {
+          // The frame has navigated cross-origin. Its contents cannot be
+          // inspected, so a missing load event is not proof of an empty ad.
+          settled = true;
+          return;
+        }
         if (next.isConnected && next.contentDocument?.body) {
           const elements = next.contentDocument.body.querySelectorAll('iframe, img, video, canvas, a[href]');
           for (const element of elements) {
             const rect = element.getBoundingClientRect();
-            if (rect.width >= banner.width / 2 && rect.height >= banner.height / 2) return;
+            if (rect.width >= banner.width / 2 && rect.height >= banner.height / 2) {
+              settled = true;
+              return;
+            }
           }
         }
         fail('frame_timeout');
@@ -139,22 +175,29 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     const tag = document.createElement('script');
     tag.type = 'text/javascript';
     tag.setAttribute('data-cfasync', 'false');
+    if (root.getBoundingClientRect().top < window.innerHeight) tag.fetchPriority = 'high';
     tag.src = scriptUrl;
     tag.onerror = () => window.setTimeout(() => fail(navigator.onLine === false ? 'offline' : 'script_error'), 0);
     tag.onload = () => {
-      if (disposed) return;
+      if (disposed || ended || scriptReady) return;
       scriptReady = true;
       report('ad_slot_script_loaded');
-      const timing = performance.getEntriesByName(scriptUrl).at(-1) as PerformanceResourceTiming | undefined;
-      if (timing && timing.transferSize > 0 && timing.decodedBodySize === 0) fail('empty_body');
+      // Cross-origin Resource Timing can mask a real response as zero bytes.
+      // Wait for the actual DOM, including on slow mobile connections.
+      if (!frame && !settled) {
+        window.clearTimeout(timeout);
+        timeout = window.setTimeout(() => fail('no_frame'), 20000);
+      }
     };
-    report('ad_slot_eligible');
-    report('ad_slot_request');
-    timeout = window.setTimeout(() => fail(scriptReady ? 'no_frame' : 'script_timeout'), 20000);
+    window.addEventListener('pagehide', onPageHide);
+    timeout = window.setTimeout(() => fail('script_timeout'), 20000);
     root.appendChild(options);
     root.appendChild(tag);
+    report('ad_slot_eligible');
+    report('ad_slot_request');
     return () => {
-      if (!settled) report('ad_slot_aborted', 'unmounted');
+      window.removeEventListener('pagehide', onPageHide);
+      recordExit('unmounted');
       disposed = true;
       window.clearTimeout(timeout);
       changes.disconnect();
@@ -166,9 +209,9 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
 
   if (failed) return null;
   return (
-    <div data-ad-slot={id} className="mt-4 text-center" hidden={width < banner.width}>
+    <div data-ad-slot={id} className="mt-3 text-center" hidden={width < banner.width}>
       <div className="mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
-      <div ref={container} className="relative left-1/2 flex -translate-x-1/2 items-center justify-center" style={{ width: banner.width, minHeight: banner.height }} />
+      <div ref={container} className="flex items-center justify-center" style={{ width: banner.width, marginLeft: 'calc(50% - ' + banner.width / 2 + 'px)', minHeight: banner.height }} />
     </div>
   );
 }

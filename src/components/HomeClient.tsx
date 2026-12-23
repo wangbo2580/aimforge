@@ -57,7 +57,7 @@ export default function HomeClient() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="py-20 px-4">
+        <section className="px-4 py-8 sm:py-16 lg:py-20">
           <div className="container mx-auto text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">CS2 Practice</p>
             <h1 className="text-4xl font-black mb-6 sm:text-5xl md:text-6xl">
@@ -65,7 +65,7 @@ export default function HomeClient() {
                 {t('home_title')}
               </span>
             </h1>
-            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-base sm:text-xl text-gray-400 mb-5 sm:mb-8 max-w-2xl mx-auto">
               {t('home_subtitle')}
             </p>
             <p className="mb-6 text-sm text-gray-500">

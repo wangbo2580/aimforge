@@ -995,6 +995,8 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         </p>
       </div>
 
+      <AdsterraAdSlot slotId="player_after_summary" />
+
       {isDonk && (
         <LandingTaskCTA
           sourcePage="/pro/donk"
@@ -1086,8 +1088,6 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </div>
       </div>
-
-      <AdsterraAdSlot slotId="player_after_summary" />
 
       <section className="mb-8 rounded-xl border border-blue-500/25 bg-blue-500/10 p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
