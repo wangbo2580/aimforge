@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import FlickRetest from './FlickRetest';
+import { fromMiss } from '@/lib/game/flick-retest';
 import type { AimEvidence } from '@/lib/game/aim-evidence';
 import { type FirstShot, MIN_FIRST_SHOTS, MICRO_LIMIT } from '@/lib/game/first-shot';
 
@@ -61,11 +63,13 @@ type Props = {
   shots: FirstShot[];
   evidence?: AimEvidence;
   expired: number;
+  limit: number;
+  factor: number;
   zh: boolean;
   onRepeat: () => void;
 };
 
-export default function FirstShotMap({shots, zh, expired, evidence, onRepeat}: Props) {
+export default function FirstShotMap({shots, zh, expired, evidence, onRepeat, limit, factor}: Props) {
   const [selected, select] = useState(() => Math.max(0, shots.findIndex(s => s.kind !== 'hit')));
   const t = (en: string, cn: string) => zh ? cn : en;
   const names = {
@@ -79,6 +83,7 @@ export default function FirstShotMap({shots, zh, expired, evidence, onRepeat}: P
   };
   const shot = shots[selected];
   const enough = shots.length >= MIN_FIRST_SHOTS && shot;
+  const retry = enough && fromMiss(shot, limit, factor);
   const details = shot && [names[shot.kind], arrow(shot.x, shot.y), (shot.error / shot.radius).toFixed(2) + ' R'].join(' ');
   return <section data-clarity-mask="true" className="mb-6 space-y-3 rounded-xl border border-violet-400/40 bg-slate-900 p-4 text-left text-sm text-slate-200">
     <h3 className="text-lg font-bold text-white">{t('First-shot map','首击偏差图')}</h3>
@@ -114,6 +119,8 @@ export default function FirstShotMap({shots, zh, expired, evidence, onRepeat}: P
       </div>
       <p>{t('Purple arrow shows the intended flick. The bright dot is your first press. Faint dots show other shots in view. The scale fits the selected shot.',
         '紫箭头表示目标方向，亮点是首击，灰点是视野内其他首击。比例随所选落点调整。')}</p>
+      {retry ? <FlickRetest key={shot.number} number={shot.number} item={retry} zh={zh}/> :
+        <p>{shots.some(s=>s.kind !== 'hit') ? t('Select a missed target above to practice it.','在上方选择一次打偏的目标即可复练。') : t('No missed first shots in this sample.','本样本没有首击失误。')}</p>}
       {!!evidence?.pathSamples && <p>{t('Mean path directness','平均路径直达率')} {(100 * evidence.efficiencySum / evidence.pathSamples).toFixed(1)}%</p>}
       <details className="text-xs leading-5 text-slate-300">
         <summary className="cursor-pointer">{t('How to read this round','本轮统计口径')}</summary>

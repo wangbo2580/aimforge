@@ -23,8 +23,14 @@ function attempt(element: LockElement, doc: LockDocument, raw: boolean, signal?:
       resolve({ locked, rawConfirmed: locked && raw && promiseAPI, error });
     };
     const changed = () => { if (requestReturned && (!promiseAPI || promiseResolved) && doc.pointerLockElement === element) finish(true); };
-    // A DOM error event has no error name. Let a Promise rejection supply it first.
-    const failed = () => { clearTimeout(rejectionTimer); rejectionTimer = setTimeout(() => finish(false, 'BrowserError'), 0); };
+    // A rejected raw request can dispatch its error after the standard retry
+    // starts. Only legacy void APIs need the unscoped DOM error signal.
+    const failed = () => {
+      clearTimeout(rejectionTimer);
+      rejectionTimer = setTimeout(() => {
+        if (!promiseAPI) finish(false, 'BrowserError');
+      }, 0);
+    };
     const cancelled = () => finish(false, 'AbortError');
     const timer = setTimeout(() => finish(false, 'TimeoutError'), timeoutMs);
     doc.addEventListener('pointerlockchange', changed);

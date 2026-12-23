@@ -529,6 +529,7 @@ function ResultScreenContent({
         {/* Put the actionable next step before the detailed score breakdown. */}
         {result.trainingType === 'flicking' && firstShots && (
           <FirstShotMap shots={firstShots} zh={locale === 'zh'} evidence={result.aimEvidence}
+            limit={result.config.targetLifetimeMs ?? 2000} factor={result.sensitivityFactor ?? 0}
             expired={result.expiredTargets ?? 0} onRepeat={onRestart} />
         )}
 

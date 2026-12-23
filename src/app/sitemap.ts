@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/play/routines/spray-transfer`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE_URL}/play/gridshot`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/play/tracking`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/flick-overshoot`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/play/first-shot-accuracy`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/play/flicking`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/pro`, lastModified, changeFrequency: 'weekly', priority: 0.9 },

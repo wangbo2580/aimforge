@@ -39,3 +39,19 @@ test('abort cleans up a pending request', async () => {
   controller.abort();
   assert.deepEqual(await result, { mode: 'none', reason: 'cancelled' });
 });
+
+test('late raw error cannot reject the following standard Promise request', async () => {
+  const doc = new LockDocument();
+  let count = 0;
+  const element = { async requestPointerLock() {
+    if (++count === 1) {
+      setTimeout(() => doc.dispatchEvent(new Event('pointerlockerror')), 1);
+      throw new DOMException('raw unavailable', 'NotSupportedError');
+    }
+    await new Promise(resolve => setTimeout(resolve, 20));
+    doc.pointerLockElement = element;
+    doc.dispatchEvent(new Event('pointerlockchange'));
+  }};
+  assert.deepEqual(await acquirePointerLock(element,doc),{mode:'standard',reason:'none'});
+  assert.equal(count,2);
+});
