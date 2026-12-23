@@ -114,7 +114,7 @@ export function AdChoice({ settings = false, slotId, notice = false }: ChoicePro
   const style = 'min-h-10 rounded-md border border-slate-500 bg-slate-800 px-3 font-semibold text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-blue-300';
   if (notice) return (
     <div ref={panel} className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-3 text-xs text-gray-400">
-      <span>{zh ? 'Adsterra 使用 Cookie 投放个性化广告。' : 'Adsterra uses cookies for personalised ads.'}</span>
+      <span>{zh ? '广告合作方使用 Cookie 投放个性化广告。' : 'Our ad partners use cookies for personalised ads.'}</span>
       <a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
       <button className="underline" onClick={() => select('denied')}>{zh ? '关闭广告' : 'Opt out of ads'}</button>
     </div>
@@ -124,8 +124,8 @@ export function AdChoice({ settings = false, slotId, notice = false }: ChoicePro
       className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-left text-sm text-slate-200 ${floating ? 'fixed bottom-4 left-4 z-30 w-[min(48rem,calc(100vw-2rem))] shadow-lg' : 'mx-auto max-w-4xl'}`}>
       <p className="flex-1 basis-80">
         <strong>{(zh ? '允许个性化广告，支持免费训练？' : 'Allow personalised ads to support free training?')}</strong>{' '}
-        {zh ? 'Adsterra 和合作方可能使用 Cookie、IP、设备信息及跨站浏览记录投放和衡量广告。' :
-          'Adsterra and partners may use cookies, IP, device data and cross-site activity to serve and measure ads.'}
+        {zh ? '广告合作方可能使用 Cookie、IP 地址、设备信息及跨站浏览记录来投放广告并衡量广告效果。' :
+          'Our ad partners may use cookies, your IP address, device data and cross-site activity to serve and measure ads.'}
         {' '}<a href={settings ? '/privacy' : '/cookies#ads'} className="underline">{zh ? '详情' : 'Details'}</a>
         {settings && <strong className="mt-2 block" aria-live="polite">{choice === 'granted' ? 'Ads allowed' : choice === 'denied' ? 'Ads declined' : 'No choice saved'}</strong>}
       </p>
