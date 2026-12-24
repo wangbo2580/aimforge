@@ -79,6 +79,10 @@ export class FlickingEngine {
     this.remainingTime = config.duration;
   }
 
+  private recordPaths=false;
+  enablePaths() { this.recordPaths=true; }
+  discardPaths() { this.recordPaths=false; this.localRound.discardPaths(); }
+
   setCallbacks(callbacks: FlickingCallbacks) {
     this.callbacks = callbacks;
   }
@@ -108,6 +112,7 @@ export class FlickingEngine {
     this.reactionTimes = [];
     this.flickDistances = [];
     this.localRound = new FirstShotRound();
+    if (this.recordPaths) this.localRound.enablePaths();
     this.aimEvidence = new AimEvidenceSampler();
     this.remainingTime = this.config.duration;
     this.currentTarget = null;
@@ -183,6 +188,7 @@ export class FlickingEngine {
     const age = performance.now() - this.currentTarget.createdAt;
     if (age > (this.config.targetLifetimeMs ?? 2000)) {
       this.misses++;
+      this.localRound.finishPath('expired');
       this.expiredTargets++;
       this.callbacks.onTargetExpire?.(this.currentTarget);
       this.spawnTarget();
@@ -329,6 +335,7 @@ export class FlickingEngine {
   onMouseMove(movementX: number, movementY: number) {
     if(this.gameState !== 'playing')return;
     this.camera = rotateCamera(this.camera, movementX, movementY, this.sensitivityFactor);
+    if (this.recordPaths) this.localRound.move(this.camera,performance.now()-this.startTime);
     this.aimEvidence.move(this.camera);
   }
 
@@ -358,6 +365,7 @@ export class FlickingEngine {
           )
         : 0;
 
+      this.localRound.finishPath('hit');
       this.score++;
       this.hits++;
       this.reactionTimes.push(reactionTime);

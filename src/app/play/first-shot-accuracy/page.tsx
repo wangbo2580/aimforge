@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { ReplayPanel } from '@/components/game/FlickReplay';
 import FlickRetest from '@/components/game/FlickRetest';
 import GameCanvas from '@/components/game/GameCanvas';
 
@@ -30,7 +31,9 @@ export default async function FirstShotAccuracy({ searchParams }: {
     <div className="relative h-[68vh] min-h-96">
       <GameCanvas key={range} trainingType="flicking" flickPreset={range}/>
     </div>
+    <ReplayPanel zh={zh}/>
     <FlickRetest zh={zh}/>
+    <p>{t('For a local replay, check the box before starting and make 20 first presses. Select a target after the round.','开始前勾选本轮回看，累计 20 次首击后在结果中选择目标。')} <Link className="text-cyan-300 underline" href="/guides/read-flick-path">{t('Try an illustrated replay','体验模拟轨迹回看')} →</Link></p>
     <p>{t('After 20 first presses, choose a miss on the map to retry it six times and test on six new angles for free.','累计 20 次首击后，在偏差图选择一次失误，免费复练 6 次并复测 6 个新角度。')} <Link className="text-violet-300 underline" href="/guides/flick-overshoot">{t('Read the three miss patterns','辨别三类偏差')}</Link></p>
     <h2 className="text-xl font-semibold text-white">{t('Read your first shot separately from corrections','区分首击与补枪')}</h2>
     <p>{t('Both drills use a 1.7° radius and a two-second limit per target. Switching drills starts over. The map groups actual angles, so a wide preset can include a shorter movement.',

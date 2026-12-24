@@ -52,6 +52,7 @@ export default async function FlickGuide() {
       <p>{t('Slight misses within 10% of a radius outside the ring count as edge misses. A diagonal error may be mixed. One miss cannot diagnose a setting or predict match results.',
         '刚好打在圈外、距离边缘不超过半径 10% 的记为边缘失误，斜向偏差可能是混合型。单次失误无法诊断设置，也不能预测比赛表现。')}</p>
       <Link href="/play/first-shot-accuracy" className="inline-block text-violet-300 underline">{t('Open the free first shot test','打开免费首击测试')} →</Link>
+      <Link href="/guides/read-flick-path" className="block text-cyan-300 underline">{t('Slow down the first press and correction','慢放首击和回拉过程')} →</Link>
     </section>
   </main>;
 }

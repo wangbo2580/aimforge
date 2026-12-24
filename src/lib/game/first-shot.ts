@@ -1,3 +1,4 @@
+import { LocalPath, type Clip } from './flick-path';
 import type { AngularCamera as Point } from './angular-aim';
 
 export const MIN_FIRST_SHOTS = 20;
@@ -38,28 +39,51 @@ export function measureShot(trial: Trial, landing: Point, pressedMs: number) {
   } as const;
 }
 
-export type FirstShot = NonNullable<ReturnType<typeof measureShot>>;
+export type FirstShot = NonNullable<ReturnType<typeof measureShot>> & { path?: Pick<Clip, 'samples'|'end'> };
 
 // One instance per round. Never put this buffer on TrainingResult.
 export class FirstShotRound {
+  private recording=false;
+  private path?:LocalPath;
+  private first?:FirstShot;
+
+  enablePaths() { this.recording=true; }
+
+  discardPaths() {
+    this.recording=false;
+    this.path=undefined;
+    for (const shot of this.shots) delete shot.path;
+  }
+
+  move(point:Point, now:number) { this.path?.add(point,now,false); }
+
+  finishPath(end:Clip['end']) {
+    const samples=this.path?.samples;
+    if (this.first && samples && !this.path?.invalid) this.first.path={samples,end};
+    this.abandon();
+  }
+
   private shots: FirstShot[] = [];
   private trial: Trial | null = null;
 
   show(number: number, start: Point, target: Point, radius: number, shownMs: number) {
+    this.abandon();
+    if (this.recording) this.path=new LocalPath(start,shownMs);
     this.trial = { number, start: { ...start }, target: { ...target }, radius, shownMs };
   }
 
-  abandon() { this.trial = null; }
+  abandon() { this.trial = null; this.path=undefined; this.first=undefined; }
 
   press(landing: Point, pressedMs: number) {
+    this.path?.add(landing,pressedMs,true);
     if (!this.trial) return;
     const shot = measureShot(this.trial, landing, pressedMs);
-    this.abandon();
-    if (shot) this.shots.push(shot);
+    this.trial=null;
+    if (shot) { this.shots.push(shot); this.first=shot; }
   }
 
   take() {
-    this.abandon();
+    this.finishPath('round');
     return this.shots.splice(0);
   }
 }

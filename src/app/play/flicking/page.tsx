@@ -57,7 +57,7 @@ export default async function FlickingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <FlickingClient />
-      <div className="bg-gray-950 px-4 pt-6 text-center"><Link className="text-violet-300 underline" href="/play/first-shot-accuracy">{zh ? "60 秒首击命中测试 · 近距微调与远距甩枪" : "60-second first shot accuracy test · Micro and wide flicks"}</Link> · <Link className="text-blue-300 underline" href="/guides/flick-overshoot">{zh ? '甩过头还是侧偏？' : 'Overshoot or sideways miss?'}</Link></div>
+      <div className="bg-gray-950 px-4 pt-6 text-center"><Link className="text-violet-300 underline" href="/play/first-shot-accuracy">{zh ? "60 秒首击命中测试 · 近距微调与远距甩枪" : "60-second first shot accuracy test · Micro and wide flicks"}</Link> · <Link className="text-blue-300 underline" href="/guides/flick-overshoot">{zh ? '甩过头还是侧偏？' : 'Overshoot or sideways miss?'}</Link> · <Link className="text-cyan-300 underline" href="/guides/read-flick-path">{zh?'慢放甩枪轨迹':'Read a flick replay'}</Link></div>
 
       {/* SEO content below the fold */}
       {zh ? <article className="border-t border-gray-800 bg-gray-950 px-4 py-16"><div className="container mx-auto max-w-3xl space-y-6 text-gray-300"><h2 className="text-3xl font-bold text-white">CS2 Flicking 甩枪训练</h2><p>Flicking 训练从当前准星位置快速移动到新目标并完成确认点击，适合练习突然出现的目标和大角度转移。</p><h3 className="text-xl font-semibold text-white">准确优先于速度</h3><p>甩枪不是越快越好。先把准星稳定落在目标上再点击；如果经常冲过目标，降低第一段移动速度并减少手腕紧张。只有准确率稳定后才提高节奏。</p><p>将 Flicking 与 Gridshot 的点击节奏、Tracking 的平滑控制搭配，才能形成更完整的赛前热身。</p></div></article> : <article className="bg-gray-950 px-4 py-16 border-t border-gray-800">

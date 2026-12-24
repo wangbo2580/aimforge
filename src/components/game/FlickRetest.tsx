@@ -14,14 +14,14 @@ const title = (x: Exercise) => ['→','↗','↑','↖','←','↙','↓','↘']
   + ' ' + Math.hypot(x.dx,x.dy).toFixed(2)+'° · R '+x.radius.toFixed(1)+'° · '+x.limit+' ms';
 const storageEvent = 'flick-library-change';
 
-export default function FlickRetest({item, zh, number}: {item?: Exercise; zh:boolean; number?:number}) {
+export default function FlickRetest({item, zh, number,replay=false}: {replay?:boolean;item?: Exercise; zh:boolean; number?:number}) {
   const { isPro, signedIn, loaded } = useEntitlements();
   const { user } = useAuthSession();
   const storage = loaded && signedIn && isPro && user ? 'flick-sets:v1:'+user.id : '';
-  return <Drill key={storage} storage={storage} item={item} zh={zh} number={number}/>;
+  return <Drill replay={replay} key={storage} storage={storage} item={item} zh={zh} number={number}/>;
 }
 
-function Drill({storage,item,zh,number}:{storage:string;item?:Exercise;zh:boolean;number?:number}) {
+function Drill({storage,item,zh,number,replay}:{replay:boolean;storage:string;item?:Exercise;zh:boolean;number?:number}) {
   const t = (en:string,cn:string) => zh?cn:en;
   const [saved, setSaved] = useState<Exercise[]>([]);
   const [message, setMessage] = useState('');
@@ -123,7 +123,7 @@ function Drill({storage,item,zh,number}:{storage:string;item?:Exercise;zh:boolea
     }
     setMode(fallback?t('Unlocked mouse','未锁定鼠标'):lock==='raw'?t('Raw mouse','原始输入'):t('Standard lock','标准锁定'));
     setPhase('active');
-    const source = item?'round':'library';
+    const source = item && !replay?'round':'library';
     trackEvent('flick_retry_start',{source, input_mode:lock});
     playRetest(surface,exercise,zh,!fallback,controller.signal,rows=>{
       if (!rows) return interrupt();
@@ -135,12 +135,12 @@ function Drill({storage,item,zh,number}:{storage:string;item?:Exercise;zh:boolea
 
   if (!item && (!storage || (!saved.length && !message && !report))) return null;
   return <div ref={card} data-clarity-mask="true" className="space-y-3 rounded-xl border border-violet-400/30 bg-slate-950 p-4 text-left text-sm text-slate-200">
-    <h3 className="text-lg font-bold text-white">{item?t('Retry this miss','复练这次失误')+' #'+number:t('Saved flick drills · Pro','甩枪收藏 · Pro')}</h3>
+    <h3 className="text-lg font-bold text-white">{item?(replay?t('Saved target','已保存目标'):t('Retry this miss','复练这次失误'))+' #'+number:t('Saved flick drills · Pro','甩枪收藏 · Pro')}</h3>
     <p>{t('Six repeats, then six unseen angles at the same distance, size and time limit. Move the target onto the center cross and click once. Each flick resets to center.',
       '复练 6 次，再换 6 个陌生角度。保持距离、靶大小和限时。移动鼠标把目标对准中心十字后点击，每次自动回中。')}</p>
     {item ? <>
       <p>{title(item)} · {t('Free · desktop mouse','免费 · 桌面鼠标')}</p>
-      <button type="button" className={btn} onClick={()=>run(item)}>{t('Practice this miss →','开始同类复练 →')}</button>
+      <button type="button" className={btn} onClick={()=>run(item)}>{replay?t('Practice saved target →','复练已保存目标 →'):t('Practice this miss →','开始同类复练 →')}</button>
     </> : saved.map((v,i)=><div key={i} className="flex flex-wrap items-center gap-2">
       <span>{title(v)}</span>
       <button type="button" className={btn} onClick={()=>run(v)}>{t('Resume','继续复练')}</button>

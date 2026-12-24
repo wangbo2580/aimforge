@@ -25,7 +25,7 @@ import { buildSensitivityProfile } from '@/lib/sensitivity-coach';
 import { matchingRetestContext } from '@/lib/retest-measurement';
 import TrainingInputGate from '@/components/training/TrainingInputGate';
 import { readTrainingCapability, pointerLockOutcomeEvent } from '@/lib/training-capability';
-import type { FirstShot } from '@/lib/game/first-shot';
+import { MIN_FIRST_SHOTS, type FirstShot } from '@/lib/game/first-shot';
 
 interface GameCanvasProps {
   flickPreset?: 'close' | 'far';
@@ -62,6 +62,8 @@ export default function GameCanvas({
 
   const [gameState, setGameState] = useState<GameState>('idle');
   const [countdown, setCountdown] = useState(3);
+  const consent=useRef<HTMLInputElement>(null);
+  const recordNext=useRef(false);
   const [firstShots, setFirstShots] = useState<FirstShot[]>([]);
   const [result, setResult] = useState<TrainingResult | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('unknown');
@@ -108,6 +110,8 @@ export default function GameCanvas({
         break;
       case 'flicking':
         engine = new FlickingEngine(canvas, effectiveTrainingConfig, locale);
+        if (recordNext.current) engine.enablePaths();
+        recordNext.current=false;
         break;
       case 'gridshot':
       default:
@@ -188,10 +192,16 @@ export default function GameCanvas({
             ...evaluateRunValidity(draftResult),
           };
           const shots = engine instanceof FlickingEngine ? engine.takeFirstShots() : [];
+          if(shots.length<MIN_FIRST_SHOTS)for(const shot of shots)delete shot.path;
           setFirstShots(trainingResult.runValidity === 'incomplete' ? [] : shots);
           setResult(trainingResult);
           if (trainingResult.runValidity !== 'incomplete') {
-            addTrainingResult(trainingResult);
+            try { addTrainingResult(trainingResult); }
+            catch (error) {
+              // Zustand already updated memory. A blocked/full store must not prevent
+              // lock release, onComplete or access to the in-memory result.
+              if (!(error instanceof DOMException && ['QuotaExceededError','SecurityError'].includes(error.name))) throw error;
+            }
             onComplete?.(trainingResult);
             try {
               for (const event of observeActivity(window.localStorage, 'training', trainingResult.timestamp)) {
@@ -268,6 +278,7 @@ export default function GameCanvas({
   // 开始游戏（带倒计时）
   const startGame = useCallback(() => {
     if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
+    recordNext.current=consent.current?.checked===true;
     setFirstShots([]);
     setResult(null);
     setGameState('countdown');
@@ -505,9 +516,17 @@ export default function GameCanvas({
     isLocked || inputMode === 'browser-fallback'
   );
 
-  // 清理
+  // Discard recordings on pagehide, including entry into the back-forward cache.
   useEffect(() => {
+    const discard=()=>{
+      setFirstShots([]);
+      if(engineRef.current instanceof FlickingEngine)engineRef.current.discardPaths();
+      if(consent.current)consent.current.checked=false;
+      recordNext.current=false;
+    };
+    window.addEventListener('pagehide',discard);
     return () => {
+      window.removeEventListener('pagehide',discard);
       if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
       engineRef.current?.destroy();
     };
@@ -526,6 +545,7 @@ export default function GameCanvas({
 
   // 返回
   const handleBack = () => {
+    setFirstShots([]);
     window.history.back();
   };
 
@@ -608,6 +628,12 @@ export default function GameCanvas({
         }}
       />
 
+      {trainingType==='flicking' && renderResultScreen && gameState==='idle' && !result && (
+        <label data-clarity-mask="true" className="absolute bottom-2 left-1/2 z-20 flex w-[96%] max-w-xl -translate-x-1/2 cursor-pointer items-center gap-3 rounded-xl border border-violet-400/60 bg-slate-950 px-4 py-3 text-sm text-white">
+          <input ref={consent} type="checkbox" className="size-5 shrink-0 accent-violet-500"/>
+          {locale==='zh'?'开启本轮轨迹回看。仅采样训练画布内的移动与点击，留在本机内存，离开或再练时清除。':'Enable replay for this round. Only movements and presses on the training canvas stay in memory. Leaving or restarting clears them.'}
+        </label>
+      )}
       {/* 开始提示 */}
       {gameState === 'idle' && !result && !showFallbackPrompt && (
         <div
@@ -699,6 +725,7 @@ export default function GameCanvas({
         <ResultScreen
           fixedPreset={Boolean(flickPreset)}
           firstShots={firstShots}
+          clearPaths={()=>setFirstShots(rows=>rows.map(row=>{const next={...row};delete next.path;return next;}))}
           result={result}
           onRestart={handleRestart}
           onBack={handleBack}

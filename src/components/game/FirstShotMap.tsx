@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { ReplayPanel } from './FlickReplay';
 import FlickRetest from './FlickRetest';
 import { fromMiss } from '@/lib/game/flick-retest';
 import type { AimEvidence } from '@/lib/game/aim-evidence';
@@ -60,6 +61,11 @@ function Plot({ shots, focus, label }: { shots: FirstShot[]; focus: FirstShot; l
 }
 
 type Props = {
+  profile?:import('@/types/game').SensitivityProfile;
+  mode?:string;
+  engine?:string;
+  scoring?:string;
+  clearPaths?:()=>void;
   shots: FirstShot[];
   evidence?: AimEvidence;
   expired: number;
@@ -69,7 +75,7 @@ type Props = {
   onRepeat: () => void;
 };
 
-export default function FirstShotMap({shots, zh, expired, evidence, onRepeat, limit, factor}: Props) {
+export default function FirstShotMap({shots, zh, expired, evidence, onRepeat, limit, factor,profile,mode,engine,scoring,clearPaths}: Props) {
   const [selected, select] = useState(() => Math.max(0, shots.findIndex(s => s.kind !== 'hit')));
   const t = (en: string, cn: string) => zh ? cn : en;
   const names = {
@@ -119,6 +125,13 @@ export default function FirstShotMap({shots, zh, expired, evidence, onRepeat, li
       </div>
       <p>{t('Purple arrow shows the intended flick. The bright dot is your first press. Faint dots show other shots in view. The scale fits the selected shot.',
         '紫箭头表示目标方向，亮点是首击，灰点是视野内其他首击。比例随所选落点调整。')}</p>
+      {shots.some(s=>s.path) && <div className="space-y-2">
+        {shot.path && mode && engine && scoring ? <ReplayPanel key={shot.number} zh={zh} clip={{
+          version:1,number:shot.number,profile,mode,engine,scoring,savedAt:0,...shot.path,
+          drill:{version:1,dx:shot.dx,dy:shot.dy,radius:shot.radius,limit,factor}
+        }}/> : <p>{t('No complete path for this target.','本目标无完整轨迹。')}</p>}
+        <button type="button" className="rounded border border-slate-600 px-3 py-2" onClick={clearPaths}>{t('Clear all round paths','清空本轮全部轨迹')}</button>
+      </div>}
       {retry ? <FlickRetest key={shot.number} number={shot.number} item={retry} zh={zh}/> :
         <p>{shots.some(s=>s.kind !== 'hit') ? t('Select a missed target above to practice it.','在上方选择一次打偏的目标即可复练。') : t('No missed first shots in this sample.','本样本没有首击失误。')}</p>}
       {!!evidence?.pathSamples && <p>{t('Mean path directness','平均路径直达率')} {(100 * evidence.efficiencySum / evidence.pathSamples).toFixed(1)}%</p>}
@@ -128,6 +141,6 @@ export default function FirstShotMap({shots, zh, expired, evidence, onRepeat, li
         'R 为靶半径。圈外 10% 半径以内算边缘失误。其余失误中，沿目标方向与侧向分量的较小值达到较大值的一半算混合。首击用时从首次绘制算起，打偏后仍可能超时。浏览器测量无法断定设备或灵敏度问题。')}
       </details>
     </>}
-    <p className="text-xs text-slate-400">{t('Shot positions stay in memory for this round only.','落点仅留在本轮本机内存中。')}</p>
+    <p className="text-xs text-slate-400">{t('Unsaved paths disappear on exit or restart. Enable replay before starting each round.','未收藏的轨迹在退出或再练时清除。每轮开始前可选择开启回看。')}</p>
   </section>;
 }

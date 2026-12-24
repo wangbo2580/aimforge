@@ -74,6 +74,7 @@ function IncompleteResult({ result, onRestart, onBack }: Pick<ResultScreenProps,
 
 interface ResultScreenProps {
   firstShots?: FirstShot[];
+  clearPaths?:()=>void;
   fixedPreset?: boolean;
   result: TrainingResult;
   onRestart: () => void;
@@ -94,7 +95,7 @@ export default function ResultScreen({
 }
 
 function ResultScreenContent({
-  firstShots,
+  firstShots, clearPaths,
   fixedPreset,
   result,
   onRestart,
@@ -528,7 +529,8 @@ function ResultScreenContent({
 
         {/* Put the actionable next step before the detailed score breakdown. */}
         {result.trainingType === 'flicking' && firstShots && (
-          <FirstShotMap shots={firstShots} zh={locale === 'zh'} evidence={result.aimEvidence}
+          <FirstShotMap shots={firstShots} clearPaths={clearPaths}
+            profile={result.sensitivityProfile} mode={result.inputMode} engine={result.engineVersion} scoring={result.scoringVersion} zh={locale === 'zh'} evidence={result.aimEvidence}
             limit={result.config.targetLifetimeMs ?? 2000} factor={result.sensitivityFactor ?? 0}
             expired={result.expiredTargets ?? 0} onRepeat={onRestart} />
         )}
