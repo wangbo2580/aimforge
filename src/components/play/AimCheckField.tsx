@@ -9,7 +9,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
   const t=(a:string,b:string)=>zh?b:a;
   useEffect(()=>{
     const c=field.current!, ctx=c.getContext('2d')!;
-    let active=false, frame=0, start=0, last=0, x=480,y=220,hits=0,shots=0,delay=0,move=0,readyAt=0;
+    let active=false, frame=0, start=0, last=0, x=480,y=220,hits=0,shots=0,short=0,long=0,delay=0,move=0,readyAt=0;
     const track=stage.task==='tracking',timed=stage.task==='timing';
     function stop(success=false) {
       if(!active) return;
@@ -21,7 +21,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
         setNotice(zh?'该段未计入。请保持窗口可见、移动鼠标并完成本段。':'Round discarded. Keep this window active, move your mouse and finish the round.');
         return;
       }
-      done({...stage,attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
+      done({...stage,...(stage.task==='precision'?{short,long}:{}),attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
     }
     function movePointer(e:MouseEvent) {
       if(!active)return;
@@ -37,6 +37,12 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
       const now=performance.now();
       if(!active || e.button!==0 || track || now>=start+stage.seconds*1000 || now<readyAt)return;
       if (over(now))hits++;
+      else if(stage.task==='precision'){
+        const p=target(stage,shots,now-start);
+        const dx=p.x-480,dy=p.y-220;
+        const offset=((x-p.x)*dx+(y-p.y)*dy)/Math.hypot(dx,dy);
+        if(offset>p.radius)long++; else if(offset < -p.radius)short++;
+      }
       delay+=now-readyAt;shots++;
       if(stage.task!=='switch'){x=480;y=220;}
       readyAt=now+(timed?300+((shots*421)%670):0);
@@ -68,7 +74,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
     function lock(){
       if(document.pointerLockElement!==c){stop();return;}
       start=last=performance.now();readyAt=start+(timed?400:0);active=true;
-      hits=shots=move=delay=0;x=480;y=220;setNotice('');setRunning(true);frame=requestAnimationFrame(draw);
+      hits=shots=long=short=move=delay=0;x=480;y=220;setNotice('');setRunning(true);frame=requestAnimationFrame(draw);
     }
     const fail=()=>setNotice(zh?'请允许浏览器锁定鼠标后重试。':'Allow mouse capture in your browser and retry.');
     const abort=()=>stop();

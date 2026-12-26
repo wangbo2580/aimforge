@@ -1,7 +1,7 @@
 export type Task = 'precision' | 'micro' | 'wide' | 'tracking' | 'switch' | 'timing';
 export const tasks: Task[] = ['precision','micro','wide','tracking','switch','timing'];
 export type Stage = { task: Task; sens: number; seed: number; seconds: number };
-export type Sample = Stage & { hits: number; attempts: number; time: number; accuracy: number; pace: number };
+export type Sample = Stage & { hits: number; attempts: number; short?:number; long?:number; time: number; accuracy: number; pace: number };
 export function validSettings(dpi: number, sens: number) {
   return Number.isInteger(dpi) && dpi >= 100 && dpi <= 32000 && Number.isFinite(sens) && sens >= 0.05 && sens <= 20;
 }

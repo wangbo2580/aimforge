@@ -193,7 +193,9 @@ test('legal pages name Creem as Merchant of Record, keep PayPal only for earlier
   const refund = source('src/app/refund/page.tsx');
   assert.match(refund, /You can cancel Pro from the Account page/);
   assert.match(refund, /Taxes are\s+calculated and handled by Creem at checkout/);
-  assert.match(refund, /Last updated: November 28, 2026/);
+  assert.match(refund, /Last updated: December 26, 2026/);
+  assert.match(refund, /\$2\.99 diagnostic does not renew/);
+  assert.match(terms, /one-time purchase through Creem/);
 
   const privacy = source('src/app/privacy/page.tsx');
   assert.match(privacy, /We do not receive or store your full payment-card or bank-account details/);

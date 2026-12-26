@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptSample,course,nextStage,windowFor} from '../src/lib/diagnostic-course.ts';
+import {acceptSample,coaching,course,nextStage,windowFor} from '../src/lib/diagnostic-course.ts';
 import type {Sample} from '../src/lib/aim-check.ts';
 test('two five-setting blocks, correction, repeat, fresh transfer, independent baseline',()=>{
  const c=course(800,1);const history:Sample[]=[];
@@ -18,6 +18,14 @@ test('two five-setting blocks, correction, repeat, fresh transfer, independent b
  assert.notEqual(history[11].seed,history[12].seed);
  assert.equal(history[12].seed,history[13].seed);
  assert.equal(nextStage(c,history),null);
+});
+test('direction counts must fit within misses and change the correction cue',()=>{
+ const c=course(800,1),s={...c.stages[0],attempts:25,hits:17,time:330};
+ assert.equal(acceptSample(c,[],{...s,short:9}),null);
+ assert.equal(acceptSample(c,[],{...s,long:-1}),null);
+ assert.match(coaching([acceptSample(c,[],{...s,long:6})!]),/Brake/);
+ assert.match(coaching([acceptSample(c,[],{...s,short:6})!]),/Finish/);
+ assert.match(coaching([acceptSample(c,[],{...s,short:3,long:3})!]),/direct line/);
 });
 test('full 7-day retest window even after day 30; invalid dates fail closed',()=>{
  const paid='2026-01-01T12:00:00Z',finished='2026-01-31T11:59:59Z';

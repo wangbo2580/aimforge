@@ -10,10 +10,10 @@ export function grantFromCheckout(row:DiagnosticRow, c:Data, mode:'prod'|'test')
   if(row.mode!==mode || !expected.includes(String(c.mode)) ||
      (order.mode!=null && !expected.includes(String(order.mode))) ||
      !row.checkout_id || c.id!==row.checkout_id || c.request_id!==row.id ||
-     c.status!=='completed' || c.subscription || order.subscription || order.type==='recurring' ||
+     c.status!=='completed' || c.subscription || order.subscription || order.type!=='onetime' ||
      meta.userId!==row.user_id || meta.orderId!==row.id || meta.sku!==sku ||
      id(c.product)!==row.product_id || id(order.product)!==row.product_id ||
-     order.status!=='paid' || order.amount!==cents || order.currency!=='USD' ||
+     order.status!=='paid' || order.amount!==cents || order.amount_paid!==cents || order.amount_due!==cents || order.currency!=='USD' ||
      (c.units!=null && c.units!==1) || (order.discount!=null && order.discount!==0) ||
      typeof order.id!=='string'||!order.id|| typeof txn!=='string'||!txn ||
      (row.provider_order && row.provider_order!==order.id) || (row.transaction_id && row.transaction_id!==txn))

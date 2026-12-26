@@ -24,12 +24,12 @@ export default function RefundPolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Refund Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: November 28, 2026</p>
+            <p className="text-gray-400">Last updated: December 26, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. Scope">
               <p>
-                This policy applies to CS2 Practice Pro subscriptions purchased through Creem, our Merchant of
+                This policy applies to one-time aim checks and CS2 Practice Pro subscriptions purchased through Creem, our Merchant of
                 Record, and to earlier subscriptions that were purchased through PayPal. It should be read
                 together with our{' '}
                 <Link href="/terms" className="text-blue-400 hover:underline">Terms of Service</Link>.
@@ -37,6 +37,7 @@ export default function RefundPolicyPage() {
               </p>
             </Section>
 
+            <Section title="One-time aim checks"><p>The $2.99 diagnostic does not renew. Contact us below for a duplicate charge, wrong amount, unauthorized payment or a technical failure that prevents delivery. We will review the order and restore access or refund as appropriate. A result recommending your original sensitivity is a valid report. Full refunds end access to the check. Mandatory consumer rights remain unaffected.</p></Section>
             <Section title="2. Cancelling a subscription">
               <p>
                 You can cancel Pro from the Account page (through the Creem customer portal, or directly for an
