@@ -353,9 +353,9 @@ export default function PlayClient() {
                 </p>
                 <h2 className="mt-1 text-2xl font-bold text-white">{text('Train for a role, not just a score', '按位置训练，不只是追求分数')}</h2>
               </div>
-              <p className="max-w-xl text-sm text-gray-400">
-                These routines answer the early feedback asking for more drills and pro routines.
-              </p>
+              <Link href="/play/adaptive-aim-training" className="font-semibold text-blue-300 underline underline-offset-4">
+                {text('Find your weaker drill · Adaptive aim training →','找出薄弱动作 · 自适应瞄准训练 →')}
+              </Link>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {proRoutines.map((routine) => (

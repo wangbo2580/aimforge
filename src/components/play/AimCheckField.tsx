@@ -1,8 +1,9 @@
 'use client';
 import { useRef, useState, useEffect } from 'react';
-import {target, type Stage, type Sample} from '@/lib/aim-check';
+import {target, type Stage} from '@/lib/aim-check';
+import {recoveryCounter,type Run} from '@/lib/adaptive-practice';
 
-export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;done:(s:Sample)=>void}) {
+export default function AimCheckField({stage,zh,done,adaptive=false,label,canStart}:{stage:Stage;zh:boolean;done:(s:Run)=>void;adaptive?:boolean;label?:string;canStart?:()=>boolean}) {
   const field=useRef<HTMLCanvasElement>(null);
   const [notice,setNotice]=useState('');
   const [running,setRunning]=useState(false);
@@ -11,6 +12,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
     const c=field.current!, ctx=c.getContext('2d')!;
     let active=false, frame=0, start=0, last=0, x=480,y=220,hits=0,shots=0,short=0,long=0,delay=0,move=0,readyAt=0;
     const track=stage.task==='tracking',timed=stage.task==='timing';
+    let recovery=recoveryCounter();
     function stop(success=false) {
       if(!active) return;
       active=false;cancelAnimationFrame(frame);
@@ -21,7 +23,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
         setNotice(zh?'该段未计入。请保持窗口可见、移动鼠标并完成本段。':'Round discarded. Keep this window active, move your mouse and finish the round.');
         return;
       }
-      done({...stage,...(stage.task==='precision'?{short,long}:{}),attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
+      done({...stage,...(track&&adaptive?{recovery:recovery.read()}:{}),...(stage.task==='precision'?{short,long}:{}),attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
     }
     function movePointer(e:MouseEvent) {
       if(!active)return;
@@ -53,7 +55,9 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
       const ms=now-start;
       if(ms>=stage.seconds*1000){stop(true);return;}
       if(track && now>last){
-        shots+=now-last;if(over(now))hits+=now-last;
+        const on=over(now);
+        if(adaptive)recovery.tick(on,now-last);
+        shots+=now-last;if(on)hits+=now-last;
       }
       last=now;
       ctx.fillStyle='#071221';ctx.fillRect(0,0,960,440);
@@ -73,6 +77,7 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
     }
     function lock(){
       if(document.pointerLockElement!==c){stop();return;}
+      recovery=recoveryCounter();
       start=last=performance.now();readyAt=start+(timed?400:0);active=true;
       hits=shots=long=short=move=delay=0;x=480;y=220;setNotice('');setRunning(true);frame=requestAnimationFrame(draw);
     }
@@ -94,18 +99,19 @@ export default function AimCheckField({stage,zh,done}:{stage:Stage;zh:boolean;do
       window.removeEventListener('blur',abort);window.removeEventListener('resize',abort);
       if(document.pointerLockElement===c)document.exitPointerLock();
     };
-  },[stage,done,zh]);
+  },[stage,done,zh,adaptive]);
   return <>
     <div className="relative my-4 overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
       <canvas ref={field} width={960} height={440} className="block w-full" aria-label={t('Mouse control test','鼠标控制测试')}/>
       {!running && <div className="absolute inset-0 grid place-items-center">
         <button className="rounded-lg bg-blue-600 px-6 py-3 font-bold hover:bg-blue-500" onClick={async()=>{
+          if(canStart && !canStart())return;
           try{
             const c=field.current!;
             c.scrollIntoView({block:'center'});
             await c.requestPointerLock();
           }catch{setNotice(t('Use a desktop browser and allow pointer lock.','请使用桌面浏览器并允许锁定鼠标。'))}
-        }}>{t('Start round','开始本轮')} · {stage.seconds}s</button>
+        }}>{label||t('Start round','开始本轮')} · {stage.seconds}s</button>
       </div>}
     </div>
     <p role="status" className={notice?'text-orange-300':'text-slate-400'}>{notice || t('Esc discards this round. Keep the window size and DPI fixed.','Esc 可放弃本轮。保持窗口尺寸与 DPI 不变。')}</p>

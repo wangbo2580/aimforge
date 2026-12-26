@@ -1,0 +1,104 @@
+[
+  [
+    [
+      "Which movement should I practice before my next match?",
+      "You can land a wide flick and still lose an opponent after a tiny change of direction. A single score can hide that distinction. Pick the role closest to the movement that felt difficult in your last game. Make two short measurements with one mouse setup. The trainer compares each result with a practice goal and queues a follow-up drill. You can start that drill immediately, without an account. If you have time for just one correction, use the first two runs to decide where to spend it.",
+      "The pair is important. Imagine missing the first shot when stepping through a doorway. Perhaps you have trouble finishing a movement that starts near the target. Perhaps the movement is fine until you need to cross a larger gap. The rifle pair separates those distances. If you instead lose the second opponent when the first one falls, start with transfer. That pair separates a discrete change of target from following one continuously. None of these exercises can tell you whether you chose a safe angle in a match."
+    ],
+    [
+      "Set up a repeatable baseline",
+      "Use a desktop browser and a mouse. Set your hardware to the DPI you actually play with, then enter that number and your current CS2 sensitivity. The DPI box records your choice. It cannot read a mouse profile or change a hardware button. The white cross moves by a fraction of the relative mouse movement reported by the browser, scaled by your entered sensitivity. The field measures 960 by 440 logical units and scales to fit the page. Do not treat a distance across your monitor as a calibrated in-game turn.",
+      "Write down the window dimensions and pixel ratio printed beside the role. The trainer checks these numbers before a round. A browser zoom change, a docked developer panel or a different monitor can change them. Restore the original window if prompted. Even a matching display cannot prove that your mouse polling rate, operating system settings, physical DPI or grip stayed the same. If you change hardware, start a fresh baseline instead of interpreting two different setups as a week of progress.",
+      "Choose the free baseline and press Start round. Your browser should capture the mouse. The white cross is yours, the circle is the target and the shrinking blue strip shows how much time remains. Each round runs for twenty seconds. A click advances the click drills even when it misses, so an extra correction shot counts against the next target. Try to make one deliberate click per appearance. Practice moving the cross before shooting if your first few attempts feel unfamiliar."
+    ],
+    [
+      "Rifle entry and small corrections",
+      "The first rifle drill starts the cross near a small circle. Try moving just far enough to put the center of the cross inside it. Many practice routines emphasize how quickly the hand starts. Here you can also pay attention to the end of the movement. If you frequently notice the cross pass through the circle before the click, reduce the final movement on the next pass. Keep sensitivity unchanged while you test that specific correction.",
+      "The second drill places a target farther from center. The cross resets after every attempt in both rifle rounds. This makes it easier to separate a short finish from a longer single movement. Look at hits, total clicks and hits per minute together. If you improve accuracy by taking twice as long to shoot, you have learned something about control at that pace. You still need to test whether the same control survives at your normal pace. Use the dedicated first-shot exercise below if you need to inspect individual attempts."
+    ],
+    [
+      "AWP practice and waiting for the target",
+      "Choose the AWP pair when your biggest question is how to stop a long movement. The wide drill alternates sides. Begin braking while the circle is still ahead of your cross. On the next attempt, check whether you can stop without a second sweep back across the circle. The field does not simulate scope magnification, weapon accuracy, movement penalties or the interval between actual rifle shots. It gives you a repeatable place to change the timing of your hand.",
+      "The timing drill introduces a wait before each target. Clicks before the circle appears do not earn a hit or advance the sequence. Its displayed time starts when a target becomes available. Practice waiting for that visual cue instead of learning a rhythm from your last few shots. Avoid comparing the raw number of hits here with the wide drill. Waiting consumes part of the same twenty seconds. Compare the timing drill with its own retest, especially if you feel more patient but see fewer total attempts."
+    ],
+    [
+      "Target switching and tracking recovery",
+      "The switch drill keeps your cross where the previous shot ended. A miss can leave you in an awkward starting position for the next movement. Use the first few targets to notice where you finish, then try to keep your stops controlled on both sides. Do not pull back to the middle after every click. That extra movement takes time and changes the problem you are trying to practice. This drill does not model recoil or a spray pattern.",
+      "For the moving target, follow the circle without clicking. Time on target uses the portion of observed movement time during which the cross sits within the circle. You can see contact when its color changes. Watch the curve ahead of your cross. If the target changes direction while you are still moving the other way, first match the new direction, then close the remaining distance. Trying to catch up in a single large flick may leave you chasing a second correction.",
+      "Recovery starts only after your first contact. A continuous gap of at least one hundred milliseconds outside the target counts as a loss. Shorter gaps still reduce coverage but are excluded from the recovery count. The first frame back inside ends the gap. The mean includes only completed returns. A loss that continues into the end of the round remains visible as a loss without a return. If you never touch the target, zero losses tell you nothing about recovery. Read the coverage first.",
+      "For example, imagine losing contact for 140 milliseconds, finding the target, losing it again for 260 milliseconds, returning and finally finishing outside for 400 milliseconds. You would see three losses, two returns and a mean recovery time of 200 milliseconds. Reporting just that average would hide the unresolved final loss. If the next attempt shows a shorter mean but more unfinished losses, inspect the separate numbers before deciding that recovery improved. These are frame-based estimates. Small differences can reflect frame timing."
+    ],
+    [
+      "How the next drill is chosen",
+      "For each task the trainer uses your latest accepted result. It subtracts a practice goal of 75 percent for clicks or 55 percent for tracking. The smaller margin comes first, with role order breaking ties. These goals are simple scheduling choices. They do not estimate your rank or compare you with other players. If you exceed both goals, the lower margin still gives you a maintenance drill. A small difference is a reason to try an exercise, not evidence of a persistent weakness.",
+      "Suppose you hit sixteen of twenty switch targets and spend forty percent of the measured tracking time inside the circle. Your margins are five points above and fifteen points below the respective goals. Tracking comes next. Raise coverage to sixty-five percent and its margin becomes positive ten. The switch result is now the lower margin, so you get a switch round. Practice updates the recommendation without replacing your original two measurements. The moving path repeats, so increasing familiarity can contribute to a better score.",
+      "A click round needs ten attempts, and tracking needs at least nineteen seconds of sampled time. The field also requires movement. If you fall short, repeat that task. Do not fill the last few seconds with arbitrary clicks to meet the threshold. A barely qualifying run can still be noisy. For example, one extra hit in ten attempts changes accuracy by ten percentage points. Keep the same pace and use another set before drawing a conclusion from that difference."
+    ],
+    [
+      "Resume tomorrow and retest on day seven",
+      "The day you finish both baseline tasks is day one. The cycle follows UTC dates. Complete a focus round right away. If you are using Pro and want to return, choose Save this cycle on a private browser. The save contains the role, settings, display check, start time and round summaries. It contains no mouse path. You have one save in this browser, and replacing it requires confirmation. Save again after further practice. Exiting the session clears the active view but leaves a saved cycle available.",
+      "On the next date, restore your original setup and choose Resume saved cycle. The lower margin from your latest attempts determines what comes first. You can miss a day without inventing a completed session. From the seventh UTC date onward, the next two tasks use the original order, durations, sensitivity and target sequence. You do not need six consecutive logins. Save after the first retest if you need to leave before the second. The final view puts each task beside its own baseline.",
+      "A change smaller than three percentage points is labeled as no clear change. For click tasks, higher accuracy with lower hits per minute, or the reverse, is marked as a tradeoff when the accuracy change reaches that threshold. Higher and lower describe these runs only. They are not a statistical test. If the tasks disagree, repeat the same role next cycle and choose one adjustment to isolate. If both were comfortable, a different role gives you a fresh pair. Keep the original sensitivity until you deliberately start a separate settings comparison."
+    ],
+    [
+      "If capture, saving or the comparison fails",
+      "Press Escape to discard a round. Switching windows, resizing or a frame gap over a quarter of a second can also interrupt measurement. Close a busy background tab, return to the same window dimensions and try again. If mouse capture is unavailable on a phone, use this page to choose the role and return with a desktop mouse. A finger swipe is not a comparable measurement. You can still read the exercises without granting capture.",
+      "If storage is blocked, finish in the current tab and note both results before leaving. A device save is separate from your account history and the existing seven-day plan. Another Pro user of the same browser could open that save, so delete it on a shared computer. Clearing site data removes local progress. Do not assume an account login on another computer will restore this cycle. For a different question, such as whether a sensitivity change helps, use the comparison tool below with one candidate at a time."
+    ]
+  ],
+  [
+    [
+      "开局前该练哪个动作",
+      "如果你上一局经常在门口遇到对手时打偏，先回忆一个具体瞬间。看到对手时，准星是否已经停在附近？如果只差很小一段距离，却要来回修正才能停稳，可以先做步枪入点。如果需要把准星从屏幕一侧迅速移到另一侧，到了目标附近又容易滑过去，可以选远甩。如果第一下能碰到目标，对手一变向就跟丢，适合先做转移跟枪。这里的角色决定练习组合，不能根据一次成绩判断你适合在队伍里打哪个位置。",
+      "每个组合各有两个项目，每项二十秒。第一次先按正常节奏完成两项，观察哪一步最容易出错。系统会根据两次实际结果安排一次专项练习。第一次来访就可以看到自己的数据，直接开始复练。你可以在一局比赛前只做完这一组，也可以在之后的练习里继续检查同一个动作。没有必要为了得到一条建议，先把所有角色都打一遍。",
+      "如果你说不清自己的问题，试着把失误分成两个环节。先问自己能不能顺利把准星移到对手身上，再问自己准星到了以后能不能继续跟住。第一个问题更适合通过单击练习来观察，第二个问题需要看持续在靶时间。即使两者都会影响一局比赛的结果，把它们分开测量，也比只看一个总分更容易决定下一轮具体要改什么。"
+    ],
+    [
+      "让今天和下周的成绩可以对照",
+      "请使用桌面浏览器和鼠标。先在鼠标软件里确认当前启用的 DPI 档位，再填写平时使用的 CS2 灵敏度。网页无法读取鼠标的硬件档位，填写数字也不会改变设备设置。比如鼠标当前实际是八百 DPI，误填成一千六百，网页保存的记录就会与实际设备不符。后续照着记录把鼠标调到一千六百，即使网页上的数字完全相同，两次操作的条件也已经变化。",
+      "画布使用宽九百六十、高四百四十的逻辑坐标，再按页面可用宽度缩放。白色准星的位移取决于浏览器报告的相对移动量和输入的灵敏度。这个练习可以帮助你在同一浏览器里重复动作。仅凭屏幕上移动了几厘米，无法推断游戏里人物实际转了多少度。页面也不会直接修改你的游戏配置。需要专门比较灵敏度时，可以另开一次双档对照，避免把练习熟悉程度和参数变化同时混进结果里。",
+      "准备测量之后，画布上方会显示原始窗口的宽度、高度和设备像素比。请记下这几个数字。更换显示器、打开停靠在侧边的开发工具、改变网页缩放比例，都可能让窗口检查无法通过。遇到提示时先还原布局，再点开始。即使数字能够对上，系统也无法替你确认鼠标垫阻力、握法、系统加速度或者鼠标回报率有没有变化。更换整套设备之后，建议另起一个周期。"
+    ],
+    [
+      "怎样完成一段有效测量",
+      "选择角色、确认参数，点击准备，再在画布中开始本轮。允许浏览器锁定鼠标之后，白色十字就是你控制的准星。圆靶随着接触状态改变颜色，顶部蓝色时间条会逐渐缩短。移动目光时优先看圆靶和下一步要停的位置。时间条只用来判断本轮是否接近结束，反复抬头确认剩余时间可能打乱本来的节奏。",
+      "点击类项目里，每次有效单击都会推进到下一个目标，点偏也一样。因此发现自己打偏时，不要立即在同一个位置补第二枪。等看清新圆靶的位置再继续。每轮至少需要十次有效尝试，跟枪则需要采到至少十九秒的观察时间。画布还要收到真实的移动输入。低于要求时会提示重做，不会把这段当成有效基线，也不会据此调整下一项任务。",
+      "刚好达到最低次数仍然可能有很大的偶然性。举例来说，十次尝试中打中七次，命中率是百分之七十。只要多命中一次，就会变成百分之八十。换成四十次尝试，多命中一次只改变二点五个百分点。看到百分比有变化时，先对照分母，再看自己是不是一直用相近的节奏出手。临近结束时随意连点虽然能增加次数，却让这次练习失去参考价值。"
+    ],
+    [
+      "步枪手怎样分开练微调和首击",
+      "步枪组合第一段把小圆靶放在初始位置附近。每次单击之后，准星都会回到中心。先判断移动的方向，然后用一次短动作尽量停在圆内。如果经常觉得十字已经划过小圆，但手指按下去时又出了边界，下一轮可以只改变最后一小段的速度。保持起手节奏和灵敏度不变，这样更容易观察最后的减速是否有帮助。",
+      "第二段的圆靶离中心更远。可以注意自己是否总在接近目标时急着点击，还是经常把准星移过头，再向相反方向拉回来。这里显示的是整轮命中、平均用时与每分钟命中数。汇总值无法直接告诉你某一枪究竟偏向哪边。想核对单次偏差时，可以使用页尾的首击练习，结合自己实际看到的落点再决定怎么改。",
+      "假设第一段你刻意放慢动作，命中比例上升，但每分钟命中数下降。这个结果说明在当前节奏下你能控制住更多尝试。要了解能否在原来的节奏保持同样精度，下一次应逐渐恢复平时速度再观察。如果在恢复速度后原来的问题又出现，就继续练停点。不要只为了让两项数字都好看，同时更换灵敏度、坐姿和设备。"
+    ],
+    [
+      "AWP 远甩和等靶时机怎么练",
+      "远甩练习会交替在左右两侧出靶。刚开始可以先关注视线有没有提前落到目标上，然后在接近目标时减速。准星停下来之后再按键。如果常在远端多拉一截，试着稍早减速，观察是否还需要再往回拉一次。这个动作只用于练习长距离移动后的停止，不会还原开镜倍率、枪械精度、移动惩罚和两次实际射击之间的间隔。",
+      "另一段会在每次出靶前加入等待。圆靶出现前的点击不会计为有效尝试，也不会让下一个目标提前出现。用时从该目标可操作的时刻开始计算。训练时可以先让手停住，看见目标后再发力。两段的总时长相同，但等待会消耗其中一部分时间，所以不要直接拿等靶和远甩的总命中次数判断哪一种更好。复测时把等靶成绩与最初的等靶成绩单独对照。"
+    ],
+    [
+      "连续切靶和跟枪恢复有什么区别",
+      "切靶时，准星会留在上一枪的结束位置。如果上一枪偏到了外侧，下一段需要移动的距离也可能发生变化。可以先观察自己在左右两侧的停止方式是否一致。打完一枪后如果习惯把准星拉回中心，再向另一边移动，就多做了一次调整。试着让视线直接转到新圆靶，从刚才的落点继续移动。这里没有模拟后坐力和压枪轨迹。",
+      "进入移动圆靶后无需点击，也不用一直按住鼠标。这个专项根据采样时准星是否在圆内来估计在靶时间。请不要把它直接和需要按住鼠标的其他跟枪模式合并统计。目标改变方向时，先让手的移动方向和圆靶一致，再逐渐缩小距离。如果每次跟丢都用一次大幅甩动来追赶，可能刚追上就从另一边划出去，需要接着做第二次修正。",
+      "系统只有在准星第一次碰到目标之后才开始计算跟丢。连续离开圆靶至少一百毫秒算一次，重新进入圆内就结束这段间隔。更短的离开仍会减少在靶时间，但不会单独算成一次跟丢。假如整轮都没碰到过目标，跟丢次数也可能是零。先看实际覆盖，再结合跟丢次数理解结果，才能区分一直跟得很稳和从未建立有效接触。",
+      "举个演算例子。第一次离开一百四十毫秒后找回，第二次离开二百六十毫秒后再次找回，最后一次离开四百毫秒时本轮刚好结束。结果是三次跟丢、两次恢复。平均恢复用时只把已经完成的两次相加，再除以二，得到二百毫秒。最后那次没有完成，不能按零毫秒计算。完全没有找回时，结果里会直接提示没有有效恢复时间。采样依赖浏览器渲染帧，几毫秒的差别不宜过度解读。"
+    ],
+    [
+      "为什么这次推荐的弱项和上次不同",
+      "每个项目都使用最近一次合格结果来安排练习。点击项目的参考线是百分之七十五，跟枪覆盖的参考线是百分之五十五。用实际百分比减去各自的参考线，差值较小的项目排在前面。相同时按角色组合原有的顺序选择。两条参考线仅供安排练习，没有对应的段位和全服排名。即使两个项目都超过参考线，也能选出一个适合继续保持的动作。",
+      "例如切靶二十次命中十六次，命中率为百分之八十，比参考线高五个百分点。跟枪覆盖百分之四十，比参考线低十五个百分点。此时建议先练跟枪。如果下一段覆盖提高到百分之六十五，差值就变成正十个百分点，原来高五个百分点的切靶会排到前面。最初两项基线仍然保留，第七天复测不会拿中途练得最好的一次替代原始记录。",
+      "有时你会连续几次看到同一项推荐。先核对这项成绩与另一项的差距，再看练习是否只改变了一个动作。跟枪的移动路线会重复，逐渐熟悉弯道也可能让成绩上升。假如希望知道这种控制能否用在不熟悉的轨迹上，可以另开常规跟枪训练，换一条路线做独立观察，不把两套条件下的数字直接拼成同一条进步曲线。"
+    ],
+    [
+      "次日续练和第七天复测",
+      "完成两段基线的那一天记为第一天，日期按协调世界时计算。当天就可以点击专项按钮继续练习。需要跨日继续的 Pro 用户，可以在私人设备上主动保存本周期。保存内容包括角色、输入参数、窗口条件、开始时间和各轮统计，不含鼠标移动轨迹。这个浏览器只有一个本机存档，替换已有记录需要确认。完成更多练习之后，请再次保存最新进度。",
+      "第二天打开本页，选择继续本机周期，核对屏幕条件和硬件设置，再从上一次留下的相对弱项开始。中间有一天没有练习也能继续，系统不会为了填满日历而生成一条训练记录。从第七个日期起，接下来的两段会恢复最初的顺序、目标序列、时长与灵敏度。无需连续登录六次。如果只完成第一项复测就要离开，可以先保存，再回来完成另一项。",
+      "复盘时，每一项都与同一项目的初始测量相比。准确率变化小于三个百分点，显示无明显变化。超过或刚好达到这个幅度时，如果点击命中比例提高而每分钟命中数减少，或者反过来，就提示速度和精度存在冲突。标记本次较高或较低只描述这两段结果，不代表已经通过统计检验。两个项目方向不同，可以在下个周期保留这个角色，只修改一个动作重新验证。"
+    ],
+    [
+      "遇到中断或无法保存怎么办",
+      "按退出键可以丢弃正在进行的一段。切换窗口、改变窗口大小或者相邻画面间隔超过四分之一秒，也会让测量中断。先关闭占用较高的后台页面，恢复之前的窗口尺寸，再重试同一段。手机无法锁定鼠标时，可以先阅读动作说明，回到桌面设备再测。手指滑动和实体鼠标的输入条件不同，不能用一次滑动代替桌面的复测结果。",
+      "浏览器禁止保存时，当前页面内仍可完成练习。离开前手动记下两项成绩和实际参数。本机周期与原有七日计划、账户历史分别保存，换一台电脑登录不会自动得到这里的记录。共用设备上的其他使用者可能看到本机存档，退出当前练习不会删除已保存的副本。需要清除时，请同时删除浏览器存档并退出本轮，再确认下一次打开时不再显示旧进度。"
+    ]
+  ]
+]
