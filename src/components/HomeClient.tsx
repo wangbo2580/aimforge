@@ -119,6 +119,10 @@ export default function HomeClient() {
             >
               {t('home_drills_cta')}
             </Link>
+            <div className="mt-4 flex flex-wrap justify-center gap-5 text-sm font-semibold text-sky-300">
+              <Link href="/play/aim-assessment">{zh?'六项瞄准检测':'Check six aim skills'}</Link>
+              <Link href="/tools/sensitivity-finder">{zh?'免费对照两档灵敏度':'Compare two sensitivities'}</Link>
+            </div>
             <AdsterraAdSlot slotId="home_after_drills" />
             <p className="mx-auto mt-4 max-w-xl text-sm text-gray-500">
               {zh ? (

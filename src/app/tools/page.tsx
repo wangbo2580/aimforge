@@ -9,6 +9,17 @@ export const metadata: Metadata = {
 };
 
 const categories = [
+  {title:"From rounds to practice",description:"Check a recording or work on one skill.",tools:[{"href": "/tools/demo-analyzer", "title": "CS2 Demo Header & Round Review", "description": "Check the map and build of a supported local .dem file, then mark the rounds you want to review.", "icon": "\u25ce", "tag": "Practice"},{"href": "/maps/utility", "title": "CS2 Utility Practice Log", "description": "Choose a location on Mirage or Dust 2 and record five throws in a private practice map.", "icon": "\u25ce", "tag": "Practice"},{"href": "/play/counter-strafe", "title": "CS2 Counter-Strafe Timing Check", "description": "Measure the interval from releasing your movement keys to clicking. Use a desktop keyboard and mouse.", "icon": "\u25ce", "tag": "Practice"},{"href": "/play/spray-control", "title": "CS2 Spray Control Practice", "description": "Practice a short pull and sideways correction with a repeatable browser movement exercise.", "icon": "\u25ce", "tag": "Practice"}]},
+  {
+    title: 'Test your settings',
+    description: 'Try one change at a time, then repeat the same movement.',
+    tools: [
+      {href:'/tools/cm360',title:'CS2 cm/360',description:'Check your mouse distance with a ruler and convert it back to CS2.',icon:'↔',tag:'Calibration'},
+      {href:'/tools/pro-settings-compare',title:'Compare pro settings',description:'Match eDPI at your own hardware settings.',icon:'◎',tag:'Compare'},
+      {href:'/tools/sensitivity-finder',title:'Sensitivity Finder',description:'Two blind rounds at your own DPI.',icon:'◎',tag:'Free comparison'},
+      {href:'/play/aim-assessment',title:'Aim Assessment',description:'Check six different movements.',icon:'↗',tag:'2 minutes'},
+    ],
+  },
   {
     title: 'Map knowledge and game practice',
     description: 'Learn positions, check recall and choose creator-linked maps with explicit compatibility limits.',

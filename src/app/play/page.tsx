@@ -101,6 +101,8 @@ export default function PlayPage() {
 
       <article className="border-t border-gray-800 bg-gray-950 px-4 py-16">
         <div className="container mx-auto max-w-3xl space-y-10 text-gray-300">
+          <nav className="flex flex-wrap gap-6 text-blue-300 underline"><Link href="/play/aim-assessment">Six-skill aim assessment</Link><Link href="/tools/sensitivity-finder">Compare sensitivities</Link></nav>
+<nav className="my-5 flex flex-wrap gap-4 text-blue-300 underline"><Link href="/tools/demo-analyzer">CS2 Demo Header & Round Review</Link><Link href="/maps/utility">CS2 Utility Practice Log</Link><Link href="/play/counter-strafe">CS2 Counter-Strafe Timing Check</Link><Link href="/play/spray-control">CS2 Spray Control Practice</Link></nav>
           {/* Answers sit below the trainer and warm-up card on purpose. */}
           <section aria-labelledby="pick-weakness">
             <h2 id="pick-weakness" className="mb-3 text-3xl font-bold text-white">

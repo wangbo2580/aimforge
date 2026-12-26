@@ -340,6 +340,7 @@ zoom_sensitivity_ratio_mouse "${player.zoomSensitivity}"`}
             </ul>
           </nav>
         )}
+        <a className="container mx-auto mb-5 block max-w-4xl text-blue-300 underline" href={`/tools/pro-settings-compare?player=${player.slug}`}>Compare {player.name} at my DPI →</a>
         <ProPlayerDetailContent player={player} similarPlayers={similarPlayers} />
       </main>
     </div>

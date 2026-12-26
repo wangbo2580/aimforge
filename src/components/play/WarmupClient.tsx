@@ -169,7 +169,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const [showSettings, setShowSettings] = useState(false);
   const [aiDiagnosis, setAiDiagnosis] = useState<AimCoachDiagnosis | null>(null);
   const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
-  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'shared' | 'error'>('idle');
   const [stepReviewResult, setStepReviewResult] = useState<TrainingResult | null>(null);
   const [selectedRole, setSelectedRole] = useState<CoachRole>('rifler');
   const [pendingSensitivityProfile, setPendingSensitivityProfile] = useState<SensitivityProfile | null>(null);
@@ -291,6 +291,31 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
       });
     }
   }, [routine.id, routine.label, sensitivityProfile, trainingHistory.length]);
+
+  // Keep the existing review/redo flow on full-length and role routines.
+  useEffect(() => {
+    if (!isQuickRoutine || isFinished || !stepReviewResult || activeIndex !== routineSteps.length - 1
+      || results.length !== routineSteps.length || finishRecordedRef.current) return;
+    trackEvent('last_step_done', { routine_id: routine.id, flow_version: 3 });
+    finishWarmup();
+  }, [activeIndex, finishWarmup, isFinished, isQuickRoutine, results.length, routine.id, routineSteps.length, stepReviewResult]);
+
+  const resultPanel = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = resultPanel.current;
+    if (!isFinished || !heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'center' });
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.5) {
+        observer.disconnect();
+        trackEvent('diagnosis_visible', { routine_id: routine.id, flow_version: 3 });
+      }
+    }, { threshold: 0.5 });
+    observer.observe(heading);
+    return () => observer.disconnect();
+  }, [isFinished, routine.id]);
 
   const continueRoutine = useCallback(() => {
     setStepReviewResult(null);
@@ -463,14 +488,17 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     });
   };
 
+  const sharePath = isQuickRoutine ? '/play/quick-warmup'
+    : routine.id === 'rifle-entry-routine' ? '/play/routines/rifle-entry'
+    : routine.id === 'awp-flick-routine' ? '/play/routines/awp-flick'
+    : routine.id === 'spray-transfer-routine' ? '/play/routines/spray-transfer'
+    : '/play/warmup';
   const handleShareSummary = async () => {
     setShareStatus('idle');
     const text = [
       `CS2 Practice ${routine.label}`,
       `Avg accuracy: ${summary.avgAccuracy.toFixed(1)}%`,
-      `Weakest signal: ${summary.weakModeLabel}`,
-      `AI Coach: ${aiDiagnosis?.headline ?? summary.recommendation}`,
-      'https://www.cs2practice.com/play/warmup',
+      `https://www.cs2practice.com${sharePath}`,
     ].join('\n');
 
     trackEvent('warmup_share_click', {
@@ -484,10 +512,10 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
           title: 'CS2 Practice warm-up',
           text,
         });
-        setShareStatus('copied');
+        setShareStatus('shared');
         return;
-      } catch {
-        // Fall back to clipboard when the share sheet is cancelled or unavailable.
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
       }
     }
 
@@ -520,13 +548,13 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     context.fillText('Average accuracy', 78, 295);
     context.fillStyle = '#ffffff';
     context.font = '700 42px Arial';
-    context.fillText(`Weakest signal: ${summary.weakModeLabel}`, 70, 390);
+    context.fillText(routine.label, 70, 390);
     context.font = '400 28px Arial';
     context.fillStyle = '#cbd5e1';
-    context.fillText(aiDiagnosis?.headline ?? summary.recommendation, 70, 450, 1040);
+    context.fillText('Try the same routine with your own settings.', 70, 450, 1040);
     context.fillStyle = '#60a5fa';
     context.font = '700 26px Arial';
-    context.fillText('cs2practice.com/play/warmup', 70, 565);
+    context.fillText(`cs2practice.com${sharePath}`, 70, 565);
 
     const link = document.createElement('a');
     link.href = canvas.toDataURL('image/png');
@@ -562,11 +590,15 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             <Link href="/play" className="text-sm text-gray-400 transition-colors hover:text-white">
               {text('Back to training', '返回训练')}
             </Link>
-            <h1 className="mt-3 text-4xl font-black text-white">{text('Warm-up complete', '热身完成')}</h1>
+            <h1 ref={resultPanel} tabIndex={-1} className="mt-3 text-4xl font-black text-white">{text('Warm-up complete', '热身完成')}</h1>
             <p className="mt-3 max-w-2xl text-gray-400">
-              AI Coach turns this from a score screen into a next-step plan: what felt solid,
-              what looked weak, and what to repeat before queueing.
+              {text('Check one signal, then repeat it or compare settings.', '查看本轮信号，选择复练或对照设置。')}
             </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link onNavigate={repeatFocus} href={`/play/${summary.weakMode}`} className="rounded-lg bg-blue-600 px-4 py-3 font-bold text-white">{text('Practice again', '免费复练')} · {summary.weakModeLabel}</Link>
+              <Link href="/tools/sensitivity-finder" className="rounded-lg border border-blue-500 px-4 py-3 text-blue-200">{text('Compare two settings free', '免费对照两档设置')}</Link>
+              <Link href="/play/aim-assessment" className="rounded-lg border border-gray-600 px-4 py-3">{text('Check all six skills', '六项检测')}</Link>
+            </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-4">
@@ -758,7 +790,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
               </p>
               <h2 className="mt-2 text-xl font-bold text-white">Share today&apos;s warm-up</h2>
               <p className="mt-2 text-sm text-gray-400">
-                Use this for lightweight growth before adding public leaderboards.
+                {text('Only your routine, average accuracy and a link are shared. Your weak spots and coach notes stay private.', '只分享训练项目、平均准确率和链接，不包含弱项或教练建议。')}
               </p>
               <div className="mt-4 grid gap-2">
                 <button
@@ -766,7 +798,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   onClick={handleShareSummary}
                   className="rounded-lg bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
                 >
-                  {shareStatus === 'copied' ? 'Summary copied' : 'Share / copy summary'}
+                  {shareStatus === 'shared' ? text('Shared', '已分享') : shareStatus === 'copied' ? text('Summary copied', '已复制') : text('Share / copy summary', '分享或复制结果')}
                 </button>
                 {shareStatus === 'error' && (
                   <p className="text-xs text-red-300">Could not copy the summary in this browser.</p>
@@ -961,7 +993,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                         Step {activeIndex + 1}/{routineSteps.length} complete
                       </p>
                       <h2 className="mt-2 text-3xl font-black text-white">{activeStep.name}</h2>
-                      <p className="mt-2 max-w-2xl text-sm text-gray-400">{activeStep.reason}</p>
+                      <p className="mt-2 max-w-2xl text-sm text-gray-400">{activeStep.type === 'tracking' ? text('Hold the left mouse button while following the target.', '跟随目标时请一直按住鼠标左键。') : activeStep.reason}</p>
                     </div>
                     <div className="rounded-lg bg-gray-950 px-4 py-3 text-left md:text-right">
                       <div className="text-xs text-gray-500">Result</div>
@@ -1018,6 +1050,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                       <p className="mt-1 text-sm text-gray-300">
                         {activeIndex >= routineSteps.length - 1
                           ? 'Finish the routine to get the AI Coach summary, weakest signal, and next drill.'
+                          : routineSteps[activeIndex + 1].type === 'tracking'
+                          ? text('Hold the left mouse button while following the target.', '跟随目标时请一直按住鼠标左键。')
                           : routineSteps[activeIndex + 1].reason}
                       </p>
                     </div>

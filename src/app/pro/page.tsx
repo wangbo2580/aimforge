@@ -51,6 +51,7 @@ export default function ProPlayersPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <Header />
       <main className="flex-1 py-12 px-4">
+        <div className="container mx-auto mb-5 flex flex-wrap gap-4 text-blue-300 underline"><Link href="/tools/pro-settings-compare">Compare at my DPI</Link><Link href="/tools/cm360">Measure cm/360</Link></div>
         <ProPlayersContent featured={featured} others={others} />
 
         {/* SEO Article — server-rendered for crawlers */}

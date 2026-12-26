@@ -11,6 +11,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 静态路由
   const staticRoutes: MetadataRoute.Sitemap = [
+    {url: `${BASE_URL}/play/counter-strafe`,lastModified,changeFrequency:'monthly',priority:0.75},
+    {url: `${BASE_URL}/play/spray-control`,lastModified,changeFrequency:'monthly',priority:0.75},
+    {url: `${BASE_URL}/maps/utility`,lastModified,changeFrequency:'monthly',priority:0.75},
+    {url: `${BASE_URL}/tools/cm360`,lastModified,changeFrequency:'monthly',priority:0.8},
+    {url: `${BASE_URL}/tools/pro-settings-compare`,lastModified,changeFrequency:'monthly',priority:0.8},
+    { url: `${BASE_URL}/tools/sensitivity-finder`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/play/aim-assessment`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/sensitivity-blind-test`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/measurement-method`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/guides/diagnostic-example`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE_URL}/play`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/play/warmup`, lastModified, changeFrequency: 'weekly', priority: 0.9 },

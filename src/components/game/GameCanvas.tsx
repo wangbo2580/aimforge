@@ -721,6 +721,20 @@ export default function GameCanvas({
       )}
 
       {/* 结果屏幕 */}
+      {result?.runValidity === 'incomplete' && !renderResultScreen && (
+        <section className="absolute inset-0 z-20 grid place-items-center bg-slate-950/95 p-4 text-center" role="alert">
+          <div className="max-w-md space-y-4">
+            <h2 className="text-2xl font-bold text-white">{locale === 'zh' ? '请补练这一段' : 'Repeat this step'}</h2>
+            <p className="text-slate-300">
+              {result.invalidReason === 'no_tracking_input'
+                ? (locale === 'zh' ? '请按住鼠标左键跟随目标，至少覆盖一半练习时间。' : 'Hold the left mouse button while following the target for at least half the round.')
+                : (locale === 'zh' ? '本段有效点击不足。请在倒计时结束后持续点击目标。' : 'Too few attempts. Click the targets after the countdown and keep going until time runs out.')}
+            </p>
+            <p className="text-sm text-slate-400">{locale === 'zh' ? '之前完成的分段已保留。' : 'Your earlier steps are still here.'}</p>
+            <button type="button" onClick={handleRestart} className="rounded-lg bg-blue-600 px-5 py-3 font-bold text-white">{locale === 'zh' ? '重试本段' : 'Retry this step'}</button>
+          </div>
+        </section>
+      )}
       {result && renderResultScreen && (
         <ResultScreen
           fixedPreset={Boolean(flickPreset)}

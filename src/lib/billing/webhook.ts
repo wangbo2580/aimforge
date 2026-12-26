@@ -1,3 +1,4 @@
+import { handleDiagnostic } from './diagnostic-repository';
 // Creem webhook processing: raw-body signature verification, idempotent claims,
 // provider-event -> local order/subscription/entitlement. Shared with the reconcile
 // route so a delayed webhook can be recovered for the current user's own order.
@@ -167,6 +168,7 @@ export async function processEvent(
 ): Promise<ProcessOutcome> {
   const object = record(event.object);
   const eventAt = eventTime(event);
+  if (await handleDiagnostic(eventType, object, mode)) return {};
 
   if (eventType === 'checkout.completed') {
     const outcome = await completeCheckoutFromProvider(object, mode, eventAt);

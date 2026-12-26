@@ -18,20 +18,18 @@ export default function SensitivityConverterClient() {
   const [dpi, setDpi] = useState(800);
   const [sensitivity, setSensitivity] = useState(games.cs2.defaultSens);
 
-  // 防抖追踪用户最终输入（输入停止 1.5s 后触发一次）
   const trackedRef = useRef(false);
+  const [edited, setEdited] = useState(false);
+  const valid = Number.isInteger(dpi) && dpi >= 100 && dpi <= 16000
+    && sensitivity >= games[fromGame].minSens && sensitivity <= games[fromGame].maxSens;
   useEffect(() => {
-    if (trackedRef.current) return;
+    if (trackedRef.current || !edited || !valid) return;
     const timer = setTimeout(() => {
-      trackEvent('use_sens_converter', {
-        from_game: fromGame,
-        dpi,
-        sensitivity,
-      });
+      trackEvent('use_sens_converter', { from_game: fromGame, flow_version: 3 });
       trackedRef.current = true;
     }, 1500);
     return () => clearTimeout(timer);
-  }, [fromGame, dpi, sensitivity]);
+  }, [edited, valid, fromGame, dpi, sensitivity]);
 
   // 计算 cm/360 和所有游戏的转换结果
   const results = useMemo(() => {
@@ -49,6 +47,7 @@ export default function SensitivityConverterClient() {
 
   // 切换源游戏时更新默认灵敏度
   const handleFromGameChange = (gameId: string) => {
+    setEdited(true);
     setFromGame(gameId);
     setSensitivity(games[gameId].defaultSens);
   };
@@ -93,8 +92,8 @@ export default function SensitivityConverterClient() {
                 <label className="block text-sm text-gray-400 mb-2">{t('sens_mouse_dpi')}</label>
                 <input
                   type="number"
-                  value={dpi}
-                  onChange={(e) => setDpi(parseInt(e.target.value) || 800)}
+                  value={Number.isFinite(dpi) ? dpi : ''}
+                  onChange={(e) => { setEdited(true); setDpi(e.target.valueAsNumber); }}
                   min={100}
                   max={16000}
                   className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:border-blue-500 focus:outline-none"
@@ -111,8 +110,8 @@ export default function SensitivityConverterClient() {
                 </label>
                 <input
                   type="number"
-                  value={sensitivity}
-                  onChange={(e) => setSensitivity(parseFloat(e.target.value) || 1)}
+                  value={Number.isFinite(sensitivity) ? sensitivity : ''}
+                  onChange={(e) => { setEdited(true); setSensitivity(e.target.valueAsNumber); }}
                   min={games[fromGame].minSens}
                   max={games[fromGame].maxSens}
                   step={0.01}
@@ -126,7 +125,7 @@ export default function SensitivityConverterClient() {
               <div className="flex items-center justify-between">
                 <span className="text-gray-300">{t('sens_your_cm360')}</span>
                 <span className="text-3xl font-bold text-blue-400">
-                  {results.cm360.toFixed(2)} cm
+                  {valid ? results.cm360.toFixed(2) : '—'} cm
                 </span>
               </div>
               <p className="text-sm text-gray-500 mt-2">
@@ -140,7 +139,7 @@ export default function SensitivityConverterClient() {
             <h2 className="text-lg font-bold mb-6">{t('sens_converted')}</h2>
 
             <div className="grid md:grid-cols-2 gap-4">
-              {results.conversions.map(({ game, sensitivity: sens }) => (
+              {(valid ? results.conversions : []).map(({ game, sensitivity: sens }) => (
                 <div
                   key={game.id}
                   className={`flex items-center justify-between p-4 rounded-xl transition-colors ${
@@ -169,7 +168,11 @@ export default function SensitivityConverterClient() {
             </div>
           </div>
 
-          <AdsterraAdSlot slotId="sensitivity_converter_after_results" />
+          {valid ? <Link className="block rounded-xl bg-blue-600 p-4 text-center font-semibold text-white" href="/tools/sensitivity-finder" onClick={() => {
+            const cs = results.conversions.find(x => x.game.id === 'cs2');
+            try { if (cs) sessionStorage.setItem('cs2:trial', JSON.stringify({dpi, sens: cs.sensitivity, at: Date.now()})); } catch { /* manual inputs remain available */ }
+          }}>{zh ? '带入 CS2 参数，免费试两档' : 'Try these CS2 settings in a free blind test'} →</Link> : <p role="alert">{zh ? '请检查 DPI 和灵敏度范围。' : 'Check the DPI and sensitivity ranges above.'}</p>}
+          <AdsterraAdSlot slotId="sensitivity_converter_after_results"  />
 
           {/* Common DPI Presets */}
           <div className="bg-gray-800 rounded-2xl p-6 md:p-8 mb-8">
@@ -178,7 +181,7 @@ export default function SensitivityConverterClient() {
               {[400, 800, 1600, 3200].map(d => (
                 <button
                   key={d}
-                  onClick={() => setDpi(d)}
+                  onClick={() => { if (dpi !== d) setEdited(true); setDpi(d); }}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                     dpi === d
                       ? 'bg-blue-600 text-white'
