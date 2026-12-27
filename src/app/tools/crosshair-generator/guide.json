@@ -1,0 +1,119 @@
+{
+  "en": [
+    [
+      "How to check a CS2 crosshair before you replace yours",
+      "First save the code for the crosshair you actually play with. Give that copy a name you will recognize later, such as “rifle, original, 1080 high”. Keep it outside this tab. A browser preview is a convenient place to try an idea, but the page cannot read your installed game or rescue an old setting after you overwrite it.",
+      "Paste a single setup in the first field and select Import current code. Look at the message directly below the button before looking at the picture. A rejected paste leaves your last usable preview in place. If the preview still looks familiar, you may be looking at your previous settings. A successful import states which editor received the input.",
+      "For a quick check, paste cl_crosshair_length 6 on one line and cl_crosshair_gap 2 on the next. The current editor should show Length 6 and Gap 2. Copy the resulting CS code, change the gap in the form, then paste your saved code back into the first field. A return to 2 checks that you saved and restored the intended version. This exercise takes place entirely in the browser."
+    ],
+    [
+      "Which editor should read this code?",
+      "A current code begins with CS followed by a continuous group of 44 characters. The editor can also read some codes beginning with CSGO and a dash. That older prefix alone cannot tell you which panel to use. The importer reads the format inside the code and checks whether its values can be represented in the destination.",
+      "An original V1 preset belongs in the legacy inspector. If you start above, use Load in legacy inspector after the page recognizes it. The lower panel opens with the imported settings. Your current preview stays intact. You can compare both without copying the original again. Copy any legacy changes you still need before accepting the transfer, since it replaces the lower preview.",
+      "V3 and V4 codes use reference height pixels. The current editor can retain compatible dimensions and supply defaults for fields absent from the source. Check the outline color, outline opacity and scope options after loading. If you started in the inspector, select Load in current editor to open a supported setup in the upper panel. This replaces the upper preview. A transfer button appears only after the destination has accepted a trial read."
+    ],
+    [
+      "Using the CS:GO crosshair generator with console commands",
+      "The sample below describes a historical static green cross with size two, thickness one, a negative gap, an outline and no center dot. Copy the whole example and load it in the legacy inspector. Inspect the shape controls and the selected color together. A color number in this format selects a preset, so interpreting it as the red component of a custom color gives a different result.",
+      "Now try the same block in the upper field. The old size and gap names identify the legacy family. The recovery option lets you inspect those values without assigning them to the new pixel fields. To recreate the general appearance in the current editor, choose a static cross, select green, turn off the center dot, and tune the opening by eye at your usual resolution.",
+      "If a friend sends just one setting, decide whether you want to replace your setup or adjust it. Importing commands creates a fresh setup from that editor’s defaults and applies recognized values. A one-line import can change several other fields back to defaults. To keep your original color, outline and thickness, load the full share code first and edit the individual field with the controls."
+    ],
+    [
+      "When crosshair import fails",
+      "For an empty field, click inside the box and paste directly. On a phone, touch and hold the field and use the system paste action. You can review multiple lines before loading. If a chat app wrapped the text, try copying just the code. The importer can remove common invisible separators and normalize different dash characters, but it cannot infer a missing character.",
+      "If the message mentions the checksum, return to the source and get a fresh copy. Compare the first and last groups with the original. A final period belongs to the sentence, while a letter at the end of the code is significant. Preserve the capitalization of the payload. Changing characters until the error disappears could give you a completely different setup.",
+      "For a command error, isolate one family. Try cl_crosshairsize 3 in the inspector, then try cl_crosshair_length 3 in the current editor. Putting both in a single import gives conflicting units. Split the block and keep the version appropriate for your destination. An unsupported or damaged code will not gain a transfer button simply because it starts with a familiar prefix.",
+      "For a range error, test a small valid block before adding optional fields back one at a time. The current editor accepts whole numbers from zero through 32 for thickness. A thickness of 33 should leave the previous export unchanged. Replace it with 2, import again and confirm the field says 2. If this works, inspect the remaining lines rather than discarding the entire configuration."
+    ],
+    [
+      "Choose a gap that leaves a useful aiming point",
+      "Length controls how far each arm extends. Thickness controls how much of the scene the line covers. A large gap paired with long arms can make it easy to find the cross when turning, yet leave an ambiguous center on a small target. Keep the arms fixed and reduce the gap by one step. Watch the empty space around the exact point you want to hit.",
+      "For a practical comparison, make one copy with a gap of four and a second with a gap of two. Use the same static style and thickness for both. In your usual practice environment, place each over a distant edge and then over a nearby target. Decide whether you can identify the center without covering the edge. Record which distance produced the problem so the next edit addresses it.",
+      "If you lose the mark when moving between targets, try a slightly longer arm before increasing thickness. If you find the center easily but cannot see the target through it, reduce thickness or remove the dot. A negative gap can bring opposing arms together. Check the resulting shape carefully before assuming a separate dot is still enabled."
+    ],
+    [
+      "Compare color and outline on two backgrounds",
+      "The dark and pale panels show the same settings. A cyan cross that is distinct against the dark panel can lose its edge against the pale one. Switch the outline from None to Full while leaving the main color unchanged. If the mark becomes easier to locate, test Half next. You may be able to preserve the opening while keeping enough edge contrast.",
+      "Opacity belongs to more than one control. A very low main opacity can leave the whole mark faint, even when the color picker shows a bright swatch. Start with the main opacity at 255. Then inspect outline opacity with an outline mode active. A change to outline red, green or blue has no visible effect while the outline is disabled.",
+      "The drawings are enlarged to fit their frames. A change in arm length can change the drawing scale too. Use the numbers to compare dimensions and the pictures to inspect geometry and contrast. Neither background can reproduce the lighting of a moving scene. Check your candidate over both a bright and a shaded surface before settling on the color."
+    ],
+    [
+      "Dot, T shape and scope settings",
+      "A center dot on a static cross gives you a point and four arms. Dot Only removes the arms from the schematic. Changing the length while that style is selected can appear to do very little. Switch back to Static Cross to inspect the length, then decide whether the additional lines make the center easier to acquire.",
+      "T style removes the upper arm of a cross in the preview. Try it when that arm covers an edge you want to keep visible above the center. Leave the same gap and lower arm in place for the comparison. Circle and square styles do not have an independent upper arm here, so use a cross when checking this option.",
+      "The scope dot has its own scale and color choice. To compare two scope settings, save the first code, adjust just the scale and save the second. Test both with the same scoped weapon and zoom level. The two browser panels show the general mark. They cannot tell you how the scoped view, dynamic expansion or recoil movement will feel."
+    ],
+    [
+      "Use a player preset without losing the reference",
+      "The player buttons load snapshots or reconstructions from this site. Inspect the panel that opens. An older player code may populate the historical preview while a current reconstruction opens above. The player name tells you where the reference came from. It does not establish that the player still uses it or that their display matches yours.",
+      "Save the unedited preset separately. For a rifle comparison, keep the shape and change only the color first. For a precision comparison, retain the color and compare a small opening with a center dot. If you change several things at once and prefer the result, you will have to repeat the comparison to learn which part mattered.",
+      "Reference screen height describes the saved setup. Editing that field does not rescale all of the other numbers in the form. If you normally play at a different height, write down both values. Compare the appearance at your actual resolution before changing the arms. Browser zoom and a stretched game image can make two pictures of the same setup look quite different."
+    ],
+    [
+      "Copy, test and restore",
+      "For a current export, use Copy under Export current CS code. Open the crosshair sharing control in your game settings and paste that single code. For an older setup, keep the historical share code with its legacy command list. A share code and a list of console variables belong in different fields. Read the commands before using them and avoid running unrelated lines from somebody else’s configuration.",
+      "If the clipboard is unavailable, select the visible code from beginning to end and copy it manually. Paste it into an empty note to check that the field label did not come along. On another device, open this generator, paste the note and verify the gap, thickness and outline against your record. The receiving device needs the actual text. Sending the plain page address alone opens the default tool.",
+      "Finally, compare the original and candidate under the same conditions. Keep sensitivity, resolution, weapon and practice distance fixed. Try a slow placement task followed by a few quick transfers. Write down when the cross disappeared or blocked the target. If the new version causes a problem, restore the original code you saved at the start. A browser clicking drill can give you a repeatable exercise, but the game is where you confirm visibility."
+    ]
+  ],
+  "zh": [
+    [
+      "换准星之前，先留一份能还原的原码",
+      "如果你正准备把朋友的准星换到自己的电脑上，先在游戏里找到当前使用的准星，复制完整分享码，存到单独的笔记里。给它加一个容易认出的名字，例如“步枪原版，屏幕高度一千零八十”。把名字写在单独一行，方便以后只选中代码。网页无法读取你电脑上的游戏设置，关掉标签页也可能丢掉尚未复制的调整。",
+      "第一次使用时，可以先做一次来回导入。把 cl_crosshair_length 6 和 cl_crosshair_gap 2 分成两行，粘贴到上方输入框，点击导入准星。检查长度是否为六，间距是否为二。找到当前编辑器下面的导出区，把生成的完整代码另存一份。手动改变间距，再把刚才保存的分享码贴回来。如果间距恢复为二，就知道这份备份能还原刚才的参数。",
+      "导入后先看按钮下面的状态提示，再看图形。遇到错误时，页面会保留上一份可用的准星。此时画面里仍有十字，单凭这个现象无法判断新代码是否生效。尤其是两套配置只差一点间距时，要以成功提示和具体数值为准。确认导出内容发生了预期的变化，再把它带进游戏。"
+    ],
+    [
+      "一串代码应该交给哪个编辑器",
+      "当前格式的代码以 CS 开头，后面紧接四十四个字符。另一类常见代码以 CSGO 和短横线开头。两位玩家的代码都带短横线，却有可能分别适合上方和下方的工具。页面会读取代码内部的版本，再检查数值能否由目标格式保存。不要为了让代码看起来更新而手动删掉前缀或横线。",
+      "如果拿到的是原始 V1 代码，上方会出现转入旧版检查器的按钮。先复制你想保留的旧版设置，再点击转入。下方面板会展开，显示读出的图形和历史参数。上面的当前准星保持原样。这样就能在同一页查看两套设置，无需回到聊天记录重新找代码。",
+      "旧版 V3 和 V4 保存了与参考屏幕高度有关的像素参数。在范围允许的情况下，当前编辑器会接收这些尺寸。旧文件没有提供的描边颜色、开镜设置等字段会使用默认值。载入后应当专门检查这些部分。若从下方检查器开始，看到转入当前编辑器的提示时，可以直接把已验证的配置送到上方。",
+      "转入操作会替换目标面板里的预览。想保留目标面板中刚改过的细节，就先把它的完整代码复制出来。只有另一套编辑器能够读懂这份输入时，才会提供转入按钮。缺少字符或参数超出范围时，需要先修复原文。反复切换编辑器无法补全损坏的分享码。"
+    ],
+    [
+      "从一组旧版命令读懂形状",
+      "下面的样例描述了一个绿色静态十字。旧版尺寸是二，线条粗细是一，间距是负二，带有描边，关闭了中心点。把整个样例复制到旧版检查器，点击载入。依次检查形状、颜色和中心点，最后看导出区的命令。这样能区分哪个数字决定开口，哪个数字只是颜色选项的编号。",
+      "试着把同一份样例放进上方输入框。旧版长度和间距的写法会触发格式提示。转入后可以查看原始单位。如果你希望在新格式里重建类似效果，先选静态十字和绿色，关闭中心点，再对照自己常用分辨率下的画面调整开口。旧版尺寸二与当前编辑器的两个像素没有固定的等价关系。",
+      "朋友有时只发来一条命令，例如告诉你把长度改成六。导入命令时，工具从该编辑器的默认配置开始，再应用能识别的字段。只贴一条命令可能让原来的颜色、粗细和描边一起回到初始值。如果只想改变长度，应先导入自己保存的完整分享码，再手动改长度输入框。",
+      "从配置文件中提取准星时，仅复制与准星有关的行。把按键绑定、启动选项、灵敏度和其他内容留在原文件中。检查每个变量后面是否跟着完整数字。若相同字段出现多次，先确定想用哪一个，保留那一行，避免后面的旧值覆盖你真正想测试的设置。"
+    ],
+    [
+      "导入失败时按提示逐项处理",
+      "输入框是空的，可以先点击框内再粘贴。手机上长按输入区域，选择系统粘贴操作。遇到自动换行的聊天记录，先确认第一组和最后一组字符是否完整。工具能整理常见的空白、部分不可见分隔符和不同形状的横线，但截图识别漏掉的字母仍然需要从原始文本取回。",
+      "看到校验或范围错误时，先区分自己贴的是分享码还是命令。对于分享码，回到发送者提供的文本重新复制，尤其检查最后一个字符。保留代码内容的大小写。不要靠逐个猜字母来消除提示，即使某个改动恰好能读出结果，也无法证明读到的是朋友原来的设置。",
+      "对于参数命令，可以用一条已经确认有效的语句做起点。当前编辑器的粗细接受零到三十二之间的整数。先试 cl_crosshair_thickness 33，观察导出码是否保持原样，再把数值改为二并重新导入。确认粗细显示为二后，逐条加回其他命令，就能缩小出错范围。",
+      "若提示两代命令混在一起，把旧版的 cl_crosshairsize 3 单独交给下方检查器，再把当前的 cl_crosshair_length 3 交给上方编辑器。两个字段都涉及长度，却采用不同的单位体系。有了这两份独立结果，就可以决定保留哪一套，避免把不同来源的参数拼在一起。",
+      "如果朋友发来一个网址，先检查地址是否真的包含准星代码。只有工具页面地址时，打开后展示的是初始配置。带有效旧版代码的链接可以展开历史面板。通过链接接收后也要核对图形和数值，避免把页面上方的默认十字误认为朋友发送的旧版准星。"
+    ],
+    [
+      "用远处的边缘判断间距",
+      "十字的长度决定每条线臂向外延伸多远，粗细控制线条遮住多少画面，间距影响中心留白。远距离架枪时，过宽的开口可能让人难以判断真正的中心。先固定长度和粗细，把间距每次缩小一格，看看能否同时辨认瞄准点和目标边缘。一次只动一个值，才知道变化来自哪里。",
+      "做一个简单对照。保留同样的静态样式与颜色，分别保存间距四和间距二两套代码。在常用的练习环境中，找一条远处的竖直边缘，再找一个近处轮廓。用两套准星分别贴住同一条边缘，记录哪一套更容易辨认中心，以及哪一套会盖住你想看到的细节。",
+      "如果快速转向时总找不到准星，可以先延长线臂，保持粗细不变。若定位很快，却总看不清目标，尝试缩细线条或关闭中心点。负间距有可能让相对的线臂在中间重叠。此时即便中心点已经关闭，图形中央仍可能显得很实。先恢复正间距再检查开关，有助于分辨原因。"
+    ],
+    [
+      "在深色和浅色背景上检查轮廓",
+      "上方两块预览使用完全相同的参数。先看深色底上的十字是否清楚，再观察浅色底上哪些线条变得难找。如果青色在浅色区域几乎消失，保持主色不动，先打开完整描边，再试较细的描边。比较时留意中间的小开口有没有被挤掉，尤其是线条本来就很短的配置。",
+      "颜色选择器显示的是主色。即使色块很亮，主准星透明度过低时，画面中的图形也可能很淡。排查时先把主透明度恢复到二百五十五，然后打开描边模式，分别核对描边颜色和描边透明度。关闭描边时，改变描边的红绿蓝数值不会给当前图形添加边线。",
+      "页面会放大图形以便查看结构，还会根据线臂和间距调整绘图范围。修改长度后，图形在框中占用的比例可能不会等比例变化。要比较尺寸，读输入框的数值。要比较轮廓和对比度，看两块预览。最后到游戏里找一处明亮墙面和一处阴影，检查真实光照下的效果。"
+    ],
+    [
+      "中心点、上方线臂和开镜点分别怎么检查",
+      "静态十字打开中心点后，会同时保留四条线臂和中心的标记。选择仅显示点的样式时，示意图会隐藏线臂。在这个模式下拖动长度，画面变化可能很小。临时切回静态十字，确认长度已经保存，再决定自己是否需要额外的线条帮助寻找中心。",
+      "如果上方的线臂总是挡住目标头顶的边缘，可以用十字样式试试去掉上臂的选项。保持下方和左右的尺寸一致，比较两次贴边时能看到多少细节。圆形和方形预览没有单独的一条上臂，验证这个开关时先切换到十字，能更清楚地看到差别。",
+      "开镜点有单独的缩放和颜色选项。先保存原码，只改缩放比例，再保存第二份。回到游戏里用同一种武器、同一倍率、同一距离进行比较。普通准星示意图并不展示开镜后的完整视野，也无法判断动态扩散或跟随后坐力的实际手感。静态图片没有变化时，仍可通过重新导入代码确认数值有没有保留。"
+    ],
+    [
+      "使用职业选手预设时保留原始参照",
+      "点击姓名后，观察页面把你带到哪个面板。选手资料可能是历史快照，也可能是根据公开参数重建的配置。姓名能帮助你找到参考来源，无法证明选手今天仍在使用这套参数。先把未经修改的预设保存为一份独立记录，再另存你调整过的版本。",
+      "如果用步枪练习转移，先固定形状，只比较颜色。想测试远距离定位，则保持颜色一致，比较较小的开口与中心点。第一轮不要同时换分辨率和灵敏度，否则即使发现某一套更舒服，也很难判断是准星还是其他条件带来的变化。",
+      "参考屏幕高度描述这套设置保存时使用的高度。改动这个数字不会自动换算所有线条尺寸。如果自己的显示高度不同，写下原值和常用值，先在实际使用的分辨率下看效果。网页缩放、显示器大小和游戏拉伸都可能改变肉眼看到的比例，直接拿两张不同尺寸的截图对齐容易产生误差。"
+    ],
+    [
+      "复制到另一台设备，再确认可以恢复",
+      "需要当前分享码时，在上方编辑器的导出区域点击复制。打开游戏设置里的准星分享或导入入口，只粘贴这一条完整代码。旧版配置可以把历史代码和对应命令一起存档，分别标明用途。不要把一整段控制台命令当成分享码，也不要把别人配置文件中无关的内容一起执行。",
+      "如果系统没有允许网页写入剪贴板，可以从第一个字符开始手动选中可见的代码，复制到空白笔记，确认前面没有带上按钮名称，末尾没有漏字。换到另一台设备后，将这份文本粘回生成器，核对间距、粗细、颜色和描边。仅发送普通页面链接无法传递当前未保存的修改。",
+      "最后用同样的武器、灵敏度、分辨率和练习距离比较原版与候选版。先做慢速贴边，再做几次快速切换，记下准星在哪些位置容易消失，或者什么时候遮住了目标。遇到不合适的变化，就用最初保存的原码恢复。网页训练可以给你一套可重复的点击任务，准星在游戏中的实际可见程度仍需在游戏里确认。"
+    ]
+  ]
+}

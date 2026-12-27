@@ -1,55 +1,81 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState, useImperativeHandle, type Ref } from 'react';
 import { crosshairToConVars } from 'csgo-sharecode';
 import { CURRENT_CROSSHAIR, writeCurrentCrosshair } from '@/lib/current-crosshair';
 import { crosshairImportEventParams, crosshairImportHint, importCrosshair } from '@/lib/crosshair-import';
+import { useI18n } from '@/lib/i18n';
 import CopyButton from '@/components/ui/CopyButton';
 import { trackEvent } from '@/lib/analytics';
 import CurrentCrosshairPreview from '@/components/ui/CurrentCrosshairPreview';
 
 const styles = ['Dynamic Cross', 'Dynamic Circle', 'Dynamic Cross (Legacy)', 'Static Circle', 'Static Cross', 'Static Cross (Shot Feedback)', 'Dot Only', 'Dynamic Quad', 'Static Square', 'Static Quad'];
 
-export default function CurrentCrosshairEditor() {
+export type CurrentEditor = { load: (code: string, track: boolean) => void };
+
+export default function CurrentCrosshairEditor({ ref, onLegacy }: {
+  ref: Ref<CurrentEditor>;
+  onLegacy: (raw: string) => void;
+}) {
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
+  const [canMove, setCanMove] = useState(false);
   const [crosshair, setCrosshair] = useState({ ...CURRENT_CROSSHAIR });
   const [input, setInput] = useState('');
   const [message, setMessage] = useState('');
   const reportImport = (raw: string, track: boolean) => {
     const result = importCrosshair(raw, 'current_editor');
+    setCanMove(false);
     const params = { source: 'current_editor' as const, ...crosshairImportEventParams(result) };
     if (result.ok && result.entry === 'current_editor') {
       setCrosshair(result.crosshair);
-      setMessage('Imported. Export uses the current CS format. Legacy V3/V4 pixel settings are retained; new outline/scope fields start with defaults. Check the result in CS2.');
+      setMessage(zh ? '已载入当前编辑器。请核对参数，导出使用 CS 格式。' : 'Loaded in the current editor. Check the preview and export the CS code below.');
       if (track) trackEvent('crosshair_import', params);
       return;
     }
-    setMessage(result.ok ? 'Could not read this code.' : result.message);
+    if (!result.ok && result.reason === 'version_unsupported' && importCrosshair(raw, 'generator').ok) {
+      if (!track) return;
+      setCanMove(true);
+      setMessage(zh ? '已识别旧版参数。转入会替换旧版预览，当前编辑保持不变。' : 'Legacy settings found. Loading replaces the legacy preview and keeps this setup.');
+    } else setMessage(result.ok ? 'Could not read this code.' : result.message);
     // Deep links are shared across both editors. Only a button import is a user attempt.
     if (track) trackEvent('crosshair_import_failed', params);
   };
+  useImperativeHandle(ref, () => ({
+    load(raw, track) {
+      setInput(raw);
+      reportImport(raw, track);
+      document.getElementById('current-crosshair-title')?.focus();
+    },
+  }));
+  // Changing display language must not reapply a deep link over later edits.
+  const loadLink = useEffectEvent((raw: string) => reportImport(raw, false));
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('code');
     if (!code) return;
-    // One-time URL import. Do not persist or silently overwrite a saved setup.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    reportImport(code, false);
+    const frame = requestAnimationFrame(() => loadLink(code));
+    return () => cancelAnimationFrame(frame);
   }, []);
   const code = writeCurrentCrosshair(crosshair);
   const color = `#${[crosshair.red, crosshair.green, crosshair.blue].map(x => x.toString(16).padStart(2, '0')).join('')}`;
   const importCode = () => reportImport(input, true);
   return (
     <section id="current-crosshair" aria-labelledby="current-crosshair-title" className="mb-8 rounded-2xl border border-blue-500/40 bg-gray-900 p-5 sm:p-7">
-      <h2 id="current-crosshair-title" className="text-2xl font-bold text-white">Current CS2 editor · CS format</h2>
-      <p className="mt-2 text-sm text-gray-300">Import a current CS code or migrate legacy V3/V4 pixel settings. Exports use cs2-v1, introduced September 30. Older V1 presets remain historical references below. Back up your in-game code first.</p>
-      <div className="mt-4 flex flex-wrap gap-4"><CurrentCrosshairPreview crosshair={crosshair}/><CurrentCrosshairPreview crosshair={crosshair} background="#c9c5b8"/><p className="max-w-sm text-xs text-gray-400">Enlarged static schematics on two backgrounds—not in-game scale, dynamic spread or recoil simulation. Compare at your playing resolution in CS2.</p></div>
-      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-        <label className="flex-1 text-sm text-gray-300">Current share code
-          <input value={input} onChange={e => setInput(e.target.value)} placeholder="CS… (current), CSGO-… (legacy), or cl_crosshair_length" className="mt-1 w-full rounded bg-gray-800 p-3 font-mono" />
+      <h2 tabIndex={-1} id="current-crosshair-title" className="text-2xl font-bold text-white">Current CS2 editor · CS format</h2>
+      <p className="mt-2 min-h-16 sm:min-h-10 text-sm text-gray-300">{zh ? '先备份游戏中的原码。这里可读取 CS、旧版 V3/V4 和参数命令，V1 可转入下方检查器。' : 'Save your original first. Paste a CS code, CSGO- code or commands. Open older V1 setups separately below.'}</p>
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <label className="min-w-0 flex-1 text-sm text-gray-300">{zh ? '分享码或准星命令' : 'Current share code or commands'}
+          <textarea rows={2} value={input} spellCheck={false} autoCapitalize="off" onChange={e => { setInput(e.target.value); setCanMove(false); setMessage(''); }} placeholder="CS… / CSGO-… / cl_crosshair_length 8" className="mt-1 block w-full rounded bg-gray-800 p-3 font-mono" />
         </label>
-        <button type="button" onClick={importCode} className="self-end rounded bg-blue-600 px-5 py-3 font-semibold">Import current code</button>
+        <button type="button" onClick={importCode} className="self-end rounded bg-blue-600 px-5 py-3 font-semibold">{zh ? '导入准星' : 'Import current code'}</button>
       </div>
-      <p className="mt-2 text-xs text-gray-400">{crosshairImportHint('current_editor')}</p>
+      <p className="mt-2 min-h-16 sm:min-h-8 text-xs text-gray-400">{zh ? '请保留字母大小写。命令会从默认值建立一套配置，未指定的字段不会沿用上次设置。' : crosshairImportHint('current_editor')}</p>
       <p role="status" className="mt-2 text-sm text-amber-200">{message}</p>
+      {canMove && <button type="button" onClick={() => {
+        onLegacy(input); setCanMove(false);
+        setMessage(zh ? '已载入旧版检查器。' : 'Loaded in the legacy inspector.');
+      }} className="mt-2 rounded bg-sky-700 px-4 py-3 text-white">{zh ? '转入旧版检查器' : 'Load in legacy inspector'}</button>}
+      <div className="mt-4 flex flex-wrap gap-4"><CurrentCrosshairPreview crosshair={crosshair}/><CurrentCrosshairPreview crosshair={crosshair} background="#c9c5b8"/><p className="max-w-sm text-xs text-gray-400">Enlarged static schematics on two backgrounds—not in-game scale, dynamic spread or recoil simulation. Compare at your playing resolution in CS2.</p></div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm text-gray-300">Style
           <select value={crosshair.style} onChange={e => setCrosshair(c => ({ ...c, style: Number(e.target.value) }))} className="mt-1 w-full rounded bg-gray-800 p-2">

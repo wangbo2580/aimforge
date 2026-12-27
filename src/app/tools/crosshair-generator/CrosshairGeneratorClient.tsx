@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useEffectEvent, useRef } from 'react';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import CrosshairPreview from '@/components/ui/CrosshairPreview';
@@ -11,7 +11,6 @@ import {
   CS2Crosshair,
   DEFAULT_CROSSHAIR,
   encodeShareCode,
-  decodeShareCode,
   crosshairToConVars,
   crosshairColorHex,
 } from '@/lib/crosshair-sharecode';
@@ -19,7 +18,8 @@ import { crosshairImportEventParams, crosshairImportHint, importCrosshair } from
 import { proPlayers } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
-import CurrentCrosshairEditor from '@/components/tools/CurrentCrosshairEditor';
+import { useI18n } from '@/lib/i18n';
+import CurrentCrosshairEditor, { type CurrentEditor } from '@/components/tools/CurrentCrosshairEditor';
 
 const PRESET_COLORS: { label: string; value: number; hex: string }[] = [
   { label: 'Green', value: 1, hex: '#00FF00' },
@@ -36,12 +36,12 @@ const STYLE_OPTIONS: { label: string; value: number }[] = [
   { label: 'Default', value: 0 },
 ];
 
-// 一键载入的职业哥预设：来自 pro-players 单一数据源，仅保留当前容器（CSGO- 前缀）的码。
+// Check the decoded format. The prefix alone cannot identify the editor.
 const PRO_PRESET_SLUGS = ['donk', 's1mple', 'zywoo', 'niko', 'm0nesy', 'device', 'ropz', 'broky', 'twistzz', 'b1t', 'frozen'];
 
 const proPresets = PRO_PRESET_SLUGS
   .map((slug) => proPlayers.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p?.crosshairCode.startsWith('CSGO-')));
+  .filter((p): p is NonNullable<typeof p> => Boolean(p && (importCrosshair(p.crosshairCode, 'current_editor').ok || importCrosshair(p.crosshairCode, 'generator').ok)));
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
@@ -49,34 +49,46 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
   return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
 }
 
-export default function CrosshairGeneratorClient() {
+export default function CrosshairGeneratorClient({ children }: { children: React.ReactNode }) {
+  const { locale } = useI18n();
+  const zh = locale === 'zh';
+  const currentRef = useRef<CurrentEditor>(null);
+  const [canMove, setCanMove] = useState(false);
   const [c, setC] = useState<CS2Crosshair>({ ...DEFAULT_CROSSHAIR });
   const [importValue, setImportValue] = useState('');
   const [importError, setImportError] = useState('');
   const legacyRef = useRef<HTMLDetailsElement>(null);
 
-  // 支持 ?code=CSGO-... 预加载（如从选手页"Edit this crosshair"跳转）
+  // The two formats have independent preview state.
   const reportLegacyImport = (raw: string, track: boolean) => {
     const result = importCrosshair(raw, 'generator');
+    setCanMove(false);
     const params = { source: 'generator' as const, ...crosshairImportEventParams(result) };
     if (result.ok && result.entry === 'generator') {
       setC(result.crosshair);
+      setImportValue(raw);
       setImportError('');
+      if (legacyRef.current) legacyRef.current.open = true;
+      if (track) legacyRef.current?.querySelector('summary')?.focus();
       if (track) trackEvent('crosshair_import', params);
       return;
     }
     // A ?code= link is also read by the current editor. Don't count that as a failed paste.
     if (!track) return;
-    setImportError(result.ok ? 'Could not read this legacy code.' : result.message);
+    if (!result.ok && result.reason === 'version_unsupported' && importCrosshair(raw, 'current_editor').ok) {
+      setCanMove(true);
+      setImportError(zh ? '可转入当前编辑器。转入会替换上方预览。' : 'Compatible with the current editor. Loading replaces the current preview.');
+    } else setImportError(result.ok ? 'Could not read this legacy code.' : result.message);
     trackEvent('crosshair_import_failed', params);
   };
 
+  // Changing display language must not reapply a deep link over later edits.
+  const loadLink = useEffectEvent((raw: string) => reportLegacyImport(raw, false));
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('code');
     if (!code) return;
-    // 一次性从 URL 初始化（window 仅客户端可用，故放 effect 而非 lazy init）
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    reportLegacyImport(code, false);
+    const frame = requestAnimationFrame(() => loadLink(code));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const shareCode = useMemo(() => {
@@ -95,24 +107,18 @@ export default function CrosshairGeneratorClient() {
   const handleImport = () => reportLegacyImport(importValue, true);
 
   const loadPreset = (slug: string, code: string) => {
-    try {
-      const decoded = decodeShareCode(code);
-      const { valid: _valid, ...rest } = decoded;
-      void _valid;
-      setC(rest);
-      trackEvent('crosshair_preset', { player: slug });
-      if (legacyRef.current && !legacyRef.current.open) {
-        legacyRef.current.open = true;
-      }
-      legacyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch {
-      /* ignore */
+    if (importCrosshair(code, 'current_editor').ok) currentRef.current?.load(code, false);
+    else {
+      reportLegacyImport(code, false);
+      legacyRef.current?.querySelector('summary')?.focus();
     }
+    trackEvent('crosshair_preset', { player: slug });
   };
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {/* Keep the editor still while the mobile account controls and locale load. */}
+      <div className="min-h-[129px] bg-gray-900 md:min-h-0 [&_nav]:whitespace-nowrap"><Header /></div>
       <main className="flex-1 py-6 sm:py-10 px-4">
         <div className="container mx-auto max-w-5xl">
           {/* Hero */}
@@ -122,13 +128,13 @@ export default function CrosshairGeneratorClient() {
               <span className="text-gray-600 mx-2">/</span>
               <span className="text-white">Generator</span>
             </nav>
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">CS2 Crosshair Generator</h1>
-            <p className="text-gray-400 max-w-2xl">
-              Free browser csgo crosshair generator for CS2 and CS:GO: build your crosshair on screen, load a pro
-              preset in one click, tune thickness, gap, center dot and outline, then copy the code straight into the
-              game. Whether you searched for a CS crosshair generator, a CS GO crosshair generator or a CSGO
-              crosshair creator, this tool exports codes the current game accepts.
+            <h1 className="text-2xl md:text-4xl font-bold text-white mb-2">{zh ? 'CS2 准星生成器' : 'CS2 Crosshair Generator'}</h1>
+            <p className="text-gray-400 max-w-2xl min-h-12 sm:min-h-6">
+              {zh ? '导入、调整并复制准星。两套编辑器分开保存当前页面的预览。' : 'Preview and copy a CS2 crosshair or inspect a CS:GO preset.'}
             </p>
+          </div>
+
+          <CurrentCrosshairEditor ref={currentRef} onLegacy={raw => reportLegacyImport(raw, true)} />
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/crosshairs"
@@ -167,19 +173,14 @@ export default function CrosshairGeneratorClient() {
                 Dot crosshair codes
               </Link>
             </div>
-          </div>
 
           <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
-
-          <CurrentCrosshairEditor />
 
           {/* 职业哥准星预设一键载入 */}
           <section className="bg-gray-800 rounded-xl p-5 mt-8 mb-8" aria-labelledby="pro-presets-heading">
             <h2 id="pro-presets-heading" className="text-lg font-bold text-white mb-2">Pro crosshair presets — one-click load</h2>
             <p className="text-sm text-gray-400 mb-4">
-              Click a pro to load their verified code straight into the preview below — no manual copy-paste. The
-              legacy inspector opens automatically so you can see the loaded crosshair and keep editing. Presets come
-              from our pro player database, including current-format reconstructions where noted.
+              {zh ? '点击姓名载入对应格式。以下是资料快照或重建值，不能确认选手今天仍在使用。' : 'Select a name to open its compatible editor. These are snapshots or reconstructions. A player’s live settings may differ.'}
             </p>
             <div className="flex flex-wrap gap-2">
               {proPresets.map((p) => (
@@ -192,10 +193,10 @@ export default function CrosshairGeneratorClient() {
                 </button>
               ))}
               <button
-                onClick={() => setC({ ...DEFAULT_CROSSHAIR })}
+                onClick={() => { setC({ ...DEFAULT_CROSSHAIR }); setImportValue(''); setImportError(''); setCanMove(false); }}
                 className="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition-colors text-white"
               >
-                Reset to default
+                Reset legacy preview
               </button>
             </div>
           </section>
@@ -203,7 +204,7 @@ export default function CrosshairGeneratorClient() {
           <details id="legacy-inspector" ref={legacyRef} className="mb-8">
           <summary className="mb-4 cursor-pointer text-lg font-semibold text-gray-300">Legacy V1 inspector and historical pro presets</summary>
           <p className="mb-4 text-sm text-amber-200">Historical units and preview only. This section exports historical V1, not a current CS code. Do not copy legacy pixel values one-for-one into the new system.</p>
-          <div className="grid lg:grid-cols-[280px_1fr] gap-6 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-6 mb-10">
             {/* Preview + output */}
             <div className="space-y-4">
               <div className="bg-gray-800 rounded-xl p-5 flex flex-col items-center">
@@ -217,7 +218,7 @@ export default function CrosshairGeneratorClient() {
                   <code className="text-green-400 text-xs break-all">{shareCode}</code>
                   <CopyButton text={shareCode} trackingEvent="copy_crosshair" trackingParams={{ source: 'generator' }} />
                 </div>
-                <p className="text-gray-500 text-xs mt-2">CS2 → Settings → Crosshair → Share or Import → paste.</p>
+                <p className="text-gray-500 text-xs mt-2">Historical V1 output. Use the editor above for current CS exports.</p>
               </div>
 
               <div className="bg-gray-800 rounded-xl p-5">
@@ -305,19 +306,23 @@ export default function CrosshairGeneratorClient() {
               {/* Import */}
               <div className="bg-gray-800 rounded-xl p-5">
                 <h2 className="text-sm font-bold text-white mb-3">Import a Code</h2>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
+                <div className="flex flex-wrap gap-2">
+                  <textarea
+                    aria-label="Legacy share code or commands"
+                    autoCapitalize="off" spellCheck={false}
                     value={importValue}
-                    onChange={(e) => setImportValue(e.target.value)}
+                    onChange={(e) => { setImportValue(e.target.value); setCanMove(false); setImportError(''); }}
                     placeholder="CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
-                    className="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono"
+                    className="min-w-0 flex-1 bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono"
                   />
                   <button onClick={handleImport} className="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-medium transition-colors">
                     Load
                   </button>
                 </div>
                 <p className="mt-2 text-xs text-gray-400">{crosshairImportHint('generator')}</p>
+                {canMove && <button type="button" onClick={() => {
+                  currentRef.current?.load(importValue, true); setCanMove(false); setImportError('');
+                }} className="my-2 rounded bg-sky-700 px-4 py-3 text-white">{zh ? '转入当前编辑器' : 'Load in current editor'}</button>}
                 {importError && <p role="status" className="text-red-400 text-xs mt-2">{importError}</p>}
               </div>
             </div>
@@ -325,122 +330,10 @@ export default function CrosshairGeneratorClient() {
 
           </details>
 
-          {/* SEO content */}
-          <div className="prose-invert max-w-3xl space-y-8 text-gray-300">
-            <section>
-              <h2 className="text-xl font-bold text-white mb-3">Crosshair settings explained: thickness, gap, center dot and outline</h2>
-              <p className="text-gray-300 mb-3">
-                Every slider in this csgo crosshair generator maps to a real console variable, so what you preview is
-                what you paste. Here is what each parameter does and how pros tend to set it.
-              </p>
-              <ul className="list-disc list-inside space-y-2 text-gray-300">
-                <li>
-                  <strong className="text-white">Thickness (cl_crosshairthickness)</strong> — the width of each line in
-                  pixels. 1 stays crisp at any resolution; 2–3 reads better on stretched 4:3; above 3 the lines can
-                  start covering a head at long range.
-                </li>
-                <li>
-                  <strong className="text-white">Gap (cl_crosshairgap)</strong> — the distance between the center and
-                  each line. Negative values pull the lines inward over the center point; the common pro range is
-                  about −2 to −3. The gap also interacts with{' '}
-                  <code className="text-green-400 text-xs">cl_crosshairgap_useweaponvalue</code>, which widens it per
-                  weapon.
-                </li>
-                <li>
-                  <strong className="text-white">Center dot (cl_crosshairdot)</strong> — adds a dot at the exact
-                  center. Pair a dot with a wider gap for a dot-first aiming reference, or set length to 0 for a pure
-                  dot crosshair with no lines at all.
-                </li>
-                <li>
-                  <strong className="text-white">Outline (cl_crosshair_drawoutline + cl_crosshair_outlinethickness)</strong>{' '}
-                  — draws a dark border around the lines and dot so the crosshair stays visible on bright surfaces
-                  like the Dust2 skybox. Keep the outline thin (around 1) so it does not fatten the whole shape.
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold text-white mb-3">How to copy your crosshair into CS2 and CS:GO</h2>
-              <h3 className="font-semibold text-white mt-4 mb-2">Into CS2 (share code)</h3>
-              <ol className="list-decimal list-inside space-y-1 text-gray-300">
-                <li>Copy the share code from the output panel above after editing.</li>
-                <li>In CS2, open Settings → Crosshair/Scopes → Share or Import.</li>
-                <li>Paste the code and confirm, then check the result at your actual playing resolution before you queue.</li>
-              </ol>
-              <h3 className="font-semibold text-white mt-4 mb-2">Into CS:GO (console commands)</h3>
-              <ol className="list-decimal list-inside space-y-1 text-gray-300">
-                <li>Copy the console commands block from the output panel instead of the share code.</li>
-                <li>Open the developer console in CS:GO and paste the lines, or save them to your autoexec.cfg.</li>
-                <li>
-                  CS:GO reads the legacy CSGO- container, while codes exported by the current editor use the newer
-                  container — so for the old game, always prefer the console output of this crosshair CS GO generator
-                  workflow.
-                </li>
-              </ol>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold text-white mb-3">CSGO vs CS2 crosshair code differences</h2>
-              <p className="text-gray-300 mb-3">
-                The two games store crosshair settings in different containers with different units. This table sums
-                up what changes when you move a crosshair between them.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border border-gray-700 rounded-lg">
-                  <thead>
-                    <tr className="bg-gray-800 text-left text-gray-200">
-                      <th className="px-3 py-2">Topic</th>
-                      <th className="px-3 py-2">CS:GO (legacy)</th>
-                      <th className="px-3 py-2">CS2 (current)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-gray-300">
-                    <tr className="border-t border-gray-700">
-                      <td className="px-3 py-2">Share code container</td>
-                      <td className="px-3 py-2">Legacy CSGO- codes (V1)</td>
-                      <td className="px-3 py-2">Current CS container (the September 30 format)</td>
-                    </tr>
-                    <tr className="border-t border-gray-700">
-                      <td className="px-3 py-2">Units</td>
-                      <td className="px-3 py-2">Old pixel units that differ from the new system</td>
-                      <td className="px-3 py-2">Current-format fields with explicit defaults</td>
-                    </tr>
-                    <tr className="border-t border-gray-700">
-                      <td className="px-3 py-2">Import path</td>
-                      <td className="px-3 py-2">Console variables or the legacy settings flow</td>
-                      <td className="px-3 py-2">Settings → Crosshair/Scopes → Share or Import</td>
-                    </tr>
-                    <tr className="border-t border-gray-700">
-                      <td className="px-3 py-2">Dot &amp; outline</td>
-                      <td className="px-3 py-2">Same cvar names, legacy bounds</td>
-                      <td className="px-3 py-2">Same cvar names, current bounds</td>
-                    </tr>
-                    <tr className="border-t border-gray-700">
-                      <td className="px-3 py-2">Migration</td>
-                      <td className="px-3 py-2">Not automatic — the legacy inspector exports V1 only</td>
-                      <td className="px-3 py-2">Legacy V3/V4 pixel settings migrate when within current bounds</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-3 text-gray-400 text-sm">
-                Do not copy legacy pixel values one-for-one into the new system. Import a current CS code in CS2, or
-                run the console command output in CS:GO, and verify the look in game either way.
-              </p>
-            </section>
-
-            {/* 付费点：免费层停住处（生成与导出之后） */}
-            <section className="rounded-xl border border-blue-500/30 bg-gray-900 p-5 not-prose">
-              <h2 className="text-xl font-bold text-white mb-2">Where the free tier stops</h2>
-              <p className="text-sm text-gray-300 mb-2">
-                Everything above is free and unlimited: the generator, pro preset loading, parameter editing, share
-                code and console export. That is where the free tier stops. A Pro plan adds saved training history,
-                weekly progress reports built from your own runs, and unlimited AI coach follow-ups — it does not
-                gate any crosshair feature on this page.
-              </p>
-              <p className="text-sm text-gray-400 mb-4">
-                Plan pricing is kept current on the upgrade page, so this page never shows a stale number.
-              </p>
+          {children}
+          <section className="mt-8 rounded-xl border border-blue-500/30 bg-gray-900 p-5">
+              <h2 className="text-xl font-bold text-white mb-2">Free crosshair tools</h2>
+              <p className="mb-3 text-gray-300">Import, preview, presets and both exports are free. Pro adds training history and progress reports.</p>
               <UpgradeLink
                 href="/upgrade"
                 source="crosshair_generator"
@@ -450,39 +343,7 @@ export default function CrosshairGeneratorClient() {
               >
                 See Pro plans &amp; current pricing
               </UpgradeLink>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold text-white mb-3">Frequently asked questions</h2>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-white">What is a CS2 crosshair code?</h3>
-                  <p className="text-sm text-gray-400">Current CS codes use the September 30 container. CSGO- codes are historical; old V1 settings use different units.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white">How do I import a crosshair code in CS2?</h3>
-                  <p className="text-sm text-gray-400">Back up your current code. Open Settings → Crosshair/Scopes → Share or Import, paste a current code, then check its appearance at your playing resolution.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white">Are the codes generated here valid?</h3>
-                  <p className="text-sm text-gray-400">The current editor exports checksummed CS codes. Legacy V3/V4 pixel settings can migrate when within current bounds; new fields use explicit defaults. Codec round-trip tests do not certify the final in-game appearance. The legacy inspector exports V1 only.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white">Can I copy a pro player&apos;s crosshair?</h3>
-                  <p className="text-sm text-gray-400">Yes — click a pro preset above the content sections and their verified code loads into the preview in one click. Historical pro presets are retained separately in the legacy inspector. Browse the <Link href="/crosshairs" className="text-blue-400 hover:underline">crosshair collection</Link> for more style ideas.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white">Is this a CSGO crosshair creator for both games?</h3>
-                  <p className="text-sm text-gray-400">The editor, presets and exports all stay free. Current-format codes target CS2; for CS:GO use the console command output, because legacy codes use different units and are not converted automatically.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white">I searched for a crosshair CS GO generator — is this the same thing?</h3>
-                  <p className="text-sm text-gray-400">Yes. This tool covers the same workflow the old CS GO crosshair generator tools offered, updated for the current code format, with one-click pro presets and a live preview at your settings.</p>
-                </div>
-              </div>
-            </section>
-          </div>
-
+          </section>
           <p className="container mx-auto max-w-3xl px-4 py-6 text-gray-300">
             Want the code straight away? Read the{' '}
             <Link href="/guides/cs2-dot-crosshair-code" className="text-blue-400 hover:underline">
