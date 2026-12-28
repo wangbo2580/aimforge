@@ -1,0 +1,112 @@
+{
+  "en": [
+    [
+      "What happens between the last key and the shot?",
+      "Start with a question about your hands. When you change direction, do you finish the movement with your left hand before pressing the mouse button with your right? A recording may show a missed opening shot without making that order obvious. This CS2 counter strafe exercise gives you a list of key transitions and the delay before each accepted click. You can inspect a single attempt before deciding what to practice in a game.",
+      "Use a physical keyboard and mouse on a desktop. Select the button for ten attempts and put the pointer on the orange circle in the dark panel. Hold the physical A key, let it go and press the primary mouse button inside the panel. Release the button before starting again. Check the first line under the target. It should show a press, a release and a time in milliseconds. Repeat from D to check the other side.",
+      "The circle gives your eyes a stable place to rest. The entire timing panel accepts the click, so the result does not measure how close you came to its center. Leave the pointer there while learning the motion. If you have to bring the cursor back on every attempt, the result includes a search for the target. That can be worth practicing separately once you have a clean record of the keyboard sequence."
+    ],
+    [
+      "Read the arrows before looking at the number",
+      "A downward arrow records a press and an upward arrow records a release. Read from left to right. A down followed by A up describes a simple release. If you then press D and let it go before clicking, the line can include both pairs. The timer in that example begins on the release of D. You can use the exported last release column to find that detail without reading every arrow.",
+      "Now try the overlapping version slowly. Hold A, press D, let go of A and finally release D. You will see two downward arrows before the first upward arrow. There is no usable start time while either of the tracked keys remains held. Reverse the order of the two releases and the final letter changes. This is an easy way to check whether the sequence you intended is the one your browser received.",
+      "Two lines with the same final letter may describe very different movements. One might show a direct release while the other has a quick opposite tap. Keep those cases separate when comparing times. The arrows show order only. A long hold and a short tap can produce exactly the same row. You cannot recover the duration of the tap or the time spent with both keys held from this file."
+    ],
+    [
+      "Try a release set and an opposite tap set",
+      "For the first set, use a simple release on every attempt. Begin on A and alternate sides until ten rows appear. Keep your gaze steady and use the same fingers you normally use. Click at the point you would naturally choose for a single shot. Trying to beat the previous number tends to change the motion you set out to observe. Export this set while the ten rows are still visible.",
+      "For the second set, begin on the same side and add one brief press of the opposite key before each click. Let both keys go. On the return trip, reverse the letters. Check the first two lines before proceeding so that an unnoticed overlap does not become the entire experiment. Save the new file with a different name and a short reminder of the sequence you were trying to make.",
+      "A direct release and an opposite tap can have similar final delays even when one action takes considerably longer from start to finish. The extra press happens before the clock you see here. If the tap set looks faster, check which release moved closer to the click. To decide whether that movement helps your first shot, repeat both approaches against the same stationary reference in a private practice environment."
+    ],
+    [
+      "What a rejected click tells you",
+      "Click inside the active panel without touching a movement key. The prompt asks you to begin an attempt. Nothing is added to the table. This check is useful when you are unsure whether a second mouse press can count twice. After the first accepted press the stored release is consumed. Another click needs another movement sequence, even if it follows immediately.",
+      "Try pressing the button while you still hold A. A warning identifies the held key condition and the counter stays where it was. Release A and click again to complete the attempt. In your own notes, flag this row as a correction if you want to study your original timing. The file records the accepted click only. It cannot tell you how many early presses you made before getting a row.",
+      "A release also expires. If you stop to read the instructions and the measured interval exceeds 1800 milliseconds, start over with a fresh press and release. This limit keeps an old movement from being paired with a much later click. It is a rule of this exercise. There is no reason to aim for that number or treat a shorter value as proof that you were ready to fire in CS2."
+    ],
+    [
+      "How to interpret ten attempts",
+      "The summary uses the middle of the sorted delays. With an odd number of accepted attempts, the middle value is taken directly. With an even number, the two central values are averaged and the result is rounded to a whole millisecond. Imagine that after sorting ten examples the fifth is 83 and the sixth is 94. The displayed median would be 89. Your original attempt order remains available below it.",
+      "Compare the first and last few rows before reducing a session to that median. A long first delay followed by tightly grouped times can mean you were still reading the prompt. Alternating long and short rows suggest checking which hand movement came last. If you alternated consistently, separate the five attempts that began on A from the five that began on D. Look at the arrows to confirm the grouping.",
+      "A fast median can coexist with many rejected clicks. Keep a tally on paper of early presses, interruptions and corrections. Imagine one set where you completed all ten on the first try and another where you needed six additional clicks while a key was held. Even if both sets display the same number, you may prefer to practice the second sequence more slowly until you can complete it deliberately."
+    ],
+    [
+      "Recover after changing windows",
+      "Switching away from the tab or losing window focus pauses an active set. Completed rows remain on this page. A half finished movement is cleared so that releasing a key in another application cannot produce a misleading delay when you return. Lift both fingers, bring the window to the front and check the number of saved rows before choosing how to proceed.",
+      "If you have between one and nine accepted attempts, use Resume set to keep those rows and start a fresh movement. The button to start ten attempts begins an empty set. If you paused before the first accepted click, just start again. At ten the exercise ends automatically. Save the file before choosing another set, following a drill link, refreshing the document or closing the tab.",
+      "A useful interruption test is to finish one attempt, hold the next movement key and switch windows. When you return, look for one row, resume and click without moving. The counter should remain at one until you press and release a tracked key again. If you want strictly uninterrupted sets for comparison, keep that export as an interruption check and start a clean set under the original conditions."
+    ],
+    [
+      "Check input problems without changing sensitivity",
+      "The exercise watches the physical keyboard positions reported by the browser as KeyA and KeyD. On a different layout, the printed letters under your fingers may differ. Try the positions individually and inspect the arrows. Holding a key down for a long time should still produce a single downward arrow because automatic repeats are ignored. Custom bindings in the game do not reconfigure this page.",
+      "If one direction never appears, take your fingers off modifier keys and test again. Presses accompanied by Control, Alt or the system shortcut key are ignored. Check that the exercise is active, the browser window has focus and the pointer is inside the dark panel. A secondary click will not complete the attempt. You can inspect the instructions on a phone, but a touchscreen alone cannot supply the two physical key events required here.",
+      "A browser measures when it handles each event. Keyboard firmware, mouse polling, background load and the browser itself can all affect what you observe. Keep the same equipment and close unnecessary workloads for a repeat measurement. A difference of a few milliseconds on two different machines is poor evidence for a change in technique. Record equipment changes next to the file so you can recognize that comparison later."
+    ],
+    [
+      "Take the question back to a private practice map",
+      "Choose a fixed starting position and an obvious vertical edge. Pick one stationary aim reference visible after you step out. Make several passes from each side at the same starting distance. For each pass, use one of the two sequences you recorded and fire a single shot. Give yourself time to reset between passes. Keep a separate record of where the shot landed and whether the aim point was already on the reference.",
+      "If you miss after a clean release sequence, inspect the placement before changing your timing. A crosshair that travels past the reference needs a different correction from a click made while your movement finger is still down. Use the first shot drill to isolate placement. If the first impact tends to be centered and later impacts leave the target, take that observation to the burst exercise instead.",
+      "The page has no access to player velocity, movement acceleration, weapon state or the moment a server handles a shot. It cannot calculate a universal delay for accurate fire. Let your in game observations decide which question to bring back. A useful result might be as specific as finding an unplanned second press on the return trip and then checking whether removing it makes the action easier to repeat."
+    ],
+    [
+      "Keep an attempt file you can actually compare",
+      "The download contains the row number, the sequence, the last release and the interval. Use a text editor to inspect it. If you import the file into a spreadsheet, choose the vertical bar as the separator. Keep the row numbers when sorting by time so you can reconstruct the original alternation. A partial export contains only completed movements and can be useful for diagnosing one troublesome sequence.",
+      "Give each file a name that distinguishes the starting side, input method and session. In a separate note, write one observation and one proposed change. For example, you might have found that the last release on the return trip was A even though you expected D. Repeat that movement slowly with the same starting side before changing any settings. A second file with the intended arrow order is a concrete way to verify the change."
+    ]
+  ],
+  "zh": [
+    [
+      "先量清楚松键和点击的顺序",
+      "在 CS2 里横向拉出身位，准星已经挪到目标附近，第一发却没打中。看录像时，你可能分不清自己是移动还没结束就点了鼠标，还是已经停下却把准星拉过了头。这项急停练习先帮你检查双手的配合。每次有效尝试都会留下按键顺序和最后松键到点击的间隔，方便你带着具体问题回游戏验证。",
+      "用桌面电脑、实体键盘和鼠标开始十次测量。先把指针放在深色区域的橙色圆点上，按住平时向左移动的位置，松开后用鼠标主键点一下。看看下方是否出现第一行记录。正常情况下会有一个向下的箭头、一个向上的箭头和一段以毫秒表示的时间。接下来换另一侧，先确认两边的键都能被识别。",
+      "橙色圆点给眼睛提供固定参照。整个深色面板都能接收点击，点在边上也会计时。想知道双手本身的节奏，就让鼠标留在面板中间。若每次先把指针挪到角落，再找回圆点，测到的间隔会包含重新找目标的时间。把这个动作另开一组练，更容易判断是哪一步拖慢了节奏。"
+    ],
+    [
+      "从四个箭头看出一次反向轻点",
+      "向下表示按下，向上表示松开，同一行从左往右读。只有 A 按下和松开，说明这次记录了一次直接放键。松开 A 后迅速轻点 D，等 D 也松开再点击，行里就会有两对箭头。这一次计时从 D 松开开始。导出文件中单独列出了最后松开的键，查找这类记录时可以先看那一列。",
+      "试着慢慢做一次两键重叠的动作。先按住 A，在它还没有松开的时候按下 D，随后先松 A 再松 D。你会看到两个向下的箭头挨在一起，接着才是两个向上的箭头。只要还有一个被跟踪的键没有放开，页面就不会开始计算有效间隔。交换松开的先后顺序，最后一列按键也会跟着改变。",
+      "最后松开的字母相同，前面的动作却可以不同。比如一行是单独松开 D，另一行是从 A 切到 D 再放开。把这两种情况混在一起看，很难确定哪种手法更容易重复。箭头只提供先后关系，同样一对箭头可能隔了很久，也可能只是轻触。无法从导出的间隔倒推出反向键按了多久。"
+    ],
+    [
+      "用两组练习分开检查放键和反向键",
+      "第一组只做直接放键。从左边开始，左右轮流，直到凑齐十次。保持眼睛看着同一个参照，用自己平时移动的手指。想象面前出现一个静止目标，在你自然会开第一枪的时刻点下去。先别追上一行的成绩，否则接下来的动作很容易变成抢在提示文字出现之前点击。",
+      "保留第一组文件，再开始第二组。仍然从同一侧出发，每次多做一次轻点反向键的动作，两个键全部松开才按鼠标。换方向时交换两个字母的顺序。完成前两次后先看记录，确认没有意外的重叠，也没有多按一次。把第二份文件换个名字，另外记下原本打算怎么动手指。",
+      "两组最后的时间接近，整套动作花的时间仍可能相差很大。反向轻点发生在可见计时开始之前。若第二组显示更短，先查是哪一次松开更靠近点击。要判断这个动作是否有助于首枪落点，可以在游戏的私人练习环境中固定起点和目标，用两种手法各走几次，把命中结果单独记下来。"
+    ],
+    [
+      "没有计入次数时先看提示",
+      "开始后先不碰键盘，直接点面板。页面会提示先按移动键，次数不会增加。成功记下一次后再连点鼠标，也只会保留原来的一行。每次有效点击都会用掉刚刚那次松键记录，下一次必须重新按下再松开。这能帮你识别无意间的双击，避免把它当成两次独立的动作。",
+      "再试着按住 A 不放就点击。此时界面会提醒仍有按键按住。松开 A 再点，可以完成这一行。若你正想找出自己有没有过早开枪的习惯，请在旁边单独记下这次更正。最终文件里只包含被接受的点击，无法据此还原你在成功之前抢点过多少次。",
+      "松开之后如果停下来读说明，测得的间隔超过一千八百毫秒，这次点击也不会被接收。重新按下并松开移动键即可。设置这道限制是为了避免把很久以前的松键动作和后来的一次点击配成一对。这个数字只决定网页是否收下样本，不能用于判断游戏里哪一刻已经可以准确射击。"
+    ],
+    [
+      "十次测量该怎么看",
+      "下方的中位数来自所有已接收的间隔。先把时间从小到大排列，数量为奇数时取最中间的值，偶数时取中间两个值的平均数，再四舍五入成整数毫秒。假设十次里排第五的是八十三毫秒，第六的是九十四毫秒，这组就显示八十九毫秒。屏幕上的明细依旧按实际发生的先后排列。",
+      "先看头几行和最后几行。如果第一行明显偏长，后面却很集中，回想当时是否在读提示。若长短交替出现，检查起始方向和最后松开的键。严格轮流练习时，可以把从 A 出发的五次和从 D 出发的五次分开。先用每行第一个箭头确认方向，避免中途换错一次让后面全被分错组。",
+      "两组中位数一样，实际体验可能相差很远。一组十次全都一次成功，另一组有六次按住键就点击，经过更正才凑够十行。只保留最终数字会漏掉最值得练的地方。可以在纸上另画三列，分别记录过早点击、窗口中断和临时改动作。下次先把动作放慢，观察需要更正的次数有没有减少。"
+    ],
+    [
+      "切换窗口后怎么接着练",
+      "切到其他标签页或者让当前窗口失去焦点，正在进行的测量会暂停。已经出现的行仍留在页面里，做到一半的按键过程会被清掉。这样在别的窗口松开按键，回来后不会把两次操作之间的等待算进去。先把手指抬起来，回到浏览器，看看当前已经完成几次。",
+      "完成一到九次时，可以选继续本组。旧行会保留，下一次从新的按键动作开始。如果选择开始十次测量，页面会从零计数。第一条还没记下来就切走，回来直接重新开始即可。完成十次会自动结束。开始下一组、刷新页面或者跟着下方链接去其他练习之前，先把需要的文件下载下来。",
+      "想确认恢复过程没有混入旧按键，可以先完成一次，按住第二次的移动键再切换窗口。回来时应该只看到一行。继续本组后先空点一次，计数应当仍为一。再完整按下、松开并点击，第二行才会出现。若你想比较连续无中断的节奏，把这份文件留作恢复检查，另开一组重新测。"
+    ],
+    [
+      "按键没有反应时的排查顺序",
+      "网页读取浏览器上报的实体键位，关注的是通常标作 A 和 D 的两个位置。使用其他键盘布局时，键帽上的字母可能不同。分别按一次，看明细里的箭头是否符合预期。一直按住一个键，系统自动重复的按下事件会被忽略。你在游戏里自定义的左右移动按键不会自动同步到这里。",
+      "只缺一侧时，先松开组合键再试。按住控制键、另选键或系统快捷键时触发的按下动作会被忽略。然后检查窗口是否处于前台、练习是否已经开始、鼠标是不是点在深色面板内。鼠标副键无法结束一次测量。手机可以浏览说明，但仅用触屏无法完成需要两个实体键位的动作。",
+      "浏览器记录的是它处理两个输入事件的时刻。换了键盘、鼠标，或者后台正好运行比较占资源的程序，结果都可能发生变化。复测尽量用相同的设备，先关闭干扰操作。换电脑后少了几毫秒，很难说明手法发生了变化。把设备变化记在导出文件旁，之后回看才知道哪些组适合放在一起比较。"
+    ],
+    [
+      "把观察到的问题带回游戏",
+      "在私人练习地图里选一个固定出发点，找一条明显的竖边作为掩体边缘。再选一个横向走出来以后看得见的静止参照。每次从相同距离出发，用刚才练过的一种手法结束移动，只开一枪。恢复到起点后再来。额外记两件事，开火时准星是否已经对准参照物，以及第一发落在什么位置。",
+      "如果按键顺序一直符合预期，首枪还是偏到同一侧，可以先检查准星有没有越过目标。手指没抬起来就点和指针停得太远，需要练的动作不同。前一种可以放慢松键过程，后一种适合单练首枪定位。若第一发基本居中，连续开火以后才逐渐偏离，可以转去压枪练习看偏移从什么时候开始。",
+      "这里读不到角色速度、移动加速度、武器状态或服务器处理开火的时刻，所以无法给出适用于所有人的急停毫秒数。一次有用的复盘可以很具体，比如只在向右返回时多碰了一次反向键。先让这个动作在明细中消失，再观察实战里同方向的首枪是否更容易处理。"
+    ],
+    [
+      "让导出文件能回答下一次的问题",
+      "文本文件按行保存尝试编号、按键过程、最后松开的键和点击间隔。用普通文本编辑器就能打开。导入表格时可以用竖线分列，按时间排序时保留原始编号，方便恢复左右交替的顺序。只完成一部分也能导出，临时遇到异常时无需勉强做满十次。",
+      "保存时给文件名加上起始方向和动作类型，另外写一句下次只准备改变什么。比如原本预计最后松开的是 D，实际连续几行都是 A。下一次先从同侧慢慢重做，确认箭头顺序和预期一致，再把速度恢复到平时的节奏。这样即使中位数没有变，你也能看出这一次练习具体解决了什么。"
+    ]
+  ]
+}

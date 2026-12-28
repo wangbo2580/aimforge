@@ -1,0 +1,104 @@
+{
+  "en": [
+    [
+      "Set a test for one throw",
+      "Pick a destination and decide what a useful result looks like before opening your practice map. A smoke intended to hide a crossing has a different job from a smoke meant to isolate one defender. A grenade can land near the same object on every attempt and still leave the crossing exposed. Write your criterion in plain language, then use the same criterion for all five attempts.",
+      "Choose Mirage or Dust 2 in the log. Set your side, the destination you want to affect and the utility type. The destination list provides names to organize the session. It does not supply an aiming point. You need a starting position and a release you can reproduce in your own practice environment. If you are following someone else's demonstration, first check which version of the map they used.",
+      "Select a release style and give the starting spot a short name. Include a landmark and the part of it that fixes your position, such as the left edge of a doorway. If you know the build of the game you are practicing on, record it in the optional field. Leave it empty when you cannot verify it. A date written on a guide is a poor substitute for the build you actually tested."
+    ],
+    [
+      "Distinguish a callout from a lineup",
+      "A callout identifies a place that you and a teammate can discuss. A usable lineup also needs a reproducible start, a direction to aim, a consistent movement and a way to release. Some throws tolerate a little variation. Others change considerably when you take a small step away from the original corner. Use the log to test that difference instead of assuming that a familiar name describes the whole throw.",
+      "On Mirage you could select A Ramp as a destination and ask a partner to watch the approach from a particular angle. Write down which angle they watched. A throw that conceals the bottom of the approach may still expose a player farther up the route. The partner's position is part of the test. Changing it halfway through a set makes the results harder to interpret.",
+      "On Dust 2 you might select B Doors and decide that the important question is what a defender can see through the doorway. Use one fixed viewing position for the first set. For a second viewing position, change the starting spot label to include a short test identifier or export the first set and reset. These examples describe observation goals. Neither example supplies a verified throw from a particular spawn."
+    ],
+    [
+      "Keep two starting positions separate",
+      "The log groups attempts by map, side, destination, utility, release, starting spot and game build. Editing any one of these can bring up another set. If you switch from a standing throw to a jump release and the counter returns to zero, open Return to a set. Your earlier results should still be available under their original label.",
+      "Try this on a blank page before recording a long practice. Choose Smoke and Standing, enter a short starting spot and record one Hit and one Miss. Change the release to Jump and record one Miss. Return to the first set using its saved label. You should see one success from two attempts, with the check mark before the cross. The jump set should still have a single cross.",
+      "A map change selects the first destination on the new map and clears the starting spot field. That helps prevent the name of a Mirage corner from silently following you to Dust 2. Check the side, utility and build again. To resume a particular group, choose its saved entry instead of typing the label from memory. A small difference in spelling can start a different record.",
+      "Optional fields are part of the grouping. When both are empty, two throws with the same other selections belong to the same set. A missing starting spot makes it difficult to separate two methods that use the same release type. If you routinely compare alternatives, decide on a naming convention before your first throw. Short labels that describe position are easier to recognize later than names such as good or better."
+    ],
+    [
+      "Check a smoke from the receiving angle",
+      "Choose two points on the route the smoke is supposed to protect. Ask a partner to stand at the angle you want to deny while you move between those points at the same stage of each attempt. If a player remains visible through a gap at either point, score the throw according to the rule you agreed on before the set.",
+      "Inspect both sides of the smoke. The view from your starting position can hide an opening that is clear from a different height or direction. When a teammate reports a gap, have them describe the edge and where they were looking from. Repeat the throw without moving the observer. If the gap reappears, you have a specific feature to address in the next set.",
+      "A good landing with poor timing deserves its own note. For example, you may reach a crossing before the smoke gives the intended cover. Choose whether your first set measures the final placement or the timing of the crossing. If you test both at once, you may be unable to tell whether the next adjustment should be to the throw or the movement that follows it."
+    ],
+    [
+      "Score flashes, fire and explosive grenades",
+      "For a flash, decide which direction the observer should face and where your teammate will enter. Agree on what counts as sufficient effect for that task. Repeat the same entry timing and have the observer call the result. Include friendly exposure in your success rule when the purpose is to let a teammate enter safely. A strong effect on the opponent may still leave an unusable entry.",
+      "For a fire grenade, choose the exact part of the corner that needs to be covered. A landing close to the corner might leave a protected pocket. Check the same patch of floor on every attempt. If you need to evaluate a second hiding place, run another set with a label that distinguishes the new question. The log records your judgment, so be precise about what it represents.",
+      "For an explosive grenade, use a stationary practice target in the same position for each attempt. Keep the target conditions and your own launch point constant. Decide in advance whether you are testing the landing zone or a particular observed effect. The page does not read damage values from a server. Any threshold you choose must come from observations you can check in your practice session."
+    ],
+    [
+      "Find the source of a miss",
+      "Start with the position of your feet. Leave the aiming reference alone and repeat the approach into the starting corner. If you can arrive at two slightly different resting positions, choose a clearer landmark or simplify the movement into the spot. Record a new set under a different starting label so you can compare the two approaches without losing the original.",
+      "Next check your stance. A crouched attempt belongs in a different group from a standing one. Verify that you are already in the intended stance when you align your crosshair. If the throw involves motion, choose a repeatable cue for when to begin moving and a separate cue for when to release. Try changing only one cue between sets.",
+      "When a demonstration looks different on your screen, inspect the actual landmark. A small mark on a wall may be hard to distinguish at your current settings. Look for a more stable nearby reference and test whether it produces the same effect. Keep the demonstration separate from your own result. A saved video of someone else's throw cannot confirm that your version works."
+    ],
+    [
+      "Read five attempts without overestimating them",
+      "Suppose the recorded order is Hit, Miss, Hit, Miss, Hit. The counter should show three successes out of five. The export should contain the same order as H M H M H. You observed success on sixty percent of that small set. It would be premature to assign that percentage to future matches. Another group of five could differ simply because you returned to the starting position more carefully.",
+      "The sequence can be more informative than the total. Three misses followed by two hits may suggest that you learned a new visual cue. Two early hits followed by three misses may suggest that you drifted away from your original stance. Both sets have the same total. Revisit your starting position and try a second set before deciding which explanation fits.",
+      "A complete five out of five under fixed conditions gives you a reason to try a different condition. First walk away from the setup and return to it without looking at your saved reference. Later, change the approach or ask your partner to watch a second angle. Record each change separately. If performance drops only after a longer approach, practice reaching the start before adjusting the aim."
+    ],
+    [
+      "Correct an entry and export the session",
+      "Use Undo last throw when you tap the wrong result. The most recent symbol disappears and the counter updates. On a completed set this reopens the final slot. If the mistake happened earlier, note the later outcomes first, undo back to the incorrect entry and enter the remaining sequence in order. When you no longer remember the sequence, a fresh set is more useful than a reconstructed guess.",
+      "Reset this set clears only the currently selected group after confirmation. Export the session before resetting if you want to compare a fresh run under identical labels. The text file includes every group with at least one recorded throw, including incomplete groups. A line showing two successes from three attempts is a partial record. The two remaining slots do not count as misses.",
+      "Open the downloaded file before closing the tab. Check the map, side, point, release and starting spot for each group. Verify that the outcome letters match the order you intended. Save the file with your own session date and keep any aiming references beside it. The page does not sync this notebook to an account. If you plan to practice again on another device, take the exported text with you."
+    ]
+  ],
+  "zh": [
+    [
+      "给一次投掷定一个能检查的目标",
+      "在 Mirage 的 A 坡附近练烟时，烟落到坡口和队友能安全穿过入口是两件事。先去私人练习环境，选定需要隔断的那条视线。让同伴站在你担心有人架枪的位置，自己沿预定路线走一次。记下对方原本能看到你身体的哪一部分。等烟散开到你计划通过的时刻，再走相同路线。如果之前可见的部分仍然露在边缘，就按事先的约定记为失败。",
+      "上方的表格用于记录你在游戏里观察到的结果。选好地图、阵营、目标区域、道具和出手方式，填入能重现的起点。回到游戏投一次，检查一次，再回来点成功或失败。前五次尽量保持条件相同。网页不会连接服务器读取落点，也无法从你选择的报点名称推出瞄点。只有亲自检查过的尝试才值得占一格。",
+      "如果今天独自练习，可以把任务缩小成落点能否进入地面上一块明确的区域。比如提前用地砖边缘划出允许范围，约定压线算不算。导出后补一句这组只检查落点，等待有同伴时再验证视线。两种任务得到的成功率回答不同问题，不能直接拿来比较战术效果。"
+    ],
+    [
+      "把报点变成双方都能找到的位置",
+      "选择地图之后，目标菜单列出这张图的区域名称。先让同伴说出他以为你要封住的通道，再互相描述最近的门、箱子或者拐角。如果两个人指的是入口两侧，即使都喊同一个报点，也会对一颗烟给出不同判断。可以轮流走到对方说的位置，确认需要遮住的究竟是近侧窄缝还是更远的斜线。",
+      "在 Dust 2 选择 B Doors 后，试着把观察者固定在门的一侧，让过门的人从同一块地面起步。先走贴左路线，再另开一组测试贴右路线。为了能在记录里分辨两种检查方式，可以在起点短记后加上路线代号。导出文件里保留这个代号，另附文字说明代号代表哪一侧。切图时重新检查目标，页面会把目标切回新地图的首项，同时清空起点。",
+      "阵营标签用来区分这一轮从哪一方的视角执行计划。守方拖延进入和进攻方切断回防，即便最后看见的烟团位置相同，队友需要通过的路线和时间也可能完全不同。复查之前先读阵营，再看起点和目标，最后才看成功次数。这样更容易发现练得很稳的那组其实解决了另一个问题。"
+    ],
+    [
+      "如何描述一个可以重走的起点",
+      "从你准备出手的位置退开几步，转身后重新走回来。只靠原先那句描述，能否回到同一个墙角，面向同一处参照物？如果只能找到大概区域，就把描述改成两条互相独立的限制，例如身体贴住哪面墙，移动到哪条地面接缝时停。再让没有看过准备过程的队友照着走一遍，看他会停在哪里。",
+      "上面的出手方式可以选站立、蹲下、跑动和跳投。遇到带助跑的动作，把起跑线和出手参照分别记清楚。两次都选择跑动，第一次跨过门框就出手，第二次再多走一步，实际是在试两个办法。给两种起点不同的简短后缀，分别记录，避免把前面的失败和后面的成功装在一组里。",
+      "版本栏适合填写本次实际确认的版本。如果无法核实，可以留空，在导出文件旁补上练习日期。公开教程的发布日期不能证明你当前环境的版本。地图更新后，保留原记录，再按同样步骤建立一组新记录。先核对过去用的墙边、地面线和观察角度还在不在，再考虑沿用旧瞄点。",
+      "分组会同时比较地图、阵营、目标、道具、投法、起点和版本。起点与版本两端多余的空格会被去掉。只在末尾敲一个空格无法另开一组。相反，中间的拼写变化可能让原记录看起来消失。遇到这种情况先展开已记录的组，直接选择旧条目恢复条件，别急着重新投五次。"
+    ],
+    [
+      "检查一颗烟的两侧和时机",
+      "先从投掷者一侧检查近边。沿预定路径缓慢移动，找出最先出现缝隙的地方，记录露出来的是背景、对方站位还是一条能看见过路人的视线。再换到接收方角度，保持同样的站姿和距离，让另一人沿原路线经过。两边都能解释的观察结论通常更容易用于下次调整。",
+      "如果中心遮住了，边缘却漏人，下一组只改一个瞄准参照。若边缘稳定，队友仍在遮挡形成之前出现，就单独检查开始移动的时机。可以先在看见烟展开后再动，随后恢复平时的配合节奏。只有后一种走法失败时，值得先调整配合口令，再决定是否需要重练投法。",
+      "有时同一颗烟同时挡住了队友想架的角度。练习前决定这种代价是否可以接受。若任务要求过路人不暴露，同时还要留下一个可用的观察角，就把两项都写进达标条件。记录失败时另外写下哪一条没达到。单看一个叉号，日后很难知道应该把烟往哪边移。"
+    ],
+    [
+      "给闪光、燃烧瓶和高爆手雷分别打分",
+      "练闪光时，先选定需要影响的观察位置和朝向。让同伴保持这个视角，等你出手后描述他看到的变化。再换到准备跟进的队友位置复查一次。可以把目标视角受到影响且跟进者仍能看清入口作为一组的要求。没人能确认接收方视角时，只记录你亲眼看见的爆开位置，把效果留待验证。",
+      "练燃烧瓶时，先决定要检查角落的哪一部分。一个人可能站在靠墙深处，也可能贴着外侧边缘。检查火焰是否覆盖指定地面，再观察是否还留有可用的出口。若计划是迫使对方离开角落，只有入口着火并不能证明深处也被覆盖。把深处与出口分开检查，可以解释为什么看起来位置接近，实际效果却不同。",
+      "练高爆手雷时，尽量固定目标的位置、姿势、护甲和周围遮挡。若当前游戏环境能可靠显示结果，先约定一个可以读出的判定条件。看不到有效反馈时，改用爆点所在区域做练习指标。不要根据声音大小猜伤害，也不要把一次碰巧命中的数值当成所有距离下的保证。网页只保留成功和失败，需要具体数值时请另外记录。"
+    ],
+    [
+      "从连续失误中找出下一步",
+      "连续两次落在目标同一侧时，暂停一下，检查起点是否真的回到了原处。按原瞄点再做一次静止投掷，观察最早偏离预期的环节。若刚出手就擦到了附近的突出物，先检查身体位置和姿势。若前段看起来一致，落地后才向另一侧弹开，优先回看第一次接触表面的地方。",
+      "一颗偏左、下一颗偏右，可能有多个动作同时变化。固定起点，让同伴只观察你开始移动到出手之间的过程。暂时把目标改为能否连续做出同一段动作。确认助跑距离一致后，再恢复落点判定。前后两种判定要单独记录，动作稳定只是解释结果的一条线索。",
+      "如果某次失败源于观察者走开、练习被打断或者没人看清落点，先留空。误点后可以撤销最后一次，再补上确认过的结果。若已经在错误条目后面记了两投，先抄下这两投的顺序，从末尾逐次撤销到错误位置，修正后按原顺序补回。整个过程无需清空其他地图的记录。"
+    ],
+    [
+      "读懂五格记录里的先后关系",
+      "假设一组的结果依次是失败、失败、成功、成功、成功。先回忆第三次之前发生了什么。若只是重新看清了同一个参照物，可以用一组从远处走回起点的练习检验记忆。若第三次开始换了站姿，就应拆分成两个条件。把五投合在一起说成六成稳定，会丢掉最有价值的变化。",
+      "另一组也是三次成功，却在第一、第三和第五次命中。观察两次失败有没有共同点，例如每次从右边走回起点时都要多修正一步。下一轮可以固定返回路线，检查这种交替现象是否还在。只凭五次结果无法确定原因，能得到的是一个可以重做的检查办法。",
+      "五次全中以后，试着把训练从复现扩展到使用。让队友临时给出口令，从通常经过的位置开始，找到起点并投出道具。把这一轮和已经站好位置的练习分开。如果临时出手明显更难，下一次可以专门练找起点和确认参照的过程。是否适合带进比赛仍要看实际配合。"
+    ],
+    [
+      "保留能交给队友的记录",
+      "五格满后可以撤销最后一投，当前组重置需要确认。重置前先看一眼地图和起点，确保准备清空的就是眼前这组。尚有记录的其他组可以从下方列表恢复。想保留原有五投并再做一次同条件对照时，先导出，再给起点添加本轮编号，便于以后按条件配对。",
+      "导出的文本按组列出标签、成功次数、已记录次数和投掷顺序。字母 H 表示成功，M 表示失败。只有两投的组也会进入文件，空组不会出现。逐行核对分母再比较，尤其留意刚才撤销过的那一组。网页不会把这些练习自动同步到另一台设备，刷新或打开其他训练前先保存文件。",
+      "分享时只需提供相关的那一行、起点描述、观察角度和成功条件。删去与练习无关的个人备注。需要讨论某场比赛里的失误时，用录像工具另记回合和时间位置，再把对应组的代号写在自己的笔记里。这样队友能先看现场情形，再决定要重练落点、出手时机还是通过路线。"
+    ]
+  ]
+}

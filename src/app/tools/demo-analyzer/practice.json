@@ -1,0 +1,109 @@
+{
+  "en": [
+    [
+      "Choose the moment you want to review",
+      "Start with one question you can answer by watching a short passage of your own recording. For example, did your first shot leave before you finished moving, or did you stop and then miss the placement? Keep the recording available in a player that can show its position in ticks. This page supplies a notebook and a limited header check. Playback, camera selection and the first observation still happen in your viewer.",
+      "You can start immediately without choosing a file. Enter the round and tick, select a problem and save the marker. The line under the controls now contains a jump instruction and a practice path. If you plan to switch among recordings, choose the first file before making notes. Notes made before that selection stay in the manual group, even after the page recognizes a map.",
+      "A useful first review ends with a short list you could actually revisit. Three positions around a recurring mistake will usually be easier to check than a list containing every lost fight. Include one occasion when the same action worked. That gives you something concrete to compare when deciding which part of the movement needs practice."
+    ],
+    [
+      "What the local file check can tell you",
+      "The file input reads at most the first 256 KiB of the selected file into this page. The reader looks for the supported recording signature, then checks that the first message has a recognizable structure and fits inside the available bytes. From that message it tries to obtain a map name and a build number. It does not walk through subsequent rounds or download anything from a match service.",
+      "A successful result might show a map such as de_mirage beside a number. Treat those two values as context for your notes. Two matches can share the same map and build. The group number assigned when you select a file is what keeps their markers separate within this tab. The number starts over in a new session and has no meaning in another person's copy of the tool.",
+      "A missing build can appear as unknown when the map is readable. Keep the entry if you only need a reminder of which map to open. If your question depends on the exact version, confirm it independently before drawing conclusions. A readable header also says nothing about missing data later in the recording. Verify that you can actually reach the intended round in your viewer.",
+      "The checker never needs your account password, a match sharing token or a public download link. The selected bytes are processed locally. The text export omits the original filename and contains the context shown in the notebook. Review the exported text before sharing it, particularly when a custom map name could identify a private session."
+    ],
+    [
+      "Find a tick you can return to",
+      "Use the round field to describe where you are in the match. Use the tick field to specify the position to revisit in the recording. These fields serve different purposes. A round label helps you scan a list later, while the jump instruction uses the tick alone. Changing the round cannot shift a saved position into a different passage of the file.",
+      "Pause just before the relevant action. Read the tick from the viewer, step forward until the moment of interest, and write down both values if the setup matters. A marker placed exactly at the end of a duel may show only its outcome. An earlier marker can preserve the approach, the initial placement of your crosshair and the instant a second target appeared.",
+      "The form accepts whole round numbers from one through 999 and whole ticks from zero through 2147483647. These are input boundaries. The page has no list of the actual rounds or final tick of your file. A number that passes validation can still point outside your match. Confirm every position you intend to keep by revisiting it in the original viewer.",
+      "Avoid calculating a tick from a timestamp unless you have independently verified how that viewer relates the two. Pauses, recording offsets and the way a player presents time can make an assumed conversion misleading. When all you have is a video with a time bar, keep the timestamp in your own notes until you can retrieve the corresponding recording position."
+    ],
+    [
+      "Work through a pair of example markers",
+      "For a practice run without a file, enter round three and tick 9700. Select Opening duel and save. The row should include demo_gototick 9700 and the first shot practice path. Try saving exactly the same combination again. The button becomes unavailable and the form explains that this group already contains the entry. This example tests the notebook. It makes no claim about a particular recorded round.",
+      "Now leave the round untouched and change the tick to 9840. Choose Moving shot and save again. You have two observation points separated by 140 ticks. The difference tells you their order and spacing in the file. It provides no direct measurement of your reaction time. Open the earlier point in the corresponding recording and watch through the later point before deciding which label belongs there.",
+      "If the second marker was misplaced, remove that row and enter the corrected tick. Check the remaining row before clearing anything else. Clear markers covers every group in this tab and asks for confirmation. Cancel the prompt to keep the notebook. Export a copy before making a large change so you have a reference even if you clear the wrong set.",
+      "A second label at the same tick is allowed. Use it when two separate questions really arise at one moment, such as whether a throw left a gap and whether you lost sight of the opponent behind it. Count that as one incident when summarizing your match. Counting the labels as independent fights would exaggerate the number of examples."
+    ],
+    [
+      "Separate two recordings without mixing their notes",
+      "Choose one file and wait for the check to finish. Read the group label, then save a marker while the correct recording is open in your player. When you select another file, the round returns to one and the tick becomes empty. Earlier entries stay visible with their original group, map and build information. The current problem selection may still reflect the last question, so reconsider it before saving.",
+      "Selecting the same file a second time also starts a fresh group. This protects against two distinct matches with identical names. If you accidentally selected it again, use the labels to distinguish the two passes when exporting. The notebook does not compare file contents or combine entries automatically. Keep a separate note linking each group number to the right file on your computer.",
+      "Suppose you record tick 9700 on Mirage and then open a Dust 2 recording. The first row should still refer to Mirage. Enter a second marker for Dust 2 and export the notes. Check that each line carries its own context. This is particularly helpful when you practice on the same map repeatedly and the map name alone would leave you guessing which recording to reopen."
+    ],
+    [
+      "Turn a problem label into a useful drill",
+      "Opening duel points to first shot practice. Use it when the crosshair starts on the wrong side of the angle or the first click lands away from the intended point. Check the first attempt before watching later corrections. A successful follow up can conceal the original placement error, while a missed follow up can distract you from a well placed first click.",
+      "Moving shot opens the release timing exercise. Compare the order of your movement and firing inputs with a deliberate keyboard drill. The drill measures browser events. It cannot reconstruct the speed of a player in the recording. Spray control leads to a separate exercise for sustained movement. Choose it when the first placement is credible but the following corrections consistently move away from the target.",
+      "Lost target links to tracking practice. Look for the first visible separation between the crosshair and the target, then check whether you moved back smoothly or overshot in the opposite direction. Utility leads to the throw log. Use that option when your next step is to repeat the same release from a known position and observe its effect from the receiving angle.",
+      "The practice link follows the currently selected problem. It does not upload the recording or recreate the scene. Export before following the link. If you want to keep the list available while you practice, open the exercise in another tab. When you return to the recording, compare the same kind of movement rather than judging the exercise by the outcome of an unrelated round."
+    ],
+    [
+      "Recover from an unreadable recording",
+      "An incomplete header message can mean that the file is truncated, belongs to another format or contains information the limited reader does not support. Make sure the download finished and that you selected the extracted recording rather than the surrounding archive. Renaming an archive with a different extension leaves its contents unchanged. Keep the original intact while you check a separate copy.",
+      "A compressed header message is a separate limitation. The reader does not decompress the first message. You can continue with manual markers if your regular viewer can open the recording. The group will be labeled for manual review. A failed selection does not assign the last successful map to new markers. Look at the status before entering the next tick.",
+      "If file selection is unavailable on your device, leave the field empty and use the notebook alongside a desktop viewer. Enter a short test marker and export it before working through a long match. Check that your browser allows the text download and that you know where to find it. The notebook has no account archive or automatic recovery after you close the page."
+    ],
+    [
+      "Finish with a review you can verify",
+      "Open the downloaded text and select one line. Reopen the appropriate recording, locate the saved position using the tick or the jump instruction if your viewer supports it, and check that you can see the action that led to the label. If you only see the aftermath, save an earlier point while the session is still open. Repeat that check for the first entry of each group.",
+      "For each recurring problem, write one observation, one competing explanation and one way to tell them apart. A late transfer could reflect poor tracking or a target that disappeared behind cover. Watching a successful transfer from a similar angle can help distinguish those possibilities. Keep uncertain cases separate from confirmed examples. The final test of the notebook is whether it helps you return to the evidence and choose a sensible next exercise."
+    ]
+  ],
+  "zh": [
+    [
+      "先选一段值得回看的交火",
+      "如果一场比赛打完只记得自己输了几次对枪，可以先从印象最深的一次入手。把问题缩小到一个可见动作，例如第一枪之前准星是否已经贴近对手，或者对方变向后准星第一次偏离发生在什么位置。打开自己有权查看的比赛录像，用能显示播放刻度的播放器找到对应回合。保留播放器窗口，网页在另一侧负责记录。",
+      "手上暂时没有录像文件，也可以直接填写回合和 Tick，选一个问题后保存。记录下方会出现可供回查的跳转文字和练习路径。选择文件之前保存的记录归入手动组。如果准备接连分析两场比赛，建议先选第一份文件，等页面确认文件头后再做第一条标记，这样导出的文本更容易和原始比赛对应。",
+      "第一次复盘可以选同一类动作的两个失败片段和一个成功片段。比如两次都在往右转移时跟丢了目标，另一次却能顺利接上。把三次交火前的站位、准星朝向和视野范围记在自己的笔记里。带着这些具体差异再看录像，往往比只记下最终击杀数更容易判断下一轮练习应当做什么。"
+    ],
+    [
+      "本地读取能确认哪些信息",
+      "选择文件后，浏览器最多读取文件开头的二百五十六千字节。检查器先确认文件开头是否符合它支持的格式，再判断第一段消息的长度是否在已有数据范围内，最后尝试从这段消息中取出地图名和构建号。后面的回合、击杀、移动路径和视角变化都不会在这一步自动展开。",
+      "读取成功时可能出现地图标识和游戏构建号。用这两项核对自己有没有拿错文件，但不要把它们当成每场比赛唯一的编号。同一张地图、同一个版本可以打很多局。页面会在每次选取文件时另起一个本地编号，帮助区分本次打开的不同录像。重新打开网页后会从头编号，旧编号无法自动找到电脑上的文件。",
+      "有些文件能读出地图，却没有可用的版本字段。此时版本显示未知。只想知道该回哪张地图检查时，这条线索依然有用。如果关心某次更新前后的差异，就需要另外确认版本。文件头可读也不能证明整场录像完好，尤其要检查比赛后半段的目标位置能否在播放器中正常打开。",
+      "选择的文件片段留在当前浏览器内处理。无需登录游戏账号、提供分享令牌或者把整场录像发给其他人。导出的文本没有原始文件名，但可能带有自定义地图标识。将笔记交给队友之前，可以先看一遍内容，确认没有需要保留在自己电脑上的练习信息。"
+    ],
+    [
+      "怎样选一个能回到现场的 Tick",
+      "回合编号是给复盘者看的分类线索，Tick 是定位录像进度的刻度。回合一栏主要方便浏览多条记录，跳转文字只使用你填写的刻度。把回合从三改成四不会自动把保存的位置平移到第四回合。如果两项对不上，先回播放器核对进度，再决定该修改哪一项。",
+      "把播放位置停在关键动作之前，记下当时显示的刻度。向前播放，等到准星开始离开目标或者第一枪出现时，再读一次刻度。若只保存交火结束的瞬间，回看时可能只剩下结果。多留一个准备阶段的标记，就可以检查进入角度、松开方向键和第一次修正的先后顺序。",
+      "回合只接受一到九百九十九的整数。刻度允许从零开始，最大可以输入二十一亿四千七百四十八万三千六百四十七。这个范围是输入检查所能接受的边界，页面并不知道你的录像实际有多少回合或持续到哪个刻度。即使保存按钮可用，也要回到同一份录像试一次定位。",
+      "不要直接用视频进度条上的分秒乘一个猜测的频率来填刻度。不同播放器可能从不同位置开始显示时间，中间还可能有暂停和跳转。只有视频截取片段时，可以先在自己的笔记中保存时间和画面描述。找到原录像，确认两者对应后，再把能直接复查的刻度录入页面。"
+    ],
+    [
+      "用两条示例检查保存和去重",
+      "不选文件，先输入第三回合和刻度 9700，选择首枪对决，点击保存标记。新行中应出现 demo_gototick 9700 和首枪练习的路径。保持所有输入不变，再观察保存按钮。由于同一组已经有这条记录，按钮会变为不可用，旁边给出重复提示。这里只是在演练记录流程，示例数字并不来自某位玩家的真实比赛。",
+      "保持回合不变，把刻度改为 9840，问题换成移动开火，再保存一次。现在有两个相隔一百四十个刻度的位置。这个差值说明两个观察点在同一份录像里的先后和间隔，无法直接当成玩家反应时间。回到第一处开始播放，看完第二处再判断最初的分类是否合适。",
+      "如果第二行的刻度少输入了一位，先删除这一行，留下第一行，再输入正确位置。清空标记会影响当前页面里所有分组，点击后需要确认。只想试试清空按钮时，选择取消可以保留现有记录。要整理很多条标记时，先下载一份副本，方便误删后照着原来的刻度重新录入。",
+      "同一个刻度允许保存不同的问题。比如一个片段既能观察烟雾留下的缺口，又能检查自己失去目标之后的修正方式，可以分别标为道具和跟丢目标。汇总整场比赛时，这两行属于同一次事件。若简单把行数当成失败次数，一场交火就会被计算两遍。"
+    ],
+    [
+      "切换录像时怎样防止记录串在一起",
+      "选好第一份文件后，先核对分组编号、地图和版本，再保存第一条记录。选择第二份文件时，回合恢复为一，刻度输入框清空。已经保存的行仍然带着原来的来源。问题选项可能沿用上一次选择，因此在新文件里保存之前要再看一下当前要检查的动作。",
+      "即使连续选取同一个文件，页面也会建立新的分组。这样可以避免两份恰好同名的录像互相覆盖。若不小心选了两次，导出后可按组号区分先后两次记录。页面没有比较整份文件的内容，也不会猜测两份记录是否属于同一局。建议在个人笔记里留下组号和本地文件的对应关系。",
+      "举个具体例子，在荒漠迷城的录像里记录刻度 9700，然后换到炙热沙城二的录像。第一条记录仍应带有荒漠迷城的标识。接着为第二份录像保存一个不同的位置，导出文本，逐行检查每个位置前面的地图。两场比赛都打同一张地图时，就改用每行最前面的组号来区分。",
+      "如果第二次选取的文件损坏，新的手动标记会带上这一次读取失败的说明。它不会沿用第一场比赛的地图。先确认普通播放器能否播放这份录像，再决定是否继续录入。缺少足够信息的片段可以保留为待查项，暂时不要和已经确认来源的片段合并统计。"
+    ],
+    [
+      "把录像里的问题接到具体练习",
+      "首枪对决适合检查第一下点击的位置。先看交火出现时准星在目标左边还是右边，再看第一下点击有没有落到想要的位置。后面几枪补中了，有时会掩盖最初的偏差。反过来，后续跟枪丢失也不代表第一枪就有问题。把首枪和后续动作分开看，才知道是否需要进入首击练习。",
+      "移动开火会引向松键与点击计时。先在录像里观察移动结束与开火的相对顺序，再用浏览器练习检查自己实际按键的顺序。浏览器只能看到键盘和鼠标事件，无法从录像还原角色速度。若第一发的位置稳定，偏移却从后面几发开始逐渐增大，可以把问题改为压枪控制。",
+      "跟丢目标适合观察准星和移动目标第一次明显分开的时刻。留意对手变向以后，自己的准星是停在原位，还是一下越过了目标。需要重新检查道具时，选择道具问题，再到投掷记录页固定起点和投法。用同一角度观察几次实际结果，帮助区分偶然失误和稳定存在的缺口。",
+      "页面下方的练习链接跟随当前选择的问题变化。点开链接不会把录像带进练习，也无法自动生成原场景。离开前先导出标记，或者把练习打开在另一个标签页。回到录像后，用相似的动作和角度核对练习目标，避免用完全不同的一场胜负给这次练习下结论。"
+    ],
+    [
+      "读不到文件头时怎样继续",
+      "出现文件不完整或暂不支持的提示，先看下载是否已经结束，再检查选中的是解出的录像还是外层压缩包。仅修改文件扩展名不会改变里面的数据。保留原件，尽量在另一个副本上操作。普通播放器可以打开而本页无法识别时，也可能是第一段消息的组织方式超出当前读取范围。",
+      "若提示文件头经过压缩，当前读取器不会尝试解压这一段内容。只要自己的播放器还能正常显示刻度，就能继续手动记录。把这次选取的组号和原始录像对应好，再开始保存。不要把读取失败当成这场比赛没有数据，也不要因为前一个文件可以读取就默认两场比赛的版本相同。",
+      "手机端不方便选取本机文件时，可以在电脑上播放录像，在手机上单独记录回合、刻度和问题。先试存一条并下载文本，确认设备能打开文件，而且自己知道保存位置。当前页面没有账号云端备份。标签页被系统关闭、刷新或切换到其他页面后，尚未导出的记录可能无法恢复。"
+    ],
+    [
+      "检查导出内容是否真的可以复用",
+      "打开下载的文本，选取其中一行，找到对应的原录像。在支持跳转指令的环境里使用这一行的跳转部分，或者直接用播放器提供的定位功能输入刻度。确认跳转后能看到促使你做标记的动作。若只能看到结果，可以回到更早的位置补存一条。每个文件组至少检查一次对应关系。",
+      "最后为反复出现的问题留下一条观察、一种其他解释和一个验证办法。比如目标突然消失，既可能是自己的跟踪慢了，也可能是对手刚好进入掩体。找一个相似角度下成功跟住的片段，对齐遮挡位置再看。把仍然不确定的例子单独放好，下一次复盘就能从具体证据出发决定该练什么。"
+    ]
+  ]
+}

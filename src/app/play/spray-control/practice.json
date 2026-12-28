@@ -1,0 +1,114 @@
+{
+  "en": [
+    [
+      "Start with a burst you can explain",
+      "Choose five shots and leave the weapon and distance on their starting labels. Put the pointer in the center of the blue circle. Hold the primary button until five orange marks have been sampled, then release. On the first try, keep your hand still. A centered start followed by a rising line gives you a reference for what the exercise adds to your movement. Look at the first distance and the finish before trying to improve the score.",
+      "For the next burst, begin at the same point and move gently downward while holding the button. Try to keep the new marks near the circle. Release when the chosen length is reached. You can compare the two completed rows directly because the exercise keeps the newest result above the previous one. If the second line starts closer to the center as well, some of the change may have come from better placement before you began pulling.",
+      "This CS2 spray control practice uses an original path in a square panel. You can use it to isolate starting position, downward control and a later sideways adjustment. An AK or M4 label helps you remember the practice question that brought you here. The page does not load a weapon pattern from the game. A high hit count here cannot establish the recoil, damage or accuracy of a particular rifle."
+    ],
+    [
+      "Understand what the orange marks represent",
+      "The first mark is sampled as soon as you press. Each later mark uses the most recent pointer position at a scheduled interval of about 105 milliseconds. Browser scheduling can stretch that interval. The length selector controls the number of samples. Holding for longer after the last mark will not add another burst. Lift the button and press again for a fresh start.",
+      "Think of the square as a hundred units across. Moving the pointer from the center to the right edge covers fifty units. The target radius is six units. A mark counts if its center is within that radius, including the boundary. A dot can overlap the outline while its center is already outside. Conversely, a dot with one edge beyond the outline can still count. Use the displayed total to settle a close call.",
+      "The path initially moves upward by 1.6 units per sample. The upward displacement eventually stops increasing at 26 units. Sideways displacement starts at zero and later follows a smooth wave that reaches up to seven units on either side. These values define this particular coordination exercise. Mapping them directly to a distance on a mouse pad would require knowing the rendered panel size and how your system moves the pointer."
+    ],
+    [
+      "Check your setup with a stationary pointer",
+      "A useful control is a press exactly at the center with no movement. The first four samples rise by zero, 1.6, 3.2 and 4.8 units relative to the center. The fifth reaches 6.4, just beyond the radius. That produces four hits in five samples. A stationary start a little below center can bring the fifth back inside. Check the first distance before interpreting that extra hit as a better pull.",
+      "Keep the same centered pointer for ten samples. The initial four still count and the later marks move farther above the circle. In a twenty sample run, the rate can look worse again even though your hand did exactly the same thing. Comparing percentages across lengths in this example would mostly tell you how many later samples you allowed the path to add.",
+      "If your stationary trace looks different, try taking the hand off the moving part of the mouse after positioning it carefully. A button press can shift the pointer. On a touch screen, the contact point may be slightly away from the place you thought you touched. Check the offset in the completed row. A nonzero first value is a useful clue when the rest of the shape looks familiar."
+    ],
+    [
+      "Read first distance and finish together",
+      "First distance measures how far the initial mark was from the center in any direction. It is always zero or positive. A value of five could mean five units to the left, five units below or a diagonal displacement with the same total length. Look at the visible start of the trace before pressing again if you need the direction. The saved summary keeps the distance alone.",
+      "Finish is the average vertical position of the final three marks. Above the center is negative and below is positive. Imagine the last three were four units above, two above and three below. Their signed positions add to negative three, giving a finish of negative one. A small average can hide a large change from one side of the center to the other. Inspect the spacing of the marks as well.",
+      "The vertical suggestion uses the unrounded average. More than two units above calls for a lower finish with the mouse. More than two below suggests easing the pull. Between those boundaries the prompt recommends maintaining the vertical movement. A near zero finish with several misses is possible because this advice looks only at height. Check lateral displacement and the middle of the trace before following the same advice again."
+    ],
+    [
+      "Separate placement from downward control",
+      "Suppose your first distance is often larger than six. The opening mark is already outside before the exercise has introduced any vertical displacement. Shorten the run to five and spend a moment aligning the pointer before pressing. Make a few starts with the forearm resting in the same position. Look for a cluster of smaller first distances before trying to change the rest of the movement.",
+      "If the first mark is central but the following marks climb out quickly, try starting the downward motion a little earlier. Keep the starting point fixed. Pulling much farther only at the end may rescue the last three marks while leaving a gap in the middle. Compare the visible height of the second through fifth samples with your stationary reference to see when your correction began.",
+      "A trace that dips below the circle almost immediately suggests trying less initial movement. Begin with a smaller pull and keep it continuous until the final mark. If you finish below on a long run but the opening looks controlled, ease the movement later. The upward part of the practice path eventually levels off, so continuing a constant downward motion can carry the last marks past the lower edge."
+    ],
+    [
+      "Add a sideways correction without chasing every dot",
+      "Move to ten shots when you can explain the opening five. Watch where the marks begin to drift sideways. The horizontal part of this path stays at zero through the sixth sample and then moves right before turning back later in a longer run. With a steady downward pull, try adding a small movement to the left after the opening section. Look at the new shape before increasing the amount.",
+      "Twenty shots let you see what happens after the direction changes. A correction that works in the middle can become too large if you keep moving left. Practice returning toward center while maintaining the vertical position. Pay attention to where the line crosses the middle. If you swing rapidly across the circle each time you see a dot, try a slower movement and observe the next complete trace before adjusting again.",
+      "A useful comparison is a ten shot burst with only vertical control followed by another with one deliberate lateral correction. Try to match the first distance and finish. If more samples land inside with a similar vertical result, inspect whether the side of the trace moved closer to the circle. Record that observation before starting another run because the panel displays the most recent burst only."
+    ],
+    [
+      "Use the weapon and range labels consistently",
+      "Select the weapon you were thinking about when reviewing a match, or leave General selected for a neutral exercise. Use Near, Mid and Far as names for your own situations. You could define Mid as the distance from one specific piece of cover to a wall in your practice environment. Write that definition alongside your export. The browser cannot infer a range in game units from the label.",
+      "A matching history requires the same weapon label, distance label and length. Switch from ten to five and the visible list changes to the five sample group. Return to ten with both labels unchanged to find your earlier rows again. The list shows up to five recent matches while the count includes all completed bursts in that group. Changing labels clears the current trace, so inspect it first.",
+      "For a fair comparison, keep the window dimensions, zoom, device and pointer settings steady as well. They are outside the grouping rules. A smaller panel needs a shorter on screen movement to cover the same fraction of its width. A phone and a mouse can therefore give similar percentages while requiring very different hand movements. Save them separately if you want to follow progress on each device."
+    ],
+    [
+      "Recover a short or interrupted burst",
+      "Releasing early leaves the current number of samples and hits visible. A partially completed burst never enters the comparison history. If you see two hits out of two after choosing twenty, check how long you held the button before comparing that percentage with a completed row. Press again to begin from the first mark. The previous partial trace is replaced.",
+      "Losing focus, hiding the tab or having the pointer action cancelled can also stop sampling. Return to the page, lift the button and check the completed count before retrying. On a touch device, start with one finger inside the square and use the space outside it to scroll the article. Touch controls can demonstrate the path, though they cannot reproduce the grip and travel of a desktop mouse.",
+      "The panel can clip marks that travel beyond its edges. The count still includes those sampled positions. Several marks may also land on top of one another, making a successful run look like a single large dot. Compare the sample total with the selected length to distinguish overlapping marks from a burst that stopped early. If needed, try a centered stationary run again to verify the controls."
+    ],
+    [
+      "Export a comparison and verify it in game",
+      "The text download contains every full set across the labels in this page session, newest first. Each line includes the group, the hit count and both offsets at higher display precision than the visible rows. Open the file before leaving and check the expected length and labels. It contains summaries. If a particular curve matters, describe the direction and the point where you lost control in a separate note.",
+      "Take one observation to a private practice map. Choose a fixed standing point and a wall reference. With the same weapon and starting aim, compare a short burst with a longer one and inspect the actual impacts. If the first impact is displaced, check placement and whether you finished moving. If the early impacts cluster but the later ones spread, identify when the change begins in that environment.",
+      "Use the in game pattern to decide how to move with that weapon. Keep the browser result as a record of the coordination problem you practiced. A useful follow up might be to reproduce a smaller first offset on the same device tomorrow, then check the opening impacts again at the same wall. That gives you two observations you can interpret separately without assuming a browser percentage predicts match performance."
+    ]
+  ],
+  "zh": [
+    [
+      "从一组看得懂的五发开始",
+      "先把练习长度选成五发，暂时保留默认的武器和距离标签。将指针放到蓝色圆圈正中，按住鼠标主键，等页面采满五个橙色点再松开。第一次刻意保持手不动。你会看到一条从中心向上延伸的轨迹。先看第一点离中心有多远，再看末段偏向哪里。这条轨迹可以作为下一次主动下拉的参照。",
+      "第二次从同一位置开始，按住后缓慢向下移动，尽量让后续的点留在圈内。等五发结束再松开。下方会把最新完成的一组放在前面，上一组就在它下面。对比时先看起手位置。如果第二次的首点也更接近中心，那么多出来的命中可能有一部分来自开始前的定位，不能全归功于下拉动作。",
+      "这项 CS2 压枪练习使用一条原创轨迹，把起始定位、垂直下拉和后段横向修正拆开检查。你可以选步枪名称，提醒自己当初是为了哪场对枪来练。切换名称不会载入游戏里的武器弹道。这里得到的在靶比例无法说明某把枪在实战里的后坐力、伤害或者准确度。"
+    ],
+    [
+      "橙色点是怎么产生的",
+      "按下时立即取第一个位置，之后按大约一百零五毫秒的间隔读取最近一次指针位置。浏览器繁忙时，实际间隔可能变长。长度菜单决定需要多少个采样点。达到长度后继续按住也不会自动开始下一组。先松开，再重新按下，轨迹才会从第一点开始。",
+      "把方形面板想象成宽一百个单位。从正中移动到最右侧边缘，相当于向右走了五十个单位。目标圆的半径是六个单位。只要采样点的中心到圆心的距离不超过六，就记一次在靶。橙色点的边缘可能和圆环重叠，中心却已经越界。也可能有一小部分伸到外面，中心仍在圈内。拿不准时以面板下方的计数为准。",
+      "起初每往后采一个点，轨迹额外上移一点六个单位。向上的偏移累计到二十六个单位后就不再增加。水平方向开始时保持居中，随后按平滑的波形左右变化，最大偏移为七个单位。这些量描述的是此处的练习面板。要换算成鼠标垫上的距离，还得知道方框实际显示多宽，以及当前系统怎样把鼠标移动转成屏幕上的位移。"
+    ],
+    [
+      "用静止对照判断起点是否准确",
+      "如果从正中心开始完全不动，头四个点相对中心向上的距离分别为零、一点六、三点二和四点八。第五个点到达六点四，刚好越过半径，因此这一组应该是五发中四发。若起点略低，第五个点可能又回到圈内。先看看首点偏移，再判断多出来的一次命中有没有体现控制能力。",
+      "保持同一个准确的中心起点，改成十发。前四个点仍在圈内，后面的点继续向上走。换成二十发时，比例还会下降，尽管这几次手都没有动。把不同长度的百分比直接排在一起，很容易把多出来的后段难度误解为手感突然变差。回到同样的长度再比较，才知道刚才的调整有没有作用。",
+      "如果静止轨迹和预期不同，先检查按下那一刻指针是不是跟着手指偏了一点。触屏上实际接触的位置也可能偏离你以为按中的地方。看完整记录里的首点数值。若起点有偏差，后续形状却和参照接近，可以先练按键时维持位置，暂时保留下拉方式。"
+    ],
+    [
+      "把首点距离和末段偏移放在一起看",
+      "首点表示第一点到中心的直线距离，最小为零。显示五个单位，可能是偏左五个，也可能是偏下五个，或者沿斜线离开中心同样远。想找方向，就在下一次按下之前看看轨迹从哪里开始。记录只保存距离，单靠文件里的这个数字无法还原方向。",
+      "末段取最后三个点的纵向位置求平均。中心以上为负，以下为正。例如三个点依次位于上方四个单位、上方两个单位和下方三个单位，带着正负号相加得到负三，平均就是负一。虽然结果很靠近零，最后一下其实已经从中心上方跑到了下方。把点之间的间距也看一遍，可以发现被平均数掩盖的摆动。",
+      "页面根据未四舍五入的平均值给出纵向建议。平均位置在中心上方超过两个单位时，建议鼠标收尾时再往下走一点。偏下超过两个单位，则提醒减小下拉幅度。在两条界线之间会建议保持现有垂直控制。即使末段接近零，仍可能出现多次脱靶。此时先看看左右偏移和轨迹中间那一段。"
+    ],
+    [
+      "把开头偏离和下拉不足分开处理",
+      "如果首点经常超过六，第一下还没叠加向上的位移就已经出圈。把长度调回五发，按下之前给自己一点时间找准中心。前臂保持在相同位置，连续做几次起手。先看首点数值能不能稳定变小，再考虑改变后续动作。起手变化太大时，很难判断是哪一种下拉方法更合适。",
+      "第一点居中，紧接着几个点迅速爬出上沿，可以把开始下拉的时刻略微提前。尽量别改变按下的位置。只在快结束时突然拉一大段，或许能把最后三个点救回来，中间仍然留着一段空缺。对照静止时第二到第五个点的高度，可以看出你的修正大约从哪里才开始生效。",
+      "如果刚起手就跌出圆圈下沿，先把最初的位移减小，保持动作连贯。短组表现稳定，长组末尾才明显偏低，可以把减速安排在后段。练习曲线的纵向偏移最终会停止增长，手还以原来的速度向下走，就会把最后几个点带到目标下方。"
+    ],
+    [
+      "加上侧向修正时不要追每一个点",
+      "能解释前五个点以后，切换到十发。先观察从哪里开始向侧面漂。这里的水平偏移在前六个采样点都为零，随后逐渐向右，在更长的一组中还会转回来。保持已经熟悉的下拉节奏，等开头那一段过去，再轻轻向左移动一点。看完整条新轨迹，再决定要不要增加幅度。",
+      "二十发能让你观察方向改变以后发生了什么。中段有效的向左修正如果一直持续，后面可能反而把落点推得太远。试试在维持高度的同时把手带回中心方向，观察轨迹在哪一段经过中线。若每次看到一个点就迅速甩向另一边，先降低修正速度，等这一整组结束再做下一次调整。",
+      "可以先做一组只控制高度的十发，再做一组额外加一次侧向修正的十发。尽量让两组首点距离和末段高度接近。若第二组在靶更多，检查原来凸向一侧的部分是否确实靠近圆圈。开始新一组之前顺手把这个观察写下来，因为面板只保留最近一次按下产生的轨迹。"
+    ],
+    [
+      "怎样使用武器和距离标签",
+      "复盘比赛时想到哪一把枪，就选对应的名字。单纯想练协调，可以保留通用标签。近、中、远的含义由你自己定义。例如把私人练习地图里某个掩体到一面墙的距离记作中距离。把这个定义写在导出文件旁边，之后才知道应该站在哪里重做。网页无法从一个距离名称推算游戏里的具体长度。",
+      "武器标签、距离标签和练习长度三项都一致，结果才会放到同一份可见列表里。十发换成五发，下方就显示五发的记录。保持另外两项不变，切回十发，原来那几组又会出现。屏幕最多列出最近五组，标题中的总数包含当前条件下所有完整记录。切换条件会清掉眼前的轨迹，先看完再换。",
+      "窗口大小、页面缩放、输入设备和指针设置也会影响对照，但这些信息不会自动参与分组。较窄的面板只需要较短的屏幕位移就能走过同样的比例。触屏和鼠标即使得到相近的分数，手上做的动作也可能差很多。想跟踪不同设备的进步，分开导出，再在文件名里写明设备。"
+    ],
+    [
+      "中途松手后如何恢复",
+      "提前松开会留下当前采样次数和命中次数，未完成的一组不会进入历史记录。选了二十发却看到两发全中，先看看刚才按住了多久。不能拿这时候的百分比和一组完整记录直接比较。再次按下会从第一点重新开始，先前只打了一部分的轨迹会被替换。",
+      "窗口失去焦点、标签页被隐藏或者系统取消指针操作，都可能让采样停下来。回到页面后先松开按键，核对完整组数再重试。手机上用一根手指从方框内部开始，在框外滑动来阅读后面的说明。触屏能帮助理解轨迹的变化，但手指直接接触屏幕的动作很难复现桌面鼠标的握持和移动。",
+      "有时只能看到几个橙点，计数却已经达到所选长度。偏到方框外面的点会被边缘裁掉，但仍参与统计。多个点落在相近位置时也可能彼此遮住，看起来像一个大点。对照采样总数和所选长度，就能区分画面重叠与提前中断。拿不准时再做一次从中心出发的静止对照。"
+    ],
+    [
+      "导出后回到游戏检查",
+      "文本文件按新到旧列出这次打开页面以来完成的全部组，包含不同标签下的结果。每行给出分组、命中比和两项偏移，文件里的小数位比屏幕明细更多。离开页面前先打开文件，检查想保留的长度和标签是否都在。若某一次轨迹特别值得研究，另记它从哪边偏出、大约第几发开始失控。",
+      "挑一个观察结果带回私人练习地图。固定站位和墙上的瞄准参照，保持武器与起始准星位置相同，分别做短点射和较长的连续射击。观察实际弹着位置。若第一发就偏，先检查起始定位和是否还在移动。若开头集中，后面才散开，找出在这个环境里变化开始的位置。",
+      "具体武器需要怎样移动鼠标，应当依据游戏中的实际弹着来判断。浏览器记录适合保留你刚练过的协调问题。比如明天在相同设备上复现更小的首点偏移，再回到同一面墙前检查开头几发。分开保留两份观察，才能判断网页里更稳定的动作有没有帮助到当时那场对枪。"
+    ]
+  ]
+}
