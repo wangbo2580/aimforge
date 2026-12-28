@@ -57,8 +57,8 @@ function trackChoice(event: string, props: { slot_id?: string }) {
   } catch { /* A blocked counter must never affect the choice. */ }
 }
 
-// No floating or in-slot permission dialog. Only the settings page can save a grant.
-export function AdChoice({ settings = false, slotId }: { settings?: boolean; slotId?: string }) {
+// Render the opt-in only in a reserved placement or on the settings page.
+export function AdChoice({ settings = false, consent = false, slotId }: { settings?: boolean; consent?: boolean; slotId?: string }) {
   const zh = useI18n().locale === 'zh';
   const choice = useAdChoice();
   const { adMode, isPro } = useEntitlements();
@@ -71,7 +71,7 @@ export function AdChoice({ settings = false, slotId }: { settings?: boolean; slo
     function check() {
       if (visible && !document.hidden && !viewed.current) {
         viewed.current = true;
-        trackChoice('ad_notice_view', { slot_id: slotId });
+        trackChoice(consent ? 'ad_consent_view' : 'ad_notice_view', { slot_id: slotId });
       }
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -84,11 +84,11 @@ export function AdChoice({ settings = false, slotId }: { settings?: boolean; slo
       observer.disconnect();
       document.removeEventListener('visibilitychange', check);
     };
-  }, [settings, slotId]);
+  }, [consent, settings, slotId]);
 
   function select(value: Choice) {
     choose(value);
-    const source = settings ? 'settings' : 'notice';
+    const source = settings ? 'settings' : consent ? 'consent' : 'notice';
     trackChoice('ad_' + source + (value === 'granted' ? '_allow' : '_decline'), { slot_id: slotId });
   }
   if (settings && isPro) return <p>{zh ? 'Pro 已享受全站免广告。' : 'Pro includes ad-free access across the site.'}</p>;
@@ -96,9 +96,21 @@ export function AdChoice({ settings = false, slotId }: { settings?: boolean; slo
     return settings ? <p>{zh ? '广告已关闭，浏览器隐私信号或账户状态优先。' : 'Ads off due to privacy signals or account status.'}</p> : null;
   }
   const style = 'min-h-10 rounded-md border border-slate-500 bg-slate-800 px-3 font-semibold text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-blue-300';
+  if (consent) return (
+    <div ref={panel} data-ad-consent="" className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-left text-sm text-slate-200">
+      <p className="flex-1 basis-80">
+        {zh ? '允许 Adsterra 和合作方使用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告？拒绝不影响训练，可随时更改。' : 'Allow Adsterra and partners to use cookies, IP, device info and cross-site activity to personalise and measure ads? Declining won’t affect practice. Change your choice anytime.'}
+        {' '}<a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <button type="button" className={style} onClick={() => select('granted')}>{zh ? '允许广告' : 'Allow ads'}</button>
+        <button type="button" className={style} onClick={() => select('denied')}>{zh ? '拒绝广告' : 'Decline ads'}</button>
+      </div>
+    </div>
+  );
   if (!settings) return (
     <div ref={panel} className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-3 text-xs text-gray-400">
-      <span>{zh ? '广告合作方使用 Cookie 投放个性化广告。' : 'Our ad partners use cookies for personalised ads.'}</span>
+      <span>{zh ? 'Adsterra 及合作方可用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告。' : 'Adsterra and partners may use cookies, IP, device info and cross-site activity to personalise and measure ads.'}</span>
       <a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
       <button className="underline" onClick={() => select('denied')}>{zh ? '关闭广告' : 'Opt out of ads'}</button>
     </div>
@@ -107,7 +119,6 @@ export function AdChoice({ settings = false, slotId }: { settings?: boolean; slo
     <div ref={panel} role="region" aria-label={zh ? '广告设置' : 'Ad settings'}
       className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-left text-sm text-slate-200">
       <div className="flex-1 basis-80 space-y-2">
-        <p>{zh ? '免费页面可以展示本站 Pro 推广。它不会加载第三方广告脚本。' : 'Free pages may show a CS2 Practice Pro promotion without loading a third-party ad script.'}</p>
         <p>{zh ? '允许个性化广告后，Adsterra 及其合作方可使用 Cookie、IP 地址、设备信息和跨站浏览记录投放及衡量广告。' : 'Allowing personalised ads lets Adsterra and its partners use cookies, your IP address, device information and cross-site activity to serve and measure ads.'} <a href="/privacy" className="underline">{zh ? '详情' : 'Details'}</a></p>
         <strong className="block" aria-live="polite">{choice === 'granted' ? (zh ? '已允许个性化广告' : 'Personalised ads allowed') : choice === 'denied' ? (zh ? '已关闭广告' : 'Ads declined') : adMode === 'notice' ? (zh ? '默认显示个性化广告，可随时关闭。' : 'Personalised ads are on by default here. You can opt out below.') : (zh ? '未允许个性化广告' : 'Personalised ads are off unless allowed here.')}</strong>
       </div>

@@ -11,7 +11,7 @@ const js = ts.transpileModule(source + '\nexport { Banner, SizedSlot };', {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function fixture({ viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
+function fixture({ status, online = true, viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
   const events = [], scripts = [], timers = new Map(), listeners = new Map(), states = [];
   let observe, cleanup, now = 0;
   const root = {
@@ -49,14 +49,15 @@ function fixture({ viewport = 1440, width = 900, phone = false, blocked = false,
       events.push({ name, ...props });
     } },
   };
+  const navigator = { onLine: online };
   const exports = {};
   runInNewContext(js, {
-    exports, require: id => modules[id] ?? {}, window, document, navigator: { onLine: true },
-    performance: { now: () => now, getEntriesByName: () => [{ transferSize: 300, decodedBodySize: 0 }] },
+    exports, require: id => modules[id] ?? {}, window, document, navigator,
+    performance: { now: () => now, getEntriesByName: () => [{ startTime: now, responseStatus: status, transferSize: 300, decodedBodySize: 0 }] },
     MutationObserver: class { constructor(fn) { observe = fn; } observe() {} disconnect() {} },
   });
   return {
-    events, scripts, listeners, states,
+    events, scripts, listeners, states, navigator,
     measure(automatic = false) { exports.SizedSlot({ choice, automatic }); return states; },
     mount() { exports.Banner({ id: 'test', width, delivery: 'consent' }); return scripts[1]; },
     frame(doc) { root.frame = { isConnected: true, contentDocument: doc }; observe(); },
@@ -169,4 +170,50 @@ test('insertion, timeout, and CSP errors release the placement without counting 
     f.stop();
     assert.equal(f.listeners.size, 0);
   }
+});
+
+test('defer while offline, recover once on reconnection, never refresh a loaded ad', () => {
+  const f = fixture({online:false});
+  f.mount();
+  f.tick(45000);
+  assert.equal(f.scripts.length, 0);
+  f.navigator.onLine = true;
+  f.listeners.get('online')();
+  assert.equal(f.scripts.length, 2);
+  f.navigator.onLine = false;
+  f.scripts[1].onerror();
+  f.tick(1);
+  f.navigator.onLine = true;
+  f.listeners.get('online')();
+  f.scripts[1].onload();
+  f.frame(null);
+  f.listeners.get('online')();
+  assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 2);
+  assert.equal(f.events.filter(e => e.name === 'ad_slot_frame').length, 1);
+  f.stop();
+  assert.equal(f.listeners.size, 0);
+});
+
+test('only confirmed transient gateway errors allow one new attempt before execution', () => {
+  for (const status of [0, 403, 429, 502, 503, 504]) {
+    const f = fixture({status});
+    f.mount().onerror();
+    f.tick(10);
+    f.tick(2000);
+    const retry = status >= 502;
+    if (retry) {
+      f.scripts[1].onerror();
+      f.tick(1);
+      f.tick(3000);
+    }
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, retry ? 2 : 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_error').length, 1);
+    f.stop();
+  }
+  const abandoned = fixture({status:503});
+  abandoned.mount().onerror();
+  abandoned.tick(5);
+  abandoned.stop();
+  abandoned.tick(8000);
+  assert.equal(abandoned.scripts.length, 0);
 });

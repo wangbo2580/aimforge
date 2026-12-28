@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useI18n } from '@/lib/i18n';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
@@ -59,33 +58,9 @@ function SizedSlot({ id, className, choice, automatic }: {
   const notice = automatic && choice !== 'granted';
   return (
     <div ref={box} className={['mx-auto w-full max-w-5xl', className].join(' ')}>
-      {(ready || width > 0) && <aside className="my-6 sm:my-8" aria-label="Advertisement">
-        {ready && allowed
-          ? <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />
-          : <HousePromotion id={id} reason={allowed ? 'narrow' : 'local_only'} />}
-      </aside>}
-    </div>
-  );
-}
-
-// Same-origin content only. No ad vendor, profiling, invented impression or paid click.
-function HousePromotion({ id, reason }: { id: string; reason: 'local_only' | 'narrow' | 'unavailable' }) {
-  const zh = useI18n().locale === 'zh';
-  useEffect(() => {
-    try { reportSiteEvent('house_promo_render', { slot_id: id, reason }); } catch { /* optional */ }
-  }, [id, reason]);
-  return (
-    <div className="mx-auto max-w-3xl text-left" data-house-promo={reason}>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3">
-        <div className="min-w-0 flex-1 basis-52">
-          <div className="text-xs font-semibold tracking-wide text-sky-300">{zh ? '本站推广' : 'Promotion'} · CS2 Practice Pro</div>
-          <p className="mt-1 text-sm text-slate-100">{zh ? '保存七天训练计划，复测时沿用原来的设置。' : 'Save a 7-day practice plan and retest with the same settings.'}</p>
-        </div>
-        <a href="/upgrade" className="rounded-lg border border-sky-400/60 px-4 py-2.5 text-sm font-semibold text-sky-200 hover:bg-sky-950">{zh ? '查看 Pro' : 'Explore Pro'} →</a>
-      </div>
-      <div className="mt-1 text-right text-xs text-slate-400">
-        <a href="/cookies#ads" className="inline-block py-2 underline">{zh ? '个性化广告设置' : 'Personalised ad settings'}</a>
-      </div>
+      {width >= mobile.width && !allowed && !automatic && (choice === 'ask' || choice === 'unavailable') &&
+        <aside className="my-6 sm:my-8" aria-label="Advertisement"><AdChoice consent slotId={id} /></aside>}
+      {ready && allowed && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
     </div>
   );
 }
@@ -99,6 +74,8 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
   });
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  // A saved grant in another tab must not refresh an already allowed slot.
+  const [initialDelivery] = useState(delivery);
   useEffect(() => {
     const root = container.current;
     if (failed || !root || root.firstChild) return;
@@ -106,7 +83,10 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     let settled = false;
     let scriptReady = false;
     let ended = false;
-    const started = performance.now();
+    let started = performance.now();
+    let attempts = 0;
+    let waiting = false;
+    let recovery: number | undefined;
     let frame: HTMLIFrameElement | null = null;
     let timeout: number | undefined;
     const scriptUrl = 'https://bauval.org/22/' + banner.key;
@@ -116,7 +96,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, tag_version: 'publisher_22', delivery_mode: delivery, ad_format: 'banner', device_format: device, reason,
+          slot_id: id, tag_version: 'publisher_22b', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'banner', device_format: device, reason,
           phase: frame ? 'frame' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -125,7 +105,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       } catch { /* Analytics must not stop a banner from loading. */ }
     }
     function recordExit(reason: 'pagehide' | 'unmounted') {
-      if (ended || settled || disposed) return;
+      if (ended || settled || disposed || !attempts) return;
       ended = true;
       window.clearTimeout(timeout);
       report(frame ? 'ad_slot_exit_after_frame' : 'ad_slot_aborted', reason);
@@ -193,60 +173,101 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     changes.observe(root, { childList: true, subtree: true });
     root.addEventListener('load', onLoad, true);
     document.addEventListener('securitypolicyviolation', onPolicy);
-    const options = document.createElement('script');
-    options.type = 'text/javascript';
-    options.text = 'window.atOptions = ' + JSON.stringify(banner) + ';';
-    const tag = document.createElement('script');
-    tag.type = 'text/javascript';
-    tag.setAttribute('data-cfasync', 'false');
-    if (root.getBoundingClientRect().top < window.innerHeight) tag.fetchPriority = 'high';
-    tag.src = scriptUrl;
-    tag.onerror = () => window.setTimeout(() => fail(navigator.onLine === false ? 'offline' : 'script_error'), 0);
-    tag.onload = () => {
-      if (disposed || ended || scriptReady) return;
-      scriptReady = true;
-      report('ad_slot_script_loaded');
-      // Cross-origin Resource Timing can mask a real response as zero bytes.
-      // Wait for the actual DOM, including on slow mobile connections.
-      if (!frame && !settled) {
-        window.clearTimeout(timeout);
-        timeout = window.setTimeout(() => fail('no_frame'), 20000);
+    let tag: HTMLScriptElement | undefined;
+    function responseStatus() {
+      // Cross-origin performance entries usually hide status. Zero is unknown.
+      const entries = performance.getEntriesByName?.(scriptUrl, 'resource') ?? [];
+      const last = entries.at(-1) as PerformanceResourceTiming | undefined;
+      return last && last.startTime >= started ? last.responseStatus : undefined;
+    }
+    function onScriptFailure() {
+      if (disposed || ended || settled || scriptReady || frame || waiting) return;
+      window.clearTimeout(timeout);
+      const status = responseStatus();
+      const offline = navigator.onLine === false;
+      const transient = status === 502 || status === 503 || status === 504;
+      if (attempts === 1 && (offline || transient) && (!status || transient)) {
+        waiting = true;
+        report('ad_tag_wait', offline ? 'offline' : 'gateway');
+        if (!offline) recovery = window.setTimeout(resume, 1800);
+        return;
       }
-    };
+      fail(offline ? 'offline' : transient ? 'gateway_error' : status === 403 ? 'http_forbidden' : 'script_error');
+    }
+    function resume() {
+      if (!waiting || navigator.onLine === false || disposed || ended || settled || frame || scriptReady) return;
+      waiting = false;
+      window.clearTimeout(recovery);
+      if (tag) tag.onload = tag.onerror = null;
+      root!.replaceChildren();
+      request();
+    }
+    function request() {
+      if (!root || disposed || ended || settled || frame || scriptReady || attempts >= 2) return;
+      if (navigator.onLine === false) {
+        waiting = true;
+        report('ad_tag_wait', 'offline');
+        return;
+      }
+      started = performance.now();
+      attempts++;
+      const options = document.createElement('script');
+      options.type = 'text/javascript';
+      options.text = 'window.atOptions = ' + JSON.stringify(banner) + ';';
+      tag = document.createElement('script');
+      tag.type = 'text/javascript';
+      tag.setAttribute('data-cfasync', 'false');
+      if (root.getBoundingClientRect().top < window.innerHeight) tag.fetchPriority = 'high';
+      tag.src = scriptUrl;
+      tag.onerror = () => { recovery = window.setTimeout(onScriptFailure, 0); };
+      tag.onload = () => {
+        if (disposed || ended || settled || scriptReady) return;
+        scriptReady = true;
+        report('ad_slot_script_loaded');
+        // Cross-origin Resource Timing can mask a real response as zero bytes.
+        // Wait for the actual DOM, including on slow mobile connections.
+        if (!frame && !settled) {
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(() => fail('no_frame'), 20000);
+        }
+      };
+      timeout = window.setTimeout(() => fail('script_timeout'), 20000);
+      try {
+        root.appendChild(options);
+        root.appendChild(tag);
+      } catch {
+        fail('insert_error');
+      }
+      if (!settled) {
+        report('ad_slot_eligible');
+        report('ad_slot_request');
+      }
+    }
     window.addEventListener('pagehide', onPageHide);
-    timeout = window.setTimeout(() => fail('script_timeout'), 20000);
-    try {
-      root.appendChild(options);
-      root.appendChild(tag);
-    } catch {
-      fail('insert_error');
-    }
-    if (!settled) {
-      report('ad_slot_eligible');
-      report('ad_slot_request');
-    }
+    window.addEventListener('online', resume);
+    request();
     return () => {
       window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('online', resume);
+      window.clearTimeout(recovery);
       recordExit('unmounted');
       disposed = true;
-      tag.onload = tag.onerror = null;
+      if (tag) tag.onload = tag.onerror = null;
       window.clearTimeout(timeout);
       changes.disconnect();
       root.removeEventListener('load', onLoad, true);
       document.removeEventListener('securitypolicyviolation', onPolicy);
       root.replaceChildren();
     };
-  }, [banner, delivery, id, failed]);
+  }, [banner, initialDelivery, id, failed]);
 
-  if (failed) return <HousePromotion id={id} reason="unavailable" />;
   return (
-    <>
-    {width > 0 && width < banner.width && <HousePromotion id={id} reason="narrow" />}
-    <div data-ad-slot={id} className="mt-3 text-center" hidden={width < banner.width}>
+    <aside aria-label="Advertisement" data-ad-slot={failed ? undefined : id} className="my-6 text-center sm:my-8" hidden={!failed && width < banner.width}>
       <AdChoice slotId={id} />
-      <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
-      <div ref={container} className="flex items-center justify-center" style={{ width: banner.width, marginLeft: 'calc(50% - ' + banner.width / 2 + 'px)', minHeight: banner.height }} />
-    </div>
-    </>
+      {!failed && <>
+        <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
+        <div ref={container} className="flex items-center justify-center" style={{ width: banner.width, marginLeft: 'calc(50% - ' + banner.width / 2 + 'px)', minHeight: banner.height }} />
+      </>}
+    </aside>
   );
 }

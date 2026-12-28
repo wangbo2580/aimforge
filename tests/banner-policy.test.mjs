@@ -126,13 +126,12 @@ test('GA4 records a single canonical view separately from replay and ads', async
   assert.ok(!read('src/components/ads/AdChoice.tsx').includes('MeasurementSettings'));
 });
 
-test('only settings can request permission and local promotion is distinct from paid delivery', () => {
+test('consent stays inline with equal choices and no house promotion', () => {
   const choices = read('src/components/ads/AdChoice.tsx');
-  assert.doesNotMatch(choices, /createPortal|ad_prompt_|fixed bottom/);
-  assert.match(choices, /if \(!settings\) return/);
+  assert.doesNotMatch(choices, /createPortal|fixed bottom/);
+  assert.match(choices, /if \(consent\) return/);
   assert.match(choices, /href="\/cookies#ads"/);
-  const house = slot.split('function HousePromotion')[1].split('function Banner')[0];
-  assert.match(house, /house_promo_render/);
-  assert.match(house, /href="\/upgrade"/);
-  assert.doesNotMatch(house, /https:|ad_slot_|localStorage|document\.cookie|<script/);
+  assert.match(slot, /!allowed && !automatic/);
+  assert.match(slot, /<AdChoice consent slotId/);
+  assert.doesNotMatch(slot, /HousePromotion|house_promo_render|href="\/upgrade"/);
 });

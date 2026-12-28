@@ -8,7 +8,13 @@ const europe = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT N
 const measurementConsent = new Set((europe + ' AL RS ME MK BA XK TR CN VN RU BY KZ MD UA BR TH MY ID KR ZA SA QA EG DZ MA TN NG KE CO PE UY EC').split(' '));
 // Japan APPI art. 31 applies to anticipated matching to personal data. The
 // public banner receives no account context. Keep the prompt for signed-in users.
-const bannerConsent = new Set([...measurementConsent, ...'SG PH MN AE AZ AM UZ BH KW OM JO LK GH'.split(' ')]);
+// Adsterra uses third-party cookies and can profile across sites. Keep this
+// decision independent of analytics. Review the actual tag before changing it.
+const bannerConsent = new Set((
+  'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB' +
+  ' CH GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR CN VN RU BY KZ MD UA' +
+  ' MY SA QA EG DZ MA TN NG KE CO PE UY EC SG MN AE AZ AM OM JO GH'
+).split(' '));
 
 function region(headers: Headers, edge?: EdgeLocation): string | undefined {
   const country = edge?.country;
