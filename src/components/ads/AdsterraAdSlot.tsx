@@ -87,6 +87,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     let attempts = 0;
     let waiting = false;
     let recovery: number | undefined;
+    let due = 0;
     let frame: HTMLIFrameElement | null = null;
     let timeout: number | undefined;
     const scriptUrl = 'https://bauval.org/22/' + banner.key;
@@ -96,7 +97,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, tag_version: 'publisher_22b', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'banner', device_format: device, reason,
+          slot_id: id, tag_version: 'publisher_22c', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'banner', device_format: device, reason,
           phase: frame ? 'frame' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -133,6 +134,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       if (!next || next === frame) return;
       frame = next;
       report('ad_slot_frame');
+      if (attempts === 2) report('ad_tag_recovered');
       window.clearTimeout(timeout);
       timeout = window.setTimeout(() => {
         if (disposed || ended || settled) return;
@@ -174,30 +176,40 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     root.addEventListener('load', onLoad, true);
     document.addEventListener('securitypolicyviolation', onPolicy);
     let tag: HTMLScriptElement | undefined;
-    function responseStatus() {
-      // Cross-origin performance entries usually hide status. Zero is unknown.
-      const entries = performance.getEntriesByName?.(scriptUrl, 'resource') ?? [];
-      const last = entries.at(-1) as PerformanceResourceTiming | undefined;
-      return last && last.startTime >= started ? last.responseStatus : undefined;
-    }
     function onScriptFailure() {
       if (disposed || ended || settled || scriptReady || frame || waiting) return;
       window.clearTimeout(timeout);
-      const status = responseStatus();
+      const entries = performance.getEntriesByName?.(scriptUrl, 'resource') ?? [];
+      const last = entries.at(-1) as PerformanceResourceTiming | undefined;
+      const timing = last && last.startTime >= started ? last : undefined;
+      const status = timing?.responseStatus;
       const offline = navigator.onLine === false;
-      const transient = status === 502 || status === 503 || status === 504;
-      if (attempts === 1 && (offline || transient) && (!status || transient)) {
+      const gateway = status === 502 || status === 503 || status === 504;
+      // Browsers usually mask cross-origin HTTP status. Use the resource's
+      // own elapsed time, never a delayed JS callback, as a retry heuristic.
+      // Leave immediate failures and missing timings alone. Never reload a
+      // completed script, including an empty 200, or change the publisher URL.
+      const delayed = !status && timing && timing.duration >= 250;
+      if (attempts === 1 && (gateway || (!status && (offline || delayed)))) {
         waiting = true;
-        report('ad_tag_wait', offline ? 'offline' : 'gateway');
+        report('ad_tag_wait', offline ? 'offline' : gateway ? 'gateway' : 'opaque_delayed');
+        due = performance.now() + (offline ? 0 : 1800);
         if (!offline) recovery = window.setTimeout(resume, 1800);
         return;
       }
-      fail(offline ? 'offline' : transient ? 'gateway_error' : status === 403 ? 'http_forbidden' : 'script_error');
+      fail(offline && !status ? 'offline' : gateway ? 'gateway_error' : status === 403 ? 'http_forbidden'
+        : status === 429 ? 'rate_limited' : 'script_error');
     }
     function resume() {
-      if (!waiting || navigator.onLine === false || disposed || ended || settled || frame || scriptReady) return;
-      waiting = false;
+      if (!waiting || navigator.onLine === false || disposed || ended || settled || frame || scriptReady
+        || document.hidden || root?.querySelector('iframe')) return;
       window.clearTimeout(recovery);
+      const remaining = due - performance.now();
+      if (remaining > 0) {
+        recovery = window.setTimeout(resume, remaining);
+        return;
+      }
+      waiting = false;
       if (tag) tag.onload = tag.onerror = null;
       root!.replaceChildren();
       request();
@@ -239,16 +251,22 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
         fail('insert_error');
       }
       if (!settled) {
-        report('ad_slot_eligible');
-        report('ad_slot_request');
+        if (attempts === 1) {
+          report('ad_slot_eligible');
+          report('ad_slot_request');
+        } else {
+          report('ad_tag_retry');
+        }
       }
     }
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('online', resume);
+    document.addEventListener('visibilitychange', resume);
     request();
     return () => {
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('online', resume);
+      document.removeEventListener('visibilitychange', resume);
       window.clearTimeout(recovery);
       recordExit('unmounted');
       disposed = true;

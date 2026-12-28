@@ -13,23 +13,18 @@ const adStorageConsent = new Set((
   ' GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR MD MA NG'
 ).split(' '));
 
-// Specific to the current Adsterra integration (device identifiers, possible
-// cross-site profiling). These are not blanket restrictions on showing ads.
-// Revisit separately if a verified tracking-free placement becomes available.
-const adDataConsent = new Set('CN VN BY KZ MY SA TN KE CO PE UY EC SG MN AE AZ AM OM JO'.split(' '));
-
 function region(headers: Headers, edge?: EdgeLocation): string | undefined {
   const country = edge?.country;
   const supplied = headers.get('cf-ipcountry');
   if (!country || !/^[A-Z]{2}$/.test(country) || ['XX', 'ZZ', 'EU', 'UN'].includes(country)
     || (supplied !== null && supplied !== country) || edge?.isEUCountry === true || edge?.isEUCountry === '1') return;
-  if (country === 'CA' && (!edge?.regionCode || edge.regionCode === 'QC')) return;
   return country;
 }
 
 export function measurementModeForRequest(headers: Headers, edge?: EdgeLocation): MeasurementMode {
   if (headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return 'off';
   const country = region(headers, edge);
+  if (country === 'CA' && (!edge?.regionCode || edge.regionCode === 'QC')) return 'ask';
   return !country || measurementConsent.has(country) ? 'ask' : 'automatic';
 }
 
@@ -40,7 +35,5 @@ export function adModeForRequest(
   if (account === 'pro' || account === 'unknown' || headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return 'off';
   const country = region(headers, edge);
   if (noticeDisabled || !country) return 'ask';
-  // Keep the existing Japan account-matching rule separate from public guests.
-  if (country === 'JP' && account === 'signed-in') return 'ask';
-  return adStorageConsent.has(country) || adDataConsent.has(country) ? 'ask' : 'notice';
+  return adStorageConsent.has(country) ? 'ask' : 'notice';
 }

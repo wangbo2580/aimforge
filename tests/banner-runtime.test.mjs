@@ -11,7 +11,7 @@ const js = ts.transpileModule(source + '\nexport { Banner, SizedSlot };', {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function fixture({ status, online = true, viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
+function fixture({ status, duration, online = true, viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
   const events = [], scripts = [], timers = new Map(), listeners = new Map(), states = [];
   let observe, cleanup, now = 0;
   const root = {
@@ -53,11 +53,11 @@ function fixture({ status, online = true, viewport = 1440, width = 900, phone = 
   const exports = {};
   runInNewContext(js, {
     exports, require: id => modules[id] ?? {}, window, document, navigator,
-    performance: { now: () => now, getEntriesByName: () => [{ startTime: now, responseStatus: status, transferSize: 300, decodedBodySize: 0 }] },
+    performance: { now: () => now, getEntriesByName: () => [{ startTime: now, duration, responseStatus: status, transferSize: 300, decodedBodySize: 0 }] },
     MutationObserver: class { constructor(fn) { observe = fn; } observe() {} disconnect() {} },
   });
   return {
-    events, scripts, listeners, states, navigator,
+    events, scripts, listeners, states, navigator, document,
     measure(automatic = false) { exports.SizedSlot({ choice, automatic }); return states; },
     mount() { exports.Banner({ id: 'test', width, delivery: 'consent' }); return scripts[1]; },
     frame(doc) { root.frame = { isConnected: true, contentDocument: doc }; observe(); },
@@ -138,7 +138,7 @@ test('automatic placements load without a saved grant and permission regions do 
   }
 });
 
-test('use the exact current publisher URLs and never rotate or retry on failure', () => {
+test('use the exact current publisher URLs and never rotate or retry an error without timing', () => {
   for (const [width, key] of [[728, '990c69b703b175d4e350f1db4e92eb59'], [320, 'e88a96a414fbf4b7b15b2bf3f783b5b3']]) {
     const f = fixture({ width });
     const tag = f.mount();
@@ -188,15 +188,16 @@ test('defer while offline, recover once on reconnection, never refresh a loaded 
   f.scripts[1].onload();
   f.frame(null);
   f.listeners.get('online')();
-  assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 2);
+  assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
+  assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, 1);
   assert.equal(f.events.filter(e => e.name === 'ad_slot_frame').length, 1);
   f.stop();
   assert.equal(f.listeners.size, 0);
 });
 
-test('only confirmed transient gateway errors allow one new attempt before execution', () => {
-  for (const status of [0, 403, 429, 502, 503, 504]) {
-    const f = fixture({status});
+test('only gateway failures recover when a status is visible', () => {
+  for (const status of [0, 200, 403, 429, 502, 503, 504]) {
+    const f = fixture({status, duration: status ? 520 : 10});
     f.mount().onerror();
     f.tick(10);
     f.tick(2000);
@@ -206,7 +207,8 @@ test('only confirmed transient gateway errors allow one new attempt before execu
       f.tick(1);
       f.tick(3000);
     }
-    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, retry ? 2 : 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, retry ? 1 : 0);
     assert.equal(f.events.filter(e => e.name === 'ad_slot_error').length, 1);
     f.stop();
   }
@@ -216,4 +218,52 @@ test('only confirmed transient gateway errors allow one new attempt before execu
   abandoned.stop();
   abandoned.tick(8000);
   assert.equal(abandoned.scripts.length, 0);
+});
+
+test('a delayed opaque failure can recover once when visible without double counting', () => {
+  const f = fixture({ status: 0, duration: 420 });
+  const first = f.mount();
+  first.onerror();
+  f.tick(1);
+  assert.equal(f.events.at(-1).reason, 'opaque_delayed');
+  f.tick(100);
+  f.listeners.get('online')();
+  assert.equal(f.scripts[1], first);
+  f.document.hidden = true;
+  f.tick(2000);
+  assert.equal(f.scripts[1], first);
+  f.document.hidden = false;
+  f.listeners.get('visibilitychange')();
+  assert.notEqual(f.scripts[1], first);
+  assert.equal(f.scripts[1].src, first.src);
+  f.scripts[1].onload();
+  f.frame(null);
+  f.listeners.get('online')();
+  f.tick(30000);
+  for (const event of ['ad_slot_request', 'ad_slot_eligible', 'ad_tag_retry', 'ad_slot_frame', 'ad_tag_recovered']) {
+    assert.equal(f.events.filter(e => e.name === event).length, 1);
+  }
+  f.stop();
+  assert.equal(f.listeners.size, 0);
+});
+
+test('stop recovery after a second failure, a late frame, CSP, page exit or withdrawal', () => {
+  for (const action of ['error','frame','csp','exit','withdraw']) {
+    const f = fixture({duration: 500});
+    f.mount().onerror();
+    f.tick(1);
+    if (action === 'frame') f.frame(null);
+    if (action === 'exit') f.listeners.get('pagehide')({persisted:false});
+    if (action === 'withdraw') f.stop();
+    if (action === 'csp') f.listeners.get('securitypolicyviolation')({disposition:'enforce',blockedURI:'https://bauval.org'});
+    f.tick(2000);
+    if (action === 'error') {
+      f.scripts[1].onerror();
+      f.tick(1);
+      f.tick(3000);
+      assert.equal(f.events.filter(e => e.name === 'ad_failure_script_error').length, 1);
+    }
+    assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, action === 'error' ? 1 : 0);
+    if (action !== 'withdraw') f.stop();
+  }
 });

@@ -13,19 +13,24 @@ test('automatic delivery for free users does not depend on login or the former p
     assert.equal(stats({country}), 'automatic');
   }
   assert.equal(policy({country:'CA', regionCode:'ON'}), 'notice');
-  assert.equal(policy({country:'CA', regionCode:'QC'}), 'ask');
+  for (const regionCode of ['QC', undefined]) {
+    const canada = {country:'CA', regionCode};
+    assert.equal(policy(canada), 'notice');
+    assert.equal(policy(canada, {}, 'signed-in'), 'notice');
+    assert.equal(stats(canada), 'ask');
+  }
   assert.equal(policy({country:'US', regionCode:'CA'}), 'notice');
   assert.equal(policy({country:'US'}, {}, 'guest', true), 'ask');
 });
 
 test('unresolved and conflicting geography cannot enable automatic tags', () => {
   for (const edge of [undefined, {}, {country:'T1'}, {country:'XX'}, {country:'ZZ'},
-    {country:'US',isEUCountry:'1'}, {country:'US',isEUCountry:true}, {country:'CA'}]) {
+    {country:'US',isEUCountry:'1'}, {country:'US',isEUCountry:true}]) {
     assert.equal(policy(edge, {'cf-ipcountry':'US'}), 'ask');
     assert.equal(stats(edge), 'ask');
   }
   assert.equal(policy({country:'US'}, {'cf-ipcountry':'DE'}), 'ask');
-  for (const country of ['GB','PL','DE','TR','CN','VN','FR','IS','NO','NL','ES']) {
+  for (const country of ['GB','PL','DE','TR','FR','IS','NO','NL','ES']) {
     assert.equal(policy({country}), 'ask');
     assert.equal(stats({country}), 'ask');
   }
@@ -41,15 +46,17 @@ test('analytics and ads are independent, privacy signals and Pro override ads', 
   assert.equal(policy(us, {}, 'pro'), 'off');
   assert.equal(policy(us, {}, 'unknown'), 'off');
   assert.equal(policy({country:'JP'}), 'notice');
-  assert.equal(policy({country:'JP'}, {}, 'signed-in'), 'ask');
-  assert.equal(policy({country:'SG'}), 'ask');
+  assert.equal(policy({country:'JP'}, {}, 'signed-in'), 'notice');
+  assert.equal(policy({country:'SG'}), 'notice');
   assert.equal(stats({country:'SG'}), 'automatic');
 });
 
 test('all 89 reviewed markets use their own banner rule without changing measurement', () => {
-  const ask = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR CN VN BY KZ MD MY SA MA TN NG KE CO PE UY EC SG MN AE AZ AM OM JO'.split(' ');
-  const automatic = 'JE IM XK BR TH ID KR ZA PH BH KW LK UZ CH RU UA QA EG DZ GH'.split(' ');
+  const ask = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR MD MA NG'.split(' ');
+  const automatic = 'JE IM XK BR TH ID KR ZA PH BH KW LK UZ CH RU UA QA EG DZ GH CN VN BY KZ MY SA TN KE CO PE UY EC SG MN AE AZ AM OM JO'.split(' ');
   const autoStats = 'SG PH MN AE AZ AM UZ BH KW OM JO LK GH'.split(' ');
+  assert.equal(ask.length, 50);
+  assert.equal(automatic.length, 39);
   assert.equal(new Set([...ask, ...automatic]).size, 89);
   for (const country of [...ask, ...automatic]) {
     const edge = {country};
