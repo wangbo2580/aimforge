@@ -25,7 +25,7 @@ test('unresolved and conflicting geography cannot enable automatic tags', () => 
     assert.equal(stats(edge), 'ask');
   }
   assert.equal(policy({country:'US'}, {'cf-ipcountry':'DE'}), 'ask');
-  for (const country of ['GB','PL','DE','TR','CN','CH','VN','FR','IS','NO','NL','ES']) {
+  for (const country of ['GB','PL','DE','TR','CN','VN','FR','IS','NO','NL','ES']) {
     assert.equal(policy({country}), 'ask');
     assert.equal(stats({country}), 'ask');
   }
@@ -47,8 +47,8 @@ test('analytics and ads are independent, privacy signals and Pro override ads', 
 });
 
 test('all 89 reviewed markets use their own banner rule without changing measurement', () => {
-  const ask = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR CN VN RU BY KZ MD UA MY SA QA EG DZ MA TN NG KE CO PE UY EC SG MN AE AZ AM OM JO GH'.split(' ');
-  const automatic = 'JE IM XK BR TH ID KR ZA PH BH KW LK UZ'.split(' ');
+  const ask = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB GG GI AX GF GP MQ RE YT BL MF AL RS ME MK BA TR CN VN BY KZ MD MY SA MA TN NG KE CO PE UY EC SG MN AE AZ AM OM JO'.split(' ');
+  const automatic = 'JE IM XK BR TH ID KR ZA PH BH KW LK UZ CH RU UA QA EG DZ GH'.split(' ');
   const autoStats = 'SG PH MN AE AZ AM UZ BH KW OM JO LK GH'.split(' ');
   assert.equal(new Set([...ask, ...automatic]).size, 89);
   for (const country of [...ask, ...automatic]) {
@@ -64,5 +64,16 @@ test('all 89 reviewed markets use their own banner rule without changing measure
     assert.equal(policy(edge, {DNT:'1'}), 'off');
     assert.equal(policy(edge, {}, 'guest', true), 'ask');
     assert.equal(policy(edge, {'cf-ipcountry':'XX'}), 'ask');
+  }
+});
+
+test('public display banners use notice independently of direct outreach and analytics', () => {
+  for (const country of 'CH RU UA QA EG DZ GH'.split(' ')) {
+    const edge = {country};
+    assert.equal(policy(edge), 'notice', country);
+    assert.equal(policy(edge, {}, 'signed-in'), 'notice', country);
+    assert.equal(policy(edge, {DNT:'1'}), 'off');
+    assert.equal(policy(edge, {'Sec-GPC':'1'}), 'off');
+    assert.equal(stats(edge), country === 'GH' ? 'automatic' : 'ask', country);
   }
 });
