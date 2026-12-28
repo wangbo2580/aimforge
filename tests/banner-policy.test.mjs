@@ -7,18 +7,18 @@ import { transpileConfig } from 'next/dist/build/next-config-ts/transpile-config
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const slot = read('src/components/ads/AdsterraAdSlot.tsx');
 
-test('original responsive banner URLs have no refresh or AdSense loader', () => {
-  const host = 'https://www.highperformanceformat.com';
+test('active publisher banner URLs have no refresh or AdSense loader', () => {
+  const host = 'https://bauval.org';
   const key = '990c69b703b175d4e350f1db4e92eb59';
   const mobile = 'e88a96a414fbf4b7b15b2bf3f783b5b3';
   assert.ok(slot.includes(mobile));
   assert.ok(slot.includes("key: '" + key + "'"));
-  assert.ok(slot.includes("'" + host + "/' + banner.key + '/invoke.js'"));
+  assert.ok(slot.includes("'" + host + "/22/' + banner.key"));
   assert.ok(slot.includes("event.blockedURI === '" + host + "'"));
   const config = read('next.config.ts');
   assert.doesNotMatch(config, /highperformanceformat|unsafe-eval/);
   assert.ok(!config.includes('bauval.org'));
-  assert.doesNotMatch(slot, /bauval|setInterval|document\.write|createElement\(['"]iframe/);
+  assert.doesNotMatch(slot, /highperformanceformat|invoke\.js|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
   assert.doesNotMatch(slot, /IntersectionObserver|ad_slot_view|onNoticeReady|tag\.async = false/);
   assert.match(slot, /width >= desktop\.width \? desktop : mobile/);
@@ -124,4 +124,15 @@ test('GA4 records a single canonical view separately from replay and ads', async
   assert.ok(ga.includes('recording && publicPage'));
   assert.ok(!ga.includes('user_id:'));
   assert.ok(!read('src/components/ads/AdChoice.tsx').includes('MeasurementSettings'));
+});
+
+test('only settings can request permission and local promotion is distinct from paid delivery', () => {
+  const choices = read('src/components/ads/AdChoice.tsx');
+  assert.doesNotMatch(choices, /createPortal|ad_prompt_|fixed bottom/);
+  assert.match(choices, /if \(!settings\) return/);
+  assert.match(choices, /href="\/cookies#ads"/);
+  const house = slot.split('function HousePromotion')[1].split('function Banner')[0];
+  assert.match(house, /house_promo_render/);
+  assert.match(house, /href="\/upgrade"/);
+  assert.doesNotMatch(house, /https:|ad_slot_|localStorage|document\.cookie|<script/);
 });

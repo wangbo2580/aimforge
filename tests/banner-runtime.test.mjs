@@ -11,13 +11,16 @@ const js = ts.transpileModule(source + '\nexport { Banner, SizedSlot };', {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function fixture({ viewport = 1440, width = 900, phone = false, blocked = false, choice = 'granted' } = {}) {
+function fixture({ viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
   const events = [], scripts = [], timers = new Map(), listeners = new Map(), states = [];
   let observe, cleanup, now = 0;
   const root = {
     clientWidth: width,
     getBoundingClientRect: () => ({ width, left: (viewport - width) / 2, top: 400 }),
-    appendChild: node => scripts.push(node),
+    appendChild: node => {
+      if (insertError && node.src) throw Error('Script insertion denied');
+      scripts.push(node);
+    },
     replaceChildren: () => { scripts.length = 0; },
     querySelector: () => root.frame,
     addEventListener: (key, fn) => listeners.set(key, fn),
@@ -54,7 +57,7 @@ function fixture({ viewport = 1440, width = 900, phone = false, blocked = false,
   });
   return {
     events, scripts, listeners, states,
-    measure() { exports.SizedSlot({ choice, automatic: false }); return states; },
+    measure(automatic = false) { exports.SizedSlot({ choice, automatic }); return states; },
     mount() { exports.Banner({ id: 'test', width, delivery: 'consent' }); return scripts[1]; },
     frame(doc) { root.frame = { isConnected: true, contentDocument: doc }; observe(); },
     tick(ms) {
@@ -121,4 +124,49 @@ test('a missing frame fails once and analytics failures do not block or re-reque
   assert.equal(blocked.states[1], true);
   assert.equal(blocked.scripts.length, 2);
   blocked.stop();
+});
+
+test('automatic placements load without a saved grant and permission regions do not', () => {
+  assert.deepEqual(fixture({ choice: 'ask' }).measure(true), [900, true]);
+  assert.deepEqual(fixture({ choice: 'unavailable' }).measure(true), [900, true]);
+  assert.deepEqual(fixture({ choice: 'ask' }).measure(false), [900, false]);
+  assert.deepEqual(fixture({ choice: 'unavailable' }).measure(false), [900, false]);
+  assert.deepEqual(fixture({ choice: 'granted' }).measure(false), [900, true]);
+  for (const choice of ['denied', 'pending', 'gpc']) {
+    assert.deepEqual(fixture({ choice }).measure(true), [900, false]);
+  }
+});
+
+test('use the exact current publisher URLs and never rotate or retry on failure', () => {
+  for (const [width, key] of [[728, '990c69b703b175d4e350f1db4e92eb59'], [320, 'e88a96a414fbf4b7b15b2bf3f783b5b3']]) {
+    const f = fixture({ width });
+    const tag = f.mount();
+    assert.equal(tag.src, 'https://bauval.org/22/' + key);
+    tag.onerror();
+    f.tick(1);
+    f.tick(50000);
+    assert.equal(f.states[1], true);
+    assert.equal(f.events.filter(e => e.name === 'ad_failure_script_error').length, 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
+    assert.equal(f.scripts.length, 2);
+    f.stop();
+  }
+});
+
+test('insertion, timeout, and CSP errors release the placement without counting a successful frame', () => {
+  for (const reason of ['insert_error', 'script_timeout', 'tag_csp']) {
+    const f = fixture({ insertError: reason === 'insert_error' });
+    const tag = f.mount();
+    if (reason === 'tag_csp') {
+      f.listeners.get('securitypolicyviolation')({ disposition:'enforce', blockedURI:'https://bauval.org/', effectiveDirective:'script-src-elem' });
+      tag.onerror();
+    }
+    f.tick(21000);
+    assert.equal(f.states[1], true);
+    assert.equal(f.events.filter(e => e.name === 'ad_failure_' + reason).length, 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, reason === 'insert_error' ? 0 : 1);
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_frame').length, 0);
+    f.stop();
+    assert.equal(f.listeners.size, 0);
+  }
 });

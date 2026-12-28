@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useI18n } from '@/lib/i18n';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
 
-// Original tags for 29592176 and 29592177, both active on 2026-12-23.
+// Get Code checked on 2026-12-28 for active placements 29592176 and 29592177.
 const desktop = { key: '990c69b703b175d4e350f1db4e92eb59', format: 'iframe', height: 90, width: 728, params: {} };
 
 const mobile = { key: 'e88a96a414fbf4b7b15b2bf3f783b5b3', format: 'iframe', height: 50, width: 320, params: {} };
@@ -32,7 +33,7 @@ function SizedSlot({ id, className, choice, automatic }: {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [ready, setReady] = useState(false);
-  const allowed = automatic || choice === 'granted';
+  const allowed = choice === 'granted' || (automatic && (choice === 'ask' || choice === 'unavailable'));
   useLayoutEffect(() => {
     const el = box.current!;
     const measure = () => {
@@ -55,13 +56,36 @@ function SizedSlot({ id, className, choice, automatic }: {
       window.removeEventListener('resize', measure);
     };
   }, [allowed]);
-  const notice = automatic && (choice === 'ask' || choice === 'unavailable');
+  const notice = automatic && choice !== 'granted';
   return (
     <div ref={box} className={['mx-auto w-full max-w-5xl', className].join(' ')}>
-      {(ready || width >= mobile.width) && <aside hidden={width < mobile.width} className="my-6 sm:my-8" aria-label="Advertisement">
-        {choice !== 'granted' && <AdChoice slotId={id} notice={notice} />}
-        {ready && (notice || choice === 'granted') && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
+      {(ready || width > 0) && <aside className="my-6 sm:my-8" aria-label="Advertisement">
+        {ready && allowed
+          ? <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />
+          : <HousePromotion id={id} reason={allowed ? 'narrow' : 'local_only'} />}
       </aside>}
+    </div>
+  );
+}
+
+// Same-origin content only. No ad vendor, profiling, invented impression or paid click.
+function HousePromotion({ id, reason }: { id: string; reason: 'local_only' | 'narrow' | 'unavailable' }) {
+  const zh = useI18n().locale === 'zh';
+  useEffect(() => {
+    try { reportSiteEvent('house_promo_render', { slot_id: id, reason }); } catch { /* optional */ }
+  }, [id, reason]);
+  return (
+    <div className="mx-auto max-w-3xl text-left" data-house-promo={reason}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3">
+        <div className="min-w-0 flex-1 basis-52">
+          <div className="text-xs font-semibold tracking-wide text-sky-300">{zh ? '本站推广' : 'Promotion'} · CS2 Practice Pro</div>
+          <p className="mt-1 text-sm text-slate-100">{zh ? '保存七天训练计划，复测时沿用原来的设置。' : 'Save a 7-day practice plan and retest with the same settings.'}</p>
+        </div>
+        <a href="/upgrade" className="rounded-lg border border-sky-400/60 px-4 py-2.5 text-sm font-semibold text-sky-200 hover:bg-sky-950">{zh ? '查看 Pro' : 'Explore Pro'} →</a>
+      </div>
+      <div className="mt-1 text-right text-xs text-slate-400">
+        <a href="/cookies#ads" className="inline-block py-2 underline">{zh ? '个性化广告设置' : 'Personalised ad settings'}</a>
+      </div>
     </div>
   );
 }
@@ -77,7 +101,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const root = container.current;
-    if (!root || root.firstChild) return;
+    if (failed || !root || root.firstChild) return;
     let disposed = false;
     let settled = false;
     let scriptReady = false;
@@ -85,14 +109,14 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     const started = performance.now();
     let frame: HTMLIFrameElement | null = null;
     let timeout: number | undefined;
-    const scriptUrl = 'https://www.highperformanceformat.com/' + banner.key + '/invoke.js';
+    const scriptUrl = 'https://bauval.org/22/' + banner.key;
     const device = banner.width === 320 ? 'mobile' : 'desktop';
     function report(name: string, reason?: string) {
       // Diagnostics use the existing privacy-gated reporter and no visitor IDs.
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, delivery_mode: delivery, ad_format: 'banner', device_format: device, reason,
+          slot_id: id, tag_version: 'publisher_22', delivery_mode: delivery, ad_format: 'banner', device_format: device, reason,
           phase: frame ? 'frame' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -118,7 +142,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     }
     function onPolicy(event: SecurityPolicyViolationEvent) {
       if (event.disposition !== 'enforce' || disposed || settled) return;
-      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://www.highperformanceformat.com') fail('tag_csp');
+      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://bauval.org' || event.blockedURI === 'https://bauval.org/') fail('tag_csp');
       else if (event.effectiveDirective === 'frame-src' || event.effectiveDirective.startsWith('script-src')) {
         report('ad_slot_policy_signal', event.effectiveDirective);
       }
@@ -191,14 +215,21 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     };
     window.addEventListener('pagehide', onPageHide);
     timeout = window.setTimeout(() => fail('script_timeout'), 20000);
-    root.appendChild(options);
-    root.appendChild(tag);
-    report('ad_slot_eligible');
-    report('ad_slot_request');
+    try {
+      root.appendChild(options);
+      root.appendChild(tag);
+    } catch {
+      fail('insert_error');
+    }
+    if (!settled) {
+      report('ad_slot_eligible');
+      report('ad_slot_request');
+    }
     return () => {
       window.removeEventListener('pagehide', onPageHide);
       recordExit('unmounted');
       disposed = true;
+      tag.onload = tag.onerror = null;
       window.clearTimeout(timeout);
       changes.disconnect();
       root.removeEventListener('load', onLoad, true);
@@ -207,11 +238,15 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     };
   }, [banner, delivery, id, failed]);
 
-  if (failed) return null;
+  if (failed) return <HousePromotion id={id} reason="unavailable" />;
   return (
+    <>
+    {width > 0 && width < banner.width && <HousePromotion id={id} reason="narrow" />}
     <div data-ad-slot={id} className="mt-3 text-center" hidden={width < banner.width}>
-      <div className="mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
+      <AdChoice slotId={id} />
+      <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
       <div ref={container} className="flex items-center justify-center" style={{ width: banner.width, marginLeft: 'calc(50% - ' + banner.width / 2 + 'px)', minHeight: banner.height }} />
     </div>
+    </>
   );
 }
