@@ -1,0 +1,93 @@
+{
+  "en": [
+    [
+      "Find the point where mouse control stops",
+      "When you click to begin a browser warmup, several things have to happen before you can aim. The page needs to receive your request. The browser needs to confirm that the training field owns the pointer. The field then needs to receive movement. A problem at any one of these stages can leave the crosshair sitting still. Use the two short checks above to find out how far you can get on this device.",
+      "Open this page directly in the browser you normally use to train. Make sure you can see the field and both test buttons. Put the pointer inside the window and click Test mouse lock. If the browser asks you to make a choice, read the prompt and decide whether to allow the request. You can decline and still use the visible cursor check. The page cannot change your browser permission for you.",
+      "Once the check starts, move the mouse a short distance to the left and back to the right. Watch the white cross and the countdown. At the end of five seconds the test releases the pointer and reports whether it saw movement. A single movement can produce a successful result. To check a particular direction, watch the cross while you are making that movement. A successful result alone cannot show that every direction worked."
+    ],
+    [
+      "Compare captured movement with the visible cursor",
+      "The visible cursor button gives you a second way to test the same box. Start it and move the ordinary pointer into the dark rectangle. Trace a small square entirely inside the edges. The cross should follow the location of your pointer. Movement that stays outside the rectangle does not count in this check. If you spend the whole five seconds looking for the field, try again after positioning the window more comfortably.",
+      "For the capture check the page moves the cross using changes in mouse position reported by the browser. The cross starts in the middle of the field and stops at its boundaries. A long sweep in one direction can leave it pressed against the edge. Reverse your movement before deciding the input has frozen. A small square close to the middle is usually easier to interpret than a long push against the boundary.",
+      "Suppose the visible cursor follows your square but capture reports a permission problem. Your ordinary pointer reached the page and provided movement. Start with the request and its browsing context. Suppose instead that both checks start and neither detects motion. Check whether the pointer moves over other controls in the same window. Verify that you are using the device you intended and that another application has not taken focus.",
+      "There is also a useful third outcome. Both checks can pass here while a particular drill still fails. Keep this result and return to that drill in the same browser. Record whether the failure happens on the first start, after a pause or only when you return from another tab. That distinction gives you a specific sequence to repeat without changing your mouse configuration."
+    ],
+    [
+      "Read the input label before you adjust anything",
+      "A raw label means the page requested unadjusted movement and received confirmation through the corresponding request and capture checks. A standard label means that pointer capture was confirmed without the same evidence for raw movement. This can include a browser that confirms capture by an event without returning a promise. The label records what this test can verify about the request.",
+      "When the browser explicitly reports that the requested movement option is unsupported, the checker can make another request using standard capture. A permission refusal follows a different path. The current check stops and offers you a chance to review the situation before trying again. You remain in charge of the next request. Repeated clicking while the page is waiting cannot grant a missing permission.",
+      "A cursor label identifies the separate test that keeps the system pointer visible. This mode can demonstrate that movement reaches the visible field. It cannot establish that a drill requiring captured input will work. Keep the mode beside any result you compare later. A change from raw to standard or to a visible cursor can change how movement feels even if the sensitivity number in the game remains untouched."
+    ],
+    [
+      "Work through a blocked request",
+      "If the page reports that capture was blocked, first check where you opened the trainer. A link in a chat window, embedded preview or another page can put the exercise in a different context. Use the copy link button, open an ordinary tab at the same address and select that tab yourself. Try the check from the button after the page is visible. Leave the previous window alone so it cannot take focus midway through the request.",
+      "If the same message appears, inspect the controls your browser provides for this particular site. Look for a dismissed prompt or a remembered decision concerning pointer capture. The wording and available choices vary. If you choose to change an available permission, limit the change to the site you are testing. Leave unrelated security settings in place. A browser that offers no such control may simply give you no further detail about the refusal.",
+      "On a managed computer you might have a policy that you cannot change yourself. Respect that setting. You can still perform the visible cursor check and use exercises that explicitly offer a fallback. If you need to describe the issue to the device administrator, include the site address, the action that led to the message and whether the visible cursor responded. There is no need to share an account password or a full browser history."
+    ],
+    [
+      "Separate a slow response from an early exit",
+      "The checker allows about three seconds for an individual capture attempt to confirm. If an unsupported option triggers a second attempt, that second request gets its own window. This waiting period comes before the movement countdown. A timeout means the checker lacked confirmation in time. It leaves open several explanations, including a prompt you have yet to answer or a browser that supplied no usable response.",
+      "After a timeout, finish dealing with any outstanding browser question before restarting. If your ordinary cursor is missing, use Escape to release it. Return to the same test and make one fresh request. Watch whether you see the movement countdown this time. A countdown that begins and then disappears points to a different stage from a request that never progresses beyond waiting.",
+      "Changing tabs, resizing the window or a long interruption in animation updates can discard an active check. The page also ends a captured run if the field loses the pointer. Put the window where you want it before you start. Leave the browser in front and keep any notes on a separate piece of paper until the result appears. This avoids turning an attempt to document the problem into a fresh interruption."
+    ],
+    [
+      "Follow a successful check back to training",
+      "Return to the quick warmup when you can start capture and move the cross reliably. Try the original step with the same device, view size and mouse profile. If the training page offers another attempt, select it deliberately and watch for the countdown. Complete one full movement task before deciding that the issue is resolved. A successful five second check gives you a reason to try the longer task.",
+      "If a training screen offers browser fallback, you can choose it to continue with a visible pointer. Keep those results in a separate group. The available range of an ordinary cursor and the way it reaches an edge can affect a wide turn. A drill that specifically requires capture may have no fallback option. In that case, keep the result of your input check and use the direct page again when a suitable desktop mouse is available.",
+      "When you are halfway through a comparison, keep the original page open while investigating. The troubleshooting link on an interrupted check can open a separate tab. Return to the original tab after testing and confirm which rounds remain. If a round was interrupted, repeat it from the beginning. Avoid refreshing a page with unsaved progress until you understand which results will be lost."
+    ],
+    [
+      "Leave yourself a useful description of the failure",
+      "A short record can save a great deal of guessing on the next visit. Write the browser and operating system, how you arrived at the page, whether capture was confirmed, which label appeared and what happened during the visible cursor check. Add the outcome of returning to the original drill. A useful example would say that the direct tab showed standard capture, detected movement and allowed the first warmup step to finish after a previous embedded start failed.",
+      "Watch for failures that depend on one action. Perhaps the first start works consistently but resuming immediately after pressing Escape fails. Perhaps only one monitor produces a problem after you drag the window across. Repeat the same sequence once, then remove just that action and check again. If the difference persists, keep both results. That gives someone investigating the issue a comparison they can reproduce.",
+      "The checker keeps its movement test on the page. It does not ask for a game login, a configuration file or a payment. The copy button copies the direct page address without a score or your browser choices. If automatic copying is unavailable, select the displayed address manually. On a phone, use that link to continue on the computer where you actually play. A touchscreen visit alone cannot confirm desktop mouse capture."
+    ]
+  ],
+  "zh": [
+    [
+      "从准星停止的那一步往回查",
+      "网页热身刚开始，鼠标箭头到了屏幕边缘，准星便停住了。另一种情况是箭头已经消失，准星却一动不动。还有人能打完第一组，切到比赛窗口后回来就失去控制。这三种现象看起来都像鼠标失灵，最值得先记录的是最后一次正常移动发生在什么时候。点开始以前、刚点下去、画面已经动了几秒，分别对应不同的检查。",
+      "请先放下游戏里的灵敏度设置。这个页面检查的是当前标签页能否取得鼠标控制，以及取得后有没有接到移动。检查成功也不能反推游戏内部的输入设置正确。如果问题只发生在游戏客户端，先回到客户端复现，再核对它的窗口状态、按键绑定和输入设备。网页里调整网站权限解决不了另一款程序的焦点问题。",
+      "在电脑上直接打开本页，把浏览器放在前台，先看清退出提示。点击测试鼠标锁定之后，在桌面上向左滑一小段，再向右滑回来。让动作发生在倒计时内。五秒结束时看状态行和输入标签。如果中途需要操作其他程序，按 Esc 退出即可，回来后从头检查。手机上可以复制直达地址，到接鼠标的电脑上再打开。"
+    ],
+    [
+      "用可见指针做一次对照",
+      "选择测试可见指针，等画面上方出现计时，再把箭头移入深色区域中央。沿短对角线来回滑动，观察白色十字是否随箭头走。停在按钮上滚动滚轮、只按下左键、从画布外经过页面，都不能提供所需的区域内位移。做对照时不用大幅甩动，也无需瞄准固定的点。",
+      "如果能在画布里移动，但锁定测试提示请求受阻，至少可以确认普通页面此时收到了鼠标动作。下一步应检查请求发生时所在的窗口、触发方式和权限提示。即便触控板也能做到普通移动，用触控板通过对照之后换成鼠标做锁定仍然改变了两个条件。请用准备训练的同一只鼠标完成这两次检查。",
+      "如果两次都没有检测到移动，把箭头移到浏览器自己的标签栏，观察它是否能平稳经过几个标签，再回到网页中央试一次。连标签栏也无法通过时，检查设备连接或换一个已经确认正常的鼠标。只在网页里失败时，放大目前的测试框，确认它没有被浮层盖住，并在倒计时开始以后再做移动。",
+      "也可能出现锁定有响应而普通指针失败。把鼠标放在画布右侧边沿，继续向右移动，很容易让指针离开测试范围。回到中央重新开始对照，横向移动的距离缩短一半。如果这次成功，先记为操作范围差异。普通模式会受可见边界限制，训练中需要连续大幅转向时仍要单独核实锁定模式。"
+    ],
+    [
+      "先读输入标签，再解释手感",
+      "看到 raw 时，说明本次带未调整移动选项的请求按页面识别的方式成功了。看到 standard 时，说明页面以普通锁定方式记录本次输入。浏览器没有返回足够信息证明使用了前一种路径时，页面也可能显示普通模式。单靠这个标签无法确定鼠标固件、系统设置和游戏中每一层处理的细节。",
+      "看到 cursor 说明刚做的是可见指针对照。这个模式把指针在画面中的位置换算为十字的位置。锁定以后则由每次移动提供的变化量推动十字。把两种模式的十字都推到右边缘，再往右滑，画面里的十字都会受测试框限制。判断有没有继续收到输入，可以反向短移，观察十字能否立刻离开边缘。",
+      "如果你正在排查同一段路线忽快忽慢，先记下这轮的标签、窗口大小、浏览器和使用的设备。换了浏览器以后即使两个测试都能通过，标签也可能发生变化。先在新环境下做一对条件相同的短动作，再决定是否有必要比较两组手感。五秒内检测到移动只代表至少收到过动作，无法说明每一帧都平滑。"
+    ],
+    [
+      "请求被挡住时，按最少改动的顺序排查",
+      "从聊天窗口、攻略站内嵌区域或预览框进入时，先复制本页地址，粘贴到浏览器自己的地址栏打开。在这个独立标签页内单击空白处使窗口获得焦点，然后亲自点击测试按钮。避免在另一个标签页点击以后期待这里自动开始。若直接打开后成功，保留这个入口供训练使用，原窗口的限制仍需单独查证。",
+      "浏览器出现权限提示时，确认地址栏是你主动打开的站点，阅读提示所指的操作。你可以拒绝并只做可见指针对照。如果愿意继续，请仅核对该站点对应的控制项。浏览器版本不同，选项名称和位置可能不同。没有清楚对应的条目时，不要为了解决一次输入问题而重置所有网站权限或关闭整机保护。",
+      "刚按下 Esc 退出，马上连续点击开始，也可能让新请求失败。等原来的指针重新出现，移到窗口中央，确认能正常操作网页，再单击一次。假如每次只有从外部程序切回来才会失败，试一次完全不切窗口的检查，把这种差异记录下来。反复快速点击只会让你难以分清提示属于哪一轮。",
+      "在学校、网吧或公司管理的设备上，有些设置可能由管理员控制。可以先用设备允许的独立窗口完成普通指针对照，记下能走到哪一步。需要更改受管设置时请向管理员说明用途。临时使用自己的电脑对照，也要把结果分别记录，两台设备之间的差异无法单独证实是哪一条策略生效。"
+    ],
+    [
+      "区分等待过久、提前退出和计时中断",
+      "一直看到等待确认，之后提示超时，通常意味着页面在本次等待期限内没能确认测试区域已经获得控制。此时先查看地址栏附近以及窗口背后是否还留有相关提示，处理完再重试。不要把等待的几秒当成鼠标移动测试的一部分。真正需要移动的时间从画面进入测试状态开始。",
+      "已经出现倒计时，随后报告提前释放，说明检查过程被打断。先回想是否主动按了退出键，或者弹出了需要鼠标操作的菜单。主动退出是正常的结束方式，页面不会把它算作完整测试。再做一轮只保留短距离左右移动，让倒计时自己走完，可以帮助判断中断是否与操作顺序有关。",
+      "如果提示焦点、窗口尺寸或计时发生变化，保持窗口大小固定，先关闭正在拖动的分屏布局，等切换全屏的动画结束再启动。测试期间切到其他标签、改变窗口大小或者画面长时间没有更新，都可能导致这轮被丢弃。一次这样的提示不能证明电脑性能差。请记录是在开始瞬间还是滑动过程中出现。"
+    ],
+    [
+      "检查成功以后，回到出问题的动作",
+      "从快速热身进入的玩家，回去后选同一项热身，保持刚才的窗口尺寸和浏览器。先做两次缓慢的左右移动，再做一次平时容易卡住的长距离转向。检查页通过而热身页仍然卡住时，记下热身页的模式、发生时的倒计时以及是否出现新的请求提示。这样可以把问题缩小到具体的启动步骤。",
+      "如果常在跟枪换向时觉得准星被粘住，进入重捕路线做一轮正常跟随。刻意让目标领先一点，再平稳追上。观察白色十字是在整个过程中没有移动，还是一直在移动却落后于目标。前者优先检查输入，后者可以观察脱离后用了多久回靶。仅凭跟不上目标的感觉去调高灵敏度，容易把两类问题混在一起。",
+      "需要把结果与昨天的检测对比时，确认设备、输入标签和任务都能对上。昨天用普通指针对照，今天通过了锁定测试，只能说明今天这一种输入方式可用。要评价自己的瞄准是否改善，请回到同一个计分项目重新建立起点，并至少再完成一轮相同条件的测量。"
+    ],
+    [
+      "写一条能让别人复现的记录",
+      "一条有用的记录可以写成这样。我在桌面浏览器从聊天预览进入，第一次点击锁定时没有倒计时，显示请求受阻。普通指针在框内左右移动可以通过。复制链接到独立标签后，点击一次开始，显示 standard，五秒结束检测到移动。回到原热身入口后，第一次切换窗口又中断。这样的记录交代了入口、动作、结果和复现条件。",
+      "假如故障偶尔出现，可以给每次尝试留一行，分别写下是否刚退出锁定、是否切过窗口、提示出现的时点和最终结果。做三次相同尝试，保留成功的那一行作为对照。一次通过和两次失败说明还有不稳定因素，把三次混成一个平均耗时会丢掉最有用的线索。",
+      "分享时只需要公开页面地址、浏览器大版本、设备类型和屏幕上与本次测试相关的提示。无需附上账号、订单、完整浏览记录或包含其他标签的屏幕截图。如果复制功能受限，可手动选择页面显示的地址。收件人打开后会从自己的初始状态开始，需要自己点击按钮并移动鼠标，才能检查当地的输入环境。"
+    ]
+  ]
+}

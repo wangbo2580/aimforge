@@ -132,5 +132,6 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
       </div>}
     </div>
     <p role="status" className={notice?'text-orange-300':'text-slate-400'}>{notice || t('Esc discards this round. Keep the window size and DPI fixed.','Esc 可放弃本轮。保持窗口尺寸与 DPI 不变。')}</p>
+    {notice&&<a href="/guides/mouse-lock-fix" target="_blank" rel="noopener noreferrer" className="text-sky-300 underline">{t('Test mouse lock separately','单独检查鼠标锁定')}</a>}
   </>
 }

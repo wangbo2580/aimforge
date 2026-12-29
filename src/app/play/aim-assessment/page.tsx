@@ -17,6 +17,10 @@ export default function Page(){
         <h2 className="text-xl font-semibold text-white">Make a fair comparison</h2><p>Repeat the same drill at the same DPI, sensitivity, zoom and window size. Tracking reports the time spent on target. The other rounds show accuracy, hits per minute and mean time from target to click. They do not predict your rank.</p>
       </article>
       <nav aria-label="Practice resources" className="my-6 flex flex-wrap gap-x-6 gap-y-3 text-blue-300 underline"><Link href="/tools/sensitivity-finder">CS2 Sensitivity Finder</Link><Link href="/guides/sensitivity-blind-test">How to blind test your CS2 sensitivity</Link><Link href="/guides/measurement-method">How CS2 Practice measures aim</Link><Link href="/guides/diagnostic-example">Example CS2 aim report</Link></nav><Link className="text-blue-300 underline" href="/tools/sensitivity-converter">Convert sensitivity</Link> · <Link className="text-blue-300 underline" href="/play/flicking">Practice flicks</Link>
+    <div className="my-4 flex flex-wrap gap-4 text-sky-300 underline">
+      <Link href="/play/tracking-recovery">Tracking recovery drill</Link>
+      <Link href="/guides/mouse-lock-fix">Test browser mouse lock</Link>
+    </div>
     <FieldNotes notes={notes}/>
     </main>
   </div>;

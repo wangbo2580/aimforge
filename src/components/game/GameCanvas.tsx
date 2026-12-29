@@ -694,6 +694,9 @@ export default function GameCanvas({
               >
                 Start fallback mode
               </button>
+              <a className="text-sm text-sky-300 underline sm:col-span-2" href="/guides/mouse-lock-fix" target="_blank" rel="noopener noreferrer">
+                {locale==='zh'?'在新标签页检查鼠标锁定':'Check mouse lock in a new tab'}
+              </a>
             </div>
           </div>
         </div>

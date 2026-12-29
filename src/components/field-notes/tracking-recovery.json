@@ -1,0 +1,94 @@
+{
+  "en": [
+    [
+      "What happened after the target got away",
+      "Think about a target you tracked comfortably across an open space until it reversed. You continued in the old direction for a moment. When you turned back you caught up, crossed to the other side and had to turn again. A single accuracy number conceals the difference between that sequence and a smooth correction that brings you straight back onto the circle. This exercise gives you a time for each completed return so you can examine those interruptions individually.",
+      "Start with a question that depends on a return. You might want to know whether one long chase accounts for most of the difficulty in your usual tracking practice. You could also investigate whether a change in how you watch the target helps you stay in contact once you catch it. Pick one question for the next two runs. Checking every aspect of your setup at once makes a change in the second run difficult to interpret.",
+      "For a general warmup you may prefer the standard tracking exercise linked above. For a choice of skills across a role, try the adaptive trainer. Here the path stays fixed and you get an ordered list of completed gaps. The result lets you distinguish several brief departures from a single long absence, even if the total time you were on the target is almost identical."
+    ],
+    [
+      "Learn the route and the contact signal",
+      "Use a desktop mouse and give yourself room on both sides of the pad. Before starting, place the mouse at a comfortable point from which you can move in either direction. Click the start control and wait for the field to take the pointer. The cross starts in the middle. Find the orange circle, bring the center of the cross inside it and watch for the change to green. You can leave the mouse buttons alone throughout the run.",
+      "The target follows a repeating horizontal motion combined with a vertical motion that has a different period. As you watch, notice how the target can begin moving back horizontally while it is still climbing or falling. A complete stop of your hand may lose the vertical part of that movement. Try letting one component of the motion slow down while the other continues. The same route begins again from its original position on every repeat.",
+      "The field uses a working area eight hundred units across and three hundred sixty high. The target has a radius of thirty two units. Contact is judged at the center of the white cross, including the boundary. A tip of the cross reaching the circle is insufficient if the center remains outside. The display can scale to your window. These units describe the exercise and do not tell you the angle of a turn in the game.",
+      "The exercise applies a fixed movement multiplier of 0.65 to the relative movement it receives from the browser. It does not read your physical mouse setting or change your game configuration. Keep the active mouse profile and any system adjustments constant. If you change the window size, zoom or monitor, begin a new pair so you can compare runs under the same visual conditions."
+    ],
+    [
+      "Understand exactly when a loss begins",
+      "The initial search for the circle counts against the percentage of time in contact. It cannot produce a recovery because you have yet to acquire the target. Once you first reach it, consecutive time outside starts a gap. A gap that reaches one hundred milliseconds qualifies as a loss. A return before that threshold ends the gap without adding a loss. Even a short excursion still reduces your contact percentage.",
+      "Imagine making first contact after two seconds. Later you drift outside for eighty milliseconds, return for several seconds, drift outside for one hundred milliseconds and recover. The list contains one return of one hundred milliseconds. Adding the earlier eighty to it would describe a continuous absence that never happened. The time inside between the two departures resets the gap clock.",
+      "The page estimates contact at each animation update. It attributes the elapsed interval to the position it sees at that update. A movement that crosses a boundary between updates can be assigned slightly more or less time than your hand actually spent outside. Two runs with apparently similar movements may fall on opposite sides of the threshold. Look for differences that repeat across multiple attempts before drawing a conclusion from a single very short gap."
+    ],
+    [
+      "Reconstruct a full example",
+      "Consider a hypothetical thirty second run. The first two seconds pass before contact. You then collect ten seconds of green, leave for eighty milliseconds, regain contact for five seconds and leave again for exactly one hundred milliseconds. Four seconds of green follow, then a half second absence, another 7.32 seconds of green and a final second outside as the timer reaches zero.",
+      "Add the four green intervals together. Ten plus five plus four plus 7.32 gives 26.32 seconds. Divide by thirty and express the result as a percentage to get about 87.7 percent on target. The two seconds before the first contact and the eighty millisecond interruption both reduce this number. Neither appears in the list of completed returns.",
+      "Three gaps reached the loss threshold. Two of those ended in a return. Open the detail list and you would expect to see one hundred followed by five hundred milliseconds. Their mean is three hundred milliseconds. The longest completed return is five hundred. The final gap is still open, so the result shows at least one thousand milliseconds outside at the finish. You have no evidence of the time it would have taken to return after the clock stopped.",
+      "Suppose you repeated the route and completed a single return of four hundred milliseconds with no open gap. Your average recovery time got longer, yet the total time spent on qualifying completed gaps fell from six hundred to four hundred milliseconds. Check the contact percentage too. Comparing only the average would miss a potentially useful improvement in how often you lost the target."
+    ],
+    [
+      "Choose the next movement from the pattern",
+      "If your list has many short returns and the contact percentage remains high, watch the cross as it reaches the target after a correction. Does it pass across the circle and fall out again immediately? Try reducing the size of the final correction once the center approaches the edge. Keep following the target while you reduce that extra motion. Count whether the number of separate departures falls on the next run.",
+      "If one return is much longer than the others, think back to what interrupted you. You might have started following the old direction after a turn, lifted the mouse near the edge of the pad or briefly looked away to read the clock. Repeat from a comfortable starting point and leave the timer in your peripheral vision. The ordered durations can help you remember the sequence. They contain no recording of where your hand went.",
+      "When no return time is shown, read the other fields before deciding why. Zero losses with high contact can be an excellent run. One loss and no returns can also produce an empty list if the target was still out of reach at the finish. Poor contact with zero losses may involve a long initial search or many tiny breaks. Each situation suggests a different next exercise."
+    ],
+    [
+      "Keep the second attempt comparable",
+      "After the field releases the mouse, take a short rest. Leave the device, posture and display as they were and repeat route A. The latest two qualifying attempts remain on the page. When the input mode and recorded display conditions match, you can read the change in contact as percentage points. Moving from seventy to seventy six percent is a six point increase, equivalent to 1.8 additional seconds of contact over this route.",
+      "A matching display check cannot tell whether you pressed the DPI switch or changed your grip. Keep those details in a short note. If the browser changes the input mode or the measured screen conditions, the page asks you to repeat before comparing. You can clear both results before moving to a different setup. Leaving the page also ends this local comparison.",
+      "A repeat on a familiar path includes some learning. Test the same cue in normal tracking practice where you cannot rely on the identical motion. Then return to a familiar practice area in CS2 and check whether you recover smoothly after a change of direction. The browser result gives you an observation about following a moving circle. It cannot predict a hit through recoil, movement or an opponent changing speed."
+    ],
+    [
+      "Recover a disrupted practice session",
+      "For a qualifying result you must reach the circle and make detectable movements in at least five different one second intervals during the thirty seconds. Moving a lot in the opening second and then setting the mouse down cannot qualify by itself. A run without enough movement leaves your earlier valid results intact. Read the status line before interpreting the last visible result as the attempt you just finished.",
+      "Leaving the tab, changing the window size, losing capture or experiencing a frame gap longer than a quarter second can interrupt the run. Use Escape to stop deliberately. Return to a stable foreground window before trying again. If capture repeatedly fails, use the linked mouse lock check to separate a permission problem from missing movement. You can also copy the clean address on a phone and open it later at your desktop.",
+      "Finish with a note you can use next time. For example, write that a softer return reduced repeated departures on route A, while the last turn in normal tracking still required a second correction. That gives the next session a clear starting point and preserves the difference between learning one route and improving a movement you can use elsewhere."
+    ]
+  ],
+  "zh": [
+    [
+      "靶子跑掉以后发生了什么",
+      "回想一次跟枪。刚开始目标从空地一侧向另一侧移动，你很轻松就能跟住。它突然折返，你的手却沿着原来的方向多走了一小段。好不容易追回来，又从圆靶另一边冲了出去，只好再次往回拉。单看一个命中率，很难判断你经历了这样一连串动作，还是只用一次平稳的修正就回到了目标上。这项训练把每次完成重捕所用的时间分别列出来，方便你检查中间的过程。",
+      "先给接下来的两轮选一个与重新跟上有关的问题。比如平时跟枪容易掉分，究竟是有一次追了很久，还是经常短暂离开圆靶？又比如改变观察目标的方式以后，刚追回来的那一刻能不能少冲出去几次？先选其中一个。如果同时改变桌面布局、鼠标档位和握法，第二轮的变化就很难解释。",
+      "只想在开局前活动一下，可以用上方的常规跟枪入口。想按角色检查几项不同能力，可以选择自适应训练。本页固定路线，按发生顺序列出已经完成的回靶间隔。即使两轮累计留在靶上的时间非常接近，你也能分清很多次短暂脱离和一次很长的追赶，并据此选择下次要留意的动作。"
+    ],
+    [
+      "先熟悉路线和在靶信号",
+      "使用桌面鼠标，在垫子两侧都留一些空位。开始以前，把鼠标放在一个向左向右都能自然移动的位置。点开始，等训练区域接管指针。白色准星从中间出发。先找到橙色圆靶，把准星中心移进圆靶，看看颜色是否变绿。整个练习只需要移动，双手可以让按键保持放松，无需持续按着鼠标左键。",
+      "目标同时做水平方向和竖直方向的往复运动，两个方向完成一次来回需要的时间不同。可以观察它什么时候开始向左折返，同时还在继续往上走。如果这时整只手都停下来，就可能丢掉竖直方向的那部分移动。尝试让一个方向的速度缓下来，另一个方向继续跟着走。每次重新开始都从同一条路线的起点出发。",
+      "场地内部按横向八百个单位、纵向三百六十个单位计算，圆靶半径为三十二个单位。判断接触看白色十字的中心，中心刚好压在圆周上也有效。只有十字的一根线碰到圆圈而中心还留在外面，仍然算脱离。不同窗口里的画面会按比例缩放。这里的场地单位只用来描述这项练习，不能直接读成游戏里的转身角度。",
+      "训练把浏览器送来的相对移动量乘以固定的零点六五，用来更新场地里的准星。页面不会读取鼠标硬件里正在使用的档位，也不会改写游戏配置。保持鼠标配置和系统里的相关设置一致。中间如果换了显示器、改变窗口大小或者调整了浏览器缩放，最好重新做一对完整练习，方便在相同视觉条件下比较。"
+    ],
+    [
+      "从哪一刻开始计算失靶",
+      "刚开始寻找圆靶的时间会影响在靶百分比。在第一次追到以前，还没有一次可以定义为失去目标的接触。第一次进入以后，如果持续留在圆圈外面，就开始累计这段间隔。连续在外面达到一百毫秒，记一次失靶。不到这个长度就回来，这段间隔结束，不增加失靶次数。短暂离开的时间仍然会降低整轮的在靶比例。",
+      "例如开场两秒才第一次跟上。过一会儿离开八十毫秒，回来后保持了几秒，接着又离开整整一百毫秒才回来。列表里只会出现一次一百毫秒的重捕。把前面八十毫秒也加上去，就相当于假定有一段连续一百八十毫秒都没跟上的经历。实际上中间已经回过圆靶，那次接触把连续离开的计时重新归零了。",
+      "页面在每次动画更新时检查准星位置，用这一帧看到的接触状态估计刚刚过去的那段时间。如果手在两帧之间跨过边界，估计出来的时间可能稍长或者稍短。两次看上去很接近的移动，也可能刚好落在门槛的两边。遇到特别短的间隔，先看看同一个方向上的变化能不能反复出现，再决定要不要改变动作。"
+    ],
+    [
+      "手算一轮完整的成绩",
+      "下面用一轮假设的三十秒记录演算。前两秒用来找到目标。接着连续十秒保持绿色，离开八十毫秒，再连续跟住五秒，随后恰好离开一百毫秒。回来以后又跟住四秒，接着有半秒没有跟上，再次回到绿色并保持七点三二秒。最后一秒脱离圆靶，直到计时结束仍然没能追回来。",
+      "先把四段绿色时间加在一起。十秒加五秒，加四秒，再加七点三二秒，共有二十六点三二秒留在目标内。除以三十再换成百分比，大约是百分之八十七点七。开头寻找目标的两秒和中间很短的八十毫秒离开都会影响这个数字。打开已经完成的重捕列表时，你却不会在里面看到这两段时间。",
+      "共有三段离开达到失靶条件，其中两段已经回来了。展开明细，按顺序会看到一百毫秒和五百毫秒。平均重捕时间为三百毫秒，已经完成的重捕里最慢的一次是五百毫秒。最后一段仍在进行，页面会另外注明结束时至少已经连续离开一千毫秒。如果练习继续下去还要多久才能回来，这轮记录无法给出答案。",
+      "假设第二轮只有一次四百毫秒的重捕，结束时没有没追上的目标。和第一轮相比，平均重捕时间变长了，已经完成的这些长间隔合计却从六百毫秒下降到四百毫秒。此时再对照在靶比例，才能看出整轮有没有改善。只盯着平均值，容易错过失靶次数减少给你带来的实际变化。"
+    ],
+    [
+      "根据间隔分布选下一次动作",
+      "如果列表里有很多较短的重捕，同时在靶比例还挺高，重点观察每次修正刚刚接触圆靶的瞬间。白色十字会不会从圆圈一侧进去，又立刻从另一侧穿出来？可以尝试在中心接近圆周时收小最后一段修正幅度。收小多余动作的同时，仍然沿着目标移动的方向跟随。下一轮再数独立失靶的次数有没有减少。",
+      "如果有一次花的时间比其他几次长得多，回想那一刻有什么打断了你。可能是目标转向后你还在追原来的方向，也可能是鼠标靠近边缘时抬了一次，或者分神去看倒计时。下次从舒服的中间位置开始，尽量只用余光看时间。明细保留了发生顺序，可以帮助回忆大致过程，里面没有记录手在桌面上走过的路线。",
+      "没有显示重捕时间时，先读旁边几项。失靶为零而且在靶比例很高，可能是跟得很好。也可能已经失靶一次，直到结束都没有回来，所以列表空着。还有一种情况是在靶时间不多，失靶却是零，原因可能是最开始寻找目标很久，也可能是发生了很多次很短的脱离。几种情形适合的下一步练习各不相同。"
+    ],
+    [
+      "让第二次尝试能够比较",
+      "训练结束释放鼠标以后，休息一会儿。保持设备、坐姿和显示条件，重新开始路线 A。页面留下最近两次合格结果。输入模式和记录的显示条件一致时，会列出在靶比例相差几个百分点。比如从百分之七十提高到百分之七十六，增加六个百分点。换到这条三十秒的路线，相当于多跟住了一点八秒。",
+      "页面能检查部分显示条件，却无法知道你是不是按过鼠标上的换档键，或者刚刚换了一种握法。把这些细节记在自己的练习笔记里。输入模式不同或者检测到显示条件有变化时，页面会建议先保持条件重新测试。准备换设备时可以清空两轮记录。离开页面也会结束这一次本地对照。",
+      "重复一条已经熟悉的路线，成绩里会带上一点练熟的影响。把同一个动作提示带回普通跟枪练习，看看换一条不能提前预判的路径时还有没有用。最后再回到熟悉的游戏练习环境，检查对方变向以后自己能不能平稳地追上。浏览器里的表现说明你如何跟随一个移动圆靶，无法代替武器后坐、移动和真实对手变速时的实战结果。"
+    ],
+    [
+      "处理被打断的练习",
+      "想要留下合格成绩，三十秒里至少要接触圆靶一次，还要在五个不同的一秒时间段里检测到移动。开头一秒连续移动很多次，然后把鼠标放在桌上不动，不能单靠这些输入取得可比结果。样本不足时，页面会继续保留之前的合格记录。解释画面上的最后一行成绩前，先确认状态提示说的是哪一次尝试。",
+      "切出标签页、改变窗口大小、提前释放锁定，或者某次画面更新间隔超过四分之一秒，都可能打断本轮。想主动停止可以按退出键。等窗口稳定地回到前台再重试。如果反复无法开始，就通过上面的锁定检查入口，分开看是没获得许可还是获得锁定以后没有收到移动。用手机阅读时，可以把本页地址复制下来，稍后到电脑上练。",
+      "收尾时留一句下次能用得上的记录。例如在路线 A 上，回到圆靶时减少最后一下的幅度，让反复掉出去的情况变少了，但回到普通跟枪的最后一个转弯，仍然需要再补一次修正。这样的记录能给下一次练习一个明确的起点，也保留了熟悉一条路线和改善通用动作之间的差别。"
+    ]
+  ]
+}

@@ -3,8 +3,9 @@ import {useI18n} from '@/lib/i18n';
 
 type Section = string[];
 
-export default function FieldNotes({notes}:{notes: {en:Section[]; zh:Section[]}}) {
-  const zh=useI18n().locale==='zh';
+export default function FieldNotes({notes,language}:{language?:'en'|'zh'; notes: {en:Section[]; zh:Section[]}}) {
+  const {locale}=useI18n();
+  const zh=(language??locale)==='zh';
   const chapters=zh?notes.zh:notes.en;
   return <article lang={zh?'zh':'en'} data-field-notes className="mx-auto my-12 min-w-0 max-w-3xl border-t border-slate-700 pt-8 text-left text-base leading-8 text-slate-300">
     <nav aria-label={zh?'阅读目录':'On this page'} className="mb-7 grid gap-x-6 gap-y-2 rounded-2xl bg-slate-900 p-5 text-sm sm:grid-cols-2">
