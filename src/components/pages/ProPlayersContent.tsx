@@ -1,6 +1,6 @@
 'use client';
 
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { useI18n, useTranslation } from '@/lib/i18n';
@@ -140,7 +140,7 @@ export default function ProPlayersContent({ featured, others }: ProPlayersConten
         </Link>
       </section>
 
-      <AdsterraAdSlot slotId="pro_after_tools" />
+      <NativeAdSlot slotId="pro_after_tools" />
 
       {/* Featured Players */}
       <section className="mb-12">

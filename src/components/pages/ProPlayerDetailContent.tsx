@@ -7,7 +7,7 @@ import CopyButton from '@/components/ui/CopyButton';
 import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
@@ -311,7 +311,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           </div>
         </section>
 
-        <AdsterraAdSlot slotId="player_after_summary" />
+        <NativeAdSlot slotId="player_after_summary" />
 
         {/* 2) Mouse — sensitivity, DPI, eDPI, cm/360° */}
         <section id="m0nesy-mouse" className="mb-8 bg-gray-800 rounded-xl p-6 md:p-8">
@@ -995,7 +995,7 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         </p>
       </div>
 
-      <AdsterraAdSlot slotId="player_after_summary" />
+      <NativeAdSlot slotId="player_after_summary" />
 
       {isDonk && (
         <LandingTaskCTA

@@ -5,32 +5,35 @@ import { fileURLToPath } from 'node:url';
 import { transpileConfig } from 'next/dist/build/next-config-ts/transpile-config.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const slot = read('src/components/ads/AdsterraAdSlot.tsx');
+const slot = read('src/components/ads/NativeAdSlot.tsx');
 
-test('active publisher banner URLs have no refresh or AdSense loader', () => {
-  const host = 'https://bauval.org';
-  const key = '990c69b703b175d4e350f1db4e92eb59';
-  const mobile = 'e88a96a414fbf4b7b15b2bf3f783b5b3';
-  assert.ok(slot.includes(mobile));
-  assert.ok(slot.includes("key: '" + key + "'"));
-  assert.ok(slot.includes("'" + host + "/22/' + banner.key"));
-  assert.ok(slot.includes("event.blockedURI === '" + host + "'"));
-  const config = read('next.config.ts');
-  assert.doesNotMatch(config, /highperformanceformat|unsafe-eval/);
-  assert.ok(!config.includes('bauval.org'));
-  assert.doesNotMatch(slot, /highperformanceformat|invoke\.js|setInterval|document\.write|createElement\(['"]iframe/);
+test('the approved native tag has its own target without fixed banners or refresh', () => {
+  const key = '464eea82695f320eca005cd55dce7249';
+  assert.ok(slot.includes('https://bauval.org/21/' + key));
+  assert.ok(slot.includes('container-' + key));
+  assert.ok(slot.includes("event.blockedURI === 'https://bauval.org'"));
+  assert.ok(slot.includes("tag.setAttribute('data-cfasync', 'false')"));
+  assert.ok(slot.includes("tag.fetchPriority = 'high'"));
+  assert.ok(slot.includes('tag.async = true'));
+  assert.ok(slot.indexOf('root.appendChild(target)') < slot.indexOf('root.insertBefore(tag, target)'));
+  assert.doesNotMatch(slot, /atOptions|bauval\.org\/22|highperformanceformat|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
-  assert.doesNotMatch(slot, /IntersectionObserver|ad_slot_view|onNoticeReady|tag\.async = false/);
-  assert.match(slot, /width >= desktop\.width \? desktop : mobile/);
-  assert.match(slot, /available >= mobile\.width/);
-  assert.match(slot, /width: 320/);
-  assert.ok(slot.indexOf('root.appendChild(options)') < slot.indexOf('root.appendChild(tag)'));
-  assert.ok(slot.includes('window.atOptions = '));
-  assert.ok(slot.includes('frame_timeout'));
-  assert.ok(slot.includes('ad_frame_load_event'));
-  for (const state of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_frame', 'script_timeout']) {
-    assert.ok(slot.includes(state));
+  assert.doesNotMatch(read('next.config.ts'), /highperformanceformat|unsafe-eval|bauval\.org/);
+  for (const event of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_content', 'script_timeout', 'ad_native_content']) {
+    assert.ok(slot.includes(event));
   }
+});
+
+test('ad disclosures identify the parties without public brand mentions or links', () => {
+  for (const file of ['src/app/cookies/page.tsx','src/app/privacy/page.tsx','src/components/ads/AdChoice.tsx']) {
+    const copy = read(file);
+    assert.doesNotMatch(copy, /adsterra/i);
+    if (!file.endsWith('AdChoice.tsx')) {
+      assert.match(copy, /Ad Market Limited and ADMEDIA LLC FZ/);
+      assert.match(copy, /cross-site|across websites/);
+    }
+  }
+  assert.match(read('next.config.ts'), /NEXT_PUBLIC_NATIVE_ADS_PAUSED: process.env.NEXT_PUBLIC_ADSTERRA_PAUSED/);
 });
 
 test('only exact banner paths omit script restrictions, with other CSP directives intact', async (t) => {
@@ -74,7 +77,7 @@ test('banner path inventory covers current page components and generated slugs',
     const page = file.replaceAll('\\', '/');
     if (!/(^|\/)page\.tsx$/.test(page) || page.includes('[')) continue;
     const path = '/' + page.slice(0, -8).replace(/\/$/, '');
-    if (path.startsWith('/commands') || /<(?:HomeClient|AdsterraAdSlot|ToolPageShell|WarmupClient|PlayClient|ProPlayersContent|CrosshairGeneratorClient|SensitivityConverterClient)\b/.test(read('src/app/' + page))) expected.add(path);
+    if (path.startsWith('/commands') || /<(?:HomeClient|NativeAdSlot|ToolPageShell|WarmupClient|PlayClient|ProPlayersContent|CrosshairGeneratorClient|SensitivityConverterClient)\b/.test(read('src/app/' + page))) expected.add(path);
   }
   for (const slug of getAllGuideSlugs()) {
     if (!existsSync(new URL('guides/' + slug + '/page.tsx', app))) expected.add('/guides/' + slug);
@@ -84,7 +87,7 @@ test('banner path inventory covers current page components and generated slugs',
 });
 
 test('permission, host and entitlement checks precede a banner', () => {
-  for (const guard of ['!loaded', 'unavailable', 'isPro', "choice === 'denied'", "choice === 'gpc'", "choice === 'ask'", 'https://www.cs2practice.com', 'window.top !== window', 'NEXT_PUBLIC_ADSTERRA_PAUSED']) {
+  for (const guard of ['!loaded', 'unavailable', 'isPro', "choice === 'denied'", "choice === 'gpc'", "choice === 'ask'", 'https://www.cs2practice.com', 'window.top !== window', 'NEXT_PUBLIC_NATIVE_ADS_PAUSED']) {
     assert.ok(slot.includes(guard), guard);
   }
   assert.ok(read('src/app/cookies/page.tsx').includes('<AdChoice settings'));
@@ -93,10 +96,10 @@ test('permission, host and entitlement checks precede a banner', () => {
 test('the only warm-up slot is inside the finished result', () => {
   const warmup = read('src/components/play/WarmupClient.tsx');
   const [before, after] = warmup.split('if (isFinished) {');
-  assert.doesNotMatch(before, /<AdsterraAdSlot/);
-  assert.equal(after.match(/<AdsterraAdSlot/g)?.length, 1);
-  assert.ok(after.indexOf('<AdsterraAdSlot') < after.indexOf('<GameCanvas'));
-  assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /AdsterraAdSlot/);
+  assert.doesNotMatch(before, /<NativeAdSlot/);
+  assert.equal(after.match(/<NativeAdSlot/g)?.length, 1);
+  assert.ok(after.indexOf('<NativeAdSlot') < after.indexOf('<GameCanvas'));
+  assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /NativeAdSlot/);
 });
 
 test('server account check is independent of browser Supabase build settings', () => {

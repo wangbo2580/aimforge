@@ -76,20 +76,20 @@ export default function CookiePolicyPage() {
             <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
             <Section title="5. Advertising and affiliate services">
               <p>
-                Selected free pages use <a className="underline" href="https://adsterra.com/privacy-policy/">Adsterra</a>.
-                Adsterra and its partners receive your IP address, browser and page information and may use cookies, pixels,
+                Selected free pages show native ads. Our advertising provider operates through Ad Market Limited and ADMEDIA LLC FZ.
+                The provider and its partners receive your IP address, browser and page information and may use cookies, pixels,
                 device identifiers and activity across websites for targeted advertising, frequency limits and measurement.
                 This can include sharing data for targeted ads. Our hosting provider estimates your country and state
                 from your connection to select an ad setting.
               </p>
               <p>
-                On eligible free pages, including completed warm-ups, banners load automatically with an on-screen
+                On eligible free pages, including completed warm-ups, native ads load automatically with an on-screen
                 notice where permitted. You can opt out there or above without signing in. In regions requiring
                 prior permission or when location is unclear, we ask first. Silence never saves an approval.
                 We remember explicit choices in local storage (cs2_ad_consent_v1) until changed or cleared.
                 If storage is blocked, your choice may apply only to the current page session.
-                Declining stops future banner requests in this browser. Global Privacy Control and Do Not Track override
-                an approval. This preference controls banners only. We use first-party and cookie-free Plausible events to count prompt
+                Declining stops future ad requests in this browser. Global Privacy Control and Do Not Track override
+                an approval. This preference controls ads only. We use first-party and cookie-free Plausible events to count prompt
                 views and choices.
               </p>
               <p>

@@ -99,7 +99,7 @@ export function AdChoice({ settings = false, consent = false, slotId }: { settin
   if (consent) return (
     <div ref={panel} data-ad-consent="" className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-left text-sm text-slate-200">
       <p className="flex-1 basis-80">
-        {zh ? '允许 Adsterra 和合作方使用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告？拒绝不影响训练，可随时更改。' : 'Allow Adsterra and partners to use cookies, IP, device info and cross-site activity to personalise and measure ads? Declining won’t affect practice. Change your choice anytime.'}
+        {zh ? '允许 广告服务商及其合作方使用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告？拒绝不影响训练，可随时更改。' : 'Allow our advertising provider and its partners to use cookies, IP, device info and cross-site activity to personalise and measure ads? Declining won’t affect practice. Change your choice anytime.'}
         {' '}<a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
       </p>
       <div className="flex flex-wrap justify-center gap-2">
@@ -110,7 +110,7 @@ export function AdChoice({ settings = false, consent = false, slotId }: { settin
   );
   if (!settings) return (
     <div ref={panel} className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-3 text-xs text-gray-400">
-      <span>{zh ? 'Adsterra 及合作方可用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告。' : 'Adsterra and partners may use cookies, IP, device info and cross-site activity to personalise and measure ads.'}</span>
+      <span>{zh ? '广告服务商及其合作方可用 Cookie、IP、设备信息和跨站活动投放并衡量个性化广告。' : 'Our advertising provider and its partners may use cookies, IP, device info and cross-site activity to personalise and measure ads.'}</span>
       <a className="underline" href="/cookies#ads">{zh ? '详情' : 'Details'}</a>
       <button className="underline" onClick={() => select('denied')}>{zh ? '关闭广告' : 'Opt out of ads'}</button>
     </div>
@@ -119,7 +119,7 @@ export function AdChoice({ settings = false, consent = false, slotId }: { settin
     <div ref={panel} role="region" aria-label={zh ? '广告设置' : 'Ad settings'}
       className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-left text-sm text-slate-200">
       <div className="flex-1 basis-80 space-y-2">
-        <p>{zh ? '允许个性化广告后，Adsterra 及其合作方可使用 Cookie、IP 地址、设备信息和跨站浏览记录投放及衡量广告。' : 'Allowing personalised ads lets Adsterra and its partners use cookies, your IP address, device information and cross-site activity to serve and measure ads.'} <a href="/privacy" className="underline">{zh ? '详情' : 'Details'}</a></p>
+        <p>{zh ? '允许个性化广告后，广告服务商及其合作方可使用 Cookie、IP 地址、设备信息和跨站浏览记录投放及衡量广告。' : 'Allowing personalised ads lets our advertising provider and its partners use cookies, your IP address, device information and cross-site activity to serve and measure ads.'} <a href="/privacy" className="underline">{zh ? '详情' : 'Details'}</a></p>
         <strong className="block" aria-live="polite">{choice === 'granted' ? (zh ? '已允许个性化广告' : 'Personalised ads allowed') : choice === 'denied' ? (zh ? '已关闭广告' : 'Ads declined') : adMode === 'notice' ? (zh ? '默认显示个性化广告，可随时关闭。' : 'Personalised ads are on by default here. You can opt out below.') : (zh ? '未允许个性化广告' : 'Personalised ads are off unless allowed here.')}</strong>
       </div>
       <div className="flex flex-wrap justify-center gap-2">

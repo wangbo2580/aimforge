@@ -1,6 +1,6 @@
 'use client';
 
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Header from '@/components/layout/Header';
@@ -624,7 +624,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </div>
           </div>
 
-          <AdsterraAdSlot slotId="warmup_summary" />
+          <NativeAdSlot slotId="warmup_summary" />
 
           <div className="mt-6">
             <BaselineSaveCard source="warmup_complete" />

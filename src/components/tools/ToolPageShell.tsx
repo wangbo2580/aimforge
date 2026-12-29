@@ -2,7 +2,7 @@ import LocaleSection from '@/components/LocaleSection';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import LandingTaskCTA from '@/components/growth/LandingTaskCTA';
 import TrackedLink from '@/components/ui/TrackedLink';
 
@@ -105,7 +105,7 @@ export default function ToolPageShell({
             <div className="mt-1 text-amber-100/80">{accuracyNote}</div>
           </aside>
 
-          <AdsterraAdSlot slotId={`${slug}_after_tool`} />
+          <NativeAdSlot slotId={`${slug}_after_tool`} />
 
           <article className="mx-auto mt-14 max-w-3xl space-y-12 text-gray-300">
             {sections.map((section, index) => {

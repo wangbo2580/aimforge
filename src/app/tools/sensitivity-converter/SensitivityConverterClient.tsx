@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header';
 import { games, calculateCm360, convertSensitivity, getGameList } from '@/lib/sensitivity-converter';
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import Link from 'next/link';
 import {useI18n} from '@/lib/i18n';
 
@@ -172,7 +172,7 @@ export default function SensitivityConverterClient() {
             const cs = results.conversions.find(x => x.game.id === 'cs2');
             try { if (cs) sessionStorage.setItem('cs2:trial', JSON.stringify({dpi, sens: cs.sensitivity, at: Date.now()})); } catch { /* manual inputs remain available */ }
           }}>{zh ? '带入 CS2 参数，免费试两档' : 'Try these CS2 settings in a free blind test'} →</Link> : <p role="alert">{zh ? '请检查 DPI 和灵敏度范围。' : 'Check the DPI and sensitivity ranges above.'}</p>}
-          <AdsterraAdSlot slotId="sensitivity_converter_after_results"  />
+          <NativeAdSlot slotId="sensitivity_converter_after_results"  />
 
           {/* Common DPI Presets */}
           <div className="bg-gray-800 rounded-2xl p-6 md:p-8 mb-8">

@@ -17,7 +17,7 @@ import {
 import { crosshairImportEventParams, crosshairImportHint, importCrosshair } from '@/lib/crosshair-import';
 import { proPlayers } from '@/data/pro-players';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import { useI18n } from '@/lib/i18n';
 import CurrentCrosshairEditor, { type CurrentEditor } from '@/components/tools/CurrentCrosshairEditor';
 
@@ -174,7 +174,7 @@ export default function CrosshairGeneratorClient({ children }: { children: React
               </Link>
             </div>
 
-          <AdsterraAdSlot slotId="crosshair_generator_after_tool" />
+          <NativeAdSlot slotId="crosshair_generator_after_tool" />
 
           {/* 职业哥准星预设一键载入 */}
           <section className="bg-gray-800 rounded-xl p-5 mt-8 mb-8" aria-labelledby="pro-presets-heading">

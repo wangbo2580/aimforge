@@ -24,7 +24,7 @@ import type { FirstShot } from '@/lib/game/first-shot';
 import { areTrainingRunsComparable } from '@/lib/training-comparison';
 import { buildCoachDecision } from '@/lib/coach-decision';
 
-// 导流到已变现内容页（/pro Amazon 联盟、/crosshairs Adsterra）+ GA 事件埋点，
+// 导流到已变现内容页（/pro Amazon 联盟、/crosshairs native ads）+ GA 事件埋点，
 // 用于衡量「训练页 → 变现内容页」导流效果（复盘实验 #2）。
 function trackContentCta(target: 'pro' | 'crosshairs') {
   trackEvent('content_cta_click', {

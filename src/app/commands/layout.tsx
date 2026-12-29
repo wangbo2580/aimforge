@@ -1,4 +1,4 @@
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 
 export default function CommandsLayout({
   children,
@@ -9,7 +9,7 @@ export default function CommandsLayout({
     <>
       {children}
       <div className="px-4 pb-12">
-        <AdsterraAdSlot />
+        <NativeAdSlot />
       </div>
     </>
   );

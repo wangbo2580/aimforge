@@ -29,6 +29,8 @@ const PRODUCTION_CSP = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  // Keep the existing deployment switch server-side.
+  env: { NEXT_PUBLIC_NATIVE_ADS_PAUSED: process.env.NEXT_PUBLIC_ADSTERRA_PAUSED === '1' ? '1' : '0' },
   async headers() {
     const feedbackInboxHeaders = [
       { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },

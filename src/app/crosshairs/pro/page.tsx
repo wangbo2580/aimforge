@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import { crosshairs } from '@/data/crosshairs';
 import ProCrosshairList from './ProCrosshairList';
 
@@ -112,7 +112,7 @@ export default function ProCrosshairsPage() {
               <ProCrosshairList items={proCrosshairs} />
             </section>
 
-            <AdsterraAdSlot slotId="pro_crosshairs_after_list" />
+            <NativeAdSlot slotId="pro_crosshairs_after_list" />
 
             {/* Common patterns */}
             <section className="space-y-4 mb-12 text-gray-300">

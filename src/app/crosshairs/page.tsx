@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import CrosshairsClient from './CrosshairsClient';
 import { crosshairs } from '@/data/crosshairs';
 
@@ -98,7 +98,7 @@ export default function CrosshairsPage() {
       />
       <CrosshairsClient />
       <div className="container mx-auto px-4 py-6"><Link href="/crosshairs/funny" className="block rounded-xl border border-purple-500/40 p-5 font-semibold text-purple-300">Original funny crosshair experiments / 原创趣味准星 →</Link></div>
-      <AdsterraAdSlot slotId="crosshairs_after_directory" />
+      <NativeAdSlot slotId="crosshairs_after_directory" />
 
       {/* SEO Article — server-rendered for crawlers */}
       <article className="container mx-auto max-w-3xl px-4 py-16 border-t border-gray-800 text-gray-300 space-y-8">

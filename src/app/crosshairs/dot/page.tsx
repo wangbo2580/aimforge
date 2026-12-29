@@ -2,7 +2,7 @@ import LocaleSection from '@/components/LocaleSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import ContentTrainingCTA from '@/components/growth/ContentTrainingCTA';
 import { crosshairs } from '@/data/crosshairs';
 import CopyButton from '@/components/ui/CopyButton';
@@ -139,7 +139,7 @@ export default function DotCrosshairsPage() {
       </section>
 
       <ContentTrainingCTA sourcePage="dot_crosshairs" title="检查准星后，单独做一轮热身" description="Gridshot 是网页点击练习，不会导入 CS2 准星，也不能验证它在游戏里的显示效果。" primaryHref="/play/gridshot" primaryLabel="打开 Gridshot 热身" />
-      <AdsterraAdSlot slotId="dot_crosshairs_after_list" />
+      <NativeAdSlot slotId="dot_crosshairs_after_list" />
 
       <section aria-labelledby="dot-faq" className="space-y-3">
         <h2 id="dot-faq" className={headingClass}>FAQ</h2>
@@ -186,7 +186,7 @@ export default function DotCrosshairsPage() {
         <p>Use a <Link href="/maps/aim-training" className={linkClass}>CS2 workshop aim map</Link> to compare visibility in game. Keep your sensitivity and position fixed. To undo the change, import your saved code in the same menu.</p>
         <p>For a separate browser warm-up, try the <Link href="/" className={linkClass}>free CS2 aim trainer</Link>. It does not import your in-game crosshair.</p>
       </section>
-      <AdsterraAdSlot slotId="dot_crosshairs_after_list" />
+      <NativeAdSlot slotId="dot_crosshairs_after_list" />
       <section id="csgo-dot-code" className="space-y-3">
         <h2 className={headingClass}>Legacy CS:GO dot crosshair commands</h2>
         <p>For legacy CS:GO, paste one command set into the developer console. In CS2 use the share codes above.</p>

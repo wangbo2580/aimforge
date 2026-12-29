@@ -11,7 +11,7 @@ import { summarizeTrainingDays } from '@/lib/training-days';
 import { useI18n, useTranslation } from '@/lib/i18n';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { useGameStore } from '@/store/game-store';
-import AdsterraAdSlot from '@/components/ads/AdsterraAdSlot';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
 import CheckoutPausedLabel from '@/components/billing/CheckoutPausedLabel';
 
@@ -343,7 +343,7 @@ export default function PlayClient() {
             ))}
           </div>
 
-          <AdsterraAdSlot slotId="play_after_training_modes" />
+          <NativeAdSlot slotId="play_after_training_modes" />
 
           <section className="mt-14 max-w-5xl mx-auto">
             <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
