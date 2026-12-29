@@ -249,6 +249,28 @@ test('only gateway failures recover when a status is visible', () => {
   assert.equal(abandoned.scripts.length, 0);
 });
 
+test('a hidden tab defers the first request and a short connection reset gets only one retry', () => {
+  const f = fixture({ status: 0, duration: 82 });
+  f.document.hidden = true;
+  f.mount();
+  f.tick(30000);
+  assert.equal(f.scripts.length, 0);
+  f.document.hidden = false;
+  f.listeners.get('visibilitychange')();
+  const tag = f.scripts[1];
+  tag.onerror();
+  f.tick(1);
+  f.tick(1801);
+  assert.notEqual(f.scripts[1], tag);
+  assert.equal(f.scripts[1].src, tag.src);
+  f.scripts[1].onerror();
+  f.tick(1);
+  f.tick(5000);
+  assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, 1);
+  assert.equal(f.events.filter(e => e.name === 'ad_failure_script_error').length, 1);
+  f.stop();
+});
+
 test('a delayed opaque failure can recover once when visible without double counting', () => {
   const f = fixture({ status: 0, duration: 420 });
   const first = f.mount();

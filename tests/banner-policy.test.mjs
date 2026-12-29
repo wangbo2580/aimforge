@@ -61,7 +61,7 @@ test('only exact banner paths omit script restrictions, with other CSP directive
     assert.equal(rule.headers[0].value, shared);
   }
   for (const path of ['/account', '/admin/feedback', '/upgrade', '/billing/return', '/login', '/settings',
-    '/auth/callback', '/api/me', '/stats', '/pro-beta', '/play/flicking', '/guides/cs2practice', '/tools']) {
+    '/auth/callback', '/api/me', '/stats', '/pro-beta', '/play/aim-assessment', '/guides/cs2practice', '/tools']) {
     assert.ok(!paths.includes(path), path);
   }
   process.env.NEXT_PUBLIC_BUILD_ENV = 'preview';
@@ -77,6 +77,10 @@ test('banner path inventory covers current page components and generated slugs',
     const page = file.replaceAll('\\', '/');
     if (!/(^|\/)page\.tsx$/.test(page) || page.includes('[')) continue;
     const path = '/' + page.slice(0, -8).replace(/\/$/, '');
+    if (path.startsWith('/play/') && /<(?:GridshotClient|TrackingClient|FlickingClient|GameCanvas)\b/.test(read('src/app/' + page))) {
+      assert.ok(read('src/components/game/ResultScreen.tsx').includes("'" + path + "'"));
+      expected.add(path);
+    }
     if (path.startsWith('/commands') || /<(?:HomeClient|NativeAdSlot|ToolPageShell|WarmupClient|PlayClient|ProPlayersContent|CrosshairGeneratorClient|SensitivityConverterClient)\b/.test(read('src/app/' + page))) expected.add(path);
   }
   for (const slug of getAllGuideSlugs()) {
@@ -100,6 +104,17 @@ test('the only warm-up slot is inside the finished result', () => {
   assert.equal(after.match(/<NativeAdSlot/g)?.length, 1);
   assert.ok(after.indexOf('<NativeAdSlot') < after.indexOf('<GameCanvas'));
   assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /NativeAdSlot/);
+});
+
+test('standalone results and guide trial respect separate placement boundaries', () => {
+  const result = read('src/components/game/ResultScreen.tsx');
+  assert.ok(result.indexOf('return <IncompleteResult') < result.indexOf('<NativeAdSlot'));
+  assert.match(result, /!routineAction && standaloneResults.has\(path\)/);
+  assert.equal(result.match(/<NativeAdSlot/g)?.length, 1);
+  assert.match(slot, /!signedIn && path.startsWith\('\/guides\/'\)/);
+  assert.match(slot, /trial && <GuideTrial/);
+  assert.match(read('src/components/Providers.tsx'), /path.startsWith\('\/guides\/'\).*\? path/);
+  assert.doesNotMatch(read('src/components/ads/GuideTrial.tsx'), /localStorage|setInterval|document.write/);
 });
 
 test('server account check is independent of browser Supabase build settings', () => {

@@ -3,6 +3,8 @@
 // 训练结果展示组件 (F005)
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import { useRef, useState } from 'react';
 import { TrainingResult } from '@/types/game';
 import { AimCoachDiagnosis, AimCoachInput, formatAnalysisScope } from '@/lib/aim-coach';
@@ -94,6 +96,9 @@ export default function ResultScreen({
   return <ResultScreenContent key={result.timestamp} result={result} {...props} />;
 }
 
+// The canvas is also embedded in routines, account tools and practice demos.
+const standaloneResults = new Set(['/play/first-shot-accuracy', '/play/flicking', '/play/gridshot', '/play/tracking']);
+
 function ResultScreenContent({
   firstShots, clearPaths,
   fixedPreset,
@@ -103,6 +108,7 @@ function ResultScreenContent({
   routineAction,
   hideRoutineRecommendation = false,
 }: ResultScreenProps) {
+  const path = usePathname();
   const { t } = useTranslation();
   const { locale } = useI18n();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
@@ -526,6 +532,10 @@ function ResultScreenContent({
             <div className="mt-1 text-2xl font-black text-white">{drillScore}/100</div>
           </div>
         </div>
+
+        {!routineAction && standaloneResults.has(path) && (
+          <NativeAdSlot slotId="training_result" />
+        )}
 
         {/* Put the actionable next step before the detailed score breakdown. */}
         {result.trainingType === 'flicking' && firstShots && (

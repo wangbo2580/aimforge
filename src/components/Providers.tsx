@@ -15,7 +15,10 @@ import AuthSessionTracker from '@/components/analytics/AuthSessionTracker';
 const bannerPaths = new Set(bannerPages);
 
 function bannerDocument(path: string) {
-  return process.env.NEXT_PUBLIC_BUILD_ENV === 'production' && bannerPaths.has(path);
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || !bannerPaths.has(path)) return 'strict';
+  // Floating creatives are document-scoped. Leave all their handlers behind
+  // when leaving a guide, including on navigation to another ad-enabled page.
+  return path.startsWith('/guides/') || path.startsWith('/play/') ? path : 'native';
 }
 
 export default function Providers({ children }: { children: ReactNode }) {

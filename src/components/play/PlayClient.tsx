@@ -284,6 +284,8 @@ export default function PlayClient() {
             )}
           </section>
 
+          <NativeAdSlot slotId="play_after_warmup_options" />
+
           <h2 className="text-2xl font-bold text-center mb-3">{t('play_title')}</h2>
           <p className="text-gray-400 text-center mb-8 max-w-xl mx-auto">
             {t('play_subtitle')}
@@ -342,8 +344,6 @@ export default function PlayClient() {
               </Link>
             ))}
           </div>
-
-          <NativeAdSlot slotId="play_after_training_modes" />
 
           <section className="mt-14 max-w-5xl mx-auto">
             <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">

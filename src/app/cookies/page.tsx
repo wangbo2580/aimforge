@@ -76,14 +76,16 @@ export default function CookiePolicyPage() {
             <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
             <Section title="5. Advertising and affiliate services">
               <p>
-                Selected free pages show native ads. Our advertising provider operates through Ad Market Limited and ADMEDIA LLC FZ.
+                Selected free pages show native ads, including after a completed drill. Some signed-out desktop
+                readers may also see a floating ad on a guide. We use session storage (cs2_guide_trial_v1)
+                to select a sample and limit the floating ad script to one request per tab session. Our advertising provider operates through Ad Market Limited and ADMEDIA LLC FZ.
                 The provider and its partners receive your IP address, browser and page information and may use cookies, pixels,
                 device identifiers and activity across websites for targeted advertising, frequency limits and measurement.
                 This can include sharing data for targeted ads. Our hosting provider estimates your country and state
                 from your connection to select an ad setting.
               </p>
               <p>
-                On eligible free pages, including completed warm-ups, native ads load automatically with an on-screen
+                On eligible free pages, including completed warm-ups, ads load automatically with an on-screen
                 notice where permitted. You can opt out there or above without signing in. In regions requiring
                 prior permission or when location is unclear, we ask first. Silence never saves an approval.
                 We remember explicit choices in local storage (cs2_ad_consent_v1) until changed or cleared.

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
+import GuideTrial from './GuideTrial';
 
 // One responsive Native Banner (33167588) for both layouts.
 const scriptUrl = 'https://bauval.org/21/464eea82695f320eca005cd55dce7249';
@@ -15,7 +16,7 @@ type Props = { className?: string; slotId?: string };
 
 export default function NativeAdSlot(props: Props) {
   const path = usePathname();
-  const { isPro, loaded, unavailable, adMode } = useEntitlements();
+  const { isPro, signedIn, loaded, unavailable, adMode } = useEntitlements();
   const choice = useAdChoice();
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || process.env.NEXT_PUBLIC_NATIVE_ADS_PAUSED === '1'
     || adMode === 'off' || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
@@ -23,7 +24,13 @@ export default function NativeAdSlot(props: Props) {
     || window.top !== window || navigator.webdriver) return null;
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
-  return <SizedSlot key={path} id={id} className={props.className} choice={choice} automatic={adMode === 'notice'} />;
+  const automatic = adMode === 'notice';
+  const trial = !signedIn && path.startsWith('/guides/') &&
+    (choice === 'granted' || (automatic && choice === 'ask'));
+  return <>
+    <SizedSlot key={path} id={id} className={props.className} choice={choice} automatic={automatic} />
+    {trial && <GuideTrial key={'trial:' + path} />}
+  </>;
 }
 
 function SizedSlot({ id, className, choice, automatic }: {
@@ -51,12 +58,40 @@ function SizedSlot({ id, className, choice, automatic }: {
   }, [allowed]);
   const notice = automatic && choice !== 'granted';
   return (
-    <div ref={box} className={['mx-auto w-full min-w-0 max-w-3xl', className].join(' ')}>
+    <div ref={box} className={['mx-auto w-full min-w-0 max-w-4xl', className].join(' ')}>
       {width >= minWidth && !allowed && !automatic && (choice === 'ask' || choice === 'unavailable') &&
         <aside className="my-6 sm:my-8" aria-label="Advertisement"><AdChoice consent slotId={id} /></aside>}
       {ready && allowed && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
     </div>
   );
+}
+
+// Diagnostic only. Measure one continuous foreground second per rendered unit.
+function measureVisibility(unit: HTMLElement, visible: () => void) {
+  if (typeof IntersectionObserver !== 'function') return;
+  let enough = false;
+  let timer: number | undefined;
+  const observer = new IntersectionObserver(([entry]) => {
+    enough = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+    update();
+  }, { threshold: 0.5 });
+  function stop() {
+    window.clearTimeout(timer);
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', update);
+  }
+  function update() {
+    window.clearTimeout(timer);
+    if (document.hidden || !enough) return;
+    timer = window.setTimeout(() => {
+      if (!unit.isConnected || document.hidden || !enough || !unit.getClientRects().length) return;
+      stop();
+      visible();
+    }, 1000);
+  }
+  document.addEventListener('visibilitychange', update);
+  observer.observe(unit);
+  return stop;
 }
 
 // The provider uses one fixed container ID. Never remount on a resize.
@@ -80,6 +115,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     let due = 0;
     let target: HTMLDivElement | undefined;
     let rendered = false;
+    let stopVisibility: (() => void) | undefined;
     let timeout: number | undefined;
     function report(name: string, reason?: string) {
       // Diagnostics use the existing privacy-gated reporter and no visitor IDs.
@@ -130,6 +166,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
         window.clearTimeout(recovery);
         changes.disconnect();
         report('ad_native_content');
+        stopVisibility = measureVisibility(root!, () => report('ad_native_visible'));
         if (attempts === 2) report('ad_tag_recovered');
         return;
       }
@@ -151,7 +188,11 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // own elapsed time, never a delayed JS callback, as a retry heuristic.
       // Leave immediate failures and missing timings alone. Never reload a
       // completed script, including an empty 200, or change the publisher URL.
-      const delayed = !status && timing && timing.duration >= 250;
+      // Connection resets can finish well before 250 ms.
+      const delayed = !status && timing && timing.duration >= 50;
+      if (!status && !offline) {
+        report('ad_tag_error_timing', !timing ? 'missing' : delayed ? 'network_window' : 'immediate');
+      }
       if (!target?.firstElementChild && attempts === 1 && (gateway || (!status && (offline || delayed)))) {
         waiting = true;
         report('ad_tag_wait', offline ? 'offline' : gateway ? 'gateway' : 'opaque_delayed');
@@ -231,7 +272,8 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('online', resume);
     document.addEventListener('visibilitychange', resume);
-    request();
+    if (document.hidden) waiting = true;
+    else request();
     return () => {
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('online', resume);
@@ -242,6 +284,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       if (tag) tag.onload = tag.onerror = null;
       window.clearTimeout(timeout);
       changes.disconnect();
+      stopVisibility?.();
       root.removeEventListener('load', observeContent, true);
       document.removeEventListener('securitypolicyviolation', onPolicy);
       root.replaceChildren();
@@ -253,7 +296,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       <AdChoice slotId={id} />
       {!failed && <>
         <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
-        <div ref={container} className="mx-auto w-full min-w-0 max-w-2xl text-left" />
+        <div ref={container} className="mx-auto w-full min-w-0 max-w-4xl text-left" />
       </>}
     </aside>
   );

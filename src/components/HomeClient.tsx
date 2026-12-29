@@ -57,7 +57,7 @@ export default function HomeClient() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="px-4 py-8 sm:py-16 lg:py-20">
+        <section className="px-4 pt-6 pb-8 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
           <div className="container mx-auto text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">CS2 Practice</p>
             <h1 className="text-4xl font-black mb-6 sm:text-5xl md:text-6xl">
@@ -119,11 +119,11 @@ export default function HomeClient() {
             >
               {t('home_drills_cta')}
             </Link>
+            <NativeAdSlot slotId="home_after_drills" />
             <div className="mt-4 flex flex-wrap justify-center gap-5 text-sm font-semibold text-sky-300">
               <Link href="/play/aim-assessment">{zh?'六项瞄准检测':'Check six aim skills'}</Link>
               <Link href="/tools/sensitivity-finder">{zh?'免费对照两档灵敏度':'Compare two sensitivities'}</Link>
             </div>
-            <NativeAdSlot slotId="home_after_drills" />
             <p className="mx-auto mt-4 max-w-xl text-sm text-gray-500">
               {zh ? (
                 <>
