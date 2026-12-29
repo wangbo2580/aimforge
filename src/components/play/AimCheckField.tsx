@@ -1,10 +1,13 @@
 'use client';
-import { useRef, useState, useEffect } from 'react';
-import {target, type Stage} from '@/lib/aim-check';
+import { useRef, useState, useEffect, useEffectEvent } from 'react';
+import {trackEvent} from '@/lib/analytics';
+import {minimumClicks,target, type Stage} from '@/lib/aim-check';
 import {recoveryCounter,type Run} from '@/lib/adaptive-practice';
 
-export default function AimCheckField({stage,zh,done,adaptive=false,label,canStart}:{stage:Stage;zh:boolean;done:(s:Run)=>void;adaptive?:boolean;label?:string;canStart?:()=>boolean}) {
+export default function AimCheckField({stage,zh,done,adaptive=false,label,canStart,checkMode}:{stage:Stage;zh:boolean;done:(s:Run)=>void;adaptive?:boolean;label?:string;canStart?:()=>boolean;checkMode?:'trial'|'assessment'|'full'|'practice'}) {
+  const submit=useEffectEvent(done);
   const field=useRef<HTMLCanvasElement>(null);
+  const meter=useRef<HTMLSpanElement>(null);
   const [notice,setNotice]=useState('');
   const [running,setRunning]=useState(false);
   const t=(a:string,b:string)=>zh?b:a;
@@ -13,17 +16,21 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
     let active=false, frame=0, start=0, last=0, x=480,y=220,hits=0,shots=0,short=0,long=0,delay=0,move=0,readyAt=0;
     const track=stage.task==='tracking',timed=stage.task==='timing';
     let recovery=recoveryCounter();
-    function stop(success=false) {
+    const interrupted=(reason:string)=>{
+      if(checkMode)trackEvent('trial_interrupted',{kind:checkMode,mode:stage.task,reason,flow_version:4});
+    };
+    function stop(success=false,reason='capture_lost') {
       if(!active) return;
       active=false;cancelAnimationFrame(frame);
       if(document.pointerLockElement===c) document.exitPointerLock();
       setRunning(false);
       ctx.clearRect(0,0,960,440);
       if (!success || !move || shots===0) {
+        interrupted(success ? !move?'no_motion':'no_input' : reason);
         setNotice(zh?'该段未计入。请保持窗口可见、移动鼠标并完成本段。':'Round discarded. Keep this window active, move your mouse and finish the round.');
         return;
       }
-      done({...stage,...(track&&adaptive?{recovery:recovery.read()}:{}),...(stage.task==='precision'?{short,long}:{}),attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
+      submit({...stage,...(track&&adaptive?{recovery:recovery.read()}:{}),...(stage.task==='precision'?{short,long}:{}),attempts:shots,hits,time:track?0:Math.round(delay/shots),accuracy:hits/shots*100,pace:track?0:hits*60/stage.seconds});
     }
     function movePointer(e:MouseEvent) {
       if(!active)return;
@@ -51,7 +58,7 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
     }
     function draw(now:number) {
       if(!active)return;
-      if(now-last>250 || document.hidden || document.pointerLockElement!==c){stop();return;}
+      if(now-last>250 || document.hidden || document.pointerLockElement!==c){stop(false,document.hidden?'hidden':now-last>250?'frame_gap':'capture_lost');return;}
       const ms=now-start;
       if(ms>=stage.seconds*1000){stop(true);return;}
       if(track && now>last){
@@ -60,6 +67,14 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
         shots+=now-last;if(on)hits+=now-last;
       }
       last=now;
+      if(meter.current){
+        const left=Math.ceil(stage.seconds-ms/1000);
+        const progress=track?(zh?'持续跟随':'Keep following'):
+          shots>=minimumClicks?(zh?'样本已足，继续到结束':'Enough clicks · keep going'):
+          (zh?'还需 '+(minimumClicks-shots)+' 次':'Need '+(minimumClicks-shots)+' more');
+        const label=left+'s · '+(track?'':shots+' / '+minimumClicks+' · ')+progress;
+        if(meter.current.textContent!==label)meter.current.textContent=label;
+      }
       ctx.fillStyle='#071221';ctx.fillRect(0,0,960,440);
       ctx.strokeStyle='#14233a';ctx.lineWidth=1;
       ctx.beginPath();
@@ -77,12 +92,13 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
     }
     function lock(){
       if(document.pointerLockElement!==c){stop();return;}
+      if(checkMode==='practice')trackEvent('challenge_start',{mode:stage.task,flow_version:4});
       recovery=recoveryCounter();
       start=last=performance.now();readyAt=start+(timed?400:0);active=true;
       hits=shots=long=short=move=delay=0;x=480;y=220;setNotice('');setRunning(true);frame=requestAnimationFrame(draw);
     }
-    const fail=()=>setNotice(zh?'请允许浏览器锁定鼠标后重试。':'Allow mouse capture in your browser and retry.');
-    const abort=()=>stop();
+    const fail=()=>{interrupted('lock_denied');setNotice(zh?'请允许浏览器锁定鼠标后重试。':'Allow mouse capture in your browser and retry.');};
+    const abort=()=>stop(false,'interrupted');
     document.addEventListener('pointerlockchange',lock);
     document.addEventListener('pointerlockerror',fail);
     document.addEventListener('mousemove',movePointer);
@@ -99,10 +115,11 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
       window.removeEventListener('blur',abort);window.removeEventListener('resize',abort);
       if(document.pointerLockElement===c)document.exitPointerLock();
     };
-  },[stage,done,zh,adaptive]);
+  },[stage,zh,adaptive,checkMode]);
   return <>
     <div className="relative my-4 overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
       <canvas ref={field} width={960} height={440} className="block w-full" aria-label={t('Mouse control test','鼠标控制测试')}/>
+      {running && checkMode && <span ref={meter} className="pointer-events-none absolute left-2 top-2 rounded bg-slate-950/90 px-2 py-1 text-xs font-semibold tabular-nums text-sky-100" />}
       {!running && <div className="absolute inset-0 grid place-items-center">
         <button className="rounded-lg bg-blue-600 px-6 py-3 font-bold hover:bg-blue-500" onClick={async()=>{
           if(canStart && !canStart())return;
@@ -110,7 +127,7 @@ export default function AimCheckField({stage,zh,done,adaptive=false,label,canSta
             const c=field.current!;
             c.scrollIntoView({block:'center'});
             await c.requestPointerLock();
-          }catch{setNotice(t('Use a desktop browser and allow pointer lock.','请使用桌面浏览器并允许锁定鼠标。'))}
+          }catch{if(checkMode)trackEvent('trial_interrupted',{kind:checkMode,reason:'lock_unavailable',flow_version:4});setNotice(t('Use a desktop browser and allow pointer lock.','请使用桌面浏览器并允许锁定鼠标。'))}
         }}>{label||t('Start round','开始本轮')} · {stage.seconds}s</button>
       </div>}
     </div>

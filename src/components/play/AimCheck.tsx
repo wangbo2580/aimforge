@@ -1,10 +1,10 @@
 'use client';
 import Link from 'next/link';
-import {useCallback,useState,useEffect} from 'react';
+import {useCallback,useState,useEffect,useRef} from 'react';
 import {useI18n} from '@/lib/i18n';
 import {useEntitlements} from '@/lib/entitlements/context';
 import {trackEvent} from '@/lib/analytics';
-import {compare,consistentChoice,plan,validSettings,type Stage,type Sample} from '@/lib/aim-check';
+import {challengeFromHash,challengeHash,challengeStage,type Task,compare,replaceRound,sufficient,minimumClicks,consistentChoice,plan,validSettings,type Stage,type Sample} from '@/lib/aim-check';
 import DiagnosisOffer from './DiagnosisOffer';
 import AimCheckField from './AimCheckField';
 
@@ -24,12 +24,39 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
   const [sequence,setSequence]=useState<Stage[]>([]), [samples,setSamples]=useState<Sample[]>([]);
   const [custom,setCustom]=useState<number|null>(null);
   const [message,setMessage]=useState('');
-  const current=sequence[samples.length], valid=validSettings(+dpi,+sens);
+  const [redo,setRedo]=useState<number|null>(null);
+  const [question,setQuestion]=useState(false);
+  const [practice,setPractice]=useState<Task|null>(null);
+  const [invite,setInvite]=useState<Task|null>(null);
+  const [repeated,setRepeated]=useState(false);
+  const seenInvite=useRef<Task|null>(null);
+  useEffect(()=>{
+    if(!assessment)return;
+    const read=()=>{
+      const value=challengeFromHash(window.location.hash);
+      setInvite(value);
+      if(value && seenInvite.current!==value){
+        seenInvite.current=value;
+        trackEvent('challenge_open',{mode:value,flow_version:4});
+      }
+    };
+    const id=window.setTimeout(read,0);
+    window.addEventListener('hashchange',read);
+    return ()=>{window.clearTimeout(id);window.removeEventListener('hashchange',read)};
+  },[assessment]);
+  function openPractice(task:Task){
+    trackEvent('problem_selected',{kind:mode,mode:task,reason:'practice',flow_version:4});
+    setPractice(task);
+  }
+  const [roundKey,setRoundKey]=useState(0);
+  const index=redo??samples.length;
+  const current=sequence[index], valid=validSettings(+dpi,+sens);
   const mode=assessment?'assessment':sequence.length===10?'full':'trial';
   const importSettings=useCallback((silent=false)=>{
     try {
       const item=JSON.parse(sessionStorage.getItem('cs2:trial')||'null');
-      if(item && validSettings(item.dpi,item.sens) && Date.now()-item.at<600000){
+      if(item && validSettings(item.dpi,item.sens) && item.at<=Date.now() && Date.now()-item.at<600000){
+        setCustom(null);setDelta(-5);
         if(!assessment && validSettings(item.dpi,item.candidate)){
           const difference=100*(item.candidate/item.sens-1);
           setCustom(difference);setDelta(difference);
@@ -41,10 +68,10 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
     if(!silent)setMessage(t('No recent conversion. Enter your values manually.','没有近期换算，请手动输入。'));
   },[assessment,t]);
   useEffect(()=>{
-    if(assessment)return;
+    if(sequence.length)return;
     const id=window.setTimeout(()=>importSettings(true),0);
     return ()=>window.clearTimeout(id);
-  },[assessment,importSettings]);
+  },[sequence.length,importSettings]);
   function start(full=false){
     if(!valid || (full&&!isPro))return;
     if(!assessment && !full && !validSettings(+dpi,+sens*(1+delta/100))){
@@ -52,17 +79,32 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
     }
     try{sessionStorage.removeItem('cs2:trial')}catch{}
     const kind=assessment?'assessment':full?'full':'trial';
+    setRedo(null);setQuestion(false);
+    setRepeated(samples.length>0);
+    if(samples.length)trackEvent('free_retry_start',{kind,reason:'full_repeat',flow_version:4});
     setSequence(plan(+sens,kind,delta));setSamples([]);setMessage('');
-    trackEvent('trial_started',{kind,flow_version:3});
+    trackEvent('trial_started',{kind,flow_version:4});
   }
-  const done=useCallback((s:Sample)=>{
-    setSamples(old=>[...old,s]);
-    if(samples.length+1===sequence.length){
-      trackEvent('trial_finished',{kind:mode,flow_version:3});
-      if([...samples,s].every(x=>x.task==='tracking'||x.attempts>=20))
-        trackEvent('trial_valid',{kind:mode,flow_version:3});
+  function done(s:Sample){
+    const next=redo===null?[...samples,s]:replaceRound(samples,redo,s);
+    if(next===samples)return;
+    const props={kind:mode,mode:s.task,step:index+1,flow_version:4} as const;
+    const bucket=s.task==='tracking'?'time':s.attempts>=20?'20_plus':s.attempts>=15?'15_19':'1_14';
+    trackEvent('trial_round_done',{...props,bucket});
+    if(redo!==null)trackEvent('free_retry_done',{...props,bucket});
+    if(!sufficient(s))trackEvent('trial_short_sample',{...props,bucket});
+    if(next.length===sequence.length){
+      if(redo===null&&repeated)trackEvent('free_retry_done',{kind:mode,reason:'full_repeat',flow_version:4});
+      if(redo===null)trackEvent('trial_finished',{kind:mode,flow_version:4});
+      if(next.every(sufficient))trackEvent('trial_valid',{kind:mode,flow_version:4});
     }
-  },[samples,sequence.length,mode]);
+    setSamples(next);setRedo(null);
+  }
+  const missing=samples.findIndex(s=>!sufficient(s));
+  function retry(index:number){
+    trackEvent('free_retry_start',{kind:mode,step:index+1,reason:'short_sample',flow_version:4});
+    setRedo(index);setRoundKey(k=>k+1);
+  }
   const baseline=samples.find(s=>s.sens===+sens), candidate=samples.find(s=>s.sens!==+sens);
   const conclusion=baseline&&candidate?compare(baseline,candidate):'insufficient';
   const verdict={
@@ -75,6 +117,7 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
   const winner=consistentChoice(samples,+sens);
   const name=(s:Stage)=>labels[s.task][zh?1:0];
   return <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white sm:p-8">
+    {practice?<Practice task={practice} sens={+sens} zh={zh} onBack={()=>setPractice(null)}/>:<>
     {!sequence.length && !assessment && <DiagnosisOffer/>}
     {!sequence.length ? <>
       <h2 className="text-xl font-bold">{t('Your current CS2 setup','你当前的 CS2 设置')}</h2>
@@ -86,26 +129,95 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
       <p role="status" className="mb-4 text-sky-300">{valid ? Math.round(+dpi * +sens)+' eDPI · '+(360*2.54/(+dpi*+sens*.022)).toFixed(2)+' cm/360' : t('Enter 100–32000 DPI and 0.05–20 sensitivity.','请输入 100–32000 DPI 和 0.05–20 灵敏度。')} {message}</p>
       <p className="mb-5 text-slate-300">{t('Use a desktop mouse. Match your physical DPI to the input. Browser movement is a relative simulation. Your saved settings will stay unchanged.','请使用桌面鼠标，实际 DPI 应与输入一致。浏览器仅模拟相对变化，不修改已保存设置。')}</p>
       <div className="flex flex-wrap items-center gap-4">
+        {invite&&<button disabled={!valid} className={button} onClick={()=>openPractice(invite)}>{t('Play shared drill','挑战同题')} · {labels[invite][zh?1:0]} · 30s</button>}
         <button disabled={!valid} onClick={()=>start()} className={button}>{assessment?t('Start six checks','开始六项检测'):t('Compare two settings free','免费对照两档')}</button>
         {isPro&&!assessment&&<button disabled={!valid} className={button} onClick={()=>start(true)}>{t('Pro · Five settings × 2','Pro · 五档两轮')}</button>}
         <button onClick={()=>importSettings()} className="text-blue-300 underline">{t('Load recent conversion','载入近期换算')}</button>
       </div>
     </> : current ? <>
-      <p className="text-blue-300">{samples.length+1} / {sequence.length} · {name(current)}</p>
+      <p className="text-blue-300">{index+1} / {sequence.length} · {name(current)}</p>
       <h2 className="mt-2 text-xl font-bold">{current.task==='tracking'?t('Follow the moving circle. No clicks needed.','跟随移动圆靶，无需点击。'):t('Move the white cross onto each circle. Click once.','移动白色准星对准圆靶，单击一次。')}</h2>
-      <AimCheckField key={samples.length} stage={current} done={done} zh={zh}/>
+      {current.task!=='tracking'&&<p className="mt-2 text-sky-200">{t('Aim for at least 20 deliberate clicks. A miss counts. Finish the timer.','每段至少认真点击 20 次，未命中也算。请完成整段。')}</p>}
+      {redo!==null&&<p className="mt-2 text-amber-200">{t('Same targets and time. Only this round will be replaced.','目标和时长不变，仅替换本段，其余结果保留。')}</p>}
+      <AimCheckField key={index+'-'+roundKey} stage={current} done={done} zh={zh} checkMode={mode}/>
+      {redo!==null&&<button className="mt-3 underline" onClick={()=>setRedo(null)}>{t('Return to partial results','返回已有结果')}</button>}
     </> : <div role="status">
       <h2 className="text-xl font-bold">{t('Your comparison','你的对照结果')}</h2>
       <p className="my-4 text-blue-200">{assessment?t('Compare the same skill on your next run. Time on target is measured separately.','下轮请对照相同项目，在靶时间单独计算。'):mode==='trial'?verdict[conclusion]:winner?t('Consistent candidate for a retest: ','两轮一致，值得复测的候选值为 ')+winner.toFixed(4):t('No consistent winner. Keep your original.','两轮没有一致优势，保留原值。')}</p>
+      {missing>=0&&<div className="my-4 rounded-xl border border-amber-600/60 bg-amber-950/40 p-4">
+        <h3 className="font-bold">{t('Keep your completed rounds','已完成的合格轮次已保留')}</h3>
+        <p className="my-2">{t('Round ','第 ')}{missing+1}{t(' needs ',' 轮还差 ')}{minimumClicks-samples[missing].attempts}{t(' more clicks to qualify. Repeat that full round. Counts do not carry over.',' 次点击。请重做这一整轮，前后次数不累加。')}</p>
+        <button className={button} onClick={()=>retry(missing)}>{t('Retry only round ','仅补测第 ')}{missing+1}{zh?' 轮':''}</button>
+      </div>}
       <div className="divide-y divide-slate-700">{samples.map((s,i)=><div className="flex flex-wrap items-center justify-between gap-3 py-3" key={i}>
-        <strong>{i+1} · {assessment?name(s):s.sens.toFixed(4)+(s.sens===+sens?t(' · Original',' · 原档'):'')}</strong>
+        <strong>{i+1} · {assessment?name(s):missing>=0?t('Hidden setting','隐藏档位'):s.sens.toFixed(4)+(s.sens===+sens?t(' · Original',' · 原档'):'')}</strong>
         <span>{s.accuracy.toFixed(1)}% {s.task==='tracking'?t('on target','在靶'):` · ${s.hits}/${s.attempts} · ${s.pace.toFixed(0)}/min · ${s.time} ms`}</span>
         {s.task!=='tracking' && s.attempts<20 && <span className="text-amber-300">{t('Small sample','样本不足')}</span>}
+        {assessment&&sufficient(s)&&<button type="button" onClick={()=>openPractice(s.task)} className="py-2 font-bold text-emerald-300 underline">{t('Practice free · 30s','免费专项 · 30 秒')}</button>}
         {assessment&&<Link className="text-blue-300 underline" href={'/play/'+actions[s.task]}>{t('Practice','复练')}</Link>}
       </div>)}</div>
-      {mode==='trial' && conclusion!=='insufficient' && <DiagnosisOffer dpi={+dpi} sens={+sens}/>}
+      {missing<0 && mode!=='full' && <div className="my-5 rounded-xl bg-slate-950 p-4">
+        <h3 className="font-bold">{t('What do you want to check next?','下一步想验证什么？')}</h3>
+        <p className="my-2 text-sm text-slate-300">{t('Keep this result for free. A personal check compares five settings and tests a correction on fresh targets.','本次结果免费。个人诊断会对照五档设置，并在新目标上验证纠错效果。')}</p>
+        {!assessment&&<button type="button" className="mr-4 py-3 font-bold text-emerald-300 underline" onClick={()=>openPractice('precision')}>{t('Practice original setting free · 30s','原档免费专项 · 30 秒')}</button>}
+        <button className={button} aria-expanded={question} onClick={()=>{
+          if(!question)trackEvent('problem_selected',{kind:mode,reason:'verify_settings',flow_version:4});
+          setQuestion(true);
+        }}>{t('Does a different sensitivity help me?','换灵敏度能改善我的表现吗？')}</button>
+        <Link className="ml-3 inline-block py-3 text-blue-200 underline" href="/guides/diagnostic-example">{t('Preview the report','查看报告样例')}</Link>
+        {assessment&&<Link href="/tools/sensitivity-finder" className="mt-2 block text-blue-200 underline" onClick={()=>{
+          try{sessionStorage.setItem('cs2:trial',JSON.stringify({at:Date.now(),dpi:+dpi,sens:+sens}))}catch{}
+          trackEvent('problem_selected',{kind:mode,reason:'compare_free',flow_version:4});
+        }}>{t('Compare two settings free','免费比较两档')}</Link>}
+        {question&&<DiagnosisOffer dpi={+dpi} sens={+sens} source={mode}/>}
+      </div>}
       <button className={button} onClick={()=>start(mode==='full')}>{t('Repeat','重新测量')}</button>
     </div>}
-    {!!sequence.length && <button className="mt-5 block text-slate-300 underline" onClick={()=>{setSamples([]);setSequence([])}}>{t('Back to original settings','返回原设置')}</button>}
+    {!!sequence.length && <button className="mt-5 block text-slate-300 underline" onClick={()=>{setSamples([]);setSequence([]);setRedo(null);setQuestion(false)}}>{t('Back to original settings','返回原设置')}</button>}
+    </>}
   </section>
+}
+
+function Practice({task,sens,zh,onBack}:{task:Task;sens:number;zh:boolean;onBack:()=>void}){
+  const t=(en:string,cn:string)=>zh?cn:en;
+  const [stage]=useState(()=>challengeStage(task,sens));
+  const [last,setLast]=useState<Sample|null>(null);
+  const [row,setRow]=useState<Sample|null>(null);
+  const [copy,setCopy]=useState('');
+  const box=useRef<HTMLDivElement>(null);
+  useEffect(()=>{box.current?.scrollIntoView({block:'center'})},[row]);
+  const done=useCallback((run:Sample)=>{
+    setRow(run);
+    if(sufficient(run))trackEvent('challenge_complete',{mode:task,flow_version:4});
+    else trackEvent('trial_short_sample',{mode:task,kind:'practice',flow_version:4});
+  },[task]);
+  const cue={
+    precision:t('Watch the center through the click.','看到准星停住再按下。'),
+    wide:t('Ease off before the far edge.','到达远端边缘前减速。'),
+    micro:t('Finish each short correction before clicking.','每次小幅调整到位再点击。'),
+    switch:t('Move from the last landing to the next circle.','从上一次落点移向下一个圆靶。'),
+    timing:t('Wait for each circle. Early clicks are ignored.','等圆靶出现，提前点击不计。'),
+    tracking:t('Stay on the moving circle without clicking.','跟住移动圆靶，无需点击。')
+  };
+  const outcome=(s:Sample)=>s.accuracy.toFixed(1)+'% '+(task==='tracking'?t('on target','在靶'):s.hits+'/'+s.attempts+' · '+s.pace.toFixed(0)+'/min');
+  const url='https://www.cs2practice.com/play/aim-assessment'+challengeHash(task);
+  return <div ref={box} className="space-y-3">
+    <h2 className="text-xl font-bold">{labels[task][zh?1:0]} · 30s · v1</h2>
+    <p>{cue[task]} {task!=='tracking'&&t('Make at least 20 deliberate clicks.','至少完成 20 次有效点击。')}</p>
+    {row?<div role="status">
+      <p>{t('This round','本轮')} · {outcome(row)}</p>
+      {last&&<p>{t('Previous valid round','上次合格结果')} · {outcome(last)}</p>}
+      {!sufficient(row)&&<p className="text-amber-200">{t('Too few clicks to compare. Try the full 30 seconds again.','样本不足，请重新完成 30 秒。')}</p>}
+      <button type="button" className={button+' mt-3'} onClick={()=>{if(sufficient(row))setLast(row);setRow(null)}}>{t('Repeat same drill','再做同题')}</button>
+    </div>:<AimCheckField stage={stage} done={done} zh={zh} checkMode="practice"/>}
+    <p className="text-sm text-slate-300">{t('Share the same 30-second sequence. Your settings, scores and account stay private. Use a desktop mouse to play.','分享相同的 30 秒题组，不含设置、成绩或账号。请用桌面鼠标练习。')}</p>
+    <div className="flex flex-wrap items-center gap-3">
+      <button type="button" className="py-2 text-blue-200 underline" onClick={async()=>{
+        try{await navigator.clipboard.writeText(url);setCopy(t('Copied','已复制'));trackEvent('challenge_copy',{mode:task,flow_version:4})}
+        catch{setCopy(url)}
+      }}>{t('Copy challenge link','复制同题链接')}</button>
+      <button type="button" className="py-2 text-slate-200 underline" onClick={onBack}>{t('Leave drill','退出专项')}</button>
+    </div>
+    <p role="status" className="break-all">{copy}</p>
+  </div>;
 }

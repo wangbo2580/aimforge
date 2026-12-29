@@ -1,0 +1,92 @@
+{
+  "en": [
+    [
+      "Start with the decision the report can support",
+      "Imagine you have played with 800 DPI and a sensitivity of 1.20 for months. Most short flicks feel fine. On longer reaches you sometimes pass the circle and come back before the hit. You want to know whether a slightly lower movement gain helps across different target sequences. The following numbers are invented for a worked example. They describe how to read the report and do not represent a customer, an average player or a promised improvement.",
+      "Write your original setting at the top of the page before reading the proposed alternative. In this case the restoration value is 1.20 at 800 DPI. That combination is the reference for every comparison. Changing the physical DPI and then entering the restoration number would not restore the same relationship between hand travel and rotation. Keep a copy of both numbers if you intend to try the suggestion outside the browser.",
+      "Read the headline as a decision about the next practice map. One possible outcome is to keep the current value. Another is to try a specific candidate under normal playing conditions. Neither outcome requires an automatic change. You should be able to trace the suggestion from the headline back to individual rows, see why a competing setting lost and identify a result that would have reversed the decision."
+    ],
+    [
+      "Reconstruct the first ten rows",
+      "The first block contains five sensitivities. Multiply the original by 0.90, 0.95, 1.00, 1.05 and 1.10. With an original of 1.20 the resulting set is 1.08, 1.14, 1.20, 1.26 and 1.32. Each appears once in the first five rounds and once in the next five. The order is shuffled. Use the sensitivity column to find matching rows rather than pairing the first row with the sixth.",
+      "Each of those rounds lasts fifteen seconds. In our first example block, suppose the original lands eighteen of twenty four attempts. The result is seventy five percent accuracy and seventy two hits per minute. The 1.14 row lands twenty of twenty five, giving eighty percent and eighty hits per minute. It clears the three percentage point margin by two points and its pace is higher. Mark it for a second comparison.",
+      "The 1.08 row could land seventeen of twenty. Its eighty five percent is the best percentage so far. But seventeen hits over fifteen seconds give only sixty eight hits per minute. That is below the original pace. If you sorted a spreadsheet by accuracy alone you would select this slower performance. The report instead checks both columns before allowing a candidate to continue.",
+      "Suppose the 1.26 row reaches nineteen of twenty five and the 1.32 row reaches nineteen of twenty seven. The first percentage is seventy six, only one point above the original. The second is about seventy. Both alternatives can produce more hits per minute than the original without clearing the accuracy requirement. All five rows are useful even though just one candidate has survived the first block."
+    ],
+    [
+      "Ask whether the advantage repeats",
+      "In the second block the targets change. Imagine the original now gives twenty of twenty five, or eighty percent and eighty hits per minute. The 1.14 candidate produces twenty one of twenty five, or eighty four percent and eighty four hits per minute. The advantage is four percentage points with no loss of pace. The same value now has support in both blocks.",
+      "Compare each candidate against the original from its own block. Using seventy five percent from the opening block as the reference for the second would overstate the advantage by five points. A player can get more comfortable during the test, or the different targets can suit that player better. The original appears again precisely so that the second comparison has its own reference.",
+      "If two candidates clear both blocks, the choice favors the one closer to the original. Suppose both 1.08 and 1.14 qualified against 1.20. Their distances from the original are 0.12 and 0.06. The smaller adjustment moves forward. There is no promise that an untested value between those two would perform better. Interpolating an ideal setting to several decimal places would give the data more precision than it contains."
+    ],
+    [
+      "Interpret the correction separately from the setting",
+      "The coaching note looks at misses across the first ten rounds. For an illustrative total of forty misses, imagine twenty three landed beyond the target, eleven fell short and six were other misses. More than half went past the target. The practical instruction is to start braking a little earlier and carry the last part of the movement into the circle under control.",
+      "Now imagine twenty long misses instead of twenty three, with the other twenty split between short and sideways positions. Exactly half does not clear a strict majority. The report can give a more general cue about moving directly toward the center. With fewer than six misses, or missing direction information, it avoids making a strong directional claim. A player with excellent accuracy can therefore receive a modest coaching note.",
+      "A directional cue describes the presses visible in this exercise. It cannot establish whether your grip, hardware, posture or anticipation caused the pattern. Try the cue during the thirty second correction drill. For an overshoot pattern, use one simple instruction such as starting the stop before the far edge. Do not simultaneously change the mouse surface or try a different grip. Otherwise the later comparison will have several competing explanations."
+    ],
+    [
+      "Check familiar and unfamiliar targets",
+      "After the correction comes a shorter check using the familiar target sequence. Suppose you hit twenty two of twenty five targets there. The accuracy is eighty eight percent. On the unfamiliar sequence the same setting gives twenty of twenty five, or eighty percent. Eight percentage points disappeared when the order changed. Keep the two rows separate. Averaging them would hide the distinction between repeating a movement you just rehearsed and transferring it to another sequence.",
+      "If a candidate survived both initial blocks, the report also tests the original on the unfamiliar sequence. In our example the candidate has twenty of twenty five. An original result of nineteen of twenty five gives seventy six percent and seventy six hits per minute. The candidate has a four point advantage and four more hits per minute. In that case the report can suggest trying 1.14 in a practice map.",
+      "Change just one outcome. Suppose the original also reaches twenty of twenty five on the unfamiliar sequence. Now the independent comparison is tied. The earlier wins are still present in the download, but the recommendation returns to 1.20. This is a useful answer for someone who was about to replace a familiar setting after a good warmup. The extra comparison changed the decision.",
+      "When no candidate survives both blocks, the original carries through the correction and subsequent practice. There is no alternative to compare against the original in a final head to head round. That explains why an export can contain thirteen rounds rather than fourteen. Count the ten initial rows, the correction, the familiar check and the unfamiliar check before treating a shorter file as incomplete."
+    ],
+    [
+      "Use the download without losing context",
+      "The CSV begins with the hardware DPI, original sensitivity and proposed setting to check. The round table follows those summary lines. If your spreadsheet assumes the first line is the table header, start the import at the line containing the round and sensitivity labels. Keep a separate copy of the summary so that a later sort cannot detach your recommendation from the original settings.",
+      "Read the hits and clicks as whole counts. A rounded accuracy display may obscure a close decision. Divide hits by clicks for each row and compare the unrounded percentages. To check hits per minute, multiply the hits in a fifteen second row by four and those in the thirty second correction row by two. Applying the same multiplier to every row makes the longer practice block look far more productive than it was.",
+      "Keep the downloaded file private if you do not want to share your settings and performance. Saving the file creates a separate local copy. Removing a report from the account cannot remove a file that you already downloaded to another device. Check that your export opens and contains the intended test before using a permanent removal control. Remember that deleting the report can also remove an unused retest."
+    ],
+    [
+      "Plan the included retest",
+      "Allow enough uninterrupted time to finish the original check within thirty days. The included retest has a separate seven day window after completion. If you finish the first check near the end of the original period, use the completion time to plan the retest. Check the account view for the current order before starting another purchase. The one time option is for a single diagnostic task, with one included review of that task.",
+      "For the second visit, keep the same physical profile and compare the recommendation as well as the raw rows. A repeated advantage on unfamiliar targets is more informative than the highest percentage anywhere in either report. If the recommendation reverses, restore the original and record the conditions of both visits. The two reports give you a way to explain why you chose to wait rather than a reason to keep buying another test until a favorite number wins."
+    ]
+  ],
+  "zh": [
+    [
+      "先明确你准备根据报告做什么决定",
+      "假设你已经用 800 DPI 和 1.20 的游戏灵敏度练了几个月。短距离动作很顺，大幅移动时偶尔会穿过目标，再往回拉一下才打中。你想知道稍微降低移动幅度，能不能在不同的目标顺序里都让第一枪更稳定。下面所有数字都是为了演示读法而设计的算例，不代表某位顾客的成绩、玩家平均水平或者购买后能得到的提升。",
+      "查看推荐结果前，先把自己的原始设置写在最上方。这个例子里，恢复参数是鼠标 800 DPI，游戏灵敏度 1.20。后面的每一个比较都要回到这组条件。假如后来把硬件档位换成 1600，即使将游戏里的数值恢复到 1.20，手部移动和转身之间的关系也已经改变。准备回游戏验证时，要把两个数字一起带走。",
+      "报告开头的建议决定下一次进练习地图时先试哪个值。你可能看到保留原档，也可能看到一个值得尝试的候选档。页面不会替你修改游戏配置。读完以后，应该能从开头的建议一路找到支持它的记录，解释另一档为什么没通过，还能指出哪个结果只要发生变化，就会让建议跟着改变。"
+    ],
+    [
+      "从前十行还原两组盲测",
+      "第一组有五个档位。将原值分别乘以 0.90、0.95、1.00、1.05 和 1.10。原档是 1.20 时，得到 1.08、1.14、1.20、1.26 和 1.32。前五轮每档出现一次，后五轮又各出现一次。两组内部顺序会打乱，找对应记录时要看灵敏度那一列。如果直接把第一行和第六行放在一起，可能正在比较两个不同的档位。",
+      "每一轮都是十五秒。假设第一组里原档尝试二十四次，命中十八次。准确率是百分之七十五，折合每分钟七十二次命中。候选档 1.14 尝试二十五次，命中二十次，准确率达到百分之八十，折合每分钟八十次命中。相对原档提高了五个百分点，超过三个百分点的要求，同时速度也更快。先把这档标出来，等第二组验证。",
+      "假设 1.08 那一行是二十次命中十七次。百分之八十五的准确率看起来比刚才两档都好。但十五秒内只打中十七次，折算速度是每分钟六十八次，低于原档。如果下载以后只按命中率从高到低排序，很容易第一眼就选中这个更慢的表现。报告会同时检查两列，避免在这个地方作出过早的判断。",
+      "继续看另外两档。1.26 尝试二十五次命中十九次，准确率是百分之七十六，只比原值多一个百分点。1.32 尝试二十七次同样命中十九次，准确率约百分之七十。它们的每分钟命中数都比原档多，准确率却没有达到要求。到这里，五档里只有 1.14 通过了第一组比较。"
+    ],
+    [
+      "第二组用自己的原档做参照",
+      "第二组换了一组目标。假设原档这次二十五次命中二十次，准确率百分之八十，速度每分钟八十次。1.14 这一档二十五次命中二十一次，准确率百分之八十四，速度每分钟八十四次。又提高了四个百分点，速度也没有下降。到这时，才有两组结果共同支持同一个候选值。",
+      "为什么要在第二组里重新找一次原值？如果沿用第一组的百分之七十五来比较，第二组看起来会提高九个百分点，比实际同组差距多了五个点。练习过程中人会逐渐熟悉操作，换过的题目也可能更适合你。每组都有自己的原档，才能把这些变化的一部分留在对照里。",
+      "假如有两档都通过两组要求，优先检查离原设置更近的一档。比如 1.08 和 1.14 都能相对 1.20 稳定提高，它们分别离原值 0.12 和 0.06，后者需要的改动更小。这个选择并不能证明两个候选之间一定存在某个更好的值。报告也没有测过每一个小数，把结果推到小数点后很多位没有实际依据。"
+    ],
+    [
+      "把纠错提示和设置建议分开理解",
+      "纠错提示会看前十轮里打偏的方向。举一个单独的汇总例子，假设总共打偏四十次，其中二十三次越过目标，十一次没有到位，另外六次属于其他方向。超过一半的失误都落在目标远端，可以试着稍微提前减速，让移动的最后一段更平顺地进入圆心。",
+      "再换一种分布。越过的次数从二十三变成二十，另外二十次分布在不到位和侧偏。刚好一半还没有形成严格多数。此时可能得到更加通用的提示，例如先让移动路径直接朝向中心。如果打偏总数少于六次，或者缺少方向记录，报告同样会保留判断。很少打偏的玩家，看到的提示反而可能比较简短。",
+      "方向描述的是练习里已经发生的点击，无法单独解释握法、桌面、身体位置和预判各自起了多少作用。进入三十秒纠错专项时，只给自己一句容易执行的提示。经常越过就尝试在到达远端之前开始减速。不要在这一段同时换鼠标垫和握法，否则后面即使有变化，也很难知道哪件事帮助了你。"
+    ],
+    [
+      "同题做得更好，新题还能保持吗",
+      "纠错之后先用熟悉的目标顺序做一次较短的验证。假设二十五次尝试命中二十二次，准确率达到百分之八十八。换到陌生目标顺序，同一档二十五次只命中二十次，准确率回落到百分之八十。两行相差八个百分点。分开保留，可以看出练过的动作和换一组题后的表现有什么区别。取平均会把这个差别藏起来。",
+      "如果最初两组都支持候选，后面还会用原档完成同一套陌生目标。沿用刚才的例子，候选档二十五次命中二十次，原档二十五次命中十九次。原档准确率百分之七十六，每分钟命中七十六次。候选领先四个百分点，每分钟多命中四次。这样报告才有依据建议你去实际练习地图里尝试 1.14。",
+      "现在只改动一个结果。假设原档在新题上同样二十五次命中二十次。最后的独立比较就打平了。前两组的优势依然保存在下载文件里，最终建议却会回到原档 1.20。对于一个刚在热身里拿到好成绩、正准备改设置的人，这个检查可能正好避免了一次没有明确收益的改动。",
+      "如果没有候选能同时通过最初两组，接下来的纠错和验证就沿用原档。最后没有另一个档位还需要跟原档正面对照，所以导出文件可能只有十三轮。先数十轮盲测、一轮纠错、一次同题检查和一次新题检查。少了最后一场对照，不一定是文件下载不完整。"
+    ],
+    [
+      "打开下载文件，保留原始条件",
+      "下载的表格开头记录硬件 DPI、原始灵敏度和建议回游戏验证的设置。接下来才是逐轮数据。如果表格软件自动把第一行当成完整的列标题，可以从包含轮次和灵敏度名称的那一行开始导入。把前面的摘要另外保留一份，避免后来按准确率排序时把恢复参数也混进了练习数据。",
+      "命中次数和点击次数按整数读取。页面上的百分比经过四舍五入，比较接近界线的结果时，先将每一行的命中数除以点击数，再用没有提前取整的结果比较。复算速度时，十五秒的练习把命中数乘四，三十秒的纠错段则乘二。如果每一行都乘四，较长的纠错段看起来就会比实际快一倍。",
+      "如果不想公开个人设置和练习表现，下载以后把文件放在自己的设备里。保存文件会产生单独的本地副本，从账号删除报告不会自动删除另一台设备上的副本。使用永久删除功能之前，先确认导出的文件能打开，轮次和原始参数也都正确。删除操作还可能让尚未使用的复测机会一起失效。"
+    ],
+    [
+      "用好包含在这次诊断里的复测",
+      "在可用的三十天内安排时间完成首次检查。首次完成后，单独计算七天的复测窗口。如果你在原期限快结束时才完成，就按完成时间来安排复测。需要继续时先打开账号下的已有订单，检查当前任务和状态，避免把继续同一份诊断误认为需要重新购买。",
+      "第二次回来看结果时，尽量保持原来的设备条件。既比较推荐值，也查看支持它的原始记录。陌生目标上能够重复出现的优势，通常比两份报告里最高的一个百分比更能帮助你决定下一步。如果两次建议相反，先恢复原设置，写下两次练习条件的差异。两份记录已经足以解释你为什么决定暂时不改，没有必要为了等某个喜欢的数值胜出而不断购买新的检查。"
+    ]
+  ]
+}

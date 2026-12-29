@@ -1,0 +1,98 @@
+{
+  "en": [
+    [
+      "Choose a question before the first target",
+      "Start with the sensitivity you actually used in your last practice session. If your mouse is set to 800 DPI and the game shows 1.20, enter those two numbers separately. The product is 960 effective DPI. Entering 960 in the hardware field as well as 1.20 in the game field would describe a different setup. Leave your mouse on the same hardware profile while comparing the two rounds.",
+      "A useful question has one moving part. Suppose you can reach wide targets comfortably but have trouble stopping on small corrections. Select a slightly slower candidate and ask whether you can place more first clicks without giving up hits per minute. If reaching a target regularly forces you to pick up your mouse, test the faster side instead. A missed shot on its own cannot establish which direction to try.",
+      "Choose the size of the change before playing. At 1.20, a five percent reduction gives 1.14 and a five percent increase gives 1.26. The ten percent options give 1.08 and 1.32. Small steps make sense when the original is already comfortable. A larger step is easier to distinguish but changes more of the movement. Whichever you choose, write down what result would persuade you to keep the original."
+    ],
+    [
+      "Check the setup that arrived here",
+      "A recent conversion can fill the form for you. Compare the displayed numbers with your intended starting point before pressing the blue button. A value passed from a player profile may be a candidate calculated for your own DPI. A value carried from a completed CS2 drill may instead be the original. Read the comparison control as well as the two numeric fields to tell which test you are about to run.",
+      "If the form is empty or shows defaults after changing tabs, enter the numbers again. The handoff uses temporary browser storage and a short freshness window. It cannot read the active mouse profile. Changing a hardware preset after visiting the calculator will leave the page showing an older assumption. Go back to the calculator when you need the same physical turn distance at a new DPI.",
+      "The original must be between 0.05 and 20, with a whole DPI between 100 and 32000. The alternative must also fit. For example, a ten percent increase from 19 gives 20.9. The original is valid but that candidate is outside the supported interval. Select a smaller increase or test the slower direction if it answers your question. Avoid clipping a candidate to the maximum and treating the result as a ten percent comparison."
+    ],
+    [
+      "Run two deliberate rounds",
+      "Use a desktop mouse and a window you can leave alone for the next minute. Start the comparison, read the current round number and click the start control on the field. Once the browser captures the pointer, follow the white cross. Move onto each circle and click once. The next target starts another movement from the center. Holding the button down will not provide a stream of independent attempts.",
+      "The two rounds each last fifteen seconds. Their order is shuffled and the numeric settings are hidden during play. You may recognize the faster movement by feel. Keep that guess to yourself until the result appears. Trying to prove a guess by rushing one round defeats the point of hiding the order. Follow the same rule for deciding when to press in both rounds.",
+      "The counter shows accepted clicks. You need twenty per setting, including misses. Twenty evenly spaced attempts in fifteen seconds leave three quarters of a second per target on average. You can spend longer on a difficult movement if other targets take less time. There is no advantage in clicking empty space to catch up. Those attempts still change the accuracy denominator and the sequence of targets.",
+      "Keep playing after the counter reaches twenty. The tool compares the entire timed round. Stopping early once you have a good percentage leaves unused time in the pace calculation. If you have twenty attempts after ten seconds and stop moving for five seconds, the result still uses fifteen seconds of elapsed time. Finish under the same effort rule you chose at the start."
+    ],
+    [
+      "Repair a single short sample",
+      "Imagine completing one round with twenty six attempts and the other with nineteen. Both timers finished. Only the first sample has enough attempts for this comparison. The result identifies the short round by number. Use the targeted retry to repeat that round under its original sensitivity, target order and time limit. Keep the other round in place and finish a fresh fifteen seconds.",
+      "The missing count tells you why a sample failed. It is not a request for one extra click after the timer. A replacement with twenty two attempts contributes twenty two to the repaired comparison. The previous nineteen are discarded. This keeps the time behind each pace figure equal. If both samples were short, repair the first indicated round and then inspect the other one.",
+      "A retry gives you another look at the sequence. That familiarity may help you anticipate a difficult target. Treat a narrow win after several repairs as a reason to repeat the whole pair later. If you change DPI, move to another monitor or replace your mouse between rounds, abandon the pair. A retained result from the earlier environment is no longer a useful control.",
+      "Pressing Escape, leaving the window or losing pointer capture can discard an unfinished round. Return to the active field and start that round again. If capture fails immediately, check that the browser allows mouse capture for the current tab and start from a direct click. A touchscreen or a remote cursor that cannot provide relative movement may be unsuitable. You can still read the calculations and choose a candidate for a later desktop session."
+    ],
+    [
+      "Read accuracy alongside pace",
+      "Consider an illustrative original round with eighteen hits from twenty four attempts. Accuracy is seventy five percent. Four fifteen second intervals fit in a minute, so the displayed pace is seventy two hits per minute. The candidate produces twenty hits from twenty five attempts. That is eighty percent and eighty hits per minute. Accuracy improved by five percentage points and pace increased. The alternative earns a second look.",
+      "Now keep the original round and replace the candidate with seventeen hits from twenty attempts. Accuracy rises to eighty five percent, but pace falls to sixty eight hits per minute. The slower clicking strategy could explain the nicer percentage. The result describes a tradeoff. Repeat at a comparable rhythm before drawing a conclusion about the sensitivity itself.",
+      "For a closer example, compare nineteen hits from twenty five attempts with twenty hits from twenty six attempts. Those percentages are seventy six and roughly seventy seven. The gap is under three percentage points, so this tool treats the results as close. The threshold is a practical decision rule. It does not estimate how likely the difference is to recur in a match.",
+      "The displayed milliseconds summarize the time from a target becoming available to your press. A quicker average can accompany a lower hit rate. Look for a change that addresses the original problem. If your goal was to stop overshooting, inspect the first press map in a separate flick drill. The timing number alone cannot tell you where a miss landed."
+    ],
+    [
+      "Confirm a result you can use",
+      "Before changing the game, record the original value and the candidate, plus hits, attempts and pace for each. Choose one ordinary practice task you already know. Run it with the original and then the candidate, keeping your setup fixed. Reverse the order during another session. A candidate that only wins after you have warmed up deserves a more cautious interpretation than one that holds its advantage in both positions.",
+      "If your shorter movements become cleaner but wide turns now require an extra lift, test those movements separately. Measure the usable width of your mouse area from a comfortable neutral point. Check how far you can turn before running out of room on the left and on the right. A setting can score well on centered circles while making your normal desk arrangement frustrating.",
+      "A result that favors the original is useful. Keep the number, pick a single movement to practice and spend the next session on that movement. Restarting the finder after every miss makes progress hard to interpret. Save another comparison for a specific reason such as a changed mouse, a new measured distance or a repeated directional pattern across several short practices."
+    ],
+    [
+      "Decide how much evidence you need",
+      "The free pair is enough to reject an uncomfortable change or decide which direction to investigate. You can repeat it without paying. If you cannot tell whether the limiting skill is a short correction, a wide flick or sustained tracking, the six checks give separate measurements of those tasks. Use the relevant practice link and come back when you have a clearer question.",
+      "A personal check is optional after a qualified result. Open the example first to see how the longer test compares five settings, chooses a correction and checks it against unfamiliar targets. It requires more rounds and the same physical setup. Someone who only needs a conversion should keep the calculated number and verify it in the game. Someone who wants to revisit a previously purchased test should check saved orders before starting a new one.",
+      "The finder does not send a command to CS2 or overwrite your saved sensitivity. If you try a candidate in the game, keep a copy of the old value somewhere you can reach without closing the game. Restore it if the candidate fails the practical check. The most useful outcome is a setting you can explain and a repeatable way to check it when circumstances change."
+    ]
+  ],
+  "zh": [
+    [
+      "先选一个要验证的问题",
+      "把你上一局实际用的灵敏度填进来。假设鼠标当前是 800 DPI，游戏里输入的是 1.20，两个格子就分别填 800 和 1.20。下方显示的有效 DPI 是两者相乘得到的 960。如果把 960 当作硬件档位又乘一次 1.20，得到的就是另一套参数。开始之前看一眼鼠标的档位灯，确认没有切到别的预设。",
+      "先想清楚哪一种动作最让你困扰。大幅转身很轻松，最后一小段总要往回修，可以先试稍慢的一档。桌面空间有限，经常还没转到位就要抬起鼠标重新放下，可以先试稍快的一档。一次没打中可能跟按键时机、视线或起手方向有关，单靠这一次失误很难选对调整方向。",
+      "比较幅度也要在开始前选好。原值为 1.20 时，下调百分之五得到 1.14，上调百分之五得到 1.26。上下各调百分之十，候选值分别是 1.08 和 1.32。日常已经用得顺手，想知道还有没有小幅改善空间，可以先选较小的变化。两档手感难以分辨时再扩大差距。先写下什么样的结果会让你保留原值，结束时按这个条件判断。"
+    ],
+    [
+      "核实从上一页带来的参数",
+      "从换算工具进入时，原档可能已经填好。从职业选手对照进入时，比较档可能是按你自己的鼠标档位换算出来的候选值。从训练成绩页进入时，带来的则可能是刚才训练使用的 CS2 参数。先看两个数字，再看对照档下拉框。只看有效 DPI，很容易把刚才准备测试的新值误当成自己日常使用的原值。",
+      "跨页传递依靠当前标签页内的临时记录。刚刚完成换算却没有自动带入，可以点一次载入近期换算。换了标签页、浏览器禁止存储或者记录已经过期，就直接手动填写。网页无法读取鼠标驱动里的真实档位。换算之后又按过鼠标的档位键，需要按现在的设置重新计算。",
+      "输入的硬件 DPI 必须是 100 到 32000 之间的整数，游戏灵敏度在 0.05 到 20 之间。对照档也要在范围内。例如原值为 19，上调百分之十得到 20.9。原值能用，候选值却已经超出上限。此时可以改成上调百分之五，得到 19.95。如果你关心的是速度不足，就不要为了通过检查改测相反的方向。",
+      "有些玩家从其他游戏换算过来，会习惯把原游戏的滑块数字直接填进第二格。这里两个档位都使用 CS2 的数字表达。先完成跨游戏换算，再决定要以哪个值为基准。假如刚换鼠标，先让原来的转身距离在新鼠标上得到复现，再讨论是否值得改变手感。"
+    ],
+    [
+      "两轮各十五秒，怎样操作才公平",
+      "选择一个接下来可以保持不动的桌面窗口。点免费对照，确认轮次，然后点击练习区里的开始按钮。浏览器获得鼠标控制后，观察白色准星。将它移向圆靶，每次只按一下左键。点击以后会从中心开始下一次移动。按住左键等目标出现，不能替代一次次独立的瞄准和点击。",
+      "两档顺序会打乱，练习时隐藏具体数值。你也许能从手感猜到哪档更快，但先不要改变操作方法。第一轮如果要求自己看到准星进入圆内再按，第二轮也按同样的节奏做。第一轮慢慢确认，第二轮为了证明自己猜对了而急着出手，最后的差别就很难解释。",
+      "左上角显示剩余时间和已经计入的点击数。每档需要至少二十次，打偏也算一次尝试。十五秒里完成二十次，平均每个目标约有四分之三秒。距离大的目标可以多用一点时间，顺手的目标会快一些。不要为了让计数变绿连续点空白处。空枪会进入分母，还会推进下一次目标出现的顺序。",
+      "达到二十次后继续操作到计时结束。假设十秒时已经完成二十次，又原地等了五秒，最后计算速度时依然会使用完整十五秒。如果另一档一直打到最后，两边使用时间的方法就不同了。把进度条当作提醒，始终按原定的出手标准完成整段。"
+    ],
+    [
+      "样本不足，只修复缺少的那一档",
+      "假设第一轮完成二十六次，第二轮完成十九次。两轮计时都正常结束，只是第二轮还不够判断。结果区会指出哪一轮需要补测。选择只补测该轮，网页沿用它原先的灵敏度、目标顺序和时长。第一轮已经达到要求的结果会保留，不用重新从第一轮开始。",
+      "显示还差一次，是在解释上一轮为什么不够。补测仍然要重新完成整段十五秒。新一轮如果点了二十二次，最终这一档就是二十二次，先前的十九次不会累加到四十一次。这样两档的速度才都来自相同长度的时间窗口。两轮都不够时，先补页面提示的那一轮，再检查另一轮。",
+      "补测的过程中如果需要暂停，先退出鼠标锁定，再选择返回已有结果。已经完成的合格轮次仍在当前测试中。切回输入页重新开始会创建新的比较，不适合只补其中一档。最好一直留在当前页面，刷新前先记下已有数字，不依赖网页在关闭之后继续保留未完成的练习。",
+      "按下退出键、切走窗口或失去鼠标控制，当前未结束的一轮可能被丢弃。回到练习区，确认没有弹窗挡住，再从开始按钮直接进入。如果每次都无法锁定，先查看浏览器是否允许当前网站控制鼠标。远程桌面或触控屏不一定能提供需要的相对移动输入，可以先记录候选值，换到有鼠标的电脑再做。",
+      "补测会让你多看一次相同的目标序列。记得某一个比较远的目标从哪里出现，下一次就可能提前准备。所以多次补测之后只赢一点，最好另找时间重做完整的一对。中途更换鼠标、硬件档位或显示器时，也应放弃这一对，避免拿新环境去对照之前的结果。"
+    ],
+    [
+      "两个数字一起读，避免把放慢当作进步",
+      "看一组演算。原档二十四次点击命中十八次，准确率是百分之七十五。一分钟能放下四个十五秒，所以折算速度是每分钟七十二次命中。候选档二十五次点击命中二十次，准确率百分之八十，速度每分钟八十次。准度提高五个百分点，速度也上升，这个候选值得放到下一轮验证。",
+      "保留刚才的原档，把候选换成二十次点击命中十七次。准确率提高到百分之八十五，速度却降到了每分钟六十八次。更耐心地确认目标也能得到这样的结果。页面提示存在取舍时，先试着让两轮的出手节奏更接近，再判断数字变化是否来自灵敏度。",
+      "再看两个很接近的结果。原档二十五次命中十九次，准确率百分之七十六。候选二十六次命中二十次，准确率约百分之七十七。差距小于三个百分点，工具会建议保留原值。这条界线是帮助玩家做决定的产品规则，不代表已经计算出下一场比赛中再次获胜的概率。",
+      "毫秒数描述目标可用到按下鼠标之间的平均时间。更短的时间有时也会伴随更多失误。回到最初的问题，如果你关心的是越过目标，另做一组首击偏差练习，看看第一枪落在什么地方。仅靠用时和最终命中率，很难区分按早了、滑过头和向侧面偏离。"
+    ],
+    [
+      "把候选带回日常动作",
+      "先记下原值、候选值、两档各自的命中次数、总次数和速度。挑一种平时经常做的动作，先用原值做，再用候选值做。另一天把先后顺序换过来。如果一个值只在手已经热起来以后表现更好，判断时就要考虑练习顺序。两种顺序下都能解决原来的困难，才更值得留下。",
+      "小幅修正变得容易，大幅转身却要多抬一次鼠标时，把两种动作分开验证。从舒适的中立位置向左、向右各测一次能滑动的距离。键盘可能占用了左侧空间，右边的鼠标线也可能限制行程。练习区里从中心出发的目标得分很好，不保证你的实际桌面也适合这个数值。",
+      "如果原值胜出，可以结束设置比较。保留现在的数字，挑一种失误做专项练习。每次打偏都回来换档，会让你很难看出动作本身有没有改善。下一次换鼠标、重新测过转身距离，或者连续几次训练都出现同一方向的失误，再带着新问题回来。"
+    ],
+    [
+      "什么时候需要更长的测试",
+      "免费双档适合排除明显不舒服的改动，或者决定下一次往哪个方向试。如果还分不清问题来自微调、远甩还是持续跟枪，先做六项检测。找到具体薄弱动作后，用对应的免费练习做一次复核，比较两次相同动作的结果。",
+      "合格结果下方可以主动查看个人诊断。先看样例，判断五档比较、纠错练习和新目标验证能否回答你的问题。只需要一个换算数字时，回游戏确认转身距离就够了。有未完成的已购测试时，先查看已有订单，避免为同一件事再次付款。",
+      "测试不会替你向游戏发送命令，也不会改写已保存的灵敏度。真要在游戏里尝试新值，先把旧值放在随时能看到的位置。候选没有通过日常动作验证，直接恢复原值。下一次你就能从明确的基准继续，而不用重新猜测自己过去习惯的数字。"
+    ]
+  ]
+}

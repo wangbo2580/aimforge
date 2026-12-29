@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/flick-overshoot.json';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 
@@ -54,5 +56,6 @@ export default async function FlickGuide() {
       <Link href="/play/first-shot-accuracy" className="inline-block text-violet-300 underline">{t('Open the free first shot test','打开免费首击测试')} →</Link>
       <Link href="/guides/read-flick-path" className="block text-cyan-300 underline">{t('Slow down the first press and correction','慢放首击和回拉过程')} →</Link>
     </section>
-  </main>;
+  <FieldNotes notes={notes}/>
+    </main>;
 }

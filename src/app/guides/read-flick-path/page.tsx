@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/read-flick-path.json';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { PathPlayer } from '@/components/game/FlickReplay';
@@ -41,5 +43,6 @@ export default async function FlickPathGuide(){
       <p>{t('Unsaved paths disappear on exit or restart. Pro can save up to eight selected targets in this browser. Storage blocked? Replay this round before leaving.','离开或再练时清除未保存轨迹。Pro 可在此浏览器保存最多 8 条自选目标。存储受限时请在退出前回看本轮。')}</p>
       <Link className="text-violet-300 underline" href="/guides/flick-overshoot">{t('Compare overshoot, undershoot and sideways misses','对照越过、不到位和侧偏')}</Link>
     </section>
-  </main>;
+  <FieldNotes notes={notes}/>
+    </main>;
 }

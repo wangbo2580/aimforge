@@ -22,9 +22,37 @@ export function plan(sens: number, mode:'assessment'|'trial'|'full', delta: numb
     task:'precision',sens:s,seed:Math.floor(i/values.length)+31,seconds:15
   }));
 }
+export const minimumClicks = 20;
+
+// Only the version and a public task name travel between browsers.
+export function challengeHash(task: Task) {
+  return '#drill-v1-' + task;
+}
+
+export function challengeFromHash(hash: string) {
+  return tasks.find(task=>challengeHash(task)===hash) ?? null;
+}
+
+export function challengeStage(task: Task, sens: number): Stage {
+  return {task, sens, seed:47, seconds:30};
+}
+
+export function sufficient(s: Sample) {
+  return s.task === 'tracking' ? s.attempts > 0 : s.attempts >= minimumClicks;
+}
+
+// A replacement uses the original target sequence and a fresh full timer.
+// Never combine fragments or allow cherry-picking an already sufficient run.
+export function replaceRound(all: Sample[], index: number, sample: Sample) {
+  const prev = all[index];
+  if (!prev || sufficient(prev) || prev.seed !== sample.seed || prev.task !== sample.task ||
+      prev.seconds !== sample.seconds || prev.sens !== sample.sens) return all;
+  return all.map((row, i) => i === index ? sample : row);
+}
+
 export function compare(base: Sample, other: Sample) {
   if (base.task!==other.task || base.seed!==other.seed || base.seconds!==other.seconds ||
-      Math.min(base.attempts,other.attempts)<20) return 'insufficient';
+      Math.min(base.attempts,other.attempts)<minimumClicks) return 'insufficient';
   const diff=other.accuracy-base.accuracy;
   if (Math.abs(diff)<3) return 'close';
   if ((other.pace-base.pace)*diff<0) return 'tradeoff';

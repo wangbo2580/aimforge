@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/cm360.json';
 import Header from '@/components/layout/Header';
 import Link from 'next/link';
 import {Suspense} from 'react';
@@ -12,5 +14,6 @@ export default function Page(){
  <Link href="/tools/sensitivity-finder">Sensitivity finder</Link>
  <Link href="/tools/sensitivity-converter">Convert between games</Link>
  <Link href="/guides/sensitivity-blind-test">Blind test guide</Link>
- </div></main></div>
+ </div><FieldNotes notes={notes}/>
+    </main></div>
 }

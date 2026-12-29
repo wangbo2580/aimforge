@@ -1,0 +1,95 @@
+{
+  "en": [
+    [
+      "Use the six checks to choose one practice block",
+      "Start with a question you could answer by watching your own hand. Perhaps you can move between distant angles quickly, yet you lose the last few pixels when a target is already near your crosshair. A single score would mix those movements together. This assessment puts them in different rounds so that you can decide what to practice first. One pass gives you a starting observation. A repeat under comparable conditions tells you whether it is worth pursuing.",
+      "Bring your usual mouse and a few minutes without interruptions. Six rounds of twenty seconds give two minutes of actual measurement. Starting each round separately gives you time to read the instruction and rest your hand. Leave a little extra time to repair an interrupted round. A short pause is fine. An equipment change halfway through makes the first and last measurements difficult to use together.",
+      "Enter the physical DPI and your usual game sensitivity. The browser scales relative pointer movements using the sensitivity value. The DPI field describes the mouse you brought to the test. Typing a different number cannot change its sensor. If you are using a borrowed computer, find out which mouse profile is active or label the result as a practice run rather than using it as a personal reference."
+    ],
+    [
+      "First clicks provide a reference",
+      "The opening round starts each movement from the center. Find the orange circle, carry the white cross onto it and click. A hit and a miss both advance the sequence. If a press misses, there is no second chance on the same circle. This makes the first decision matter and prevents a quick correction from turning a miss into a perfect first attempt.",
+      "Try to move with a comfortable rhythm. A long pause on each target may produce a pleasing percentage while concealing difficulty getting there. Pressing as fast as you can introduces the opposite problem. Decide on a rule such as pressing when you can see the cross enter the circle. Follow that rule across all the static rounds so that an intentional strategy change does not dominate the comparison.",
+      "At the end, record how many targets you hit, how many attempts you made and your average delay. For example, twenty four hits from thirty attempts mean eighty percent accuracy. Over twenty seconds, those hits correspond to seventy two per minute. If a later run also gives eighty percent but you took only twenty five attempts, you landed twenty hits and the pace fell to sixty per minute. Equal percentages can describe very different performances."
+    ],
+    [
+      "Small corrections and wide flicks test different distances",
+      "The second round uses short offsets and a smaller circle. Keep looking near the center and resist the urge to make a large opening movement. Ask yourself whether the cross passes straight through the target before you press, or whether you keep steering around the edge. The scores tell you how often you connected. Your observation supplies a possible explanation to check with a separate recording or practice set.",
+      "Small targets make this round sensitive to the final part of a movement. A lower percentage here than in the opening round is understandable because both the distance and the size changed. Avoid subtracting the two percentages and labeling the difference a measured loss from your sensitivity. Instead, repeat the small correction task after a few controlled movements and compare it against its own earlier result.",
+      "The third round sends you further to either side. Begin with your mouse in a neutral part of the pad. Check that the cable has room to move and that the keyboard is clear of your leftward sweep. Aim to travel most of the distance in one movement, then make a short controlled stop. If one direction feels cramped, write down which side and where the mouse started.",
+      "A strong small correction result alongside difficult wide movements gives you a practical next test. Repeat a wide flick set with the mouse starting closer to the middle of your usable space. Leave the numerical sensitivity alone. If the difficult direction improves, desk position is worth investigating. If the same problem remains, move on to a wider target practice and inspect the first press, especially on movements that require a long return."
+    ],
+    [
+      "Follow the moving target without shooting",
+      "In the fourth round, your job changes. Move continuously with the target. The score measures how much sampled time the cross spends on the circle. Clicking faster cannot increase that time. Watch the direction of travel and try to remain close to the center through each turn. When you fall behind, catch up without swinging far enough to lose the circle on the other side.",
+      "Imagine that the sampled interval contains about twenty seconds and the cross overlaps the circle for fourteen. Roughly seventy percent time on target is a useful way to describe that run. It does not mean fourteen targets were hit. The same percentage could come from one long loss at the start or many brief losses near direction changes. The assessment alone cannot distinguish those histories.",
+      "If the hardest part is getting back after losing contact, use the adaptive practice that measures recovery. If staying steady through a long sweep is the problem, use the regular tracking drill. During the next assessment keep the same view size and mouse profile. Compare the time share with your previous tracking round only. A one point increase in tracking and one extra hit in a click test do not have the same meaning."
+    ],
+    [
+      "Switching keeps your previous endpoint",
+      "In the fifth round the cross remains where your last movement ended. This changes the starting position of the next movement. A click near the far edge of one target can make the next switch longer than a centered click would. After a miss, look for the new circle immediately. Trying to finish the previous target wastes part of the next attempt.",
+      "The wide flick round is a useful partner for this test. Both involve large changes in direction, but only switching carries your last position forward. If the wide round is repeatable while switching fluctuates, pay attention to the moment you leave a target. Try a practice set where you identify the next destination before starting the next sweep. Keep the speed low enough to notice whether you are searching for the target halfway through the movement.",
+      "Do not assume that a string of misses proves poor visual attention. Reaching the edge of the playing area, changing grip during a large sweep or losing track of the cross can look similar in the numbers. Repeating the task once with a specific observation in mind gives more information than assigning a label after the first run. Grid practice gives you another setting in which to work on successive destinations."
+    ],
+    [
+      "Timing requires a visible cue",
+      "The final round inserts a delay before the next target becomes available. During that gap, wait for the cue. A press before the circle becomes active does not contribute an accepted attempt. This is why you can hear more physical clicks than the counter records. Counting your own clicks by sound can lead you to stop while the sample is still short.",
+      "Average delay here begins when a target becomes available. It excludes the programmed wait. The number of hits you can accumulate during the full round still depends on how much of the twenty seconds is available to act. Comparing its raw pace with a round that continuously offers a target would penalize the waiting rule. Look instead for repeated early presses and compare delay across two timing rounds.",
+      "If the timing sample falls short, wait for the first cue and press once on each new target. Keep playing through the last second. Repair only the short round when the result offers that option. A completed tracking interval has a separate rule and needs no clicks. Clicking twenty times while tracking cannot repair an incomplete timing sample."
+    ],
+    [
+      "Turn the results into a practice decision",
+      "Read down the results once without ranking all six numbers. Mark a round that felt unexpectedly difficult, then find a second piece of evidence. You might have a noticeably lower pace than your previous run on the same task, more corrections before pressing or trouble recovering after a turn. Choose one observation you can test. It is fine to conclude that the current results are too inconsistent to pick a weakness.",
+      "For example, imagine that your first click and wide flick results look familiar, but you lose the target each time it changes direction. Choose tracking practice, keep the same physical setup and work on one controlled return after a loss. Repeat the assessment after resting. If time on target improves while you still lose contact often, use the recovery drill to check whether faster returns explain the change.",
+      "A different player might keep a steady tracking score yet produce fewer clean presses at short distances on two separate days. A small correction set is the next useful step. If varying movement gain is the question, carry your original settings into a free pair and compare them under one task. A paid comparison is optional. It makes sense only when a question about settings remains after you understand which movement you want to improve.",
+      "Save the date, equipment, round name and numbers you want to revisit. Include a note about a repair, a missed start or an unexpected interruption. At the next visit, reproduce the original conditions before trying anything new. Improvement that appears on a rested repeat is more useful than a personal best selected from many attempts at the end of one sitting."
+    ]
+  ],
+  "zh": [
+    [
+      "测完六项，给下一组练习找一个具体目标",
+      "开始之前先想一个能从动作里看出来的问题。比如你能很快把准星从一侧带到另一侧，却常常在最后一小段来回移动。又或者，静止的目标很容易点到，目标开始变向就跟不上。把这些动作全混在一个分数里，往往不知道下一步该练什么。六项检测把它们拆开，让你能先找到值得单独验证的一项。",
+      "准备一只平时使用的鼠标，留出几分钟不被打断的时间。六段练习每段二十秒，真正记录动作的时间合计两分钟。每段都要单独点击开始，可以利用间隔读说明、休息手指，把鼠标放回舒适的位置。中途暂停几秒不会改变后一段的计时。中间换了设备，前后结果就很难放在一起解释。",
+      "填写当前硬件档位和你在 CS2 中常用的灵敏度。网页会根据灵敏度调整相对移动的幅度，DPI 一栏用来描述你实际使用的鼠标设置。改动输入框不会让鼠标传感器切换档位。在网吧或朋友的电脑上练习，先确认当前生效的硬件配置。无法确认时，把这次当成熟悉题目，回到自己的设备后再建立对照记录。"
+    ],
+    [
+      "首击给你一个可以回头比较的起点",
+      "第一项从练习区中心出发。先找到橙色圆靶，把白色准星移进去，再按一次左键。无论打中还是打偏，下一次都会换目标，准星回到中心。这里没有机会在同一个目标上补第二枪。所以平时经常依靠回拉修正的玩家，可能会看到比日常训练更低的命中比例。",
+      "找一种自然的节奏。每次都停很久等到完全确认才点，容易得到漂亮的百分比，却看不出是否花了太多时间。只追求快速点击也会掩盖你平常能做到的控制。可以事先约定，看到白色准星进入圆内就按。后面的静态练习尽量沿用这个判断标准，避免临时改变策略影响比较。",
+      "读结果时同时记下命中、尝试和平均用时。假设三十次尝试命中二十四次，准确率为百分之八十。整段二十秒，折合每分钟七十二次命中。稍后另一轮还是百分之八十，但只尝试了二十五次，也就是命中二十次，折合每分钟六十次。单看准确率，两轮完全一样，实际完成动作的速度已经不同。",
+      "第一次测量没有历史可比，可以把这组数字留下。隔一段时间回来，用相同尺寸的窗口再做一次。两次结果如果差别很大，先看自己是否改变了点击标准、是否出现中断。稳定的个人参照比拿陌生人的数字给自己打等级更有帮助。"
+    ],
+    [
+      "微调与大幅甩枪分别暴露什么",
+      "第二项使用更短的移动距离和更小的圆靶。视线尽量留在中心附近，不用一开始就把鼠标甩出去。观察自己是直接穿过目标以后才按，还是到了圆边又向旁边绕了一下。分数能告诉你命中了多少次，手上的观察则提供一个可以放到下一组练习里验证的解释。",
+      "微调更容易受到动作末端的影响。命中率比第一轮低，并不意外，因为距离和目标尺寸都变了。直接把两个百分比相减，无法算出灵敏度让你损失了多少。试着用较小的动作完成几次控制练习，再回到微调项目，和自己之前的微调结果比较。",
+      "第三项会把目标送到离中心更远的两侧。先把鼠标放到垫子上能够自然活动的位置，确认向左移动不会撞到键盘，向右移动时线材还有余量。先完成大部分位移，最后用一小段动作控制停止位置。哪一个方向特别别扭，就把方向和起始位置一起记下来。",
+      "如果短距离动作很稳定，远距离却经常出问题，下一组可以只把鼠标起点向可用区域中央挪一点。保持灵敏度不变，再练一组大幅移动。原先困难的一侧明显好转，就值得检查桌面布局。如果问题还在，进入远距首击练习，重点看第一枪的落点，尤其是需要往回补很长一段的目标。"
+    ],
+    [
+      "跟枪时先把手指从按键上放松",
+      "第四项更换了任务。你需要持续移动鼠标，让准星尽量留在运动的圆靶内。分数取决于采样期间有多少时间处于目标范围，连续点击不会延长这段时间。观察圆靶当前往哪个方向走，在它转向时尽量靠近中心。落后以后先追上，再逐渐减小动作，避免刚追上又从另一边冲出去。",
+      "假设实际采样接近二十秒，其中十四秒准星和目标重合，可以把表现描述为约百分之七十的时间在靶。这里不能把十四秒说成打中了十四个目标。开局一次丢掉六秒，或者每次变向都短暂跟丢，可能得到很接近的分数。仅凭这个比例还分不清两种情况。",
+      "如果你最难的是跟丢以后找回来，可以去自适应训练查看恢复情况。如果长距离同方向移动时也经常忽快忽慢，先练普通跟枪。下一次做六项检测时尽量保持相同的窗口尺寸。只拿在靶比例和以前的跟枪结果比较，别把它与多点中一枪的变化当成同一个单位。"
+    ],
+    [
+      "切靶会把上一枪的终点留给你",
+      "第五项有一个容易忽略的变化。点击以后准星会留在刚才结束的位置，下一次移动从那里开始。如果上一枪停在目标外沿，到下一靶的行程可能比停在中心时更远。打偏后立刻找新出现的圆，试图回头补上刚才的失误，只会占用下一次尝试的时间。",
+      "可以对照第三项的感受。两项都要做较大幅度的动作，只有切靶会继承上一枪的位置。如果大幅甩枪比较稳定，连续切换时表现却忽好忽坏，留意每次离开旧目标的瞬间。下一组先看清新靶在哪里，再让手跟过去。速度放到能察觉自己是否在移动一半时才开始寻找目标。",
+      "连续打偏不一定说明注意力出了问题。准星碰到边界、大幅移动时临时调整握法、眼睛一时找不到白色十字，都可能在数字上表现为命中率降低。选一个怀疑的原因，再做一组有明确观察目标的练习。想练连续选择下一个位置时，可以从结果区进入多目标训练。"
+    ],
+    [
+      "时机项目先等目标真的出现",
+      "最后一项会在两次有效点击之间加入等待。圆靶还没有出现时，提前按下的左键不会计入接受的尝试。这也解释了为什么你听到的鼠标声比练习区里的计数多。不要根据听到的声音估计自己已经完成多少次，留意实际计数，按新目标出现的节奏继续。",
+      "平均用时从目标可以点击的时刻开始计算，程序安排的等待不算在这段延迟里。但整个二十秒中能打中多少次，仍然受到等待时间的影响。用连续出靶项目的每分钟命中数来要求时机练习，会把规则造成的差异误算到玩家头上。更适合的比较是两次时机测试里，你有没有减少提前点击，目标出现后的用时有没有变化。",
+      "如果时机项目样本不足，先等第一颗圆靶出现，每出现一个新目标就认真按一次，坚持到最后一秒。结果区提示补测时，只重做不足的那一项。已经完整跟踪过的在靶时段另有判断方法，在跟枪时多按二十次也不能替代时机项目的有效输入。"
+    ],
+    [
+      "看完结果，选一件今天能验证的事情",
+      "从上到下读一遍结果，暂时不要给六个数字排总名次。先标出一项明显比预期困难的动作，再找另一个支持它的信号。可能是同一个项目比之前慢了不少，可能是确认点击之前需要多修正一下，也可能是每次变向后都要花很久才能跟上。找不到稳定现象时，先保留记录，等下一次再判断。",
+      "举个例子，首击和大幅移动都接近平时的表现，跟枪却每次变向都丢靶。先保持设备设置不动，练习丢失后一次受控的返回动作。休息后再做一遍检测。如果在靶时间上升，但自己感觉仍然经常掉出圆外，就去看恢复练习，检查是不是因为找回目标更快才带来了改善。",
+      "另一种情况是跟枪一直正常，微调却连续两天出现明显困难。先做短距离控制。如果问题确实与移动幅度有关，可以带着当前设置进入免费双档对照，在同一种任务上试两档。只有当你已经知道要解决哪一种动作问题，还需要更充分的设置比较时，再考虑个人诊断。",
+      "留下日期、设备、项目名称和你想复查的数字，顺手记下是否补测、有没有启动失败或突然切走。下一次先复现原来的条件，然后再尝试新方法。休息后能够再次出现的改善，更有助于决定第二天怎么练。"
+    ]
+  ]
+}

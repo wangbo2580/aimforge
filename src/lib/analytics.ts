@@ -1,10 +1,11 @@
+import { diagnosticEvents, passiveEvents } from './diagnostic-events.ts';
 import { basicAllowed } from './measurement.ts';
 // 统一的 GA4 事件追踪 helper
 // 用法: trackEvent('copy_crosshair', { player: 's1mple' })
 //
 // 所有 conversion 事件应通过这个函数走，便于后续添加额外的统计/打点平台。
 
-import { forwardSiteKeyEvent, initSiteEvents } from '@/lib/site-events';
+import { reportTrackedAction, markReported, initSiteEvents } from '@/lib/site-events';
 
 // site_events wiring (docs/shipsite/changes/site-events/wiring.md): arm the
 // single page_view reporter on route readiness, client-side only.
@@ -80,6 +81,7 @@ const PLAUSIBLE_INTERACTIVE_EVENTS = new Set([
   'personal_program_retest_saved',
   'warmup_step_complete',
   'warmup_complete',
+  ...diagnosticEvents,
   'warmup_cta_click',
   'content_to_training_click',
   'landing_task_cta_click',
@@ -100,6 +102,7 @@ const PLAUSIBLE_PROPERTY_KEYS = new Set([
   'destination',
   'mode',
   'query_cluster',
+  'routine_id', 'flow_version', 'bucket', 'step', 'offer', 'environment',
   'source_page',
   'tool_slug',
   'ui_source',
@@ -227,9 +230,10 @@ function trackPlausibleInteractiveEvent(eventName: string, params: TrackEventPar
   }
 
   try {
+    markReported(props);
     window.plausible(eventName, {
-      interactive: true,
-      ...(Object.keys(props).length > 0 ? { props } : {}),
+      interactive: !passiveEvents.has(eventName),
+      props,
     });
   } catch (err) {
     // A secondary measurement provider must never affect product interaction.
@@ -245,7 +249,13 @@ export function trackEvent(eventName: string, params: TrackEventParams = {}): vo
 
     // site_events: forward the plan's key events through the single helper at
     // the moment this event happens (page_view is armed by initSiteEvents).
-    forwardSiteKeyEvent(eventName, eventParams);
+    reportTrackedAction(eventName, eventParams);
+    // Pin the actual SPA route at event time, including queued events.
+    if (diagnosticEvents.has(eventName) || eventName.startsWith('warmup_') ||
+        eventName.startsWith('pointer_lock_') || eventName.endsWith('training') ||
+        eventName === 'valid_training_completed') {
+      eventParams.page_location = 'https://www.cs2practice.com' + window.location.pathname;
+    }
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);

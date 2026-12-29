@@ -1,0 +1,93 @@
+{
+  "en": [
+    [
+      "Start by turning the picture around",
+      "All three drawings on this page start with a movement to the right. Imagine setting your finger on the left side of the picture and sliding it toward the center of the ring. The first boundary you touch is the near edge. The last boundary you cross is the far edge. A click after that second crossing is a candidate for an overshoot. A click before the first crossing falls short.",
+      "Now start on the right and slide left. The physical marks in the drawing stay put while the roles of the two edges swap. A dot just beyond the right edge has become a short landing. This simple reversal explains why a collection of dots to the right of center can contain both overshoots and undershoots. You need to know where each movement began to interpret the same landing correctly.",
+      "For an upward diagonal, turn the imaginary line so it runs from your starting point to the target center. Continue it a little past the target. A landing near that extension suggests excessive travel along the requested direction. A landing well away from the line suggests another problem. Keep the original direction in view when you inspect an actual miss on the first shot map."
+    ],
+    [
+      "Measure what went past the center",
+      "Consider a target centered ten degrees to your right with a radius of 1.7 degrees. On the horizontal line through the center, the near edge sits at 8.3 and the far edge at 11.7 degrees from the start. A press at eleven degrees has passed the center and still lands inside the circle. You have some room to move beyond the exact middle without missing the shot.",
+      "A press at 12.55 degrees along that same line finishes 2.55 degrees past the center. Divide by the radius and you get one and a half radii. Only half a radius lies outside the target. Distinguishing the error from the center and the extra travel beyond the edge helps you choose a sensible adjustment. Trying to remove the entire movement after reaching the near edge could leave you short next time.",
+      "There is also a narrow band for edge misses in the map. A press farther from the center than one radius but no farther than 1.10 radii goes into this band before the directional categories are considered. With this target a distance of 1.80 degrees from the center is an edge miss. Avoid treating a handful of barely missed edges as evidence for a large change in sensitivity."
+    ],
+    [
+      "Separate travel from sideways drift",
+      "Imagine a ruler through the center aligned with the requested movement and a second ruler crossing it at a right angle. The first tells you how far ahead or behind the center you landed. The second measures sideways displacement. A miss can have both components. The first shot map compares their sizes after checking whether the shot was a hit or a narrow edge miss.",
+      "For a horizontal movement to the right, picture a press three degrees beyond the center and one degree above it. The forward component clearly dominates. Now keep the three degrees and move the press up to one and a half degrees. The smaller component has reached half the larger one. At that boundary the map calls the error mixed. There is a meaningful sideways movement to investigate alongside the extra travel.",
+      "A press only half a degree beyond the center and three degrees above it is mostly sideways. Reducing horizontal travel by half a degree would still leave your shot well outside the circle. In this case try tracing a straighter line toward the intended destination. Review a similar movement to the left and see whether the upward displacement remains in the same part of the screen."
+    ],
+    [
+      "Find out when the extra travel happened",
+      "A single landing tells you where the press occurred. To see how it got there, enable a local path before starting the round and inspect the selected miss afterwards. Move to the first press and work backward in small steps. Look for the last recorded position inside the target before that press. If the line passes through the circle, check whether an actual sample also appears inside.",
+      "One possible sequence has a steady approach, a position inside the ring and then a press beyond it while the path is still moving outward. Try beginning to reduce speed slightly sooner. Another sequence reaches the far side, reverses direction and records the first press on the way back while still outside. In that case there was already an attempt to correct before the click. Start by reducing the initial excursion.",
+      "A third sequence might show no recorded position inside the circle at all. The path bends above the near edge and curves down beyond the far side. The final dot can still look like a simple overshoot. Pay attention to the approach angle first. A straighter initial movement could bring the path through the target without a major change in the total distance your hand moves."
+    ],
+    [
+      "Choose a cue for each drawing",
+      "For the first illustration, use the wide drill and choose a destination you have to travel toward deliberately. Keep your eyes near the target center as you move. Think about softening the last part of the movement while you still have room to finish. The goal is to place the first press inside the circle without waiting at the edge for a long time. Count new short landings as well as overshoots.",
+      "For the second illustration, use a close movement and let the crosshair reach the spot before pressing. Some players begin the finger action as soon as the arm starts moving. A short flick can finish just after that press and make a correction appear effortless. Look for a later first press that lands cleanly, then check whether you needed so much extra time that more targets expired.",
+      "For the third drawing, follow the line toward the destination with one smooth movement. Inspect the vertical position at the halfway point as well as the first press. If both are already high, experiment with the starting posture and path. If the approach is close to the line until the very end, watch what happens around the click. Keep any conclusion about your grip tentative until you can reproduce the pattern."
+    ],
+    [
+      "Use six familiar angles and six new ones",
+      "Select one representative miss after you have enough first presses for the map. The first six retries use the selected direction and distance. Use them to practice the cue you chose. The next six move the target to different directions around that original movement while preserving its distance and radius. You have to find the destination again even though the amount of travel is familiar.",
+      "Suppose you hit all six repeats and three of the new angles. Look for a tendency in the three misses before deciding that the cue failed. They may all lie on the side that requires moving your arm away from your body. In a fresh full round, pay particular attention to movements in that direction. A success on the rehearsed line alone tells you little about those neighboring positions.",
+      "If you hit five in both sets, compare how quickly you pressed and how many attempts expired. An extra pause before each new direction might be an acceptable learning step. Record it so you can try to shorten that pause later while holding accuracy steady. If nearly everything times out, return to a comfortable motion and check that the input is responding normally before interpreting the score."
+    ],
+    [
+      "Know when to revisit your setup",
+      "Gather examples from both directions on the same setting. Look for repeated travel beyond the far edge on short adjustments as well as broad turns. If the tendency only appears when your hand is nearly against the keyboard, recreate that movement from a more central position. If it disappears, changing the usable space may solve a problem that otherwise looks like excessive turn speed.",
+      "Compare the beginning and end of a practice session. A player who starts accurately and finishes with many long misses may be rushing to improve the score or gripping the mouse more tightly. Rest and repeat the original movement before changing a number. A different player might consistently pass the far edge from the first attempt onward and benefit from testing a small reduction under controlled conditions.",
+      "If you eventually compare two sensitivities, take the same directional question into both. Record how often you pass the far edge, how often you finish short and whether the time to press changes. A drop in overshoots accompanied by an equal rise in short landings may simply move the error to the other side. The most useful change gives you more first hits in the situations you actually set out to improve.",
+      "Finish by returning to a movement from a real practice routine. Try holding a doorway, shifting toward a second line and returning to the first one. Notice which direction needs a correction and whether the correction travels back or continues forward. That observation gives you a concrete reason to select one of the three examples when you come back to the guide.",
+      "Keep the starting position in your note, too. Returning to a doorway from the far side of the room calls for a different movement than looking back from the adjacent corner."
+    ]
+  ],
+  "zh": [
+    [
+      "先把图里的方向倒过来想一次",
+      "本页三张示意图的起点都在左边。试着把手指放到图的左侧，沿着箭头向圆心移动。先碰到的那条边叫近端，穿过圆心以后最后离开的那条边叫远端。越过第二条边才按下鼠标，可能就是我们常说的甩过头。还没碰到第一条边就按下，这一枪可能就差最后一点距离。",
+      "现在把手指移到右侧，从右向左滑。图上的点一个都没有动，近端和远端的位置却交换了。刚刚落在圆圈右边外侧的点，这时成了一次没有走够的首击。这样想就容易理解，为什么一群都落在圆心右边的点，里面可能既有越过也有不到位。每次从哪里开始移动，是解释这次落点必需的信息。",
+      "遇到斜向上的目标，想象把刚才那条线转到从起点指向圆心的方向，穿过目标以后继续延长一点。落在延长线附近，说明值得检查沿着目标方向是不是走得太远。离线很远的落点还需要考虑另一个方向上的偏差。回到真实的首击偏差图选择目标时，把原本应该移动的方向一起放在眼前。"
+    ],
+    [
+      "分清越过靶心和越过边缘",
+      "假设一个目标在起点正右方十度，半径一点七度。沿着经过圆心的水平线看，近端在八点三度，远端在十一点七度。如果在十一度按下，准星已经经过圆心，位置却还在圆圈里面。知道靶心后面仍然有一些容许空间，可以减少每次都想强行停在几何中心带来的紧张。",
+      "沿着同一条线走到十二点五五度再按下，落点在圆心前方二点五五度。除以半径，得到一个半半径。真正超过目标边缘的部分只有半个半径。分清距中心的误差和走出边缘的距离，能帮助你选一个合理的调整幅度。如果把碰到近端以后走过的距离全都减掉，下一次反而可能还没到目标就停住。",
+      "偏差图给刚刚擦过边缘的失误留了一条窄带。距中心大于一个半径，同时没有超过一点一倍半径，就会先归入边缘失误，再往外才考虑方向类别。用这个目标举例，离圆心一点八零度就落在这条窄带里。碰到几次这样的擦边，可以先看看动作能不能再稳定一点，暂时没有足够证据要求大幅修改灵敏度。"
+    ],
+    [
+      "把前后距离和侧向偏移分开",
+      "想象在圆心放两把尺。第一把顺着你应该移动的方向，读出相对圆心走过多少或者还差多少。第二把和第一把垂直，读出偏到旁边多远。一次失误可以同时在两把尺上留下读数。首击偏差图先判断命中和边缘失误，剩下的落点再比较这两个读数的绝对值。",
+      "向正右方移动时，假设你停在圆心右边三度、上方一度，沿目标方向的分量明显更大。现在保持向右三度，把向上距离增加到一点五度。较小的分量恰好达到较大分量的一半，在这个边界就会判为混合偏差。除了前面多走的距离，朝上偏出去的部分也值得一起检查。",
+      "另一个例子是沿目标方向只多走半度，向上却偏了三度。这次主要是侧偏。即使准确地把水平移动减少半度，落点依旧会在圆圈外面很远的地方。可以试着沿更直的路线接近目标。再看一次相近距离的向左移动，确认那段向上的偏移还会不会出现在屏幕同一侧。"
+    ],
+    [
+      "找出多走的距离发生在什么时候",
+      "单独一个落点说明按键那一刻准星的位置。想知道它是怎么到那里的，开始前开启本轮轨迹回看，结束后选中对应失误。先跳到首击，再把进度一点点往回拖。找找首击以前最后一个落在圆圈内的记录。如果只是两段之间的连线穿过圆圈，还要看有没有真实采样点也落在里面。",
+      "一种常见的观察顺序是，路径平稳接近，某个位置进入圆圈，随后继续向外移动，在远端以外才出现首击。下一次可以尝试提前一点减速。还有一种路径先到了更远的位置，接着已经开始往回拉，首击出现在返回途中，却仍然没有回到圆圈里。这时按下之前就已经在修正，先看看最初甩出去的幅度能不能减小。",
+      "第三种情况可能从头到尾都没有采到圆圈内的位置。路径从近端上方绕过去，到远端以外才逐渐往下弯。只看最后的亮点，仍然可能很像一次简单的越过。先把注意力放在进入目标的角度上。让开始的一段移动更直，即使手走过的总距离没有明显改变，也可能更容易穿过目标。"
+    ],
+    [
+      "给三张图分别选一个动作提示",
+      "第一张图可以配合远距练习，选一个确实需要主动移动一段距离才能到达的位置。眼睛继续看着圆心，最后一段还有余量时就放缓速度。目标是在圆圈内完成首击，同时避免在边缘停着等很久。除了记录越过有没有减少，也要数新出现的不到位，免得把原来的问题换到另一边。",
+      "第二张图用近距练习，让准星先到准备点击的地方。有些玩家手臂刚开始移动，手指也已经准备按下。短距离甩枪可能刚好在按下后才完成，于是补枪显得特别简单。检查稍晚一点的首击能否干净地落在里面，再看多花的时间有没有让更多目标走到超时。",
+      "第三张图重点跟着通往目标的线做一次平稳移动。除了查看首击，也看一眼走到一半时的高度。如果两个位置都已经偏高，可以试着调整起始姿势和移动路线。如果一直到最后一小段还贴着目标方向，就仔细观察点击前后发生了什么。等同样现象可以多次重现，再考虑它是否和握鼠动作有关。"
+    ],
+    [
+      "六次熟悉方向以后再看六个新方向",
+      "首击数量足够以后，选一个能代表问题的失误。前六次复练使用刚才选中的方向和距离，用来试你选好的动作提示。后六次会在原方向附近换不同的角度，同时保留移动距离和目标半径。虽然手要走多远已经熟悉，眼睛仍然得重新找到新的终点，才能判断这个动作能不能用到旁边的位置。",
+      "假设原来的六次全部打中，换方向以后只中了三次。先看没中的三次有没有共同点，再决定要不要放弃这个提示。它们可能都需要让手臂朝远离身体的一侧移动。重新回到完整练习时，多留意这个方向的目标。原来那条已经练熟的线，即使每次都成功，也只能提供有限的旁边方向的信息。",
+      "如果两组都命中五次，再比较按下的时间和超时个数。新方向每次都要多等一会儿，作为学习过程中的一个步骤也可以接受。把多出来的等待记下来，以后尝试在保住命中数的同时慢慢缩短。如果大部分机会都在超时，先恢复舒服的移动节奏，确认输入响应正常以后再解释分数。"
+    ],
+    [
+      "什么时候值得回头检查设置",
+      "在同一档下收集左右两个方向的例子。看看短距离微调和大幅转身时，是否都反复越过远端。如果每次出问题的时候手都快要碰到键盘，把起点移回中间再做同一个动作。现象随之消失的话，调整可用的桌面空间就可能解决一个看起来很像转向太快的问题。",
+      "把练习刚开始和快结束时放在一起看。开始很准，结束时出现很多越过，可能是后面想提高分数开始抢速度，也可能是握鼠越来越紧。先休息一下再重复原动作。另一位玩家也许从刚开始的几次就一直越过远端，这种情况下可以考虑在其他条件相同的环境里试一档稍低的数值。",
+      "最后真要比较两档灵敏度，就把相同的方向问题带到两边。分别记录越过远端多少次、提前停住多少次，以及按下所用的时间有没有明显变化。越过减少的数量刚好被新增的不到位抵消，可能只是误差换了一侧。最有用的改变应该能在你最初希望改善的场景里，让更多第一枪直接命中。",
+      "收尾时回到平时真正会做的动作。试着架住一个门口，转向第二条防线，然后重新回到第一条线。留意哪个方向需要补枪，补枪时是继续往前还是向后拉。把起点也写进记录，从房间另一边转回门口和从旁边拐角转回来，需要完成的移动并不相同。下次再打开这三张图，你就知道该从哪个例子开始看。"
+    ]
+  ]
+}

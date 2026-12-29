@@ -1,0 +1,94 @@
+{
+  "en": [
+    [
+      "Identify which instrument produced the number",
+      "A percentage on this site can describe several different observations. Before comparing two results, write down the page and task that produced each one. The sensitivity comparison presents successive circles and counts accepted presses. The tracking check samples overlap while a circle moves. The first shot practice keeps the first press associated with a particular target even when a later press earns the hit. Those records answer different questions about the same hand movement.",
+      "The calculations below describe the field used in the six checks and sensitivity comparison. Other practice modes have their own timing and scoring rules. A drill score out of a hundred is especially easy to mistake for a raw hit percentage. Look for the underlying hit count, attempt count or time on target before treating two equal numbers as equivalent. Keep the mode name in a screenshot or training note.",
+      "You can audit a result with three facts. What action made a measurement eligible, what ended the observation, and what is in the denominator? For a static click round the denominator is accepted attempts. For a moving target it is sampled time. For a reported pace it is the scheduled length of the round in minutes. Making that distinction at the start prevents most misleading comparisons."
+    ],
+    [
+      "From mouse movement to a hit",
+      "The comparison field has a logical width of 960 units and a height of 440. A centered start is at horizontal position 480 and vertical position 220. The drawing can fit into a narrower display without changing those logical coordinates. A measurement made with a ruler against a screenshot therefore cannot be interpreted directly as the distance the mouse traveled across your desk.",
+      "During pointer capture, a relative horizontal movement is multiplied by the sensitivity for that stage and by a scale factor of 0.3. For example, a movement event reporting ten horizontal units at sensitivity 1.20 moves the logical cross by 3.6 units if there is room. At sensitivity 1.00 the same reported input moves it by three. The vertical component is processed in the same way. The field limits the position at its edges.",
+      "This is a model of relative movement. The browser reports the input it receives and the test cannot infer every step between the physical sensor and that event. A hardware profile, an operating system setting or the input path may change what arrives. This is why a measured turn on a practice map is useful when the question concerns physical distance. The comparison field is designed to vary one numerical gain while the rest of the setup stays fixed.",
+      "Hit testing uses the distance between the cross and the center of the active circle. In a precision round the radius is eighteen logical units. A press twelve units to the right and nine units below the center is fifteen units away and lands inside. A press fifteen units right and fifteen down is a little over twenty one units away. Both individual offsets are smaller than eighteen, yet their combined distance puts the press outside the circle."
+    ],
+    [
+      "Which presses count",
+      "An attempt requires an active round and the primary mouse button. The check reads the down event. Holding the button does not create another attempt each time the screen draws. A secondary button press is ignored. In a timed cue exercise the target also has to be ready. A press that arrives before the delay ends is excluded rather than recorded as a missed target.",
+      "In ordinary precision work the next movement begins at the logical center after an accepted press. A miss advances the target just as a hit does. The switching task deliberately retains the cross at the last position. Two players given the same switching destinations can therefore travel different distances after their first press. Each player's prior endpoint contributes to the next movement.",
+      "The order of the circles in the comparison is reproducible for a given stage seed and attempt index. The two settings within a block see matching destinations for corresponding attempts. If one player makes twenty attempts in one round and thirty in another, only the first twenty positions have counterparts in both. Equal duration keeps the speed calculation meaningful but does not force the same number of movements."
+    ],
+    [
+      "Recalculate accuracy, pace and delay",
+      "For a completed click round, divide successful presses by accepted attempts and multiply by one hundred. A player with twenty two hits from twenty eight attempts has about 78.57 percent accuracy. A display rounded to one decimal place shows 78.6 percent. When checking a small difference between two rows, keep the counts and do the subtraction before rounding the result.",
+      "Hits per minute divide the successful hits by the length of the round expressed in minutes. Twenty two hits in fifteen seconds become eighty eight hits per minute. The same number in twenty seconds becomes sixty six. The calculation describes the pace of the recorded interval. It makes no prediction that a player could maintain that performance for several minutes without rest.",
+      "Delay accumulates the interval from each target becoming ready until the accepted press. The mean includes misses. Imagine three presses with delays of three hundred, five hundred and seven hundred milliseconds, where only the middle one misses. Their mean is five hundred milliseconds. Dividing the sum only by the two hits would incorrectly produce seven hundred and fifty. This three press example explains the arithmetic and is too short to qualify as a comparison.",
+      "The waiting period in the timing exercise is excluded from that target's delay. The scheduled round still ends at its original limit. There is also a difference between a target becoming logically ready and the next frame making it visible. Display updates, movement, deciding to press and delivering the button event all contribute to what you observe. The number cannot isolate the delay of a particular mouse or the speed of a player's nervous system."
+    ],
+    [
+      "Time on target uses a clock",
+      "The moving circle follows a changing path. At each update the field checks whether the cross is within its radius and accumulates elapsed time. If the measured time totals 19,800 milliseconds and the on target portion totals 12,870 milliseconds, the ratio is 65 percent. No clicking is needed. Press counters from other tasks do not belong in this calculation.",
+      "A time based measure gives a longer interval more weight than a shorter one. Consider two intervals, one ten milliseconds long and one thirty. If only the latter is on target, three quarters of the sampled time is on target even though only one of the two checks succeeded. Counting successful frames and dividing by all frames would give one half. The distinction matters whenever frames arrive unevenly.",
+      "The sampler cannot reconstruct every intermediate position between updates. A brief departure and return might occur between two samples. The test discards an active round after a frame gap over a quarter of a second rather than letting a long frozen image dominate the result. Smaller fluctuations can still affect the reading. If the display feels uneven, repeat under steadier conditions before interpreting a small change."
+    ],
+    [
+      "What a directional miss means",
+      "Precision coaching separates the part of an error that points along the intended movement from the part that points to the side. Imagine drawing an arrow from the starting center to the target. Extend a line through that arrow. Drop the click onto the line and measure how far the projected point lies beyond or before the target center. A projection beyond the far radius counts as long. A projection before the near radius counts as short.",
+      "For a target directly to the right, a press twenty units beyond its center is long when the radius is eighteen. A press only ten units beyond the center but twenty five units above it is a miss too. Its forward component is still within the radius, so the directional summary leaves it in the other group. Rotating the target rotates this reference line. A movement that looks leftward on the display can be long when the intended target is to the left.",
+      "These categories describe endpoints. They cannot show whether the cross passed through the center before the press or whether the player corrected after the press. A recorded flick path can help with that separate question. Do not attach a hardware explanation to a directional category without testing a change in conditions."
+    ],
+    [
+      "Know when to set a measurement aside",
+      "An unfinished round, loss of mouse capture, a hidden tab, missing movement or absent input can prevent a usable result. Return to the exercise and repeat the affected interval. For the click comparison, nineteen accepted presses remain a short sample even if every press hits. Twenty clears the count requirement but does not guarantee a reliable long term preference. The threshold prevents a handful of perfect clicks from deciding a closer comparison.",
+      "The decision rule compares an accuracy difference in percentage points and the direction of the change in pace. A move from seventy to seventy three percent clears the three point boundary. If hits per minute fall, the result is still a tradeoff. When a value looks promising, repeat the task after a break and check a different target sequence. Preserve both rows, especially when they disagree.",
+      "For a useful personal record, note the drill, settings, duration, counts, input mode and anything that disrupted the run. Keep physical measurements in centimeters separate from logical target positions and from angular errors in a flick drill. If you can reproduce the conditions and recalculate the central numbers, you have a comparison you can use even after the details of the session have faded."
+    ]
+  ],
+  "zh": [
+    [
+      "先确认这个数字来自哪一种练习",
+      "在这个网站上，几个看起来相同的百分比可能描述完全不同的动作。灵敏度比较把圆靶依次摆出来，统计被接受的点击。跟枪检测观察圆靶移动时，准星停留在靶内的时间。首击练习则会保留每个目标对应的第一次按键，即使后来补枪打中了，第一枪也不会因此变成命中。拿到两份成绩，先写下各自来自哪个页面、哪一个项目。",
+      "下面的计算适用于六项检测和灵敏度对照使用的练习区。其他训练模式有各自的时间和评分规则。特别容易混淆的是满分一百的训练评分和按命中次数算出来的百分比。两者显示相同数字时，先回到明细里找命中次数、总尝试次数或在靶时间。截图和笔记里最好把项目名称一并保留下来。",
+      "复核结果时可以先问三个问题。什么动作开始计入测量，什么情况让这一段结束，计算时用什么做分母？静态圆靶的准确率以接受的尝试次数为分母，移动圆靶使用采样时间，命中速度则使用按分钟计算的整段时长。先弄清这些区别，再比较同一种指标，通常就能避免很多误解。"
+    ],
+    [
+      "从鼠标移动到判定命中",
+      "对照练习区内部按照宽 960、高 440 的逻辑尺寸绘制。起点在中心时，水平位置是 480，垂直位置是 220。网页可以把这块区域缩小，放进较窄的窗口，内部坐标仍然沿用同样的尺度。所以拿尺子量屏幕截图上的移动距离，不能直接当成鼠标在桌面上滑过的实际距离。",
+      "浏览器锁定鼠标后，练习区接收相对移动量。以水平方向为例，网页将收到的移动量乘以本轮灵敏度，再乘以比例系数 0.3。假设一次事件报告向右移动十个单位，灵敏度为 1.20，在还没碰到边界的情况下，白色准星向右移动 3.6 个逻辑单位。同样的输入换成灵敏度 1.00，准星移动三个单位。垂直方向也按相同办法计算，到达边界后会限制在区域内。",
+      "这种计算适合在保持环境不变的情况下，比较两档相对移动幅度。网页只能看到浏览器收到的输入，无法从一次事件中反推鼠标传感器到浏览器之间的所有处理。硬件配置、系统设置和输入方式都有可能影响实际到达网页的数值。如果要回答手腕移动多少厘米才能转一圈，还需要回练习地图做物理测量。",
+      "命中判定看的是准星到圆心的直线距离。精度练习里的圆靶半径是十八个逻辑单位。假设点击落在圆心右侧十二、下方九的位置，直线距离是十五，落点在圆内。另一次向右十五、向下十五，两个方向单独看都没有超过十八，但合起来的直线距离已经超过二十一，这一枪就会判为未命中。"
+    ],
+    [
+      "哪些按键会进入统计",
+      "一次有效尝试需要练习正在运行，并且按下鼠标主键。网页读取按下的时刻。一直按着不放，不会在每次画面更新时都增加一次尝试。点击其他按键也不会增加计数。时机练习还要求目标已经准备好，在等待结束之前按下鼠标，既不会多算一次有效点击，也不会多算一次空枪。",
+      "普通的精度练习每接受一次点击，就把准星放回逻辑中心。命中和失误都会推进下一道题。切靶练习则故意留下刚才的准星位置。两名玩家即使拿到相同的切靶目标顺序，第一枪之后实际需要移动的距离也可能不同。上一枪停在哪里，会改变下一枪的出发点。",
+      "对照练习中，目标的位置由这组题目的起始参数和当前尝试序号决定。同一组的两档灵敏度，在对应序号上会看到相同的位置。假设一档只完成二十次，另一档完成三十次，真正能按顺序一一对上的只有前二十次。相同的时间限制方便比较命中速度，并不保证两个档位都做了完全相同数量的动作。"
+    ],
+    [
+      "复算准确率、命中速度和平均用时",
+      "把成功命中的次数除以被接受的尝试次数，再乘一百，就得到以百分数表示的准确率。二十八次尝试命中二十二次，约为百分之七十八点五七。页面保留一位小数时，显示为百分之七十八点六。判断两个结果是否接近门槛时，最好从整数次数开始算，做完减法以后再取舍小数。",
+      "每分钟命中数用实际命中次数除以按分钟表示的轮次长度。十五秒命中二十二次，折合每分钟八十八次。二十秒内同样命中二十二次，折合每分钟六十六次。这里是在统一时间单位，方便看刚才那一段的节奏。不能据此推断玩家连续练几分钟也能一直保持完全相同的速度。",
+      "平均用时会累加每个目标从可以点击到实际按下主键之间的时间，打偏的尝试也会进入计算。假设三次按键分别用时三百、五百和七百毫秒，中间一次没有打中。总计一千五百毫秒，除以三次尝试，平均五百毫秒。如果只除以两次命中，就会错误地得到七百五十毫秒。这里用三次点击说明算法，这样的样本还不够用于正式对照。",
+      "时机项目会把程序安排的等待排除在单个目标的用时之外，但整段练习仍然按原定时间结束。目标在程序里已经可用，到下一帧真正显示出来之间也可能有时间差。显示更新、手部移动、判断是否按下和按键事件传递都会影响最后的数字。只看这一项无法测出特定鼠标的硬件延迟，也不能单独衡量人的神经反应速度。"
+    ],
+    [
+      "跟枪按经过的时间计算",
+      "移动圆靶沿不断变化的路径运动。每次更新时，练习区判断准星有没有落在圆内，并累加刚刚经过的时间。例如，实际采样共一万九千八百毫秒，其中一万二千八百七十毫秒在目标范围内，得到的在靶比例就是百分之六十五。整个过程无需点击，其他项目的点击次数在这里没有对应意义。",
+      "不同长度的采样间隔对最终比例的影响并不相同。假设有两段间隔，一段十毫秒，另一段三十毫秒，只有后一段处于靶内。按经过的时间计算，四十毫秒中有三十毫秒在靶，比例为四分之三。如果只数成功的画面帧，一共两次检查成功一次，得到的却是二分之一。每帧到达时间不均匀时，这种区别尤其重要。",
+      "采样无法完整还原两次更新之间的所有移动。非常短的离开和返回可能都发生在相邻两帧之间。如果练习中出现超过四分之一秒的画面间隔，程序会放弃当前一轮，避免一次长时间停顿对结果产生过大影响。较小的波动仍可能影响读数。感到画面明显不连贯时，先在更稳定的条件下复测。"
+    ],
+    [
+      "方向提示怎样区分越过、不到位和其他失误",
+      "精度练习会把误差分成沿移动方向的部分和朝侧面偏离的部分。可以想象从起点向圆心画一支箭头，再沿着箭头把直线向两端延长。从点击位置向这条直线作垂线，观察垂足比圆心多走或少走了多少。超过远端半径算越过，停在近端半径之前算不到位。",
+      "举一个目标在正右侧的例子。半径是十八，落点比圆心向右多走二十，属于越过。如果只向右多走十，却向上偏了二十五，同样没有命中，但是向前多出的距离还在半径以内，所以方向汇总会放进其他失误。目标换到左边以后，参照方向也跟着转过去。屏幕上向左偏的落点也可能是越过。",
+      "这些类别只能说明按下时准星落在哪里。它们不能证明按下之前有没有穿过圆心，也看不出后面有没有补枪。想回答这两个问题，可以在支持轨迹记录的甩枪练习里回看移动过程。在没有做过对照之前，不宜直接把某个方向的失误归因于设备。"
+    ],
+    [
+      "判断一组读数能否继续使用",
+      "轮次未结束、鼠标锁定解除、标签页进入后台、没有移动或没有有效输入，都可能让这一段无法使用。回到练习区重做受影响的那一轮。点击项目即使十九次全中，仍然缺少一次尝试。二十次只是满足比较的最低数量，不代表已经找到了长期最适合自己的数值。",
+      "比较时看准确率相差多少个百分点，同时看命中速度往哪个方向变化。从百分之七十到百分之七十三，刚好达到三个点的边界。如果每分钟命中数同时下降，仍然要考虑速度和准确率之间的取舍。有希望的结果可以在休息以后换一组目标再检查，尤其要保留两次结论不一致的记录。",
+      "想让以后还能读懂今天的数据，记下项目、设置、时长、命中和尝试次数、输入方式以及中断情况。实际测量的厘米数、页面内部的逻辑坐标和甩枪练习中的角度误差分别保存。过一段时间后，即使不记得当时的手感，也能根据这些记录恢复条件并复算主要结果。"
+    ]
+  ]
+}

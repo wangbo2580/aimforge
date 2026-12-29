@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compare,consistentChoice,plan,target,validSettings, type Stage} from '../src/lib/aim-check.ts';
+import {replaceRound,sufficient,compare,consistentChoice,plan,target,validSettings, type Stage} from '../src/lib/aim-check.ts';
 
 const score=(s:Stage,hits:number,attempts=25)=>({...s,time:390,attempts,hits,accuracy:100*hits/attempts,pace:60*hits/s.seconds});
 test('fair pair with a blinded order, unchanged original and repeatable target list',()=>{
@@ -31,4 +31,27 @@ test('assessment covers six distinct checks, bounded targets and rejects bad inp
  }
  assert.equal(validSettings(800,1.2),true);
  for(const n of [0,-1,NaN,Infinity]) assert.equal(validSettings(n,1.2)||validSettings(800,n),false);
+});
+test('repair a short sample, keep the blind order and reject substitutions',()=>{
+ const [base,other]=plan(1.2,'trial',5,()=>.8);
+ const pair=[score(base,15,20),score(other,12,19)];
+ assert.ok(!sufficient(pair[1]));
+ const fixed=replaceRound(pair,1,score(other,16,20));
+ assert.equal(fixed[0],pair[0]);
+ assert.equal(fixed[1].attempts,20);
+ assert.ok(fixed.every(sufficient));
+ assert.equal(replaceRound(fixed,0,score(base,20,20)),fixed);
+ for(const changed of [{seconds:30},{seed:1},{sens:2},{task:'tracking' as const}]){
+   assert.equal(replaceRound(pair,1,score({...other,...changed},16,20)),pair);
+ }
+ assert.equal(sufficient(score({...other,task:'tracking'},0,500)),true);
+});
+
+import {challengeFromHash,challengeHash,challengeStage} from '../src/lib/aim-check.ts';
+test('public challenge has a strict version, task only and reproducible positions',()=>{
+  assert.equal(challengeFromHash('#drill-v2-wide'),null);
+  assert.equal(challengeFromHash('#drill-v1-wide?email=x'),null);
+  assert.equal(challengeFromHash('#drill-v1-constructor'),null);
+  assert.equal(challengeFromHash(challengeHash('wide')),'wide');
+  assert.deepEqual(challengeStage('wide',1.2),{task:'wide',sens:1.2,seed:47,seconds:30});
 });

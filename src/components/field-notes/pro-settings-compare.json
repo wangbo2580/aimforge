@@ -1,0 +1,93 @@
+{
+  "en": [
+    [
+      "Pick a reason to open a player profile",
+      "A saved player configuration gives you a concrete reference for a movement you want to explore. Maybe you admire how someone clears several close angles without lifting the mouse. Perhaps you want to understand why a player can use a large number in the console and still appear to move a long way across the desk. Choose one question like that before picking a name from the selector.",
+      "Read the two numbers beside the name together. The first describes the mouse setting stored with the profile. The second describes the game sensitivity saved with it. Your own DPI stays in the input above. The tool takes the pair from the selected row and asks which single game value would give your mouse the same modeled horizontal turn for a given movement. Your starting game value provides a reference for the change.",
+      "Keep the profile link handy when discussing a setup with teammates. A player can try different devices or publish a new configuration. Two people looking at different snapshots can both quote the numbers they saw and still disagree about what to copy. Send the pair you actually compared along with its context. A name alone cannot identify a particular version of a setup."
+    ],
+    [
+      "Check how much you know about the snapshot",
+      "Look for the date and source under the selector. If there is a source, check what it actually shows. A photograph of a mouse can help identify a device while telling you very little about the active DPI. A screenshot of the game console can support a sensitivity value while leaving the device setting unknown. For an exact comparison you need both numbers to describe the same setup.",
+      "A date beside a record may describe an update to the saved information. It cannot tell you how long the player kept the setting or what they used in a particular tournament. Where a source or date is missing, keep the example as a historical reference. Avoid attaching a match, current team or performance claim to it. You can still check the arithmetic and try the distance yourself.",
+      "Suppose one record shows four hundred DPI and a value of two while another shows eight hundred and one. The second sensitivity looks half as large. Both pairs give eight hundred effective DPI. Before treating the second snapshot as a dramatic change in style, translate both to your own mouse. If the results coincide, you have no difference in modeled horizontal sensitivity to investigate between those two snapshots."
+    ],
+    [
+      "Translate a pair without touching your mouse software",
+      "Take an illustrative profile using four hundred DPI and 2.10 sensitivity. Multiplying gives 840 effective DPI. On a mouse set to eight hundred, divide 840 by eight hundred and you get 1.05. On a mouse set to sixteen hundred, the corresponding value is 0.525. The player row stays the same while the number you would type changes with your own active DPI.",
+      "Copying the raw 2.10 to a mouse running at sixteen hundred would produce 3360 effective DPI. That is four times the reference product. A movement that used to turn through a quarter circle would now cover a full circle under the same horizontal model. If a copied setup feels impossibly fast, reconstruct the two products on paper before changing anything else.",
+      "Now suppose you type 1.20 as your current sensitivity at eight hundred DPI. The current product is 960 and the reference product is 840. Your matching value of 1.05 represents a decrease of 12.5 percent. Change only the current sensitivity box to 1.00 and the same reference becomes a five percent increase. This is a useful check that you are reading the direction relative to your own starting point."
+    ],
+    [
+      "Read the percentage and the distance together",
+      "The percentage describes how much the game sensitivity would change at your DPI. The distance cards work in the opposite direction. In the previous example the current turn takes about 43.30 centimeters. The matched turn takes about 49.48 centimeters. A reduction of one eighth in sensitivity makes the hand travel roughly one seventh farther. These percentages have different denominators and should not be expected to cancel.",
+      "You can translate the difference into a movement you recognize. Half a turn takes about 21.65 centimeters on the original and 24.74 on the matched setting. If your hand usually has twenty three centimeters of free space toward the keyboard, that half turn now calls for a different starting position or a lift. Ask whether you can comfortably make that adjustment while keeping the next angle available.",
+      "For a small correction the same pair looks quite different. A tenth of a full turn costs about 4.33 centimeters on the original and 4.95 on the reference. The difference is a little over six millimeters. Try marking that extra length next to your normal mouse position. You may discover that the small movement you hoped to improve feels barely different while a wide turn has become inconvenient."
+    ],
+    [
+      "Isolate the part of a setup that interests you",
+      "A profile can include a crosshair, display choices and a viewmodel alongside sensitivity. Resist importing the entire collection into a single experiment. A thinner crosshair can make a distant mark easier to see. A different display shape can change how fast motion appears. If you switch those at the same time as the turn distance, a better result will be hard to explain later.",
+      "Imagine trying to make the first rifle shot after clearing a doorway more reliable. Keep the crosshair and screen layout familiar. Choose two nearby positions at roughly the same height. Begin with the crosshair on the first, move to the second and take one deliberate shot. Record where the crosshair is when you press. Do several returns in the opposite direction before trying the reference setup under the same conditions.",
+      "For a scoped question, keep a separate note of the scope and zoom settings you start with. This comparison translates ordinary horizontal sensitivity. It cannot establish that two magnified views will feel identical. Return to your usual scoped practice and check the actual movement at the magnification you use. Avoid adjusting a zoom multiplier to compensate for a mistake in the initial DPI conversion."
+    ],
+    [
+      "Decide whether the comparison is worth running",
+      "When the cards agree, the page can tell you to keep the current setting. A tiny difference in the displayed decimals is rarely a useful reason to start a separate trial. If the mouse still feels different from the setup you remember, check the active device profile, available arm space and surface. Two identical products leave those physical questions open.",
+      "If the page asks you to check the inputs, make sure the mouse DPI is a whole number between 100 and 32000. Both the original and computed sensitivities need to be between 0.05 and 20. A reference product of 800 divided by 32000 would give 0.025, below the tool's accepted range. Changing your description of the mouse just to clear the warning would invalidate the comparison.",
+      "When a distinct candidate is available, use the link to carry the pair into the blind comparison in the same tab. Check that the starting values describe the setup you meant to test. Browser storage restrictions or a long pause can interrupt the handoff. Keep a note of the original and translated numbers so you can return to the selected row and start the comparison again if necessary."
+    ],
+    [
+      "Build a personal record you can defend",
+      "Plan a short sequence of checks before seeing a score. For a player who usually holds narrow angles, the first check might be a small correction after a pause. The second could be turning toward a teammate's call and coming back to the original line. Choose a final movement you expect to become harder on the reference setting. Looking for a disadvantage helps you decide whether a gain is worth keeping.",
+      "Use the same warmup and starting position on a later visit. Imagine a first session where the translated setting gives two extra hits on small stops but costs a reset on nearly every wide return. In a second session the extra hits disappear while the resets remain. A sensible record would keep the original setting and point the next practice toward small stops. The player's reputation adds no missing evidence to that decision.",
+      "If you do keep a change, record the selected name, the saved DPI and sensitivity, the date you tried it, your own DPI and the resulting game command. Add the original command beside it. A future update to the saved profile can then be evaluated as a fresh comparison without losing the exact numbers that worked on your desk.",
+      "Finally, describe the result in terms another player can test. Saying that a particular distance let you finish two successive turns without lifting gives a teammate a movement to try. Saying that everyone should use a famous player's sensitivity leaves out the mouse, the available space and the task. A good comparison ends with a decision you can reproduce even if the profile disappears tomorrow.",
+      "When sharing your record, include one failed attempt too. For example, writing that the first sweep began with the mouse touching the keyboard explains why you repeated that movement. Someone reviewing only the final scores might otherwise assume that the successful attempt started from the same position as every earlier one."
+    ]
+  ],
+  "zh": [
+    [
+      "先说清楚为什么要选这位选手",
+      "打开职业选手配置时，可以先想一想自己究竟对哪个动作感兴趣。也许你看到一位选手连续清理几个相邻角度，鼠标一直没有抬起。也许你发现有人在控制台输入的灵敏度数字很大，手却仍然要在桌面上走很远。带着一个具体问题去选名字，等会儿看到换算结果时才知道应该检查哪一段动作。",
+      "把名字后面的两个数字放在一起读。前一个是这份资料记录的鼠标档位，后一个是对应的游戏灵敏度。上方输入框继续填写你自己的鼠标档位。工具会拿选手那一对数字计算，如果让你的鼠标移动相同距离，想在水平转向模型里得到相同角度，游戏里需要输入多少。你现在使用的灵敏度则用来计算这次变化的方向和幅度。",
+      "和队友讨论时保留这条配置对应的个人页链接。选手可能换设备，也可能公开过几个时期的设置。两个人看的是不同版本，即使各自都准确记住了数字，最后也可能说不清该用哪个值。把本次实际拿来比较的两个数字和记录背景一起告诉对方，单凭名字很难锁定一套具体配置。"
+    ],
+    [
+      "判断存档可以支持什么结论",
+      "先看选择框下面有没有日期和来源。如果有来源，打开以后检查里面究竟展示了什么。一张鼠标照片也许可以帮助识别设备型号，却很难看出当时启用的档位。一张游戏控制台截图可能清楚显示灵敏度，却没有同时给出鼠标配置。想做严格的比较，两个数字还需要属于同一套设备和同一段使用时期。",
+      "资料旁边的日期有时只表示这条记录何时更新。它不能告诉你这位选手用了多久，也不能直接推断某场比赛里用的就是这一套。缺少来源或日期的记录可以作为历史例子来复算。先把比赛表现、当前队伍和具体使用时间留作未知，仍然可以检查这组数值对应的移动距离是否适合自己的桌面。",
+      "例如一份记录写着四百档和二，另一份写着八百档和一。后者的游戏数字看上去只有一半，两份的有效灵敏度却都是八百。先把它们换算到自己手上的鼠标，再判断有没有必要研究一次所谓的大幅改变。如果两份算出来完全一致，至少在这个水平转向模型里，你没有找到两个可以互相比较的不同距离。"
+    ],
+    [
+      "保留自己的鼠标档位完成换算",
+      "拿一组假设的数字练习。选手使用四百档，游戏灵敏度为二点一，相乘得到八百四十。你平时用八百档，就把八百四十除以八百，得到一点零五。你的鼠标若用一千六百档，对应的设置会变成零点五二五。选手那一行始终没有变，需要在你电脑上输入的数字却随着实际启用的档位变化。",
+      "如果直接把二点一抄到一千六百档的鼠标上，有效灵敏度就变成三千三百六十，达到参照值的四倍。同样一段移动在原配置下转过四分之一圈，照抄后可能直接转完一整圈。遇到刚换上去就觉得快得无法控制的情况，先把两边的乘积分别写下来，通常比立刻修改好几个游戏参数更容易找到原因。",
+      "继续用八百档，输入你原来的一点二。当前有效灵敏度为九百六十，参照值为八百四十，换算结果一点零五相当于减少百分之十二点五。现在只把自己的游戏灵敏度改成一，同一个参照值就变成增加百分之五。这个小实验可以用来确认页面上的加减号究竟是以哪一个数字为起点。"
+    ],
+    [
+      "把变化百分比和实际移动距离一起看",
+      "页面上的百分比描述在自己的鼠标档位下，游戏灵敏度会发生多大变化。转一圈需要的距离朝另一个方向变化。前面的例子里，当前转一圈大约需要四十三点三零厘米，换算后大约需要四十九点四八厘米。灵敏度减少八分之一，手要多走大约七分之一。两边计算时用的分母不同，看到百分比大小不一样很正常。",
+      "把这段差别换成熟悉的动作。转半圈原来约需二十一点六五厘米，换算后约需二十四点七四厘米。如果你的手朝键盘方向通常只有二十三厘米可用，换完以后可能需要改变起点，或者中途抬起一次鼠标。试着想想完成这次调整以后，手还能不能立刻向下一个角度移动。",
+      "对于幅度较小的修正，同一对设置给人的感觉可能完全不同。转十分之一圈原来约需四点三三厘米，换算后约需四点九五厘米，相差六毫米多一点。可以在平常握鼠的位置旁边标出多出来的长度。有时你想改善的小幅移动几乎感觉不到差别，反倒是偶尔一次的大转身明显变得吃力。"
+    ],
+    [
+      "把真正关心的部分单独拿出来试",
+      "职业资料中可能还列着准星、显示设置和持枪视角。先保留自己熟悉的其他部分。更细的准星可能让远处标记更容易看清，画面比例的变化也会影响你观察物体移动的感觉。如果几样东西和转身距离一起换，即使分数真的提高，过一阵子也很难知道究竟是哪一处变化起了作用。",
+      "假设你想提高步枪清门口时第一枪的稳定性。保持原来的准星和画面，在差不多的高度选两个相隔不远的位置。先把准星放在第一个位置，再移向第二个，只打一发有准备的枪。记下按下鼠标那一刻准星在哪里。反方向也做几次，然后再用换算出来的设置，在相同起点下检查同一个动作。",
+      "如果你关心开镜后的跟随感，另外记下原来的开镜设置和放大条件。这里比较的是普通水平转动，无法单独说明两种放大画面里的移动感一定相同。回到你熟悉的开镜练习，用自己实际会使用的放大条件检查。先确认基础档位换算正确，再考虑是否需要单独检查开镜倍率。"
+    ],
+    [
+      "判断是否值得带入比较",
+      "两张卡片一致时，页面会提示可以保留当前值。显示末尾一点点小数差异通常很难形成值得研究的两档。如果你仍然觉得和记忆中的手感差很多，检查实际启用的鼠标配置、手臂活动空间和鼠标垫表面。有效灵敏度相同，仍然允许这些物理条件存在很大差别。",
+      "页面提醒检查输入时，确认档位是一百到三万二千之间的整数。原始灵敏度和换算出来的灵敏度都要落在零点零五到二十之间。举例来说，用八百除以三万二千会得到零点零二五，低于这里接受的下限。为了消除提示而填一个自己根本没有使用的鼠标档位，会让后面的比较失去依据。",
+      "得到一个有差别的候选以后，在同一个标签页里通过入口进入盲测，确认准备使用的两档确实是刚才算出的结果。浏览器限制临时存储或者中途离开太久，都可能影响参数传递。自己留一份原始数字和换算数字，必要时可以回到同一条记录重新选择，再从比较入口进入。"
+    ],
+    [
+      "留下一份以后能自己解释的记录",
+      "在看到得分以前，先决定接下来要检查的几个动作。平时常架窄角的玩家可以先做停顿后的小修正，再练转向队友报点的位置接着转回原来的防线。最后专门找一个你预计换成参照值后会变难的动作。主动寻找缺点，才容易判断一处改善是否值得付出另一处代价。",
+      "隔一段时间再来，尽量保持相同热身和起点。假设第一次换算档在小幅停枪时多中两枪，每次大角度转回来却几乎都要抬鼠。第二次多中的两枪消失了，抬鼠问题还在。这样的记录更支持保留原值，把下一次练习放在小幅停枪上。选手名气无法补上你自己两次观察之间的差距。",
+      "如果最后保留了改动，记下选手名字、存档中的档位和灵敏度、自己试用的日期、自己的档位和最终游戏命令。把恢复原值的命令写在旁边。以后选手资料更新了，你仍然可以单独比较新记录，也能准确找回曾经在自己桌面上使用过的那一组数值。",
+      "和别人分享时，用对方能亲手尝试的动作描述结果。比如某段移动距离让你连续完成两次转身而不用抬鼠，队友知道下一步可以试什么。再加上一条失败记录，例如第一次出发时鼠标已经靠住键盘，所以重新摆好了位置才再做。这样即使将来个人页改变，别人仍然能理解你做决定时看到了什么。"
+    ]
+  ]
+}

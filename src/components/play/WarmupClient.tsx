@@ -281,7 +281,9 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
           sensitivityProfile: completedProfile,
         })
       );
+      trackEvent('last_step_done', { routine_id: routine.id, flow_version: 4 });
       trackEvent('warmup_complete', {
+        flow_version: 4,
         routine_id: routine.id,
         avg_accuracy: Number(currentSummary.avgAccuracy.toFixed(1)),
         avg_score: Math.round(currentSummary.avgScore),
@@ -296,10 +298,10 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   useEffect(() => {
     if (!isQuickRoutine || isFinished || !stepReviewResult || activeIndex !== routineSteps.length - 1
       || results.length !== routineSteps.length || finishRecordedRef.current) return;
-    trackEvent('last_step_done', { routine_id: routine.id, flow_version: 3 });
     finishWarmup();
   }, [activeIndex, finishWarmup, isFinished, isQuickRoutine, results.length, routine.id, routineSteps.length, stepReviewResult]);
 
+  const visibilityRecorded = useRef(false);
   const resultPanel = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const heading = resultPanel.current;
@@ -308,13 +310,22 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     heading.scrollIntoView({ block: 'center' });
     if (typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.5) {
-        observer.disconnect();
-        trackEvent('diagnosis_visible', { routine_id: routine.id, flow_version: 3 });
-      }
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      record();
     }, { threshold: 0.5 });
+    let visible = false;
+    function record() {
+      if (!visible || document.hidden || visibilityRecorded.current) return;
+      visibilityRecorded.current = true;
+      observer.disconnect();
+      trackEvent('diagnosis_visible', { routine_id: routine.id, flow_version: 4 });
+    }
+    document.addEventListener('visibilitychange', record);
     observer.observe(heading);
-    return () => observer.disconnect();
+    return () => {
+      document.removeEventListener('visibilitychange', record);
+      observer.disconnect();
+    };
   }, [isFinished, routine.id]);
 
   const continueRoutine = useCallback(() => {
@@ -341,6 +352,7 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
   const restartWarmup = () => {
     resultsRef.current = [];
     finishRecordedRef.current = false;
+    visibilityRecorded.current = false;
     planPreviewTrackedRef.current = false;
     aiRequestedRef.current = false;
     sensitivityComparisonTrackedRef.current = false;
@@ -571,7 +583,18 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     const weakRun = [...results].reverse().find(run =>
       run.trainingType === summary.weakMode && run.runValidity === 'valid');
     const repeatSetup = weakRun ? buildResumeSetup(weakRun) : null;
+    function selectProblem(reason: string) {
+      trackEvent('problem_selected', { kind:'warmup', routine_id:routine.id, reason, flow_version:4 });
+      if (reason === 'repeat') return;
+      try {
+        if (coachSensitivityProfile.game === 'cs2') {
+          const { dpi, sensitivity } = coachSensitivityProfile;
+          sessionStorage.setItem('cs2:trial', JSON.stringify({ dpi, sens:sensitivity, at:Date.now() }));
+        } else sessionStorage.removeItem('cs2:trial');
+      } catch { /* The player can always enter their own settings. */ }
+    }
     const repeatFocus = () => {
+      selectProblem('repeat');
       if (repeatSetup) {
         updateSettings({ sensitivity: repeatSetup.sensitivity });
         updateTrainingConfig(repeatSetup.config);
@@ -596,8 +619,8 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link onNavigate={repeatFocus} href={`/play/${summary.weakMode}`} className="rounded-lg bg-blue-600 px-4 py-3 font-bold text-white">{text('Practice again', '免费复练')} · {summary.weakModeLabel}</Link>
-              <Link href="/tools/sensitivity-finder" className="rounded-lg border border-blue-500 px-4 py-3 text-blue-200">{text('Compare two settings free', '免费对照两档设置')}</Link>
-              <Link href="/play/aim-assessment" className="rounded-lg border border-gray-600 px-4 py-3">{text('Check all six skills', '六项检测')}</Link>
+              <Link onClick={()=>selectProblem('compare_free')} href="/tools/sensitivity-finder" className="rounded-lg border border-blue-500 px-4 py-3 text-blue-200">{text('Compare two settings free', '免费对照两档设置')}</Link>
+              <Link onClick={()=>selectProblem('six_checks')} href="/play/aim-assessment" className="rounded-lg border border-gray-600 px-4 py-3">{text('Check all six skills', '六项检测')}</Link>
             </div>
           </div>
 

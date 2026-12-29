@@ -1,77 +1,109 @@
 'use client';
+import {useI18n} from '@/lib/i18n';
+import {validSettings} from '@/lib/aim-check';
 import {useEntitlements} from '@/lib/entitlements/context';
 import {useEffect,useRef,useState} from 'react';
 import {trackEvent} from '@/lib/analytics';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 
-type Draft={task:string;dpi:number;sens:number;at:number};
+type Draft={task:string;dpi:number;sens:number;at:number;returning?:boolean};
 const key='cs2:diagnostic-draft';
-export default function DiagnosisOffer({dpi,sens}:{dpi?:number;sens?:number}){
+export default function DiagnosisOffer({dpi,sens,source='resume'}:{dpi?:number;sens?:number;source?:'assessment'|'trial'|'resume'}){
+ const zh=useI18n().locale==='zh';
+ const t=(en:string,cn:string)=>zh?cn:en;
+ const [failed,setFailed]=useState(false);
+ const [reload,setReload]=useState(0);
+ const seen=useRef(false);
  const router=useRouter();
  const {loaded,signedIn,isPro}=useEntitlements();
  const [draft,setDraft]=useState<Draft|null>(null),[owned,setOwned]=useState(false);
  const [environment,setEnvironment]=useState(''),[prior,setPrior]=useState(false);
  const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
- const panel=useRef<HTMLDivElement>(null);
+ const panel=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{
    if(!loaded)return;
    let saved:Draft|null=null;
    try{saved=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
-   if(saved && (!Number.isFinite(saved.at)||Date.now()-saved.at>30*60*1000))saved=null;
+   if(saved && (!Number.isFinite(saved.at)||Date.now()-saved.at>30*60*1000||saved.at>Date.now()||!validSettings(saved.dpi,saved.sens)||typeof saved.task!=='string'))saved=null;
    if(dpi&&sens&&(!saved||saved.dpi!==dpi||saved.sens!==sens))saved={dpi,sens,task:crypto.randomUUID(),at:Date.now()};
    if(!saved)return;
    let active=true;
    fetch('/api/diagnostic',{cache:'no-store'}).then(async res=>{
-     if(!res.ok)return;
+     if(!res.ok)throw Error();
      const data=await res.json();
-     if(!active||!data.available)return;
-     if(!!data.included!==isPro)return;
+     if(!active)return;
+     if(!data.available||!!data.included!==isPro)throw Error();
+     if(saved?.returning&&signedIn){
+       trackEvent('diagnostic_login_return',{kind:source,flow_version:4});
+       saved.returning=false;
+       try{sessionStorage.setItem(key,JSON.stringify(saved))}catch{}
+     }
      setEnvironment(data.environment);
      setPrior(!!data.orders?.some((o:{state:string})=>o.state==='paid'));
      setDraft(saved);
      setOwned(!!data.orders?.some((o:{state:string;task_id:string;dpi:number;sens:number;cleared_at:string;completed_at:string;created_at:string;paid_at:string})=>
        (o.state==='pending'&&!isPro)||(!o.cleared_at&&['paid','included'].includes(o.state)&&
        (o.task_id===saved?.task||(!o.completed_at&&Date.now()-Date.parse(o.paid_at||o.created_at)<30*86400000&&o.dpi===saved?.dpi&&o.sens===saved?.sens)))));
-   }).catch(()=>{});
+   }).catch(()=>{
+     if(!active)return;
+     trackEvent('diagnostic_unavailable',{kind:source,flow_version:4});
+     setFailed(true);
+   });
    return ()=>{active=false};
- },[loaded,signedIn,isPro,dpi,sens]);
+ },[loaded,signedIn,isPro,dpi,sens,source,reload]);
  useEffect(()=>{
-   if(!draft||owned||isPro||environment!=='production'||!panel.current||typeof IntersectionObserver==='undefined')return;
-   let timer:number|undefined;
-   const observer=new IntersectionObserver(([entry])=>{
+   if(!draft||owned||isPro||environment!=='production'||!panel.current||seen.current||typeof IntersectionObserver==='undefined')return;
+   let timer:number|undefined, visible=false;
+   function update(){
      window.clearTimeout(timer);
-     if(entry.intersectionRatio>=.5)timer=window.setTimeout(()=>{
-       observer.disconnect();trackEvent('offer_seen',{offer:'diagnostic',environment});
-     },1000)
+     if(document.hidden||!visible||seen.current)return;
+     timer=window.setTimeout(()=>{
+       if(document.hidden||!visible||!panel.current||seen.current)return;
+       seen.current=true;observer.disconnect();
+       trackEvent(source==='resume'?'offer_resumed':'offer_seen',{offer:'diagnostic',kind:source,environment,flow_version:4});
+     },1000);
+   }
+   const observer=new IntersectionObserver(([entry])=>{
+     visible=entry.isIntersecting&&entry.intersectionRatio>=.5;
+     update();
    },{threshold:.5});
    observer.observe(panel.current);
-   return ()=>{observer.disconnect();window.clearTimeout(timer)};
- },[draft,owned,environment,isPro]);
+   document.addEventListener('visibilitychange',update);
+   return ()=>{observer.disconnect();window.clearTimeout(timer);document.removeEventListener('visibilitychange',update)};
+ },[draft,owned,environment,isPro,source]);
+ if(failed)return <p role="status" className="my-3 text-amber-200">{t('Could not verify access. Your free result is still available.','暂时无法核实权益，免费结果仍可查看。')} <button className="underline" onClick={()=>{setFailed(false);setReload(n=>n+1)}}>{t('Check again','重新检查')}</button> · <Link href="/account/diagnostics">{t('Saved orders','已有订单')}</Link></p>;
  if(!draft||!environment)return null;
- if(owned)return <Link href="/account/diagnostics">Continue my saved test</Link>;
+ if(owned)return <Link href="/account/diagnostics">{t('Continue my saved test','继续已有测试')}</Link>;
  async function buy(){
    if(busy||!draft)return;
    setBusy(true);setMessage('');
    try{
-     sessionStorage.setItem(key,JSON.stringify(draft));
-     if(!isPro&&environment==='production')trackEvent('buy_intent',{offer:'diagnostic',environment});
+     if(!signedIn){
+       try{sessionStorage.setItem(key,JSON.stringify({...draft,returning:true}))}
+       catch{setMessage(t('Allow session storage to return after signing in. No order has been sent.','需要允许会话存储才能在登录后恢复。尚未发起订单。'));return}
+     }
+     if(!isPro&&environment==='production')trackEvent(signedIn&&source==='resume'?'buy_resumed':'buy_intent',{offer:'diagnostic',kind:source,environment,flow_version:4});
      if(!signedIn){router.push('/login?next=/tools/sensitivity-finder');return}
      const res=await fetch('/api/diagnostic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:draft.task,dpi:draft.dpi,sens:draft.sens,included:isPro})});
      if(!res.ok)throw Error();
      const result=await res.json();
-     sessionStorage.removeItem(key);
+     try{sessionStorage.removeItem(key)}catch{}
+     if(result.url&&environment==='production'&&!isPro)trackEvent('diagnostic_checkout_ready',{kind:source,flow_version:4});
      if(result.url){window.location.assign(result.url);return}
      router.push('/account/diagnostics');
-   }catch{setMessage('Order could not be verified. Check your saved orders before retrying.');setBusy(false)}
+   }catch{
+     trackEvent('diagnostic_checkout_error',{kind:source,flow_version:4});
+     setMessage(t('Order could not be verified. Check your saved orders before retrying.','无法核实订单，请先检查已有订单。'));
+   }finally{setBusy(false)}
  }
- return <div ref={panel} className="my-5 space-y-3 rounded-xl border border-blue-600 p-4">
- <h3 className="text-lg font-bold">{environment==='sandbox'?'Sandbox only · ':''}{isPro?'Personal aim check · Included in Pro':'Personal aim check · $2.99 once · No subscription'}</h3>
- <p>{draft.dpi} DPI · {draft.sens} sensitivity. Five settings, a correction drill, new targets and a downloadable report. Desktop mouse required.</p>
- <p>Complete within 30 days. One retest within 7 days of completion. Reports available for 12 months.</p>
- <p className="text-sm">Save your settings and round totals to your account. <Link className="underline" href="/guides/diagnostic-example">See a sample report</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link className="underline" href="/refund">Refunds</Link></p>
- {prior&&!isPro&&<Link className="block text-sky-300 underline" href="/upgrade">Planning several new checks? Compare Pro at $4.99/month.</Link>}
- <button className="rounded-lg bg-blue-600 p-3 font-bold disabled:opacity-50" disabled={busy} onClick={buy}>{isPro?'Start my included test':signedIn?'Get my diagnosis · $2.99':'Sign in to review · $2.99'}</button>
- <Link className="ml-4 underline" href="/account/diagnostics">Saved orders</Link>
+ return <div className="my-5 space-y-3 rounded-xl border border-blue-600 p-4">
+ <h3 ref={panel} className="text-lg font-bold">{environment==='sandbox'?'Sandbox only · ':''}{isPro?t('Personal aim check · Included in Pro','个人诊断 · 已含在 Pro 中'):t('Personal aim check · $2.99 once · No subscription','个人诊断 · 一次 $2.99 · 不自动续费')}</h3>
+ <p>{draft.dpi} DPI · {draft.sens} {t('sensitivity. Five settings, a correction drill, new targets and a downloadable report. Desktop mouse required.','灵敏度。包含五档测试、纠错专项、新目标验证和可下载报告。请使用桌面鼠标。')}</p>
+ <p>{t('Complete within 30 days. One retest within 7 days of completion. Reports available for 12 months.','请在 30 天内完成，完成后 7 天内可复测一次，报告可查看 12 个月。')}</p>
+ <p className="text-sm">{t('Save your settings and round totals to your account.','设置和各轮汇总会保存到你的账号。')} <Link className="underline" href="/guides/diagnostic-example">{t('See a sample report','报告样例')}</Link> · <Link href="/privacy" className="underline">{t('Privacy','隐私')}</Link> · <Link className="underline" href="/refund">{t('Refunds','退款')}</Link></p>
+ {prior&&!isPro&&<Link className="block text-sky-300 underline" href="/upgrade">{t('Planning several new checks? Compare Pro at $4.99/month.','计划多次新诊断？比较每月 $4.99 的 Pro。')}</Link>}
+ <button className="rounded-lg bg-blue-600 p-3 font-bold disabled:opacity-50" disabled={busy} onClick={buy}>{isPro?t('Start my included test','使用会员诊断'):signedIn?t('Get my diagnosis · $2.99','购买单次诊断 · $2.99'):t('Sign in to review · $2.99','登录后确认 · $2.99')}</button>
+ <Link className="ml-4 underline" href="/account/diagnostics">{t('Saved orders','已有订单')}</Link>
  <p role="status">{message}</p></div>
 }

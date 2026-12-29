@@ -1,0 +1,92 @@
+{
+  "en": [
+    [
+      "Use the player as a set of checkpoints",
+      "Start with the simulated clip above. Set the speed to one quarter and play it through once without touching the slider. Watch where the white ring ends up. On the next pass ignore the ending and go straight to the first press. The two views give very different impressions of the same movement. This is a useful exercise whenever you find yourself judging an entire flick by its last successful click.",
+      "Use the dashed line to locate the direct route from the starting point to the center of the target. The colored trail follows recorded positions. Purple covers the approach to the first press and green covers later movement. The amber mark stays at the first press once playback reaches it. The moving white ring shows the latest available position at the selected time. Follow the ring when two pieces of trail cross.",
+      "The number beside the player shows the selected time against the last available sample. Changing speed affects how long you spend watching the action. The time attached to each recorded position stays fixed. If a friend wants to inspect the same instant, give them a time from the player along with the name of the simulated example. Counting seconds from the moment you pressed play would depend on the chosen speed."
+    ],
+    [
+      "Walk through the approach",
+      "At the beginning the aim is at the origin. The target center is ten degrees to the right at the same height. At ninety milliseconds the sample has moved only four tenths of a degree. At 125 milliseconds the horizontal position is two degrees and the vertical offset is two tenths. The first part of this illustrated movement therefore sits slightly above the direct route.",
+      "At 150 milliseconds the recorded position is four degrees across and four tenths above the line. At 170 milliseconds it is seven degrees across and six tenths above. The horizontal change between those two observations is three degrees in twenty milliseconds. You can compare that interval with another one to see how quickly the recorded position changes. The line on the screen simply connects the available observations.",
+      "At 190 milliseconds the horizontal position is nine degrees and the vertical offset is still six tenths. Relative to the target center the aim is one degree short and six tenths high. Its straight line distance from the center is about 1.17 degrees. That is inside the 1.7 degree circle. Stop here and notice that the target has already been reached even though the amber mark has yet to appear."
+    ],
+    [
+      "Find the last recorded opportunity before the miss",
+      "At 205 milliseconds the aim has reached 10.5 degrees horizontally and remains half a degree above the center. The two offsets from the center are each half a degree. Combining them gives a distance of about 0.71 degrees. Among the recorded positions before the first press this is a particularly useful one to inspect. The aim has crossed the center line horizontally and still has room inside the circle.",
+      "Advance to 220 milliseconds. The horizontal position now reads 11.7 degrees in the underlying example, exactly one radius beyond the horizontal coordinate of the center. There is still a vertical offset of 0.2 degrees. Combining both offsets gives a distance just over 1.71 degrees. A point that appears to touch the right edge in a small drawing can therefore sit slightly outside the actual circle.",
+      "You have evidence of a position inside at 205 and a position outside at 220. Somewhere between the two the drawn segment crosses the boundary. The example gives no additional sample within that interval. Avoid assigning an exact exit time or assuming a player could deliberately click in a particular millisecond. The actionable observation is that the approach reached a useful position and then continued outward."
+    ],
+    [
+      "Jump between the two clicks",
+      "Use the first press button to land at 240 milliseconds. The horizontal position is 12.55 degrees with no vertical offset. Subtract the ten degrees to the target and you get an error of 2.55 degrees. Dividing by the radius gives the 1.50 figure shown below the player. The first click happened outside the circle after an earlier part of the path had already passed through it.",
+      "Look just beyond the amber mark. At 270 milliseconds the aim is at 12.6 degrees. It has traveled another five hundredths of a degree away from the center. By 305 milliseconds it is back at twelve degrees. You can see a reversal in the recorded direction. The exact moment the hand began to slow down or change direction is beyond what those two samples can establish.",
+      "At 330 milliseconds the horizontal position is 11.1 degrees and the vertical position is two tenths below center. At 365 milliseconds it is 10.6 degrees across and one tenth below. Jump to the last sample at 390 milliseconds. The second press lands at 10.2 degrees on the horizontal line. The ending error is only two tenths of a degree. The two clicks are separated by 150 milliseconds."
+    ],
+    [
+      "Bring the same questions to your own round",
+      "Before starting a supported drill, enable replay for that round. Complete enough separate first presses to open the map and select a target that interests you. Start with a movement you remember clearly. If you had to correct a miss, jump to the first press and describe the approach before looking at the correction. This prevents a clean ending from dominating your memory of the attempt.",
+      "Check the outcome label alongside the number of presses. A clip can end with a hit, an expired target or the end of the round. The last available input might occur well before a timeout. A short line at the end tells you where the last movement was recorded. It cannot tell you how long the hand remained still after that event. A single press can leave very little green trail to inspect.",
+      "Use the input mode, target distance, radius and time limit shown with a real clip to choose comparable examples. Record the game setting and calibration when available. A long movement toward a small circle asks for a different stop than a short correction toward a larger one. Two clips can occupy similar widths in the player because the view scales to fit each path."
+    ],
+    [
+      "Recognize gaps and protect the recording",
+      "Movement events can arrive together or with a delay. The local recorder also skips closely spaced movement samples less than four milliseconds apart while retaining press events separately. A straight segment can connect two observations with an unobserved curve between them. A sudden jump in the replay is a reason to inspect the surrounding samples and input conditions before drawing conclusions about your hand or mouse.",
+      "A path needs a measured first press and a usable sequence of positions. The recorder has a limit of 1024 samples for a target and rejects a path when time runs backward. If you see a landing without a complete path, use the map for the landing and try again with recording enabled. You cannot reconstruct the missing motion by enabling replay after the round.",
+      "Unsaved paths are temporary. You can clear the round paths from the result view or leave them behind when you restart. A Pro account can keep up to eight selected paths in this browser. Saving includes clicks and drill settings and can include mouse configuration. Anyone with access to the browser storage could read the saved information. On a shared computer, consider reviewing the current round without saving a copy.",
+      "To remove an old saved path, open the local collection on the first shot accuracy page and check which entry you have selected. Deleting a saved entry and clearing the current round are separate actions. When storage is unavailable or the library is full, check for a successful save message before leaving. A local copy cannot be relied on to appear on another device or survive clearing browser data."
+    ],
+    [
+      "Turn a replay into a testable change",
+      "For this example a useful hypothesis is that reducing outward travel near the target might allow a first press inside the circle. Try a short series of movements where you relax the final part of the flick. Keep the setting and distance constant. In the next replay look for an approach that still reaches the circle in good time and a first press closer to that earlier inside position.",
+      "An alternative hypothesis is that you already place the aim well and need to coordinate the press with that moment. Practice looking at the target through the click. Compare a few first presses on new directions. Watch for shots that now fall short because you rushed your finger. The best evidence for the change is more successful first presses without a large increase in waiting or a new cluster of early misses.",
+      "Write down one timestamp and one observation for each clip you keep. A note that the aim was inside at 205 milliseconds and outside at the first press gives you a precise comparison for the next visit. A note that the movement looked bad gives you little to revisit. Once you can describe the next movement you want to try, leave the player and run that check while the example is still familiar."
+    ]
+  ],
+  "zh": [
+    [
+      "用播放器找出几个关键时刻",
+      "先从上面的模拟片段开始。把速度调到四分之一倍，第一次完整看完，先别动进度条。记住最后白环停在哪里。第二次先忽略结尾，直接跳到首击。明明是同一次移动，从这两个位置看过去，可能会留下完全不同的印象。如果你总是凭最后打中的一枪判断整次甩枪好不好，可以先做这个小练习。",
+      "虚线提供从出发点直达靶心的参照，彩色路径沿着记录下来的位置前进。紫色部分一直延伸到首击，绿色部分接着表示后来的移动。播放进度到达第一次点击以后，黄色标记留在首击的位置。白色的环表示当前时刻已经记录到的最后一个位置。遇到两段路线交叉，先跟住白环，才能知道现在走的是哪一段。",
+      "播放器旁边的数字把当前时刻和最后一个采样时刻放在一起。改变速度会改变你花多少时间看完这段动作，每个记录点对应的原始时间仍然保持不动。想请朋友看同一个瞬间，把模拟示例的名字和播放器里的毫秒数一起告诉他。从自己按下播放以后开始数秒，两个人选的速度不同，就很难停在同一个地方。"
+    ],
+    [
+      "跟着最初几次采样接近目标",
+      "开始时准星在原点，目标中心位于正右方十度，和起点一样高。到九十毫秒时，记录中的位置只向右移动了零点四度。到一百二十五毫秒，水平位置来到两度，垂直方向比原来的线高出零点二度。可以看出这段模拟动作刚开始向右走时，有一点点偏在直接路线的上面。",
+      "一百五十毫秒时，向右走了四度，向上偏了零点四度。到一百七十毫秒，向右走了七度，向上偏了零点六度。这两次观察之间相隔二十毫秒，水平位置变化三度。你可以把这段间隔和其他两次观察之间的变化放在一起，看看记录到的位置移动有多快。屏幕上那条线只负责把已有的观测位置连起来。",
+      "一百九十毫秒时，水平位置是九度，向上偏移仍然是零点六度。相对目标中心，准星还差一度，同时高出零点六度。把这两段合起来算直线距离，大约离中心一点一七度，已经在半径一点七度的圆圈里。停在这里看一眼，黄色点击标记还没出现，准星其实已经到过能打中的地方。"
+    ],
+    [
+      "找到失误前最后一个可以看见的机会",
+      "到二百零五毫秒，准星在水平方向已经到十点五度，高度比中心多半度。相对中心的两个偏移分别都是半度，合起来距中心大约零点七一度。这是首击以前很值得停下来检查的一个采样。水平方向已经越过圆心所在的竖线，离真正走出目标范围还有一些空间。",
+      "把进度移到二百二十毫秒。示例中记录的水平位置是十一点七度，恰好比中心的水平位置多一个半径。此时还有零点二度的垂直偏移。把两个方向的误差合起来算，距中心略大于一点七一度。在尺寸较小的图上看起来刚好贴着右边缘的点，按实际的圆形范围判断，可能已经稍微走到了外面。",
+      "现在知道二百零五毫秒时有一个圈内位置，二百二十毫秒时有一个圈外位置。画出来的连线在中间穿过了边界，示例却没有提供这段时间里更多的记录。很难据此指定一个准确离开圆圈的时刻，也很难要求玩家专门选中某一毫秒按键。真正可以拿去练的观察是，接近时已经到过合适位置，随后又继续往外走。"
+    ],
+    [
+      "在两次点击之间来回看",
+      "点击首击按钮，进度会停在二百四十毫秒。此时水平方向是十二点五五度，垂直偏移为零。减去目标所在的十度，得到二点五五度的误差。除以目标半径，就是播放器下面显示的一点五倍。虽然前面一段路径已经走进过圆圈，真正第一次按下的时候，准星却在圈外。",
+      "继续看黄色标记之后的情况。二百七十毫秒时，位置来到十二点六度，朝远离中心的方向又走了零点零五度。到三百零五毫秒，准星已经回到十二度。记录里的移动方向出现了反转。手究竟在什么时候开始放慢，什么时候真正转向，只凭相隔一段时间的这几个位置还很难确定。",
+      "三百三十毫秒时，水平位置是十一点一度，垂直方向来到中心下方零点二度。三百六十五毫秒时，向右十点六度，向下零点一度。跳到三百九十毫秒的末次采样，第二次按下落在水平线上十点二度的地方。结尾只离圆心零点二度。前后两次点击之间相隔一百五十毫秒，这就是这次补枪额外经过的时间。"
+    ],
+    [
+      "回到自己的训练用相同问题检查",
+      "开始支持轨迹的练习前，为这一轮开启回看。对足够多的不同目标完成首击，打开偏差图，挑一个你还记得很清楚的动作。如果当时需要补枪，先跳到首击，用自己的话描述按下以前是怎样接近目标的，然后再去看后面的修正。这能减少最后干净的命中对你回忆整次动作的影响。",
+      "把结束状态和点击次数一起看。一段记录可能因为打中、目标超时或者整轮结束而停止。最后一次输入可能比超时早得多。结尾的一小段线只能告诉你最后记录到了什么位置，无法单独说明手在那以后又保持静止多久。只有一次点击时，后面也可能几乎没有绿色路线可以检查。",
+      "用真实片段旁边的输入方式、目标距离、半径和限时来挑适合比较的例子。如果还能看到游戏设置和校准值，也把它们一起记下来。长距离移向一个很小的圆圈，和短距离微调到一个更大的圆圈，对停止动作的要求有差别。播放器会按各自的路线调整比例，两段路径在屏幕上看起来可能差不多宽。"
+    ],
+    [
+      "识别记录缺口并管理本机保存",
+      "移动事件可能一起送达，也可能带着延迟到达。本地记录还会跳过和上一次记录间隔不足四毫秒的普通移动，按下事件则单独保留。两个观测位置之间即使画的是直线，中间依然可能有没被采到的弯曲。回看时发现突然跳了一下，先看看前后几个位置和当时的输入条件，再考虑是否与手或鼠标有关。",
+      "完整路径需要已经记录的首击和可用的连续位置。每个目标最多保留一千零二十四个采样，时间顺序倒退也会令路径失效。如果有首击落点却没有完整轨迹，先用偏差图检查落点，再在下一轮开始前确认开启了回看。结束以后才打开选项，无法把刚才没有记录到的移动补出来。",
+      "没有保存的路径只在当前练习里暂时保留。你可以在结果里清空本轮轨迹，重新开始时也会离开这些临时记录。拥有 Pro 权益的账号可以在这个浏览器里保留最多八条自己挑选的路径。保存内容包括点击和练习设置，也可能含有鼠标配置。有权限查看本机浏览器存储的人可能读得到这些信息。共用电脑时可以只看当轮，不留下副本。",
+      "要移除旧记录，可以打开首击命中测试页的本机收藏，核对是哪一条，再删除对应记录。删除已保存的条目和清空本轮临时路径是两件独立的操作。存储不可用或者已经装满时，离开前先看看有没有成功保存的提示。换一台设备，或者清除浏览器数据以后，原来的本机副本可能就找不到了。"
+    ],
+    [
+      "从回放里带走一次可以复测的改动",
+      "用这个例子提出一个猜测，接近目标后如果少往外走一点，会不会更容易把第一枪留在圆圈里。做几次短练习，让最后一段甩动稍微缓和一些。保持设置和距离，在下一次回放里看看自己能不能仍然及时到达圆圈，同时把首击留在更接近刚才那个圈内位置的地方。",
+      "另一个值得检查的方向是，准星其实已经放得很好，需要练的是按下和到达之间的配合。试着一直看到按键完成，再换几个新的方向观察第一枪。留意有没有因为手指太急，反而在目标前面就打了出去。更有说服力的结果是首击命中增加，等待时间没有大幅变长，也没有新出现一批提前按下的失误。",
+      "每条准备留下的路径都配一个时刻和一个观察。例如二百零五毫秒还在圈内，首击时已经到了圈外。这样的记录下次打开就知道要对照哪里。只说动作看起来很差，过两天就很难找出当时想检查哪一段。等你能说清接下来准备试的动作，就离开播放器，趁还记得这个例子时亲手做一次。"
+    ]
+  ]
+}

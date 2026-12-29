@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/sensitivity-finder.json';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import AimCheck from '@/components/play/AimCheck';
@@ -15,6 +17,7 @@ export default function Page(){
         <h2 className="text-xl font-semibold text-white">Read the trade-off</h2><p>At 20 clicks per round, a gain of three percentage points is only a prompt to check again. If accuracy improves while pace drops, repeat before changing anything. Browser movement is not a measurement of in-game yaw.</p>
       </article>
       <nav aria-label="Practice resources" className="my-6 flex flex-wrap gap-x-6 gap-y-3 text-blue-300 underline"><Link href="/play/aim-assessment">CS2 Aim Assessment</Link><Link href="/guides/sensitivity-blind-test">How to blind test your CS2 sensitivity</Link><Link href="/guides/measurement-method">How CS2 Practice measures aim</Link><Link href="/guides/diagnostic-example">Example CS2 aim report</Link></nav><Link className="text-blue-300 underline" href="/tools/sensitivity-converter">Convert sensitivity</Link> · <Link className="text-blue-300 underline" href="/play/flicking">Practice flicks</Link>
+    <FieldNotes notes={notes}/>
     </main>
   </div>;
 }

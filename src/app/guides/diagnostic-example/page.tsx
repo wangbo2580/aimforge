@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/diagnostic-example.json';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 export const metadata = {"title": "Example CS2 aim report", "description": "Walk through an illustrative set of first clicks, choose a corrective drill and verify the change on unfamiliar targets.", "alternates": {"canonical": "/guides/diagnostic-example"}};
@@ -14,6 +16,7 @@ export default function Page(){
         <h2 className="text-xl font-semibold text-white">Separate learning from adjustment</h2><p>On new angles, 30 of 40 hits is 75%. If the same attempt also took 20% longer, accuracy went up while pace fell. Keep the original setting until another comparison confirms the result. These numbers are examples, not a player record or a promise.</p>
       </article>
       <nav aria-label="Practice resources" className="my-6 flex flex-wrap gap-x-6 gap-y-3 text-blue-300 underline"><Link href="/tools/sensitivity-finder">CS2 Sensitivity Finder</Link><Link href="/play/aim-assessment">CS2 Aim Assessment</Link><Link href="/guides/sensitivity-blind-test">How to blind test your CS2 sensitivity</Link><Link href="/guides/measurement-method">How CS2 Practice measures aim</Link></nav><Link className="text-blue-300 underline" href="/tools/sensitivity-converter">Convert sensitivity</Link> · <Link className="text-blue-300 underline" href="/play/flicking">Practice flicks</Link>
+    <FieldNotes notes={notes}/>
     </main>
   </div>;
 }

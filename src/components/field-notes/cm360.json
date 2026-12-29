@@ -1,0 +1,92 @@
+{
+  "en": [
+    [
+      "Give the ruler a clear job",
+      "Centimeters per full turn describe how far the mouse travels on your desk while your view rotates all the way around horizontally. You can use the figure to rebuild an old setup, to estimate how much room a turn needs or to translate a comfortable distance into a sensitivity command. Decide which job you have before filling both measurement boxes. Two measurements belong together only when they describe the same physical setup and intended distance.",
+      "If you already know you want forty centimeters for a full turn, enter forty in the first distance box and leave the second empty. The number on the current card comes from your DPI and game sensitivity. The converted card answers what sensitivity would produce your requested distance under the calculation assumptions. Putting your old distance in the second box would quietly ask for a compromise halfway between old and new.",
+      "If you want to check a measurement instead, make the same turn twice with the same configuration. Write down each reading separately. Keep any previous measurement from another mouse on a different line in your notes. Even if the two devices advertise the same DPI, switching between them midway through an experiment leaves you unsure which one produced the difference you see on the ruler."
+    ],
+    [
+      "Set up a reference that survives a full turn",
+      "Pick a quiet place in practice where you can stay still. Look straight toward a narrow vertical feature such as a door frame. Choose a particular edge and a height you can recognize again. Place the center of the crosshair exactly on that edge. A broad wall or a repeating pattern can fool you into stopping one panel early. Check for a second landmark beside the chosen line before starting.",
+      "Lay a tape measure parallel to the direction the mouse will travel, outside the path of the feet and cable. Choose one point on the shell, ideally close to the sensor along the length of the mouse. A tiny removable mark on the side can make it easier to line up the same point twice. Keep the shell facing forward throughout the movement so the mark and sensor follow similar paths.",
+      "Begin a little way inside the edge of the pad. Record the starting reading even if it is several centimeters from zero. Move horizontally in one direction until the chosen edge returns to the center after one complete revolution. Stop, look straight down at the mark and record the finish. A start at 6.4 and a finish at 49.7 give 43.3 centimeters of travel. Subtracting the offset matters more than finding the perfect zero.",
+      "For the return trip you may start at a larger number and finish at a smaller one. Take the positive difference between the readings. If you consistently get different answers going left and right, watch your elbow and the angle of the shell. An arc can make the distance along a straight ruler shorter than the path your hand describes. Repeat with a straighter movement before changing the software."
+    ],
+    [
+      "Work with a short desk",
+      "When a full sweep would knock into your keyboard, use a smaller angle only if you can establish it accurately. A known half turn covering 21.6 centimeters implies 43.2 centimeters for a full turn. A known quarter turn covering 10.8 gives the same estimate. Convert each observation to its full turn equivalent before typing it into the tool. A raw quarter turn in the first box would ask for four times the intended sensitivity.",
+      "The smaller the angle, the more a small measurement error matters. An uncertainty of two millimeters on a quarter turn becomes eight millimeters when you scale the reading to a full turn. Guessing a right angle from the edges of your monitor adds another unknown. If you cannot establish the angle reliably, use the predicted distance to plan your space and return to measurement when you have a longer clear path.",
+      "You can also divide a turn into several sweeps if you can lift and reset the mouse without moving the view. Record the distance of each sweep separately and add the moving portions. Check the sight picture before and after every lift. If the view twitches during repositioning, discard the measurement. Unrecorded rotation during a lift will make the sum misleading even when every ruler reading is accurate."
+    ],
+    [
+      "Check what the two readings imply",
+      "The calculator uses the average of the two positive distances. It compares the absolute gap with that average. A pair of thirty nine and forty one centimeters has a mean of forty and a gap of two. Dividing two by forty gives exactly five percent. This is the boundary where the tool still allows a distinct candidate to move on to comparison. You can choose to repeat a borderline measurement yourself.",
+      "Now enter thirty eight and forty two. The center is still forty but the spread has doubled. A ten percent discrepancy triggers a warning and holds back the shortcut to the comparison. The converted number may look identical to the previous example because the mean is identical. Treat that number as a calculation you can inspect while you troubleshoot the two observations.",
+      "Look first at whether you used the same edge of the landmark. Next check whether a DPI button changed the active mouse profile on one pass. Finally check the ruler direction and any movement during a lift. Repeat both observations after you fix a problem. Simply averaging more and more readings with different settings would give a precise looking answer to a question you never intended to ask."
+    ],
+    [
+      "Rebuild the calculation by hand",
+      "For the horizontal unscoped model used here, one mouse count produces a turn of 0.022 degrees multiplied by the game sensitivity. One inch of travel gives the configured DPI in counts in this model. Multiply DPI by sensitivity to obtain effective DPI. Multiply that by 0.022 to obtain degrees per inch. Divide a full circle by degrees per inch and multiply by 2.54 to express the answer in centimeters.",
+      "At eight hundred DPI and 1.20 sensitivity the product is 960. That gives 21.12 degrees per inch. A full turn takes about 17.045 inches, which is roughly 43.30 centimeters. You can use this example to check the units on your own tape. A reading near seventeen on the inch side and forty three on the centimeter side can represent exactly the same movement.",
+      "To solve in reverse, divide 914.4 by the product of 0.022, your DPI and the desired centimeters. For a forty centimeter turn at eight hundred DPI, the denominator is 704 and the answer rounds to 1.29886. With sixteen hundred DPI the denominator doubles and the setting becomes about 0.64943. Copy enough digits to test the intended distance, then measure again before worrying about the last decimal place."
+    ],
+    [
+      "Diagnose a mismatch between calculation and play",
+      "Start with units if the error seems enormous. A measurement in millimeters needs dividing by ten. A reading in inches needs multiplying by 2.54. A distance for a half turn needs doubling. If the number is off by a factor of two, check for an active DPI stage that is twice the one you entered. Also check whether a mouse utility changes profiles when the game opens.",
+      "The conversion assumes a fixed relationship between counts and horizontal rotation. A custom yaw value, a scoped action or a movement curve that changes with speed needs separate investigation. Try a slow pass and a quicker pass toward the same landmark. A repeatable difference deserves attention before you trust one distance to describe every movement. Keep these diagnostic readings separate from the two matched measurements used for conversion.",
+      "The input fields accept a whole DPI from 100 through 32000 and a sensitivity from 0.05 through 20. The converted sensitivity also has to fit. For example, requesting a one centimeter turn at eight hundred DPI would require more than fifty. An input warning can therefore appear even if your current sensitivity looks entirely ordinary. Recheck your requested units and the scale of the proposed change."
+    ],
+    [
+      "Turn the number into usable space",
+      "Draw an imaginary line through your normal starting position. On a forty centimeter setup a ninety degree turn takes ten centimeters and a half turn takes twenty. If you have fourteen centimeters to the right and twenty six to the left, the total width is enough for a full turn yet a rightward half turn still needs a reset. Measure usable room on each side separately with your keyboard in its normal position.",
+      "Before testing a converted setting, save the restore command shown beside the change. Leave the DPI alone and try the candidate in a controlled practice area. Use a short adjustment, a broad turn and an immediate return toward your initial landmark. Notice where the mouse finishes after each movement. A setting that fits one large sweep can still leave too little room for a small correction at the end.",
+      "If the two cards already agree closely, the tool can recommend keeping the current value. If they differ, use the comparison link to try both in the browser and then return to the ruler in game. A useful final note contains the active DPI, game value, the two distances, space on each side and the movement you could complete without lifting. That record is enough to rebuild the setup after a desk change or a reset."
+    ]
+  ],
+  "zh": [
+    [
+      "先决定这次量距离的用途",
+      "每转一圈需要多少厘米，描述的是游戏里的视线水平转过整整一圈时，鼠标在桌面上走过的距离。有人希望换电脑以后找回原来的手感，有人准备重新摆键盘，想知道要给转身留出多少位置，还有人想把一个舒服的移动距离换成灵敏度命令。先选清楚自己的用途，再决定第二个距离框里要不要填数。",
+      "如果已经知道想要四十厘米转一圈，在第一个距离框里填四十，第二个留空。当前卡片根据你输入的鼠标档位和游戏灵敏度推算。换算后的卡片则回答在这里采用的条件下，想达到四十厘米需要把游戏里的数值改到多少。把以前用的距离也填进第二格，计算器会取两者的平均值，目标就悄悄变了。",
+      "如果你准备核实一次实测结果，保持同一套设备和设置，重复做两次相同的转身，分别记下读数。另一只鼠标上量到的距离单独放一行。即使两只鼠标标出的档位完全相同，中途换设备也会让你分不清尺子上的差别究竟来自哪一次操作。把鼠标底下接触的垫子和常用的桌面位置也一并记下来。"
+    ],
+    [
+      "让起点和终点都能准确找到",
+      "在安静的练习环境里站住，找一条容易辨认的竖线，比如门框靠左的边缘。选一个转回来以后还能看清的高度，让准星中心准确压住这条边。大片颜色相同的墙面或者重复出现的立柱很容易让人提前一格停下。出发前再认一下旁边的第二个标志，转回来时先确认两个标志的位置关系还对得上。",
+      "把卷尺沿着鼠标准备移动的方向放平，避开脚贴和线材会经过的区域。在外壳侧面选一个容易看清的点，前后位置尽量靠近底部传感器。可以在侧边贴一小块容易撕下的标记，方便两次都对准同一个地方。移动过程中让鼠标头一直朝前，尽量让标记和传感器走过相近的路线。",
+      "从鼠标垫边缘往里留一点余量，记下开始读数，哪怕起点离零刻度还有几厘米也没有关系。朝一个方向平移，视线完整转过一圈，刚才选的门框边缘再次压在准星中心时停下。从标记正上方看尺子并记下终点。起点六点四厘米，终点四十九点七厘米，真正移动了四十三点三厘米。减掉起点就能消除这段偏移。",
+      "反方向量的时候，起点数字可能更大。用大的读数减去小的读数，最后留下正的距离。如果往左和往右总有明显差别，看看肘部是不是带着鼠标绕了一道弧线，外壳方向有没有发生转动。直尺上的投影可能比手走过的弧线短。先尝试走直一些，再决定要不要动游戏设置。"
+    ],
+    [
+      "桌面不够宽也有办法检查",
+      "完整滑动会撞到键盘时，可以在能够准确确定角度的条件下测一部分。已知半圈走了二十一点六厘米，推回整圈就是四十三点二厘米。已知四分之一圈走了十点八厘米，也会得到相同结果。把每次观察都先还原成一整圈的距离再输入。直接把四分之一圈的读数填进去，会让需要的灵敏度变成原先设想的四倍。",
+      "测量角度越小，尺子上一点点误差的影响就越大。测四分之一圈时读数差两毫米，推回一整圈就差八毫米。靠显示器边沿猜一个直角，还会额外增加角度误差。实在找不到可靠的参照，可以先用推算距离安排桌面，等有足够长的空地再做完整的一圈，避免把猜出来的角度当成准确值。",
+      "如果抬鼠放回去时视线完全不动，也可以把一圈分成几次平移。分别记下每一段实际移动的距离，最后加在一起。每次抬鼠前后都看一眼准星和附近参照物的相对位置。只要重新放下时画面跟着抖了一下，这次记录就值得重测。抬起期间发生的转动没有在尺子上留下读数，分段加总也找不回来。"
+    ],
+    [
+      "看懂两次测量之间的差别",
+      "计算器先把两个正的距离相加再除以二，然后用两次距离之差的绝对值除以平均值。一次三十九厘米，一次四十一厘米，平均四十厘米，相差两厘米。用二除以四十正好是百分之五。这个边界仍允许把不同于原档的候选带入比较。你也可以根据自己的需求主动再测一次，看看两次能不能离得近一些。",
+      "把数字换成三十八和四十二。中间值仍然是四十，两次间隔却扩大到四厘米。百分之十的差距会触发提醒，通往盲测的快捷入口暂时收起。换算卡上的数值可能和前面的例子一模一样，因为平均距离根本没有变。此时可以检查算式，同时回到桌面找出两次读数相差这么多的原因。",
+      "先确认两次瞄准的是门框同一条边，再看看是否在某一次经过侧键时意外切换了鼠标档位，最后检查尺子方向和抬鼠时的画面。如果找到问题，修好以后把两次都重新量一遍。不同档位的读数即使重复收集很多次，取平均以后看似很精确，也很难代表你平时实际使用的任何一个档位。"
+    ],
+    [
+      "从鼠标计数一步一步推回厘米",
+      "这里采用水平移动且没有开镜的模型。鼠标每报告一个计数，视线转动的角度按零点零二二度乘以游戏灵敏度计算。移动一英寸产生的计数使用配置里的 DPI。把 DPI 乘以灵敏度，得到常说的有效灵敏度。再乘以零点零二二，就能知道移动一英寸会转多少度。用三百六十度除以它，再乘以二点五四，就换成了厘米。",
+      "以八百档和一点二为例，相乘得到九百六十。每移动一英寸，视线转过二十一点一二度。完整转一圈需要大约十七点零四五英寸，换到厘米一面就是大约四十三点三零厘米。如果你看卷尺一面接近十七，翻过来却接近四十三，先确认两面使用的单位，它们完全可能指着同一段距离。",
+      "反过来求游戏设置，用九百一十四点四除以零点零二二、鼠标档位和目标厘米数三者的乘积。八百档想要四十厘米转一圈，分母是七百零四，结果保留五位小数约为一点二九八八六。换成一千六百档，分母翻倍，结果约为零点六四九四三。先用足够的小数位试出希望的距离，再通过实测决定还要不要调整。"
+    ],
+    [
+      "算式和手感对不上时从哪里查",
+      "差得特别大时先查单位。毫米读数除以十才是厘米，英寸读数乘以二点五四才是厘米，半圈读数需要乘二才是整圈。如果实际结果刚好相差一倍，看看当前档位是否恰好是填入数字的两倍。有些鼠标配置会随前台程序切换，打开游戏以后再确认一次使用中的档位，能排除一类容易忽略的误差。",
+      "换算的前提是鼠标计数与水平转动之间保持固定关系。修改过水平转动参数，使用开镜动作，或者移动速度会影响转向幅度时，都需要另外检查。对着同一个参照物分别做一次慢移和一次快移。如果每次都能观察到方向一致的差距，先找出原因。这两次用来排查速度影响的读数，和正式换算时同条件的两次读数分开保存。",
+      "鼠标档位接受一百到三万二千之间的整数，灵敏度接受零点零五到二十，换算出来的候选也要落在范围里。比如八百档要求一厘米就转完整圈，算出来需要超过五十。即使你当前输入的灵敏度十分常见，仍然可能收到检查输入的提示。这时记得回头看目标距离的小数点和单位。"
+    ],
+    [
+      "把计算结果落到桌面空间",
+      "以手平时最自然的起点为界，分别量左右能用的宽度。四十厘米转一圈时，转九十度需要十厘米，转半圈需要二十厘米。如果右边只剩十四厘米，左边还有二十六厘米，虽然两边合起来刚好四十，想向右转半圈仍然得抬一次鼠标。测量时把键盘和水杯放在平时的位置，才知道真正能用的空间。",
+      "试新设置前记下卡片旁边用于恢复的命令。保持鼠标档位，进入可控的练习环境，依次做一次小幅修正、一次较大的转身，再立即转回原来的参照物。每一步都观察鼠标停在哪里。有时一次大幅移动刚好够用，停下以后却连继续往同侧修正一点点的空间都没有，这会影响你接下来的动作。",
+      "两张卡片很接近时，页面可能建议保留当前值。若两档不同，可以先用入口在浏览器里做比较，再回到游戏中用尺子复查。最后留下当前档位、游戏数值、两次实测距离、两侧能用的空间，以及你能连续完成哪些动作。以后换桌子或者设置被重置，按这份记录就能知道需要恢复什么。"
+    ]
+  ]
+}

@@ -1,3 +1,4 @@
+import { diagnosticEvents } from './diagnostic-events.ts';
 import { basicAllowed, validSource } from './measurement.ts';
 // site_events — the site's own measurement record.
 //
@@ -56,6 +57,7 @@ export const SITE_KEY_EVENTS: ReadonlySet<string> = new Set([
   'valid_training_completed',
   'warmup_step_complete',
   'warmup_complete',
+  ...diagnosticEvents,
   'personal_program_task_start',
   'personal_program_run_saved',
   'personal_program_retest_saved',
@@ -97,10 +99,13 @@ function normalizeProps(props: SiteEventProps | undefined): SiteEventProps {
 // loads no Clarity.
 function reportEventToClarity(name: string): void {
   try {
+    mirroring = true;
     window.clarity?.("event", name);
     window.clarity?.("set", "funnel_step", name);
   } catch {
     // Clarity is best-effort; measurement must never affect the page.
+  } finally {
+    mirroring = false;
   }
 }
 
@@ -298,6 +303,19 @@ export function initSiteEvents(): void {
 // happens: one record per occurrence, nothing on page load, and nothing
 // kept in the browser.
 
+// Object identity survives queued GA delivery without putting a tracking
+// identifier into the payload. Separate clicks always use separate objects.
+const reported = new WeakSet<object>();
+let mirroring = false;
+export function markReported(props: object) {
+  reported.add(props);
+}
+export function reportTrackedAction(name: string, props: SiteEventProps) {
+  if (!SITE_KEY_EVENTS.has(name)) return;
+  markReported(props);
+  forwardSiteKeyEvent(name, props);
+  if (tapInstalled) reportActionTransition(name);
+}
 let tapInstalled = false;
 let forwarding = false;
 
@@ -361,6 +379,7 @@ function toEventProps(value: unknown): SiteEventProps {
 
 function forwardTappedEvent(channel: string, name: unknown, props: unknown): void {
   if (forwarding || typeof name !== 'string' || !SITE_KEY_EVENTS.has(name)) return;
+  if (mirroring || (props && typeof props === 'object' && reported.has(props))) return;
   if (!isFirstDelivery(channel, name)) return;
   forwarding = true;
   try {

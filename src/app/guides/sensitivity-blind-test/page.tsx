@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/sensitivity-blind-test.json';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 export const metadata = {"title": "How to blind test your CS2 sensitivity", "description": "Test a single sensitivity change without seeing which value comes first. Separate a faster flick from a more accurate one.", "alternates": {"canonical": "/guides/sensitivity-blind-test"}};
@@ -14,6 +16,7 @@ export default function Page(){
         <h2 className="text-xl font-semibold text-white">Check the order effect</h2><p>Imagine 20 hits from 25 clicks versus 19 from 22. Accuracy improves from 80% to 86.4%, but hits per minute fall from 80 to 76. That is a trade-off. Repeat after a break to see whether the second setting only benefited from warm-up.</p>
       </article>
       <nav aria-label="Practice resources" className="my-6 flex flex-wrap gap-x-6 gap-y-3 text-blue-300 underline"><Link href="/tools/sensitivity-finder">CS2 Sensitivity Finder</Link><Link href="/play/aim-assessment">CS2 Aim Assessment</Link><Link href="/guides/measurement-method">How CS2 Practice measures aim</Link><Link href="/guides/diagnostic-example">Example CS2 aim report</Link></nav><Link className="text-blue-300 underline" href="/tools/sensitivity-converter">Convert sensitivity</Link> · <Link className="text-blue-300 underline" href="/play/flicking">Practice flicks</Link>
+    <FieldNotes notes={notes}/>
     </main>
   </div>;
 }

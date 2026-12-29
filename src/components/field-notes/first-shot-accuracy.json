@@ -1,0 +1,94 @@
+{
+  "en": [
+    [
+      "Choose the question for this minute",
+      "Use this drill when you want to know how often your first deliberate press lands inside a new target. A player who can correct a miss very quickly may finish plenty of targets and still wonder why opening shots feel unreliable. The separate first press record gives you a way to see that distinction. Pick a distance preset before the clock starts and keep it through the full minute so the result has a clear meaning.",
+      "Start with micro flicks if you usually have the crosshair close to the expected position. Think of a player coming slightly farther around a corner than you anticipated. You need to move a short distance and stop cleanly. Start with wide flicks if the problem is leaving one angle to cover another. These are two different starting questions and you can return later to test the other one.",
+      "The circle represents an angular tolerance around a point. There is no opponent choosing a direction, weapon spread or movement penalty in that definition. A useful result says how precisely you placed a press in this browser exercise. Bring any promising observation back to your usual game practice before drawing a conclusion about a rifle, an opponent or the way you stop moving."
+    ],
+    [
+      "Set up a comparable round",
+      "Use a desktop mouse and give the browser enough space to display the exercise comfortably. Check your usual sensitivity, active DPI and any calibration you normally use. Record whether the pointer stays captured and how the input feels. If you have to change the way the browser receives movement partway through your practice, label the next round separately. A small improvement can easily disappear when you return to the old input method.",
+      "Choose whether to enable a path replay before you begin. You can inspect a first landing without recording the whole movement. A replay is helpful if you suspect that you travel through a target before clicking. Make the choice again when starting another round. If you only want a count of hits and a view of the landing positions, you can leave recording off.",
+      "During the minute, look toward each new target, move and take one prepared shot. When you miss, try to finish the same target while time remains. A second press can help you practice recovery. Keep trying to see each new target clearly even near the end. Changing to rapid clicks as the timer runs down makes it hard to compare the final part of the round with the beginning."
+    ],
+    [
+      "Count opportunities correctly",
+      "The map needs twenty eligible first presses on different target appearances in one round. Imagine clicking five times on one stubborn target. That can contribute one first press. A later target that appears at a similar position still starts a new opportunity. The count belongs to appearances, which is why clicking faster during a correction cannot make up for a small number of separate targets.",
+      "A target that disappears before you press has no first landing to plot. A target where your opening press misses and the timer then expires can appear in both the first press data and the expired count. Do not add those columns to reconstruct the number of appearances. Their overlap depends on how many targets you attempted before the two second limit ran out.",
+      "Consider a simple exercise with thirty appearances. You hit eighteen immediately, correct six after a miss, miss four without recovering and leave two completely untouched until they expire. That gives twenty eight first presses and eighteen first hits, about sixty four percent. Twenty four targets eventually receive a hit. Six expire, including four already represented as first misses. These are separate descriptions of the same thirty opportunities.",
+      "If the round ends while a target is still active, consider where you are in that last movement. A first press already measured can tell you where you landed. A lack of follow up before the round clock ends gives limited evidence about how you would have corrected with more time. Review the last target in context before making it the main example for your next practice."
+    ],
+    [
+      "Read the map one target at a time",
+      "Begin with the overall first hit count and the number of expired targets. Then select an individual target by number. The bright dot locates your first press relative to the target center. The purple arrow indicates the direction you needed to move. A dot on the right can mean you traveled too far on a rightward flick or stopped short while moving left. Read the arrow before assigning a cause.",
+      "The target radius is 1.7 degrees for both presets. A landing 0.85 degrees from the center is half a radius away. A landing 2.55 degrees from the center is one and a half radii away. Using the radius makes it easier to compare misses even when the plot changes scale to fit a selected point. A large looking circle on one selection does not mean the trainer made that target easier.",
+      "Faint dots show other landings that fit within the current view. A distant miss can disappear from view when you focus on a close hit. Use the category counts and the selector to check how many misses there were. Counting visible gray dots can produce a different answer, particularly when several landings fall nearly on top of one another."
+    ],
+    [
+      "Look at angle and time together",
+      "The map groups movements by their actual starting distance. A target exactly ten degrees from the start falls in the micro group. A target more than ten degrees away goes in the longer group. A wide preset can still produce a short movement. An empty group means you have no examples in that range for this round. Treat it differently from a group with several attempts and zero hits.",
+      "Suppose you get nine hits from ten short movements and eight hits from sixteen longer ones. Together they give seventeen from twenty six. A later round with more short movements could show a higher overall percentage even if neither group improved. Write down each fraction before comparing totals. If one group has only two observations, look for another round that gives you more examples of that movement.",
+      "The first press time measures the interval from the target being drawn to your press. The round clock locates the same event within the session. A press at forty seconds with a delay of three hundred milliseconds means the target was drawn around 39.7 seconds into the round. The delay includes finding the target and moving toward it. It cannot isolate how quickly you noticed the appearance."
+    ],
+    [
+      "Choose a useful retry",
+      "When the map has enough data, select a miss you can recognize from the exercise. Look for a second example with a similar direction and starting distance. If the two landings show the same tendency, use the selected miss to open a short retry. You get six opportunities at the familiar movement and six at new directions with the same distance and target size.",
+      "Try one adjustment during the familiar set. For instance, look at the center of the circle through the end of the movement instead of shifting your eyes toward where you expect the next target. In the fresh set keep the same intention and wait for each new direction. Watch whether you can still place the first press without using much more of the available time.",
+      "Five hits in the familiar set and two in the new set suggest that knowing the destination helped. Four in each with noticeably longer times in the new set suggests that you preserved the hit count by slowing down. Both outcomes tell you what to investigate in another full minute. A short retry can help you choose the next exercise even when it gives no clear improvement."
+    ],
+    [
+      "Compare the next minute without losing the context",
+      "Repeat the original preset with your earlier settings and a similar amount of rest. Keep a small record containing the range, first hits and attempts for each angle group, expired targets and a short description of one miss. If you finished the first round with nineteen eligible presses, start a fresh minute. The map evaluates a single round and cannot combine those nineteen with a press from the next one.",
+      "Look for changes that matter to the original question. A move from sixteen to twenty first hits sounds encouraging until you see that the number of attempts rose from twenty to thirty. Conversely, a higher hit fraction accompanied by many more untouched targets may reflect waiting too long. Reading counts alongside fractions keeps both kinds of change visible.",
+      "For your final check, return to a familiar practice situation in the game. Set up one short adjustment and one broad turn. Take a single deliberate opening shot, then allow a correction and note which one connected. If the browser observation also appears there, you have a specific movement to work on next time. If it disappears, keep the game observation and check what conditions changed between the two environments.",
+      "One practical stopping rule is to leave the session once you can describe the next check in a sentence. For instance, you might want to see whether the first miss to the left happens only after a wide turn to the right. Save that question for a fresh round with the same range."
+    ]
+  ],
+  "zh": [
+    [
+      "给这一分钟选一个明确问题",
+      "当你想知道每次遇到新目标时，第一次有准备的点击有多少能落进目标，就可以用这项练习。补枪很快的玩家即使最后打掉了很多目标，也可能仍然觉得开头那一枪不够可靠。单独保留第一次按下的位置，可以把这两种表现分开。开始计时前先选距离，整整一分钟都保持这一档，结束时就知道这一轮在回答哪个问题。",
+      "平时能把准星放在预计位置附近，可以先选近距微调。想象对手从拐角多走出来半步，你只需要移动很短的距离，然后干净地停住。经常遇到的问题如果是从正在看的角度突然转向另一侧，可以先选远距甩枪。两个任务各有重点，完成一轮以后再换另一种，能留下更容易解释的对照。",
+      "这里的圆圈表示围绕一个点允许的角度范围。真实对手会自己选择移动方向，游戏里的武器还有散布和移动状态等影响。浏览器记录能说明的是你在这项练习中把点击放到了哪里。对步枪、对手或者急停动作下结论以前，把值得注意的现象带回平时的游戏练习再看一次。"
+    ],
+    [
+      "把下一轮需要的条件先留好",
+      "使用桌面鼠标，给浏览器留出能完整看到训练区域的空间。确认自己平时使用的灵敏度、当前鼠标档位和校准参数。留意指针能不能一直留在训练区域，移动时的反馈有没有异常。如果今天中途换了浏览器接收移动的方式，把后面的成绩另记一组。换回原来输入方式时，一点点看似明显的改善有可能就消失了。",
+      "开始前决定这一轮要不要开启轨迹回看。只想知道首击落在哪里，可以直接看偏差图。怀疑自己在按下鼠标以前已经穿过目标，才更需要一条可以拖动检查的路径。重新开始下一轮时再确认一次这个选择。如果你只关心命中数和落点分布，保持关闭也能完成主要任务。",
+      "一分钟里，每次先看向新目标，再移动并打出准备好的第一枪。打偏以后，只要还来得及，就尝试完成同一个目标。补枪也是一次练习恢复的机会。倒计时快走完时，仍然尽量看清每个新目标。最后几秒突然改成快速连点，回头看时很难和刚开始的动作放到一起比较。"
+    ],
+    [
+      "看懂一次机会究竟怎么算",
+      "偏差图需要在一轮内对二十个不同的目标出现机会做出有效首击。假设你在一个特别难打的目标上连续点了五次，这里最多只增加一次首击。后面有个新目标恰好出现在相近的位置，仍然是另一次机会。计数跟着目标的出现走，所以一直加快补枪，并不能补足不同目标的数量。",
+      "一个目标如果在你按下之前就消失，没有可以画在图上的首击落点。另一个目标如果第一枪打偏，随后一直没有补中，直到两秒限时用完，它既可能出现在首击记录中，也会出现在超时统计中。想知道一共出现过多少目标，直接把这两栏相加会算重一部分，重合程度取决于有多少次超时前已经尝试过。",
+      "用三十个目标举例。十八个一枪打中，六个打偏后补中，四个打偏以后没有救回来，另两个从出现到超时始终没有点过。这样有二十八次首击，其中十八次命中，约为百分之六十四。最后打掉的目标一共有二十四个。超时六个，里面有四个已经被算进首击失误。这几组数字从不同角度描述了同一轮。",
+      "最后一个目标还在画面上时，整轮倒计时也可能先走完。已经记录下来的首击能说明那一刻落在哪里。整轮结束前没有第二次点击，却很难说明再给一些时间你能不能顺利救回来。决定下一轮重点练哪一个目标之前，先看它出现时整轮还剩多少时间。"
+    ],
+    [
+      "在偏差图里逐个检查落点",
+      "先看整轮首击命中多少，超时多少，再按编号挑出一个具体目标。亮点显示第一次按下时相对靶心的位置，紫色箭头提示这次本来应该朝哪个方向移动。右边一个亮点，在向右甩时可能是走过头，向左甩时却可能是还没走够。先看箭头再解释偏差，能避免把方向完全相反的两个动作放在一起。",
+      "两档目标半径都是一点七度。离中心零点八五度，距离相当于半个半径。离中心二点五五度，则相当于一个半半径。选择不同目标时，图会调整比例来容纳当前选中的点。用半径作单位，比较起来就不容易被圆圈在屏幕上看起来有多大影响。切换后圆圈显得更大，训练时实际给你的容许范围仍然相同。",
+      "颜色较浅的点代表当前范围内还能画出来的其他首击。选中一次靠中心的命中时，很远的一次失误可能暂时跑到图外。想知道一共有多少次偏差，请看分类计数和目标选择框。仅仅数画面上的灰点很容易少算，尤其有几个落点几乎完全叠在一起的时候。"
+    ],
+    [
+      "把实际角度和用时一起读",
+      "偏差图按照起点到目标的实际角度分组。恰好十度的移动放进微调组，超过十度的放进远甩组。即使选了远距预设，也可能遇到一次比较短的移动。如果某组显示没有记录，说明这一轮没有这一类可用样本。它和尝试了好几次却一次也没有打中，代表的情况完全不同。",
+      "例如短移动十次命中九次，长移动十六次命中八次，合起来就是二十六次命中十七次。下一轮只要短移动占比提高，即使两个分组各自都没有改善，总命中率也可能上涨。比较总数前先把两组的分子分母都写下来。某组只有两次观察时，可以再找一轮同样设置下有更多这类动作的记录。",
+      "首击用时从目标首次画出来算到按下鼠标，本轮时刻则告诉你这次点击发生在整轮什么位置。比如本轮第四十秒按下，首击用了三百毫秒，说明这个目标大约在第三十九点七秒时出现。这三百毫秒里包括发现目标、确定方向和完成移动，无法单独拆出你究竟用了多久才看见目标。"
+    ],
+    [
+      "挑一次适合复练的失误",
+      "样本足够以后，从选择框里找一个自己还记得的失误。再找一个方向和起始距离相近的例子。如果两次落点都有相同倾向，就从其中一个进入短复练。前六次练刚才熟悉的动作，后六次会换方向，同时保持移动距离和目标大小，方便你检查练到的动作能不能用到别的位置。",
+      "熟悉的六次里只改一个地方。比如眼睛一直看到动作结束，别在准星还没停住时就开始猜下一个目标的位置。换到新方向时保留相同的意图，每次都等新的位置出现。留意在不用明显增加时间的情况下，自己能否仍然把第一枪放进圆圈。",
+      "原题命中五次，新方向只有两次，可能说明预先知道终点帮了不少忙。两边都是四次，新方向用时却长了很多，可能说明你靠放慢速度保住了命中数。两种结果都能帮助你决定下一分钟重点看什么。即使短复练没有直接给出改善，也可以得到一个更明确的后续问题。"
+    ],
+    [
+      "回到完整的一分钟再看变化",
+      "保留原来的距离预设和设置，休息时间也尽量相近。写下距离档、两组各自的首击命中与尝试次数、超时个数和一个具体失误。如果上一轮结束时只有十九次合格首击，就重新开始完整的一分钟。偏差图按单轮判断，不能把前面的十九次和下一轮第一枪拼在一起。",
+      "关心的变化要和最开始选的问题相符。首击命中从十六次增加到二十次，听起来很有进展，再看尝试次数却从二十增加到三十。反过来，命中比例提高，却有更多目标连碰都没碰就消失，也可能说明你等得太久。把数量和比例放在一起，可以把这两种情况都留下来。",
+      "最后回到熟悉的游戏练习环境，分别安排一次小幅修正和一次大角度转身。先打一发有准备的开枪，再允许一次补枪，看看究竟哪一发打中。如果浏览器里的现象也出现在这里，下次就有具体动作可以继续练。如果现象消失，先记录游戏里的观察，再检查两个环境之间有哪些条件发生了变化。",
+      "当你能用一句话描述下次要复查什么，就可以把这一轮收好。比如想知道向左的第一枪打偏，是不是只发生在刚完成一次大幅向右转身以后。留着这个问题，下次用相同距离重新开始一轮，比现在立刻同时改掉几个设置更容易得到答案。"
+    ]
+  ]
+}

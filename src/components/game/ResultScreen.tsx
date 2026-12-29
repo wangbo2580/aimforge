@@ -109,6 +109,15 @@ function ResultScreenContent({
   hideRoutineRecommendation = false,
 }: ResultScreenProps) {
   const path = usePathname();
+  const chooseNext = (reason: 'repeat' | 'compare_free' | 'six_checks', at?: number) => {
+    trackEvent('problem_selected', {kind:'single',mode:result.trainingType,reason,flow_version:4});
+    if(reason==='repeat')return;
+    const profile=result.sensitivityProfile??settings.sensitivity;
+    try {
+      if(profile.game==='cs2')sessionStorage.setItem('cs2:trial',JSON.stringify({dpi:profile.dpi,sens:profile.sensitivity,at}));
+      else sessionStorage.removeItem('cs2:trial');
+    } catch { /* Manual entry remains available. */ }
+  }
   const { t } = useTranslation();
   const { locale } = useI18n();
   const text = (en: string, zh: string) => locale === 'zh' ? zh : en;
@@ -534,7 +543,20 @@ function ResultScreenContent({
         </div>
 
         {!routineAction && standaloneResults.has(path) && (
-          <NativeAdSlot slotId="training_result" />
+          <>
+            <div className="mb-4 rounded-lg bg-gray-950 p-4" data-result-actions>
+              <h3 className="font-semibold">{text('What would you like to improve?', '下一轮想改善什么？')}</h3>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <button className="rounded-lg bg-blue-600 px-4 py-2" onClick={()=>{
+                  chooseNext('repeat');
+                  onRestart();
+                }}>{text('Repeat free','免费重练')}</button>
+                <Link className="rounded-lg border border-blue-500 px-4 py-2" onClick={()=>chooseNext('compare_free',Date.now())} href="/tools/sensitivity-finder">{text('Check my sensitivity','免费对照灵敏度')}</Link>
+                <Link className="py-2 text-sky-200 underline" onClick={()=>chooseNext('six_checks',Date.now())} href="/play/aim-assessment">{text('Find a weak skill','检测六项能力')}</Link>
+              </div>
+            </div>
+            <NativeAdSlot slotId="training_result" />
+          </>
         )}
 
         {/* Put the actionable next step before the detailed score breakdown. */}
