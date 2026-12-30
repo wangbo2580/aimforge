@@ -11,7 +11,7 @@ const js = ts.transpileModule(source + '\nexport { Banner, SizedSlot };', {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function fixture({ status, duration, online = true, viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
+function fixture({ arm = 'native', status, duration, online = true, viewport = 1440, width = 900, phone = false, blocked = false, insertError = false, choice = 'granted' } = {}) {
   const events = [], scripts = [], timers = new Map(), listeners = new Map(), states = [];
   let observe, cleanup, now = 0;
   const root = {
@@ -29,12 +29,13 @@ function fixture({ status, duration, online = true, viewport = 1440, width = 900
     removeEventListener: key => listeners.delete(key),
   };
   const window = {
-    ...root, innerHeight: 800, matchMedia: () => ({ matches: phone }),
+    ...root, innerHeight: 800, matchMedia: () => ({ matches: !phone }),
     setTimeout(fn, ms) { timers.set(fn, now + ms); return fn; },
     clearTimeout(fn) { timers.delete(fn); },
   };
   const document = { ...root, documentElement: { clientWidth: viewport }, getElementById: id => scripts.find(n => n.id === id),
-    createElement: () => ({
+    createElement: (kind) => ({
+      kind, appendChild: node => scripts.push(node),
       setAttribute(k,v) { this[k] = v; },
       querySelectorAll: () => root.item ? [root.item] : [],
     }) };
@@ -56,16 +57,21 @@ function fixture({ status, duration, online = true, viewport = 1440, width = 900
     } },
   };
   const navigator = { onLine: online };
+  const sessionStorage = {
+    getItem: () => arm,
+    setItem: (_, next) => { arm = next; },
+  };
   const exports = {};
   runInNewContext(js, {
-    exports, require: id => modules[id] ?? {}, window, document, navigator,
+    exports, sessionStorage, require: id => modules[id] ?? {}, window, document, navigator,
     performance: { now: () => now, getEntriesByName: () => [{ startTime: now, duration, responseStatus: status, transferSize: 300, decodedBodySize: 0 }] },
     MutationObserver: class { constructor(fn) { observe = fn; } observe() {} disconnect() {} },
   });
   return {
     events, scripts, listeners, states, navigator, document,
     measure(automatic = false) { exports.SizedSlot({ choice, automatic }); return states; },
-    mount() { exports.Banner({ id: 'test', width, delivery: 'consent' }); return scripts[1]; },
+    window, sessionStorage,
+    mount(trial = false) { exports.Banner({ id: 'test', trial, width, delivery: 'consent' }); return scripts[1]; },
     content(size=120) { root.item = { getBoundingClientRect: () => ({ width:size, height:size }) }; observe(); },
     tick(ms) {
       now += ms;
@@ -316,5 +322,44 @@ test('stop recovery after a second failure, a late frame, CSP, page exit or with
     }
     assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, action === 'error' ? 1 : 0);
     if (action !== 'withdraw') f.stop();
+  }
+});
+
+test('wide ad goes directly into one page slot, without a second code on error or remount', () => {
+  for (const outcome of ['empty', 'error', 'filled']) {
+    const f = fixture({ arm: 'leaderboard' });
+    const tag = f.mount(true);
+    assert.equal(tag.src, 'https://bauval.org/22/990c69b703b175d4e350f1db4e92eb59');
+    assert.equal(tag['data-cfasync'], 'false');
+    assert.equal(f.window.atOptions.width, 728);
+    assert.deepEqual(f.scripts.map(n => n.kind), ['div', 'script']);
+    if (outcome === 'error') {
+      tag.onerror();
+      f.tick(1);
+    } else {
+      tag.onload();
+      if (outcome === 'filled') f.content(90);
+    }
+    f.tick(25000);
+    assert.equal(f.sessionStorage.getItem(), outcome === 'filled' ? 'leaderboard' : 'failed');
+    assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
+    assert.equal(f.events.some(e => e.name === 'ad_leaderboard_content'), outcome === 'filled');
+    f.stop();
+    assert.equal(f.window.atOptions, undefined);
+    f.mount(false);
+    assert.equal(f.scripts.length, 0);
+    f.stop();
+  }
+});
+
+test('small screens, results and previous failures use only the responsive code', () => {
+  for (const [props, trial] of [[{ width: 727 }, true], [{ phone: true }, true], [{}, false], [{ arm: 'failed' }, true]]) {
+    const f = fixture({ arm: 'leaderboard', ...props });
+    assert.match(f.mount(trial).src, /bauval\.org\/21\//);
+    assert.equal(f.window.atOptions, undefined);
+    f.stop();
+    f.mount(true);
+    assert.equal(f.scripts.length, 0);
+    f.stop();
   }
 });

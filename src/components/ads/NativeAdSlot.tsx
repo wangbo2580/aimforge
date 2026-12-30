@@ -5,10 +5,26 @@ import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
-import { DisplayTrial, SocialTrial, trialPage } from './AdExperiment';
 
-// Responsive default for small slots, controls and empty display responses.
-const scriptUrl = 'https://bauval.org/21/464eea82695f320eca005cd55dce7249';
+// The provider's format field controls its own creative. Both publisher tags
+// are inserted into the top document, never into a site-created frame.
+const displayKey = 'cs2_direct_display_v1';
+const displayTag = 'https://bauval.org/22/990c69b703b175d4e350f1db4e92eb59';
+const displayOptions = { key: '990c69b703b175d4e350f1db4e92eb59', format: 'iframe', height: 90, width: 728 };
+const usedDocuments = new WeakSet<Document>();
+
+function displayArm(eligible: boolean, width: number) {
+  if (!eligible || width < 728 || !window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return 'outside';
+  try {
+    if (sessionStorage.getItem(displayKey) === null) {
+      sessionStorage.setItem(displayKey, Math.random() < 0.5 ? 'leaderboard' : 'native');
+    }
+    const value = sessionStorage.getItem(displayKey);
+    return value === 'leaderboard' || value === 'native' ? value : 'outside';
+  } catch { return 'outside'; }
+}
+
+const nativeTag = 'https://bauval.org/21/464eea82695f320eca005cd55dce7249';
 const targetId = 'container-464eea82695f320eca005cd55dce7249';
 const minWidth = 240;
 
@@ -16,7 +32,7 @@ type Props = { className?: string; slotId?: string };
 
 export default function NativeAdSlot(props: Props) {
   const path = usePathname();
-  const { isPro, signedIn, loaded, unavailable, adMode } = useEntitlements();
+  const { isPro, loaded, unavailable, adMode } = useEntitlements();
   const choice = useAdChoice();
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || process.env.NEXT_PUBLIC_NATIVE_ADS_PAUSED === '1'
     || adMode === 'off' || !loaded || unavailable || isPro || choice === 'pending' || choice === 'denied' || choice === 'gpc'
@@ -25,13 +41,14 @@ export default function NativeAdSlot(props: Props) {
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
   const automatic = adMode === 'notice';
-  const trial = trialPage(path, id) && (choice === 'granted' || (automatic && choice === 'ask'));
+  // Keep results on the responsive placement. No floating or second unit.
+  const trial = (path === '/' || path === '/guides' || path.startsWith('/guides/') || path.startsWith('/tools/')) && (choice === 'granted' || (automatic && choice === 'ask'));
   return <SizedSlot key={path} id={id} className={props.className} choice={choice}
-    automatic={automatic} trial={trial} social={trial && !signedIn} />;
+    automatic={automatic} trial={trial} />;
 }
 
-function SizedSlot({ id, className, choice, automatic, trial = false, social = false }: {
-  id: string; className?: string; choice: string; automatic: boolean; trial?: boolean; social?: boolean;
+function SizedSlot({ id, className, choice, automatic, trial = false }: {
+  id: string; className?: string; choice: string; automatic: boolean; trial?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -59,10 +76,7 @@ function SizedSlot({ id, className, choice, automatic, trial = false, social = f
     <div ref={box} className={['mx-auto w-full min-w-0 max-w-4xl', className].join(' ')}>
       {width >= minWidth && !allowed && !automatic && (choice === 'ask' || choice === 'unavailable') &&
         <aside className="my-6 sm:my-8" aria-label="Advertisement"><AdChoice consent slotId={id} /></aside>}
-      {ready && allowed && <DisplayTrial id={id} delivery={delivery} width={width} eligible={trial}>
-        {arm => <Banner id={id} width={width} delivery={delivery} arm={arm} />}
-      </DisplayTrial>}
-      {ready && allowed && social && <SocialTrial id={id} delivery={delivery} />}
+      {ready && allowed && <Banner id={id} width={width} delivery={delivery} trial={trial} />}
     </div>
   );
 }
@@ -96,15 +110,21 @@ function measureVisibility(unit: HTMLElement, visible: () => void) {
 }
 
 // The provider uses one fixed container ID. Never remount on a resize.
-function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: string; width: number; delivery: 'consent' | 'notice' }) {
+function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: string; width: number; delivery: 'consent' | 'notice' }) {
   const [device] = useState(() => width < 728 ? 'mobile' : 'desktop');
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [arm] = useState(() => displayArm(trial, width));
+  const wide = arm === 'leaderboard';
+  const scriptUrl = wide ? displayTag : nativeTag;
+  const tooSmall = wide && width < displayOptions.width;
   // A saved grant in another tab must not refresh an already allowed slot.
   const [initialDelivery] = useState(delivery);
   useEffect(() => {
     const root = container.current;
-    if (failed || !root || root.firstChild) return;
+    if (failed || tooSmall || !root || root.firstChild) return;
+    const publisher = window as Window & { atOptions?: unknown };
+    const options = { ...displayOptions, params: {} };
     let disposed = false;
     let settled = false;
     let scriptReady = false;
@@ -123,7 +143,7 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, display_arm: arm, tag_version: 'native_33167588', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'native_banner', device_format: device, reason,
+          slot_id: id, display_arm: arm, tag_version: wide ? 'direct_29592176' : 'native_33167588', attempt: attempts, delivery_mode: initialDelivery, ad_format: wide ? '728x90' : 'native_banner', device_format: device, reason,
           phase: rendered ? 'content' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -144,6 +164,10 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
       if (disposed || ended || settled) return;
       settled = true;
       window.clearTimeout(timeout);
+      // Never substitute a second ad on this page, even for a zero-byte 200.
+      if (wide) {
+        try { sessionStorage.setItem(displayKey, 'failed'); } catch { /* storage blocked */ }
+      }
       report('ad_slot_error', reason);
       setFailed(true);
     }
@@ -166,8 +190,8 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
         window.clearTimeout(timeout);
         window.clearTimeout(recovery);
         changes.disconnect();
-        report('ad_native_content');
-        stopVisibility = measureVisibility(root!, () => report('ad_native_visible'));
+        report(wide ? 'ad_leaderboard_content' : 'ad_native_content');
+        stopVisibility = measureVisibility(root!, () => report(wide ? 'ad_leaderboard_visible' : 'ad_native_visible'));
         if (attempts === 2) report('ad_tag_recovered');
         return;
       }
@@ -179,6 +203,7 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
     function onScriptFailure() {
       if (disposed || ended || settled || scriptReady || rendered || waiting) return;
       window.clearTimeout(timeout);
+      if (wide) return fail('script_error');
       const entries = performance.getEntriesByName?.(scriptUrl, 'resource') ?? [];
       const last = entries.at(-1) as PerformanceResourceTiming | undefined;
       const timing = last && last.startTime >= started ? last : undefined;
@@ -225,6 +250,15 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
         report('ad_tag_wait', 'offline');
         return;
       }
+      // Claim once, before insertion. A remount, repeated result or format
+      // change must not create a second placement in this document.
+      if (!attempts) {
+        if (usedDocuments.has(document) || document.querySelector?.('script[src^="https://bauval.org/"]')) {
+          setFailed(true);
+          return;
+        }
+        usedDocuments.add(document);
+      }
       started = performance.now();
       attempts++;
       if (document.getElementById(targetId)) {
@@ -232,9 +266,10 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
         return;
       }
       target = document.createElement('div');
-      target.id = targetId;
+      if (!wide) target.id = targetId;
       tag = document.createElement('script');
-      tag.async = true;
+      if (wide) tag.async = false;
+      else tag.async = true;
       tag.fetchPriority = 'high';
       tag.setAttribute('data-cfasync', 'false');
       tag.src = scriptUrl;
@@ -248,7 +283,7 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
           timeout = window.setTimeout(() => {
             observeContent();
             if (!settled) fail('no_content');
-          }, 20000);
+          }, wide ? 5000 : 20000);
           observeContent();
         }
       };
@@ -257,7 +292,12 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
         // Mount the matching target before the async script can execute.
         root.appendChild(target);
         changes.observe(target, { childList: true, subtree: true, attributes: true });
-        root.insertBefore(tag, target);
+        if (wide) {
+          publisher.atOptions = options;
+          target.appendChild(tag);
+        } else {
+          root.insertBefore(tag, target);
+        }
       } catch {
         fail('insert_error');
       }
@@ -286,18 +326,19 @@ function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: st
       window.clearTimeout(timeout);
       changes.disconnect();
       stopVisibility?.();
+      if (wide && publisher.atOptions === options) delete publisher.atOptions;
       root.removeEventListener('load', observeContent, true);
       document.removeEventListener('securitypolicyviolation', onPolicy);
       root.replaceChildren();
     };
-  }, [device, initialDelivery, id, failed, arm]);
+  }, [device, initialDelivery, id, failed, arm, scriptUrl, wide, tooSmall]);
 
   return (
-    <aside aria-label="Advertisement" data-ad-slot={failed ? undefined : id} className="my-6 text-center sm:my-8">
+    <aside aria-label="Advertisement" data-ad-slot={failed || tooSmall ? undefined : id} className="my-6 text-center sm:my-8">
       <AdChoice slotId={id} />
-      {!failed && <>
+      {!failed && !tooSmall && <>
         <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
-        <div ref={container} className="mx-auto w-full min-w-0 max-w-4xl text-left" />
+        <div ref={container} style={wide ? { width: 728 } : undefined} className="mx-auto w-full min-w-0 max-w-4xl text-left" />
       </>}
     </aside>
   );
