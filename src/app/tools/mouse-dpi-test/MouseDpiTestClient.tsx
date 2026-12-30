@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { median, relativeSpread } from '@/lib/tool-math';
 import { trackToolComplete, trackToolStart } from '@/lib/tool-analytics';
 import { NumberField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
-import ToolAffiliateLink from '@/components/tools/ToolAffiliateLink';
 
 type Unit = 'cm' | 'in';
 type RawPointerElement = HTMLDivElement & {
@@ -167,9 +166,7 @@ export default function MouseDpiTestClient() {
           ) : null}
 
           {trials.length >= 3 && spread > 18 ? (
-            <div className="mt-4">
-              <ToolAffiliateLink toolSlug="mouse-dpi-test" query="gaming mouse accurate sensor" label="Large variation can also come from scaling, acceleration, or technique" placement="high_variation_result" description="Recheck OS acceleration and repeat the ruler method before considering a replacement mouse." />
-            </div>
+            <p className="mt-4 text-sm leading-6 text-gray-400">Scaling, pointer acceleration and uneven movement can change the estimate. Check your pointer settings and repeat the same measured distance.</p>
           ) : null}
         </div>
       </div>

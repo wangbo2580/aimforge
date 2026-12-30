@@ -8,7 +8,6 @@ import CommandCodeBlock from '@/components/ui/CommandCodeBlock';
 import { CrosshairCodePreview } from '@/components/ui/CrosshairPreview';
 import CrosshairCodeNotice from '@/components/ui/CrosshairCodeNotice';
 import NativeAdSlot from '@/components/ads/NativeAdSlot';
-import { amazonSearchLink } from '@/lib/amazon-affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useEntitlements } from '@/lib/entitlements/context';
 import UpgradeLink from '@/components/upgrade/UpgradeLink';
@@ -21,59 +20,14 @@ interface ProPlayerDetailContentProps {
   similarPlayers: ProPlayer[];
 }
 
-function GearRow({
-  label,
-  value,
-  gearType,
-  playerSlug,
-  playerName,
-  note,
-}: {
-  label: string;
-  value: string;
-  gearType: string;
-  playerSlug: string;
-  playerName: string;
-  note?: string;
-}) {
-  const href = amazonSearchLink(value);
-  const handleClick = () => {
-    trackEvent('click_pro_gear', {
-      player: playerSlug,
-      player_name: playerName,
-      gear_type: gearType,
-      product: value,
-      outbound_url: href,
-      link_destination: 'amazon_search',
-    });
-  };
-
+function GearRow({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="bg-gray-900/50 hover:bg-gray-900 rounded-lg transition-colors group">
-      <a
-        href={href}
-        target="_blank"
-        rel="sponsored noopener noreferrer"
-        onClick={handleClick}
-        onAuxClick={handleClick}
-        className="flex justify-between items-center py-3 px-4"
-      >
+    <div className="min-w-0 rounded-lg bg-gray-900/50 px-4 py-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-gray-400">{label}</span>
-        <span className="text-white font-medium group-hover:text-blue-400 flex flex-col items-end text-right">
-          <span className="flex items-center gap-1">
-            {value}
-            <svg className="w-3 h-3 opacity-40 group-hover:opacity-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-            </svg>
-          </span>
-          <span className="text-xs font-normal text-gray-500 group-hover:text-blue-300">
-            Compare current listings
-          </span>
-        </span>
-      </a>
-      {note && (
-        <p className="text-gray-500 text-xs px-4 pb-3 -mt-1 leading-relaxed">{note}</p>
-      )}
+        <span className="min-w-0 wrap-anywhere font-medium text-white">{value}</span>
+      </div>
+      {note && <p className="mt-1 text-xs leading-relaxed text-gray-500">{note}</p>}
     </div>
   );
 }
@@ -602,23 +556,15 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
             <span>🎮</span> {zh ? `7. ${player.name} 外设清单` : `7. ${player.name} gear list`}
           </h2>
-          <p className="text-sm text-gray-400 mb-4 leading-relaxed">
-            {zh
-              ? `${player.name} 公开使用的整套外设。每个链接打开 Amazon 搜索结果，方便对比在售型号、评价与库存后再决定。`
-              : `The full reported setup. Each link opens Amazon search results for the gear name so you can compare current listings, reviews and availability before buying.`}
-          </p>
           <div className="grid md:grid-cols-2 gap-4">
-            <GearRow label={t('pro_mouse')} value={player.mouse} gearType="mouse" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mouse} />
-            <GearRow label={t('pro_mousepad')} value={player.mousepad} gearType="mousepad" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mousepad} />
-            <GearRow label={t('pro_keyboard')} value={player.keyboard} gearType="keyboard" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.keyboard} />
-            <GearRow label={t('pro_monitor')} value={player.monitor} gearType="monitor" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.monitor} />
+            <GearRow label={t('pro_mouse')} value={player.mouse} note={player.gearNotes?.mouse} />
+            <GearRow label={t('pro_mousepad')} value={player.mousepad} note={player.gearNotes?.mousepad} />
+            <GearRow label={t('pro_keyboard')} value={player.keyboard} note={player.gearNotes?.keyboard} />
+            <GearRow label={t('pro_monitor')} value={player.monitor} note={player.gearNotes?.monitor} />
             <div className="md:col-span-2">
-              <GearRow label={t('pro_headset')} value={player.headset} gearType="headset" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.headset} />
+              <GearRow label={t('pro_headset')} value={player.headset} note={player.gearNotes?.headset} />
             </div>
           </div>
-          <p className="text-xs text-gray-500 mt-4">
-            Product links go to Amazon. As an Amazon Associate we may earn from qualifying purchases at no extra cost to you. Gear data can change, so verify the exact model and seller before checkout.
-          </p>
         </section>
 
         {/* 8) FAQ + donk / ZywOo comparison — visible FAQ mirrors the FAQPage JSON-LD in the route */}
@@ -1544,21 +1490,15 @@ export default function ProPlayerDetailContent({ player, similarPlayers }: ProPl
         <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
           <span>🎮</span> {t('pro_gaming_gear')}
         </h2>
-        <p className="text-sm text-gray-400 mb-4 leading-relaxed">
-          Use this as a quick reference for {player.name}&apos;s reported setup. Each link opens Amazon search results for the gear name so you can compare current listings, prices, reviews, and availability before buying.
-        </p>
         <div className="grid md:grid-cols-2 gap-4">
-          <GearRow label={t('pro_mouse')} value={player.mouse} gearType="mouse" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mouse} />
-          <GearRow label={t('pro_mousepad')} value={player.mousepad} gearType="mousepad" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.mousepad} />
-          <GearRow label={t('pro_keyboard')} value={player.keyboard} gearType="keyboard" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.keyboard} />
-          <GearRow label={t('pro_monitor')} value={player.monitor} gearType="monitor" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.monitor} />
+          <GearRow label={t('pro_mouse')} value={player.mouse} note={player.gearNotes?.mouse} />
+          <GearRow label={t('pro_mousepad')} value={player.mousepad} note={player.gearNotes?.mousepad} />
+          <GearRow label={t('pro_keyboard')} value={player.keyboard} note={player.gearNotes?.keyboard} />
+          <GearRow label={t('pro_monitor')} value={player.monitor} note={player.gearNotes?.monitor} />
           <div className="md:col-span-2">
-            <GearRow label={t('pro_headset')} value={player.headset} gearType="headset" playerSlug={player.slug} playerName={player.name} note={player.gearNotes?.headset} />
+            <GearRow label={t('pro_headset')} value={player.headset} note={player.gearNotes?.headset} />
           </div>
         </div>
-        <p className="text-xs text-gray-500 mt-4">
-          Product links go to Amazon. As an Amazon Associate we may earn from qualifying purchases at no extra cost to you. Gear data can change, so verify the exact model and seller before checkout.
-        </p>
       </div>
 
       {/* Player Analysis */}

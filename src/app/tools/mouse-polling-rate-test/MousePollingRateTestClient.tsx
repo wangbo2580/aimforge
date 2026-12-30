@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import ToolAffiliateLink from '@/components/tools/ToolAffiliateLink';
 import { RangeField, ToolPanel, ToolStat } from '@/components/tools/ToolControls';
 import { median, percentile, standardDeviation } from '@/lib/tool-math';
 import { trackToolComplete, trackToolStart } from '@/lib/tool-analytics';
@@ -183,9 +182,6 @@ export default function MousePollingRateTestClient() {
                 {trials.map((trial, index) => <tr key={`${trial.hz}-${index}`}><td className="py-3">#{trials.length - index}</td><td className="py-3 font-semibold text-white">{Math.round(trial.hz)}</td><td className="py-3">{trial.medianInterval.toFixed(2)} ms</td><td className="py-3">{trial.samples}</td><td className="py-3">{trial.dropouts}</td></tr>)}
               </tbody>
             </table>
-          </div>
-          <div className="mt-6">
-            <ToolAffiliateLink toolSlug={TOOL_SLUG} query="gaming mouse high polling rate" label="Compare high-polling gaming mice" placement="after_polling_results" />
           </div>
         </div>
       ) : null}

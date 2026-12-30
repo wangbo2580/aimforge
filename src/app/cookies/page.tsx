@@ -7,7 +7,7 @@ import OperatorNotice from '@/components/layout/OperatorNotice';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | CS2 Practice',
-  description: 'How CS2 Practice uses cookies, local storage, analytics, advertising, affiliate, and payment technologies.',
+  description: 'How CS2 Practice uses cookies, local storage, analytics, advertising, and payment technologies.',
   alternates: { canonical: '/cookies' },
 };
 
@@ -26,7 +26,7 @@ export default function CookiePolicyPage() {
         <div className="container mx-auto max-w-3xl">
           <h1 className="mb-8 text-3xl font-bold">Cookie Policy</h1>
           <div className="prose prose-invert prose-gray max-w-none space-y-7">
-            <p className="text-gray-400">Last updated: December 21, 2026</p>
+            <p className="text-gray-400">Last updated: December 30, 2026</p>
             <OperatorNotice className="text-gray-400" />
 
             <Section title="1. What this policy covers">
@@ -74,7 +74,7 @@ export default function CookiePolicyPage() {
 
             <div id="measurement" className="scroll-mt-24"><MeasurementSettings /></div>
             <div id="ads" className="scroll-mt-24"><AdChoice settings /></div>
-            <Section title="5. Advertising and affiliate services">
+            <Section title="5. Advertising services">
               <p>
                 Selected free pages show native ads, including after a completed drill. Some signed-out desktop
                 readers may also see a floating ad on a guide. We use session storage (cs2_guide_trial_v1)
@@ -94,11 +94,6 @@ export default function CookiePolicyPage() {
                 an approval. This preference controls ads only. We use first-party and cookie-free Plausible events to count prompt
                 views and choices.
               </p>
-              <p>
-                Some equipment links are Amazon affiliate links. Amazon and other merchants may use their own cookies to
-                attribute a qualifying purchase after you follow a link. CS2 Practice does not control third-party cookie
-                duration or the profiles those providers maintain.
-              </p>
               <p>Active Pro members receive an ad-free site, but essential account technologies and service measurement may still operate.</p>
             </Section>
 
@@ -106,8 +101,7 @@ export default function CookiePolicyPage() {
               <p>
                 Creem may set cookies and process device, account, fraud-prevention, and payment information under
                 Creem&apos;s own policies when you start or manage a Pro subscription. PayPal may do the same for a
-                subscription that was already purchased through PayPal. External sites reached through ads,
-                affiliate links, or resources apply their own cookie choices and are not controlled by this policy.
+                subscription that was already purchased through PayPal. External sites reached through ads or other links apply their own cookie choices and are not controlled by this policy.
               </p>
             </Section>
 
