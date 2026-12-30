@@ -42,6 +42,7 @@ export default async function FirstShotAccuracy({ searchParams }: {
       '两档均为 1.7° 半径，每靶限时两秒。切换会重新开始。偏差图按实际角度分组，远距档也可能出现较短移动。')}</p>
     <p>{t('If your first press misses and your second hits, the map records a miss and the drill still awards the hit. Repeat the same range before changing settings. Check whether faster clicks also led to more misses or timeouts.',
       '首击失误后补枪命中，图中保留首击失误，训练仍计命中。调整设置前先同档复测，检查提速后是否增加失误或超时。')}</p>
-  <FieldNotes notes={notes}/>
+  <Link className="my-4 block text-sky-300 underline" href="/guides/first-shot-sample-size">{t('Check how many first shots you still need','计算本轮还差几次首击')}</Link>
+    <FieldNotes notes={notes}/>
     </main>;
 }

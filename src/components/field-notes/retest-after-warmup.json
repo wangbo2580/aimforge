@@ -1,0 +1,94 @@
+{
+  "en": [
+    [
+      "Choose a question before starting your warmup",
+      "If your hands feel quicker after a CS2 warmup, it is tempting to take the biggest number on the results screen as confirmation. A better question is whether you can land more hits in a minute without losing accuracy on the same clicking task. That gives you two things to measure and a clear reason to keep the exercise fixed. Pick a task you can repeat before looking at the scores.",
+      "Use a short target clicking exercise that reports successful hits and attempted clicks. A fixed flick drill works when each successful click can count once and the targets follow the same rules across rounds. Run it once before warming up. Write down the two counts and the full duration in seconds. Use the same drill again immediately after the routine. Enter the first record on the Before line and the second on the After line.",
+      "If you already finished warming up and never collected an earlier round, you cannot reconstruct that morning's starting point from the summary. You can still compare two rounds performed now to check repeatability. Label both as warm in your notes. Tomorrow, take the first measurement before your routine and reserve the second for the same point after it. This small change makes the question answerable."
+    ],
+    [
+      "Keep the measurement separate from the routine",
+      "Choose either the quick warmup or a longer routine according to what you normally play. A routine can combine clicking, broad flicks and continuous tracking. Each part asks a different question. Comparing the first part of that sequence to the final part can produce a large change even when your control stays constant. Use a separate matching exercise on both sides of the routine instead.",
+      "In the quick path, completing the last valid step brings you to the summary. In a full routine, check the review screen after the final step and continue to the result when you are satisfied with that run. If you choose to repeat a step, include that extra practice in your notes. A routine with multiple repeated stages is a different preparation from one completed straight through.",
+      "Read the suggested area for practice on the summary before leaving it. If it points to tracking while your original measurement was about flicks, finish the flick comparison first. A later tracking session can test the new question using contact time. Changing the measurement halfway through because a different weakness appeared leaves you without a starting value for the original task."
+    ],
+    [
+      "Verify three conditions that can change the result",
+      "First check the exercise. Match its target size, movement or distance preset, time allowed per target, number of simultaneous targets where applicable and scoring rules. Two rounds both described as flicks can still have very different demands. A longer target lifetime gives you more time to make corrections. Switching from small corrections to wide movements changes the distance you have to cover before each press.",
+      "Next check the mouse and input. Use the same device, DPI setting, in-game sensitivity value used by the trainer and input mode. If you changed DPI and adjusted sensitivity to restore the same nominal product, record that as a settings experiment. An equal product cannot certify that every other part of the input path stayed fixed. A switch between raw and standard capture also deserves a fresh pair.",
+      "Finally check the display and the way the rounds finished. Keep browser zoom, window size, screen and viewing position steady. If a notification stole focus or you stopped to rescue the pointer, keep that record outside the comparison. Do not shorten the duration field until an interrupted run appears to match. The form checks the timers directly and leaves the remaining conditions for you to verify.",
+      "An unchecked box is a useful result. It identifies the condition you still need to establish. If you have forgotten which target setting you used, there is no need to guess. Start again with a visible preset and note it beside the counts. Only confirm a condition you can support. This manual check does not read your hardware or inspect saved game settings."
+    ],
+    [
+      "Read the two calculations together",
+      "Select Example to see a thirty-second pair. The first record contains fifteen hits from twenty clicks. The second contains eighteen hits from twenty-five clicks. For this example assume that the three conditions are satisfied, check the boxes and compare. The result shows accuracy moving from 75 percent to 72 percent, a drop of three percentage points. At the same time the hit rate rises from thirty to thirty-six hits per minute.",
+      "To reproduce those figures, divide hits by clicks and multiply by one hundred for accuracy. For pace, divide hits by the duration in seconds and multiply by sixty. The comparison subtracts the first raw value from the second and then rounds to one decimal place. If you subtract two rounded values printed on screen, the last digit can sometimes differ. The displayed pace is a normalized rate. You did not actually play a whole minute in the example.",
+      "Look at the misses too. The first round had five unsuccessful clicks and the second had seven. Five extra attempts yielded three extra hits and two extra misses. If your aim was to make a cleaner opening shot, the higher pace alone leaves that question open. The form counts all eligible clicks, including corrections. To study the opening press separately, inspect a first-shot map."
+    ],
+    [
+      "Decide what to do with a mixed result",
+      "When pace rises while accuracy falls, try one further run at the rhythm you remember from the first measurement. Keep the faster run in your notes. If accuracy returns as you slow down, the extra attempts may have changed the balance between speed and care. Test that explanation again on another day before changing the mouse. A single pair cannot isolate the cause of the change.",
+      "If accuracy improves while pace falls, check whether you waited longer for easy targets or skipped difficult ones. Suppose the first minute produced thirty hits from fifty clicks and the second produced twenty-seven from thirty-six. Accuracy rises from 60 to 75 percent, but you land three fewer hits per minute. A player working on patience might welcome that pattern. Someone preparing for fast target changes may want to repeat with a consistent attempt rhythm.",
+      "When both measures improve, keep the settings and repeat the protocol. When both decline, look first for fatigue, interruptions or a difference in the drill. A flat result is useful too. You may already be comfortable on that particular exercise. If it has become too easy, choose a more demanding version for your next complete pair and preserve the earlier numbers under their original settings."
+    ],
+    [
+      "Repair a comparison that will not run",
+      "Enter whole numbers for the six fields. Hits can be zero. Clicks and seconds must be positive because they are the denominators. Each field accepts up to six digits. Enter seconds directly, so a minute and a half is ninety. Percent signs, decimal values and a clock display with a colon are not counts. If you only have a rounded accuracy percentage, do not invent a click total to make the arithmetic work.",
+      "More hits than clicks usually means two different units have been mixed. You may have copied a score with bonuses or the number of hits per minute into a field expecting actual successful presses. Return to the original record and look for the two raw counts. If your activity can award multiple hits from one press, it falls outside this calculator. Pick a task that supplies a clear success or miss for each click.",
+      "A mismatch in seconds stops the comparison even though both rates could be calculated mathematically. A fifteen-second sprint and a minute of steady work expose different parts of the session. Changing the units to hits per minute does not remove that difference. Repeat with the original timer. If an error appeared after changing just one field, recalculate once the corrected record is ready. Clear removes the entire pair and the confirmations."
+    ],
+    [
+      "Use the next session to check whether the effect lasts",
+      "Write a short record with the date, exercise preset, timer, input mode, the two sets of counts and which warmup you used. Include any unusual delay between the summary and the second measurement. A two-minute conversation before the second round changes the timing of the experiment. Keep that note even if the score looks particularly good. The calculator works with the values on this page and does not retrieve a previous pair for you.",
+      "Separate two comparisons in your notebook. The difference within a day describes what happened around that day's routine. The change between the first measurements on two different days describes how you started on each occasion. A large improvement within one day can coexist with an unchanged starting point the next day. That is a reason to keep following both numbers before calling the change durable.",
+      "If you suspect the first measurement itself is a warmup, try the same timing on another day with a quiet break in place of the routine. Keep both sessions clearly labeled. A similar change after the break weakens the explanation that only the chosen routine produced the result. Normal variation, familiarity with the test and the order of the runs remain possible influences.",
+      "Finally return to the match question that led you here. A browser exercise can tell you how the counted attempts changed under the conditions you selected. It cannot tell you how a duel would have ended after movement, positioning and an opponent's decisions. Carry one specific observation into your next practice session, such as maintaining the earlier click rhythm on wide targets, and measure it again using the same definition."
+    ]
+  ],
+  "zh": [
+    [
+      "先决定你要复测哪一个动作",
+      "热身刚结束，手腕感觉轻松了，成绩页里的数字也不少。现在想知道这次热身有没有帮助，先把问题缩到一个具体动作。比如在同一档远距甩枪里，能不能在保持原有命中率的同时，每分钟多打中几个目标。这样你在开始前就知道需要留下哪些数字，也知道结束后应该回到哪个练习。",
+      "选择一项每次点击最多计一次命中的训练，确认你能拿到实际命中数、点击次数和整轮秒数。先用固定的档位完整做一轮，把三个数字写在同一行。接着照平时的习惯热身，结束后马上回到刚才的项目，保持原样再来一轮。把两组原始记录依次填到上面热身前和热身后的栏位里。",
+      "如果今天已经热完身，开始时没留下第一轮，就不要用热身总结里的分数倒推起点。你仍可以连续做两次相同练习，看看现在的表现是否稳定，只要在自己的记录上注明两次都发生在热身之后。明天在第一轮正式热身之前多留一份测量，才有机会判断前后发生了什么变化。"
+    ],
+    [
+      "把负责热身的练习和负责测量的练习分开",
+      "热身可以选快速流程，也可以按自己的习惯做一套完整练习。整套里可能先是点击，再是大幅甩枪，最后变成持续跟枪。它们考察的动作、计分方式和持续时间都可能不同。直接拿第一段和最后一段相减，光是换项目就足以让数字发生变化。单独选一项可以重复的动作，把它放在整套流程的前后，更容易解释结果。",
+      "快速热身完成最后一个有效步骤后会进入总结。做完整流程时，最后一段结束先看回顾，确认保留这一轮再继续到结果。如果中途选择重练某一段，记下具体重练了哪一项。昨天一次通过，今天在甩枪段多练了几次，即使菜单里选了同一个热身计划，手上实际完成的准备活动也有差别。",
+      "离开总结之前可以记下页面建议优先练习的方向。假如总结指出跟枪容易丢失，而你开始前选择的测量项目是甩枪，先把甩枪的第二轮做完。另找一次机会用在靶时间检验跟枪问题。临时换项目很容易让两个问题最后都缺少一半的记录。"
+    ],
+    [
+      "三个确认项分别要核对什么",
+      "第一项核对练习本身。除了训练名称，还要看目标大小、移动距离或轨迹、每个目标的存留时长，以及适用时同时出现多少个目标。两个练习都叫甩枪，近距微调和远距拉枪对手的要求却相差很大。延长单个目标的可用时间也会给补枪留下更多机会。即使两次总时长一样，这些差别仍会改变成绩的含义。",
+      "第二项核对鼠标和输入。尽量使用同一只鼠标，确认没有误碰切换档位的按键，核对鼠标的 DPI、网页采用的灵敏度值和输入模式。如果你在热身中改了鼠标档位，又用另一个灵敏度值把两数的乘积调回原样，请把这次记录留作设置对照。乘积相等只能说明这一项相同，无法替其他输入环节作保证。",
+      "第三项核对显示环境和过程。浏览器缩放比例、窗口大小、显示器和自己离屏幕的距离都尽量保持固定。要是中途弹窗抢了焦点，或者鼠标失去锁定后花了几秒重新找回控制，把这轮单独记下来。不要从时长里扣除你觉得受影响的那几秒，直到看起来刚好和上一轮相同。",
+      "有个条件想不起来时，可以先不勾。点击对照就会看到暂缓比较的提示。比如不记得昨天用了多大的目标，与其根据最后得分猜一个尺寸，不如从今天能核实的档位重新开始。三个确认项都要靠你自己的记录核对，计算器不会读取硬件，也不能自动检查游戏里的配置。"
+    ],
+    [
+      "用一组数字看懂速度和准度的关系",
+      "点击算例，热身前一行显示三十秒内点了二十次，命中十五次。热身后一行也是三十秒，点了二十五次，命中十八次。仅在练习这个例子时，假定三项条件都已经核实，依次勾选并点击对照。命中率从百分之七十五降到百分之七十二，下降三个百分点。每分钟命中数从三十升到三十六，多了六个。",
+      "要手工复核，先用本轮命中数除以本轮点击次数，再乘一百，得到命中率。接着用命中数除以实际秒数，乘六十，得到折算到一分钟的命中速度。算例里真正发生的事情是第二轮三十秒内多中了三个。把速度写成每分钟多六个，是为了使用相同单位，并不能保证连续打满一分钟以后一定能多中六个。",
+      "两轮差值用热身后的原始比率减去热身前的原始比率，最后再按一位小数取舍。你如果用屏幕上已经取舍过的两个数字相减，偶尔会发现末位差一点。这里比较命中率使用的是百分点，和把差值除以最初命中率算相对变化是两种算法。自己做笔记时保留原始命中和点击两列，以后换一种算法也有依据。",
+      "再把没有打中的次数补算出来。热身前二十次里有五次落空，后面二十五次里有七次落空。多出的五次点击换来了三次命中和两次失误。你若只关心第一次出手能不能更准确，这些数字还不够，因为里面可能包含同一目标上的修正。此时应该另看首击偏差图，找出第一次落点的变化。"
+    ],
+    [
+      "两个指标朝不同方向变化时怎么做",
+      "速度上升而命中率下降时，先保留这次快节奏的结果，再照第一轮记得的出手节奏练一次。如果慢一点以后命中率恢复，说明增加尝试次数可能改变了你在速度与精度之间的取舍。另一天再试同样的步骤，看看这个现象是否重复出现。一次前后对照不能把原因直接归到某个灵敏度数值上。",
+      "命中率提高而速度下降时，回想是不是只在容易的目标上按了键。举例来说，原先一分钟点五十次，命中三十次，后来点三十六次，命中二十七次。命中率从百分之六十提高到百分之七十五，每分钟却少打中三个。如果目标是学会等准星落稳，这条记录值得保留。如果正在练快速换靶，还要再试一次保持尝试节奏的版本。",
+      "两项都上升时，把设置留在原位，再做一组确认。两项都下降时，先排查疲劳、分心和练习参数。两项几乎不动也提供了信息，你可能已经很熟悉这项动作。觉得当前练习过于简单，可以下一次从头到尾都用更难的版本，旧成绩仍然留在原档位下面，避免比较时跨越难度。"
+    ],
+    [
+      "输入被拒绝或记录缺项时怎样恢复",
+      "六个输入框都填写整数，每个最多六位。没有命中可以填零，点击次数和秒数必须大于零，因为这两项需要用作分母。时间一分半要换成九十秒再填。不要把带百分号的命中率、带小数的平均速度或计时器上分秒并列的文本直接抄进来。只有一个四舍五入后的百分比时，无法唯一确定原来点了多少次。",
+      "如果命中数比点击次数还多，先看看是否把带奖励的得分或者折算到一分钟的命中数填进了实际命中栏。回到原始成绩查找这一轮真正成功的按键数。如果一个按键能同时击中多个目标，这个项目就超出了当前计算器的适用范围。换成一次点击可以明确区分命中或失误的练习再测。",
+      "两轮秒数不同，即使在数学上可以分别折算速度，页面也会暂停比较。十五秒冲刺和一分钟持续练习包含的疲劳与节奏变化不同，单纯换单位不能消掉这种差异。保留原计时设置再做缺的那一轮。修正一项输入以后需要重新点击对照，避免继续读到旧答案。清空则会把两组数字和确认项一起移除。"
+    ],
+    [
+      "明天怎样检查变化能否保留",
+      "自己的记录里可以每次只留一行日期，再写练习档位、秒数、输入模式、热身项目和前后两组数字。如果总结结束后临时接了一通电话，隔了几分钟才复测，也把这个停顿写进去。下次看到某一行成绩特别好，才知道它和其他记录的时间安排有什么差别。这个工具只计算目前输入的内容，不能替你找回昨天那一组数字。",
+      "把两种比较分开做。今天结束值减去今天开始值，描述这套准备活动前后的差异。明天开始值和今天开始值相比，描述两天起点的变化。今天热身后提高很多，明天一开始又回到原来的水平，两件事可以同时发生。连续保留起点，才有机会区分短时间手感改变和能跨天重复的改善。",
+      "如果怀疑第一次测量本身就已经起到热身作用，可以另选一天，在两轮之间安排时长相近的安静休息，分别标明哪天做了完整热身、哪天只是休息。如果两天都出现类似变化，就要考虑熟悉题目、先后顺序以及正常波动的影响。把结果带回下一次练习时，优先验证一个具体动作，例如大幅拉枪时保持原来的出手节奏。"
+    ]
+  ]
+}

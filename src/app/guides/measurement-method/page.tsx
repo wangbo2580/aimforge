@@ -20,6 +20,7 @@ export default function Page(){
       <Link href="/play/tracking-recovery">Tracking recovery drill</Link>
       <Link href="/guides/mouse-lock-fix">Test browser mouse lock</Link>
     </div>
+    <Link className="my-4 block text-sky-300 underline" href="/guides/retest-after-warmup">Compare two rounds after warming up</Link>
     <FieldNotes notes={notes}/>
     </main>
   </div>;

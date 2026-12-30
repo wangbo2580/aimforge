@@ -1,0 +1,95 @@
+{
+  "en": [
+    [
+      "Why a round with plenty of hits can still be short",
+      "You finish a flick drill with a satisfying string of hits. The results show a request to repeat the drill before you can inspect a first-shot map. Start by checking the counter beside that request. It tracks how many different target appearances supplied a usable first press. A round can involve dozens of mouse clicks yet provide surprisingly few independent openings. The missing information is where the crosshair landed the first time you committed to each new target.",
+      "The map in this browser exercise needs twenty recorded first shots within one round. A miss supplies evidence just as a hit does. A second press on a target can rescue a point in the drill, but the original landing is already recorded. A target that disappears before you press supplies no landing at all. Each of those outcomes leads to a different next action, so resist guessing the sample from the final score.",
+      "If the result panel says nineteen out of twenty, use nineteen in the first box above. Leave repeat presses at zero because the panel has already removed them. Leave first hits blank if you do not know the exact number. The calculator can tell you the gap even when the accuracy is unknown. You can use the same approach for a short round with a single recorded opening or none at all."
+    ],
+    [
+      "Decide which count you actually have",
+      "There are two ways to enter a round. The simplest is to copy the displayed map count. The other is to reconstruct a sequence from a reliable record of presses against live targets. For the second approach, count every eligible press in that sequence, then count how many occurred after the opening press on the same target. Enter those two totals separately. Subtracting the latter from the former leaves one opening per attempted target.",
+      "Consider a short example with four appearances. You hit the first target immediately. You miss the second twice and hit it on the third press. You make no attempt on the third. On the fourth you press once and miss. This gives five eligible presses and two repeats. There are three openings, one first hit and two first misses. The calculator returns a gap of seventeen and an opening hit rate of 33.3 percent. Counting two eventual hits as first hits would double that rate.",
+      "Do not include a click used to start the exercise, a click on a results button or a press while the training field was inactive. If your counter includes these and you cannot separate them, skip reconstruction. A mouse utility showing total button activity cannot identify the boundaries between targets. If the browser rejected an unusable landing or you are unsure which target was active, prefer the count reported by the map.",
+      "A repeat means another press on the same live target. A new target can appear at a familiar location and still supply a fresh opening. Conversely, swinging well beyond a target and coming back to it does not create a new sample while it is still the same appearance. Distinguishing those cases matters when you repeatedly correct a large overshoot."
+    ],
+    [
+      "Work through the nineteen-shot boundary",
+      "Load the example above. Twenty-six eligible presses include seven corrections, leaving nineteen first shots. Thirteen of those first shots hit. Dividing thirteen by nineteen gives roughly 68.4 percent. The counter is short by one, even though the finger has already done more work than the minimum suggests. The additional clicks tell you something about follow-up effort, but they cannot fill the missing opening.",
+      "Now imagine the same round is still active. Clear the round-ended box. One more usable first press against a new target would bring the count to twenty. A hit would produce fourteen out of twenty, or 70 percent. A miss would produce thirteen out of twenty, or 65 percent. Either would satisfy the numerical condition. These two projections describe possible outcomes of one next attempt. They do not estimate your probability of hitting it.",
+      "Check the round-ended box again. The gap shown remains one because it describes the round you entered. The recovery instruction changes. Once that round has ended, start another complete run and collect twenty openings there. One first press in a new run cannot be attached to the previous nineteen. Likewise, two sessions containing twelve openings each will not unlock a map for either session."
+    ],
+    [
+      "Make enough attempts without changing the exercise",
+      "The dedicated first-shot test gives you sixty seconds. As a planning aid, twenty openings in that interval average one every three seconds. That average covers the whole round, including any idle time. Each individual target in the two range presets has a two-second limit, so waiting three seconds on each one would let it disappear. Begin orienting toward the next target as it appears and take a deliberate first press before that target expires.",
+      "If most of the missing attempts come from waiting for a perfect alignment, practice making a single decision on each appearance. Let the first landing stand. Correct if you still have time and that is how you usually train. Saving every imperfect target with a burst of presses can make the hit total look better without giving you more openings. A useful repeat keeps your normal aiming motion intact.",
+      "If you miss the start while moving the mouse back into position, use the pause between rounds to reset your grip and clear space on the pad. If the cursor stops moving, leave the sample problem aside until movement works again. An interrupted session is poor evidence about your timing. Return with the same screen size, mouse settings and range after fixing the interruption.",
+      "Do not switch from wide movements to short ones halfway through an investigation merely to reach the count. Switching presets starts over. The two presets ask for different movements, and the map groups recorded movements by their actual angles. Even in a wide session, some movements can fall into a shorter group. Keep a note of the preset as well as the group that looks difficult."
+    ],
+    [
+      "Read a complete map without overinterpreting it",
+      "At exactly twenty attempts, exchanging one first miss for one first hit changes the displayed rate by five percentage points. A change from twelve to thirteen hits is a change from 60 to 65 percent. That arithmetic is why a small difference on two complete maps deserves a second look. The threshold decides when this product shows a map. It provides no guarantee that twenty attempts describe your long-term ability.",
+      "A local cluster can be much smaller than the total. Suppose sixteen movements were short and four were wide. Three hits among the four wide attempts display as 75 percent. Losing just one of them changes the group to 50 percent. Before adjusting sensitivity because of a weak group, look for the same landing pattern on another run at the same range. Record both the numerator and the denominator for that group.",
+      "An opening rate also leaves out targets you did not attempt. Two runs can both show fifteen first hits among twenty recorded presses. If one run also had a string of unattempted expirations, the maps answer the same narrow question but the player faced different timing problems. Keep a separate count of skipped appearances when you can observe them reliably. Never turn an unknown expiration count into a zero."
+    ],
+    [
+      "Choose between replay, correction and a fresh test",
+      "When enough first shots are present, inspect a miss that resembles the problem you felt during the run. For example, if quick movements repeatedly finish beyond the center, compare the position of more than one landing before treating it as a pattern. One isolated point near the edge may deserve a small correction exercise. Scattered points in several directions call for another consistent sample before changing a setting.",
+      "If you want a motion trace, enable the local replay option before starting the dedicated test. A completed count cannot recreate a path that was never recorded. After the round, select a target and check whether a trace is available. A short round can lose its recorded paths, so make the next attempt with replay enabled if your question depends on how the crosshair approached the target.",
+      "After choosing a suitable miss, the first-shot test offers six repetitions followed by six fresh angles. Use the repetitions to work on the movement and the fresh angles to see whether it transfers. Those small sets serve a different purpose from the original map. Keep their outcomes separate and use another full run to check whether the original pattern still appears."
+    ],
+    [
+      "Avoid mixing the map with other sample rules",
+      "The sensitivity comparison uses a separate counter. There the instruction is to make at least twenty deliberate clicks per setting, and a miss counts toward the click requirement. A short comparison round can be replaced while the other setting stays in place. The replacement has to qualify on its own. Do not subtract corrections from the displayed comparison count or use the first-shot calculator to decide whether a paid report is available.",
+      "Continuous tracking measures contact over time. It cannot be converted into opening presses by counting each moment the crosshair returns to a moving circle. If the question is how long recovery takes after slipping off a target, use a tracking exercise. If the question is whether the first click landed where you intended, choose the first-shot test. The measurement should match the action you are trying to change.",
+      "When a value is rejected above, check that all counts are whole numbers from zero through 999999. Every repeat requires an opening, so a positive total consisting entirely of repeats is impossible. First hits cannot exceed openings. Zero in the optional box means you observed no first hits. Leaving it blank means you did not measure them. Clear the form when you change rounds to avoid carrying an old numerator into a new sample."
+    ]
+  ],
+  "zh": [
+    [
+      "明明打中了很多靶，为什么还要补测",
+      "完成一分钟甩枪，成绩页显示已经命中不少目标，往下翻却发现首击偏差图还差几次。遇到这种情况，先找到偏差图旁的进度。那里记录的是这一轮有多少个目标留下了可以分析的第一次落点。结束画面里的命中总数、鼠标按下的总次数和这个进度各自回答不同的问题，用其中任何一个代替另外两个，都可能把后续练习带偏。",
+      "先回想一次最常见的补枪。目标出现在右侧，你第一下滑过头，按键时准星已经越过圆心，第二下往左拉回来命中。训练结果会记下这次最终命中，偏差图保留的仍是越过目标的第一次落点。这个目标贡献了一次首击失误、一次后续修正。再快的补枪也不能改变最初落在哪里这件事。",
+      "本站的首击图要求同一轮内至少有二十次有效首击。第一次按下时打偏也提供了落点，因此一样可以计入。假如目标出现后一直没按，直到它消失，就没有可供分析的落点。处理这两种情况的方法也不同。打偏时要看看偏向哪里，没来得及按时要先检查什么时候发现目标、什么时候开始移动。"
+    ],
+    [
+      "根据手里的记录选择填法",
+      "最可靠的填法是直接抄偏差图显示的进度。比如那里显示十九次，第一栏就填十九，第二栏保留零。偏差图已经替你处理了同一目标上的后续点击，再减一次会把样本算少。如果看不到其中有几次是首击命中，最后一栏可以留空。即使没有命中数，计算器仍能判断这轮距离显示偏差图还差几个目标。",
+      "如果你有逐靶记录，也可以从头核算。把有效目标存在期间、确实参加了这次尝试的按键逐个记下来。每出现一个新目标就另起一行，在第一下旁边画圈，把同一行余下的按键标成重复。第一栏输入各行所有有效按键的总数，第二栏输入没有画圈的次数。两数相减，留下的就是每行最早那一下。",
+      "举个可以在纸上复核的小例子。第一靶一次命中，第二靶连偏两次后第三次命中，第三靶没有出手，第四靶只按了一下就打偏了。四行分别有一、三、零、一次按键，总共五次，其中第二行有两次重复。填入五和二，再把首击命中填一，得到三次首击、还差十七次，命中率约为百分之三十三点三。",
+      "这个例子里有两个目标最后被打中，但只有第一靶是第一次就命中。把最终命中数二填进第三栏会把首击命中率算成原来的两倍。计算器只能检验数字之间是否可能成立，无法自动辨认你从成绩页抄的是哪一列。遇到两种含义都可能成立的数字，宁可留空，再回到有逐靶记录的地方核实。"
+    ],
+    [
+      "怎样识别重复、空点和遗漏",
+      "判断重复要看目标是否已经换过。一个新目标可能恰好靠近上一靶的位置，哪怕鼠标几乎没有移动，也有机会形成新的第一次尝试。相反，准星飞到远处又拉回来，若原来的靶还在，后面的按键依旧属于同一个目标。单看两次按键的间隔或者鼠标移动距离，很容易误判。",
+      "点击开始按钮、结束后选择其他档位、训练区域没有接收输入时在网页上按键，都不应算进这张图。只提供按键次数的鼠标工具无法帮你识别每次换靶。如果记不清某次点击究竟落在旧靶消失前还是新靶出现后，也无法核实这次落点是否被有效记录，就采用页面显示的首击进度。",
+      "有时你会看到两轮的命中率很接近，实际过程却差得很远。一轮从头到尾都在主动尝试，另一轮漏掉了一串目标，只在有把握时才按下。首击率描述的是留下落点的那些尝试。若还能可靠地数出完全没出手的目标，请在自己的记录里另留一列，暂时数不清的部分写未知，不要把看不到的次数一律当成零。"
+    ],
+    [
+      "差一次时，先确认这一轮是否已经结束",
+      "点击算例，第一栏出现二十六，第二栏是七，第三栏是十三。把同靶多按的七次扣掉，得到十九次首击，其中十三次命中。十三除以十九约为百分之六十八点四。离二十次还差一次。即便你已经连续按了很多下，只有下一个没有被尝试过的目标才能把这个缺口补上。",
+      "把本轮已经结束的勾选取消，再计算一次。假设训练还在继续，下一靶第一次就命中，分子和分母各增加一，变成二十次中的十四次，正好百分之七十。假如第一次打偏，分子仍是十三，分母增加到二十，结果是百分之六十五。两种情况都能满足数量要求。页面列出的只是这两种假设的算术后果，无法预测你下一次会不会命中。",
+      "重新勾上结束选项，页面依旧会告诉你上轮差一次，同时提醒你整轮重来。这是因为上一轮结束后，下一次按键属于新的记录，不能跨轮凑数。两轮各十二次也不会让其中任意一轮达到显示条件。保留上轮缺口的意义在于估计自己要改变多少尝试节奏，再制定下一轮的目标。",
+      "如果刚好打到二十次，先正常结束并查看真实结果。计算器根据你提供的数字作判断，不能替训练场生成落点，也不能把一段中断的记录恢复成完整成绩。假如手工计算通过了而偏差图仍提示不足，先逐项检查是否把重复点击、启动点击或者其他轮次混了进来。"
+    ],
+    [
+      "在相同难度下安排下一轮",
+      "专用首击测试一轮六十秒，二十次有效首击折算下来，平均每三秒需要得到一次。这是用整轮时间估算的节奏，包含停顿和换靶。近距离和远距离两个预设中，每个目标的时限都是两秒。如果你真的每次等满三秒再按，当前目标可能已经消失。看到新目标就开始移动，接近目标时做一次有意识的决定。",
+      "若你总在等准星放得绝对稳，先试着让每个新出现的目标都得到一次认真尝试。第一次的落点可以不完美，剩余时间允许时按平时习惯修正。连续急点同一靶看起来动作很快，却无法补足不同目标的第一次落点。刻意乱点来通过数量检查也会让图上出现很多平时根本不会发生的误差。",
+      "如果开局总要花几秒把鼠标从垫子边缘搬回来，把整理握姿和清空桌面空间的动作移到开始前。遇到准星不响应、窗口丢失焦点或不得不中途切换应用，先解决输入问题，再用原来的屏幕尺寸、鼠标参数和距离档位重来。不要把一次设备中断直接当成自己出手太慢。",
+      "远距容易少样本时，可以单独开近距练习观察差异。切换预设会重新开始，不能接着前一档的数量继续打。图上按实际移动角度分组，所以远距预设也可能出现较短的移动。记下用的预设和真正出问题的那一组，下一轮才能对准同一个问题。"
+    ],
+    [
+      "二十次之后，先看分母再看百分比",
+      "刚好二十次时，把一次首击失误换成一次首击命中，命中率就会改变五个百分点。比如二十中十二是百分之六十，二十中十三是百分之六十五。第二轮多命中一次值得记录，但仅凭这点差异很难判断是设置更合适还是这轮动作更顺。二十是这里显示结果的门槛，不能当成长久水平已经测准的保证。",
+      "再看分组。假设二十次里有十六次小幅移动，只有四次大幅移动。大幅移动四中三时显示百分之七十五，少中一个就掉到百分之五十。看到这么大的百分比变化，先把实际命中数和总次数并排写下。若下一轮仍是相同方向的长距离移动反复偏过头，再针对那类动作练习，会比立刻调整整套灵敏度更容易判断原因。",
+      "需要观察接近目标的过程时，在开始专用测试前打开本轮回看，结束后选择具体目标查看能否看到轨迹。仅凭最终落点无法还原途中是否停顿，也不能在结束后补录当时没有保留的路径。样本不足时路径可能被清除，下一轮先检查回看开关，再从头收集。"
+    ],
+    [
+      "根据你正在做的任务选择补测入口",
+      "在完整图中找到有代表性的失误后，可以针对它做六次复练，再用六个新角度检验动作能否迁移。前一组让你熟悉出现问题的移动，后一组帮助判断离开原位置以后还能否做好。把它们当作两组短练习，各自保留结果。想知道原图上的问题有没有改善，仍需要回到相同距离再做一次完整测试。",
+      "如果你停在灵敏度两档对照，检查的是每档有多少次有效点击。该流程允许保留已经合格的另一档，单独替换样本不足的一段。重做的那段仍须独立达到二十次，失误点击也计入。不要把对照页显示的点击数再减去补枪，或者根据这里的偏差图数量推断能否购买诊断。",
+      "连续跟枪看的是准星与移动目标接触的时间，重新追上同一圆靶也不会产生一串不同目标的首击。要排查跟丢以后多久才能追回，选择跟枪练习。想知道第一次决定出手时落在哪里，才回到首击测试。切换任务前清空计算器，避免把上次留下的命中数带入新的分母。"
+    ]
+  ]
+}

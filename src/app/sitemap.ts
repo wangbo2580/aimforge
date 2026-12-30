@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {url: BASE_URL+'/play/tracking-recovery',lastModified,changeFrequency:'monthly',priority:0.7},
     {url: BASE_URL+'/guides/mouse-lock-fix',lastModified,changeFrequency:'monthly',priority:0.7},
+    {url: BASE_URL+'/guides/retest-after-warmup',lastModified,changeFrequency:'monthly',priority:0.7},
+    {url: BASE_URL+'/guides/first-shot-sample-size',lastModified,changeFrequency:'monthly',priority:0.7},
     {url: `${BASE_URL}/play/counter-strafe`,lastModified,changeFrequency:'monthly',priority:0.75},
     {url: `${BASE_URL}/play/spray-control`,lastModified,changeFrequency:'monthly',priority:0.75},
     {url: `${BASE_URL}/maps/utility`,lastModified,changeFrequency:'monthly',priority:0.75},
