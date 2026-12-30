@@ -106,15 +106,24 @@ test('the only warm-up slot is inside the finished result', () => {
   assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /NativeAdSlot/);
 });
 
-test('standalone results and guide trial respect separate placement boundaries', () => {
+test('standalone results and desktop trials respect placement boundaries', () => {
   const result = read('src/components/game/ResultScreen.tsx');
   assert.ok(result.indexOf('return <IncompleteResult') < result.indexOf('<NativeAdSlot'));
   assert.match(result, /!routineAction && standaloneResults.has\(path\)/);
   assert.equal(result.match(/<NativeAdSlot/g)?.length, 1);
-  assert.match(slot, /!signedIn && path.startsWith\('\/guides\/'\)/);
-  assert.match(slot, /trial && <GuideTrial/);
-  assert.match(read('src/components/Providers.tsx'), /path.startsWith\('\/guides\/'\).*\? path/);
-  assert.doesNotMatch(read('src/components/ads/GuideTrial.tsx'), /localStorage|setInterval|document.write/);
+  assert.match(slot, /social=\{trial && !signedIn\}/);
+  assert.match(slot, /social && <SocialTrial/);
+  const trial = read('src/components/ads/AdExperiment.tsx');
+  assert.doesNotMatch(trial, /localStorage|setInterval|document.write|allow-same-origin|allow-top-navigation/);
+  assert.match(trial, /select\(socialKey, 0.30\)/);
+  assert.match(trial, /select\(displayKey, 0.5\)/);
+  assert.match(trial, /width < 728/);
+  assert.match(trial, /frame\?\.remove\(\)/);
+  assert.match(trial, /event.source !== frame.contentWindow/);
+  assert.match(trial, /document.fullscreenElement \|\| document.pointerLockElement/);
+  assert.match(trial, /990c69b703b175d4e350f1db4e92eb59/);
+  assert.match(trial, /902f5bb16e797e6242f653c19ea8d4b7/);
+
 });
 
 test('server account check is independent of browser Supabase build settings', () => {

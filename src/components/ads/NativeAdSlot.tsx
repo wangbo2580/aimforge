@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
-import GuideTrial from './GuideTrial';
+import { DisplayTrial, SocialTrial, trialPage } from './AdExperiment';
 
-// One responsive Native Banner (33167588) for both layouts.
+// Responsive default for small slots, controls and empty display responses.
 const scriptUrl = 'https://bauval.org/21/464eea82695f320eca005cd55dce7249';
 const targetId = 'container-464eea82695f320eca005cd55dce7249';
 const minWidth = 240;
@@ -25,16 +25,13 @@ export default function NativeAdSlot(props: Props) {
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
   const automatic = adMode === 'notice';
-  const trial = !signedIn && path.startsWith('/guides/') &&
-    (choice === 'granted' || (automatic && choice === 'ask'));
-  return <>
-    <SizedSlot key={path} id={id} className={props.className} choice={choice} automatic={automatic} />
-    {trial && <GuideTrial key={'trial:' + path} />}
-  </>;
+  const trial = trialPage(path, id) && (choice === 'granted' || (automatic && choice === 'ask'));
+  return <SizedSlot key={path} id={id} className={props.className} choice={choice}
+    automatic={automatic} trial={trial} social={trial && !signedIn} />;
 }
 
-function SizedSlot({ id, className, choice, automatic }: {
-  id: string; className?: string; choice: string; automatic: boolean;
+function SizedSlot({ id, className, choice, automatic, trial = false, social = false }: {
+  id: string; className?: string; choice: string; automatic: boolean; trial?: boolean; social?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -57,11 +54,15 @@ function SizedSlot({ id, className, choice, automatic }: {
     };
   }, [allowed]);
   const notice = automatic && choice !== 'granted';
+  const delivery = notice ? 'notice' : 'consent';
   return (
     <div ref={box} className={['mx-auto w-full min-w-0 max-w-4xl', className].join(' ')}>
       {width >= minWidth && !allowed && !automatic && (choice === 'ask' || choice === 'unavailable') &&
         <aside className="my-6 sm:my-8" aria-label="Advertisement"><AdChoice consent slotId={id} /></aside>}
-      {ready && allowed && <Banner id={id} width={width} delivery={notice ? 'notice' : 'consent'} />}
+      {ready && allowed && <DisplayTrial id={id} delivery={delivery} width={width} eligible={trial}>
+        {arm => <Banner id={id} width={width} delivery={delivery} arm={arm} />}
+      </DisplayTrial>}
+      {ready && allowed && social && <SocialTrial id={id} delivery={delivery} />}
     </div>
   );
 }
@@ -95,7 +96,7 @@ function measureVisibility(unit: HTMLElement, visible: () => void) {
 }
 
 // The provider uses one fixed container ID. Never remount on a resize.
-function Banner({ id, width, delivery }: { id: string; width: number; delivery: 'consent' | 'notice' }) {
+function Banner({ id, width, delivery, arm = 'outside' }: { arm?: string; id: string; width: number; delivery: 'consent' | 'notice' }) {
   const [device] = useState(() => width < 728 ? 'mobile' : 'desktop');
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -122,7 +123,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, tag_version: 'native_33167588', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'native_banner', device_format: device, reason,
+          slot_id: id, display_arm: arm, tag_version: 'native_33167588', attempt: attempts, delivery_mode: initialDelivery, ad_format: 'native_banner', device_format: device, reason,
           phase: rendered ? 'content' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -289,7 +290,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       document.removeEventListener('securitypolicyviolation', onPolicy);
       root.replaceChildren();
     };
-  }, [device, initialDelivery, id, failed]);
+  }, [device, initialDelivery, id, failed, arm]);
 
   return (
     <aside aria-label="Advertisement" data-ad-slot={failed ? undefined : id} className="my-6 text-center sm:my-8">
