@@ -18,11 +18,6 @@ function fixture({ arm = 'native', status, duration, online = true, viewport = 1
     clientWidth: width,
     getBoundingClientRect: () => ({ width, left: (viewport - width) / 2, top: 400 }),
     appendChild: node => scripts.push(node),
-    insertBefore: (node, target) => {
-      assert.equal(target, scripts[0]);
-      if (insertError && node.src) throw Error('Script insertion denied');
-      scripts.push(node);
-    },
     replaceChildren: () => { scripts.length = 0; },
 
     addEventListener: (key, fn) => listeners.set(key, fn),
@@ -35,7 +30,11 @@ function fixture({ arm = 'native', status, duration, online = true, viewport = 1
   };
   const document = { ...root, documentElement: { clientWidth: viewport }, getElementById: id => scripts.find(n => n.id === id),
     createElement: (kind) => ({
-      kind, appendChild: node => scripts.push(node),
+      kind, children: [], appendChild(node) {
+        if (insertError && node.src) throw Error('Script insertion denied');
+        this.children.push(node);
+        scripts.push(node);
+      },
       setAttribute(k,v) { this[k] = v; },
       querySelectorAll: () => root.item ? [root.item] : [],
     }) };
@@ -81,24 +80,26 @@ function fixture({ arm = 'native', status, duration, online = true, viewport = 1
   };
 }
 
-test('both layouts use the same native widget without forced width', () => {
-  assert.deepEqual(fixture({ viewport: 320, width: 256 }).measure(), [256, true]);
-  assert.deepEqual(fixture({ width: 239 }).measure(), [239, false]);
-  assert.deepEqual(fixture({ viewport: 390, width: 358, choice: 'ask' }).measure(), [358, false]);
-  assert.deepEqual(fixture({ viewport: 390, width: 0 }).measure(), [0, false]);
-  for (const width of [256, 320, 727, 728, 812, 1440]) {
+test('never request or squeeze a banner into a narrow viewport or host', () => {
+  for (const width of [0, 256, 390, 720, 727, 727.9]) {
+    const f = fixture({width});
+    assert.deepEqual(f.measure(),[Math.floor(width),false]);
+    assert.equal(fixture({width}).mount(),undefined);
+  }
+  assert.deepEqual(fixture({width:900,viewport:727}).measure(), [727,false]);
+  for (const width of [728, 812, 1440]) {
     const f = fixture({width});
     const tag = f.mount();
-    assert.equal(f.scripts[0].id, 'container-464eea82695f320eca005cd55dce7249');
-    assert.equal(tag.fetchPriority, 'high');
-    assert.equal(tag.async, true);
-    assert.equal(tag['data-cfasync'], 'false');
-    assert.equal(f.scripts.length, 2);
+    assert.equal(f.scripts[0].id, 'cs2-leaderboard-29592176');
+    assert.equal(tag.fetchPriority,'high');
+    assert.equal(tag.async,false);
+    assert.equal(f.window.atOptions.height,90);
+    assert.equal(f.window.atOptions.format,'iframe');
     f.stop();
   }
 });
 
-test('ignore tracking pixels and count a newly rendered native unit just once', () => {
+test('ignore tracking pixels and count a newly rendered leaderboard just once', () => {
   const f = fixture(), tag = f.mount();
   f.content(1);
   assert.equal(f.events.at(-1).name, 'ad_slot_request');
@@ -107,7 +108,7 @@ test('ignore tracking pixels and count a newly rendered native unit just once', 
   f.content();
   f.tick(22000);
   f.stop();
-  assert.equal(f.events.filter(e => e.name === 'ad_native_content').length, 1);
+  assert.equal(f.events.filter(e => e.name === 'ad_leaderboard_content').length, 1);
   assert.equal(f.events.filter(e => e.name === 'ad_slot_aborted' || e.name === 'ad_slot_error').length, 0);
 });
 
@@ -129,7 +130,7 @@ test('slow script gets its own content deadline and masked resource sizes do not
   f.content();
   f.tick(21000);
   f.stop();
-  assert.deepEqual(f.events.map(e => e.name), ['ad_slot_eligible','ad_slot_request','ad_slot_script_loaded','ad_native_content']);
+  assert.deepEqual(f.events.map(e => e.name), ['ad_slot_eligible','ad_slot_request','ad_slot_script_loaded','ad_leaderboard_content']);
 });
 
 test('page exit and SPA teardown record the last stage once, without inventing impressions', () => {
@@ -174,10 +175,10 @@ test('automatic placements load without a saved grant and permission regions do 
 });
 
 test('use the exact current publisher URLs and never rotate or retry an error without timing', () => {
-  for (const width of [320, 728]) {
+  for (const width of [728, 880]) {
     const f = fixture({ width });
     const tag = f.mount();
-    assert.equal(tag.src, 'https://bauval.org/21/464eea82695f320eca005cd55dce7249');
+    assert.equal(tag.src, 'https://bauval.org/22/990c69b703b175d4e350f1db4e92eb59');
     tag.onerror();
     f.tick(1);
     f.tick(50000);
@@ -201,7 +202,7 @@ test('insertion, timeout, and CSP errors release the placement without counting 
     assert.equal(f.states[1], true);
     assert.equal(f.events.filter(e => e.name === 'ad_failure_' + reason).length, 1);
     assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, reason === 'insert_error' ? 0 : 1);
-    assert.equal(f.events.filter(e => e.name === 'ad_native_content').length, 0);
+    assert.equal(f.events.filter(e => e.name === 'ad_leaderboard_content').length, 0);
     f.stop();
     assert.equal(f.listeners.size, 0);
   }
@@ -225,7 +226,7 @@ test('defer while offline, recover once on reconnection, never refresh a loaded 
   f.listeners.get('online')();
   assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
   assert.equal(f.events.filter(e => e.name === 'ad_tag_retry').length, 1);
-  assert.equal(f.events.filter(e => e.name === 'ad_native_content').length, 1);
+  assert.equal(f.events.filter(e => e.name === 'ad_leaderboard_content').length, 1);
   f.stop();
   assert.equal(f.listeners.size, 0);
 });
@@ -297,7 +298,7 @@ test('a delayed opaque failure can recover once when visible without double coun
   f.content();
   f.listeners.get('online')();
   f.tick(30000);
-  for (const event of ['ad_slot_request', 'ad_slot_eligible', 'ad_tag_retry', 'ad_native_content', 'ad_tag_recovered']) {
+  for (const event of ['ad_slot_request', 'ad_slot_eligible', 'ad_tag_retry', 'ad_leaderboard_content', 'ad_tag_recovered']) {
     assert.equal(f.events.filter(e => e.name === event).length, 1);
   }
   f.stop();
@@ -341,7 +342,7 @@ test('wide ad goes directly into one page slot, without a second code on error o
       if (outcome === 'filled') f.content(90);
     }
     f.tick(25000);
-    assert.equal(f.sessionStorage.getItem(), outcome === 'filled' ? 'leaderboard' : 'failed');
+    assert.equal(f.sessionStorage.getItem(), 'leaderboard');
     assert.equal(f.events.filter(e => e.name === 'ad_slot_request').length, 1);
     assert.equal(f.events.some(e => e.name === 'ad_leaderboard_content'), outcome === 'filled');
     f.stop();
@@ -352,14 +353,23 @@ test('wide ad goes directly into one page slot, without a second code on error o
   }
 });
 
-test('small screens, results and previous failures use only the responsive code', () => {
-  for (const [props, trial] of [[{ width: 727 }, true], [{ phone: true }, true], [{}, false], [{ arm: 'failed' }, true]]) {
-    const f = fixture({ arm: 'leaderboard', ...props });
-    assert.match(f.mount(trial).src, /bauval\.org\/21\//);
-    assert.equal(f.window.atOptions, undefined);
-    f.stop();
-    f.mount(true);
-    assert.equal(f.scripts.length, 0);
+test('old native assignments, prior failures and touch do not divert a fitting slot', () => {
+  for (const arm of ['native','failed',null]) {
+    const f = fixture({ arm, phone:true, width:728 });
+    assert.match(f.mount().src,/bauval\.org\/22\//);
+    assert.equal(f.window.atOptions.width,728);
+    assert.equal(f.sessionStorage.getItem(),arm);
     f.stop();
   }
+});
+
+test('a partial provider insertion stops any network retry', () => {
+  const f = fixture({status:503});
+  const tag = f.mount();
+  f.scripts[0].children.push({ kind:'div' });
+  tag.onerror();
+  f.tick(1);
+  f.tick(5000);
+  assert.equal(f.events.some(e=>e.name==='ad_tag_retry'),false);
+  f.stop();
 });

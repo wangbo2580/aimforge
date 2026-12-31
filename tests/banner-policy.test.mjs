@@ -7,19 +7,18 @@ import { transpileConfig } from 'next/dist/build/next-config-ts/transpile-config
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const slot = read('src/components/ads/NativeAdSlot.tsx');
 
-test('the approved native tag has its own target without floating ads or refresh', () => {
-  const key = '464eea82695f320eca005cd55dce7249';
-  assert.ok(slot.includes('https://bauval.org/21/' + key));
-  assert.ok(slot.includes('container-' + key));
+test('only the direct 728x90 placement is shipped, without assignment or fallback', () => {
+  assert.doesNotMatch(slot, /464eea82695f320eca005cd55dce7249|native_banner|ad_native_|33167588|cs2_direct_display|sessionStorage|Math\.random|bauval\.org\/21\//);
+  assert.equal(slot.match(/https:\/\/bauval\.org\/\d+\//g)?.length, 1);
   assert.ok(slot.includes("event.blockedURI === 'https://bauval.org'"));
   assert.ok(slot.includes("tag.setAttribute('data-cfasync', 'false')"));
   assert.ok(slot.includes("tag.fetchPriority = 'high'"));
-  assert.ok(slot.includes('tag.async = true'));
-  assert.ok(slot.indexOf('root.appendChild(target)') < slot.indexOf('root.insertBefore(tag, target)'));
+  assert.ok(slot.includes('tag.async = false'));
+  assert.ok(slot.indexOf('root.appendChild(target)') < slot.indexOf('target.appendChild(tag)'));
   assert.doesNotMatch(slot, /srcdoc|<iframe|bauval\.org\/14|highperformanceformat|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
   assert.doesNotMatch(read('next.config.ts'), /highperformanceformat|unsafe-eval|bauval\.org/);
-  for (const event of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_content', 'script_timeout', 'ad_native_content']) {
+  for (const event of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_content', 'script_timeout', 'ad_leaderboard_content']) {
     assert.ok(slot.includes(event));
   }
 });
@@ -106,14 +105,15 @@ test('the only warm-up slot is inside the finished result', () => {
   assert.doesNotMatch(read('src/components/game/GameCanvas.tsx'), /NativeAdSlot/);
 });
 
-test('standalone results and desktop trials allow just one direct placement', () => {
+test('standalone results and all eligible pages allow just one direct placement', () => {
   const result = read('src/components/game/ResultScreen.tsx');
   assert.ok(result.indexOf('return <IncompleteResult') < result.indexOf('<NativeAdSlot'));
   assert.match(result, /!routineAction && standaloneResults.has\(path\)/);
   assert.equal(result.match(/<NativeAdSlot/g)?.length, 1);
   assert.doesNotMatch(slot, /SocialTrial|IsolatedUnit|adDocument|902f5bb16e797e6242f653c19ea8d4b7/i);
   assert.ok(!existsSync(new URL('../src/components/ads/AdExperiment.tsx', import.meta.url)));
-  assert.match(slot, /width < 728/);
+  assert.match(slot, /width < minWidth/);
+  assert.match(slot, /width >= minWidth/);
   assert.match(slot, /usedDocuments\.has\(document\)/);
   assert.match(slot, /publisher\.atOptions = options;\s+target\.appendChild\(tag\)/);
   assert.match(slot, /https:\/\/bauval\.org\/22\/990c69b703b175d4e350f1db4e92eb59/);

@@ -6,31 +6,18 @@ import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
 import { AdChoice, useAdChoice } from './AdChoice';
 
-// The provider's format field controls its own creative. Both publisher tags
-// are inserted into the top document, never into a site-created frame.
-const displayKey = 'cs2_direct_display_v1';
+// Keep the legacy import path for existing pages. The sole publisher script
+// runs directly in the top document. The provider controls its own creative.
 const displayTag = 'https://bauval.org/22/990c69b703b175d4e350f1db4e92eb59';
 const displayOptions = { key: '990c69b703b175d4e350f1db4e92eb59', format: 'iframe', height: 90, width: 728 };
 const usedDocuments = new WeakSet<Document>();
 
-function displayArm(eligible: boolean, width: number) {
-  if (!eligible || width < 728 || !window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return 'outside';
-  try {
-    if (sessionStorage.getItem(displayKey) === null) {
-      sessionStorage.setItem(displayKey, Math.random() < 0.5 ? 'leaderboard' : 'native');
-    }
-    const value = sessionStorage.getItem(displayKey);
-    return value === 'leaderboard' || value === 'native' ? value : 'outside';
-  } catch { return 'outside'; }
-}
-
-const nativeTag = 'https://bauval.org/21/464eea82695f320eca005cd55dce7249';
-const targetId = 'container-464eea82695f320eca005cd55dce7249';
-const minWidth = 240;
+const targetId = 'cs2-leaderboard-29592176';
+const minWidth = displayOptions.width;
 
 type Props = { className?: string; slotId?: string };
 
-export default function NativeAdSlot(props: Props) {
+export default function LeaderboardAdSlot(props: Props) {
   const path = usePathname();
   const { isPro, loaded, unavailable, adMode } = useEntitlements();
   const choice = useAdChoice();
@@ -41,14 +28,12 @@ export default function NativeAdSlot(props: Props) {
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
   const automatic = adMode === 'notice';
-  // Keep results on the responsive placement. No floating or second unit.
-  const trial = (path === '/' || path === '/guides' || path.startsWith('/guides/') || path.startsWith('/tools/')) && (choice === 'granted' || (automatic && choice === 'ask'));
   return <SizedSlot key={path} id={id} className={props.className} choice={choice}
-    automatic={automatic} trial={trial} />;
+    automatic={automatic} />;
 }
 
-function SizedSlot({ id, className, choice, automatic, trial = false }: {
-  id: string; className?: string; choice: string; automatic: boolean; trial?: boolean;
+function SizedSlot({ id, className, choice, automatic }: {
+  id: string; className?: string; choice: string; automatic: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -57,7 +42,8 @@ function SizedSlot({ id, className, choice, automatic, trial = false }: {
   useLayoutEffect(() => {
     const el = box.current!;
     const measure = () => {
-      const available = el.clientWidth;
+      // Fractional layout widths can round up in clientWidth.
+      const available = Math.floor(Math.min(el.clientWidth, el.getBoundingClientRect().width, document.documentElement.clientWidth));
       setWidth(available);
       if (allowed && available >= minWidth) setReady(true);
     };
@@ -73,10 +59,10 @@ function SizedSlot({ id, className, choice, automatic, trial = false }: {
   const notice = automatic && choice !== 'granted';
   const delivery = notice ? 'notice' : 'consent';
   return (
-    <div ref={box} className={['mx-auto w-full min-w-0 max-w-4xl', className].join(' ')}>
+    <div ref={box} data-banner-host={id} className={['mx-auto w-full min-w-0 max-w-4xl', className].join(' ')}>
       {width >= minWidth && !allowed && !automatic && (choice === 'ask' || choice === 'unavailable') &&
         <aside className="my-6 sm:my-8" aria-label="Advertisement"><AdChoice consent slotId={id} /></aside>}
-      {ready && allowed && <Banner id={id} width={width} delivery={delivery} trial={trial} />}
+      {ready && allowed && width >= minWidth && <Banner id={id} width={width} delivery={delivery} />}
     </div>
   );
 }
@@ -109,15 +95,11 @@ function measureVisibility(unit: HTMLElement, visible: () => void) {
   return stop;
 }
 
-// The provider uses one fixed container ID. Never remount on a resize.
-function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: string; width: number; delivery: 'consent' | 'notice' }) {
-  const [device] = useState(() => width < 728 ? 'mobile' : 'desktop');
+function Banner({ id, width, delivery }: { id: string; width: number; delivery: 'consent' | 'notice' }) {
+  const [device] = useState(() => window.matchMedia('(pointer: fine)').matches ? 'desktop' : 'touch');
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
-  const [arm] = useState(() => displayArm(trial, width));
-  const wide = arm === 'leaderboard';
-  const scriptUrl = wide ? displayTag : nativeTag;
-  const tooSmall = wide && width < displayOptions.width;
+  const tooSmall = width < minWidth;
   // A saved grant in another tab must not refresh an already allowed slot.
   const [initialDelivery] = useState(delivery);
   useEffect(() => {
@@ -143,7 +125,7 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, display_arm: arm, tag_version: wide ? 'direct_29592176' : 'native_33167588', attempt: attempts, delivery_mode: initialDelivery, ad_format: wide ? '728x90' : 'native_banner', device_format: device, reason,
+          slot_id: id, display_arm: 'leaderboard', tag_version: 'only_29592176', attempt: attempts, delivery_mode: initialDelivery, ad_format: '728x90', device_format: device, reason,
           phase: rendered ? 'content' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -165,21 +147,17 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
       settled = true;
       window.clearTimeout(timeout);
       // Never substitute a second ad on this page, even for a zero-byte 200.
-      if (wide) {
-        try { sessionStorage.setItem(displayKey, 'failed'); } catch { /* storage blocked */ }
-      }
       report('ad_slot_error', reason);
       setFailed(true);
     }
     function onPolicy(event: SecurityPolicyViolationEvent) {
       if (event.disposition !== 'enforce' || disposed || settled) return;
-      if (event.blockedURI === scriptUrl || event.blockedURI === 'https://bauval.org' || event.blockedURI === 'https://bauval.org/') fail('tag_csp');
+      if (event.blockedURI === displayTag || event.blockedURI === 'https://bauval.org' || event.blockedURI === 'https://bauval.org/') fail('tag_csp');
       else if (event.effectiveDirective === 'frame-src' || event.effectiveDirective.startsWith('script-src')) {
         report('ad_slot_policy_signal', event.effectiveDirective);
       }
     }
-    // A native unit may render regular links and images, or a frame. A
-    // visible element is a diagnostic signal only, never a paid impression.
+    // A visible creative is a diagnostic signal only, never a paid impression.
     function observeContent() {
       if (!target || disposed || ended || settled) return;
       for (const item of target.querySelectorAll('a[href], img, iframe, video, canvas')) {
@@ -190,8 +168,8 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
         window.clearTimeout(timeout);
         window.clearTimeout(recovery);
         changes.disconnect();
-        report(wide ? 'ad_leaderboard_content' : 'ad_native_content');
-        stopVisibility = measureVisibility(root!, () => report(wide ? 'ad_leaderboard_visible' : 'ad_native_visible'));
+        report('ad_leaderboard_content');
+        stopVisibility = measureVisibility(root!, () => report('ad_leaderboard_visible'));
         if (attempts === 2) report('ad_tag_recovered');
         return;
       }
@@ -200,11 +178,15 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
     root.addEventListener('load', observeContent, true);
     document.addEventListener('securitypolicyviolation', onPolicy);
     let tag: HTMLScriptElement | undefined;
+    // The tag itself is a child of the slot. If it inserted anything else,
+    // never issue a recovery request, even if the creative is still loading.
+    function hasCreative() {
+      return !!target && Array.from(target.children).some(child => child !== tag);
+    }
     function onScriptFailure() {
       if (disposed || ended || settled || scriptReady || rendered || waiting) return;
       window.clearTimeout(timeout);
-      if (wide) return fail('script_error');
-      const entries = performance.getEntriesByName?.(scriptUrl, 'resource') ?? [];
+      const entries = performance.getEntriesByName?.(displayTag, 'resource') ?? [];
       const last = entries.at(-1) as PerformanceResourceTiming | undefined;
       const timing = last && last.startTime >= started ? last : undefined;
       const status = timing?.responseStatus;
@@ -219,7 +201,7 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
       if (!status && !offline) {
         report('ad_tag_error_timing', !timing ? 'missing' : delayed ? 'network_window' : 'immediate');
       }
-      if (!target?.firstElementChild && attempts === 1 && (gateway || (!status && (offline || delayed)))) {
+      if (!hasCreative() && attempts === 1 && (gateway || (!status && (offline || delayed)))) {
         waiting = true;
         report('ad_tag_wait', offline ? 'offline' : gateway ? 'gateway' : 'opaque_delayed');
         due = performance.now() + (offline ? 0 : 1800);
@@ -231,7 +213,7 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
     }
     function resume() {
       if (!waiting || navigator.onLine === false || disposed || ended || settled || rendered || scriptReady
-        || document.hidden || target?.firstElementChild) return;
+        || document.hidden || hasCreative()) return;
       window.clearTimeout(recovery);
       const remaining = due - performance.now();
       if (remaining > 0) {
@@ -266,13 +248,12 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
         return;
       }
       target = document.createElement('div');
-      if (!wide) target.id = targetId;
+      target.id = targetId;
       tag = document.createElement('script');
-      if (wide) tag.async = false;
-      else tag.async = true;
+      tag.async = false;
       tag.fetchPriority = 'high';
       tag.setAttribute('data-cfasync', 'false');
-      tag.src = scriptUrl;
+      tag.src = displayTag;
       tag.onerror = () => { recovery = window.setTimeout(onScriptFailure, 0); };
       tag.onload = () => {
         if (disposed || ended || (settled && !rendered) || scriptReady) return;
@@ -283,21 +264,16 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
           timeout = window.setTimeout(() => {
             observeContent();
             if (!settled) fail('no_content');
-          }, wide ? 5000 : 20000);
+          }, 5000);
           observeContent();
         }
       };
       timeout = window.setTimeout(() => fail('script_timeout'), 20000);
       try {
-        // Mount the matching target before the async script can execute.
         root.appendChild(target);
         changes.observe(target, { childList: true, subtree: true, attributes: true });
-        if (wide) {
-          publisher.atOptions = options;
-          target.appendChild(tag);
-        } else {
-          root.insertBefore(tag, target);
-        }
+        publisher.atOptions = options;
+        target.appendChild(tag);
       } catch {
         fail('insert_error');
       }
@@ -326,19 +302,19 @@ function Banner({ id, width, delivery, trial = false }: { trial?: boolean; id: s
       window.clearTimeout(timeout);
       changes.disconnect();
       stopVisibility?.();
-      if (wide && publisher.atOptions === options) delete publisher.atOptions;
+      if (publisher.atOptions === options) delete publisher.atOptions;
       root.removeEventListener('load', observeContent, true);
       document.removeEventListener('securitypolicyviolation', onPolicy);
       root.replaceChildren();
     };
-  }, [device, initialDelivery, id, failed, arm, scriptUrl, wide, tooSmall]);
+  }, [device, initialDelivery, id, failed, tooSmall]);
 
   return (
     <aside aria-label="Advertisement" data-ad-slot={failed || tooSmall ? undefined : id} className="my-6 text-center sm:my-8">
       <AdChoice slotId={id} />
       {!failed && !tooSmall && <>
         <div className="mt-2 mb-2 text-[11px] uppercase tracking-wide text-gray-400">Advertisement</div>
-        <div ref={container} style={wide ? { width: 728 } : undefined} className="mx-auto w-full min-w-0 max-w-4xl text-left" />
+        <div ref={container} style={{ width: displayOptions.width, minHeight: displayOptions.height }} className="mx-auto w-full min-w-0 max-w-4xl text-left" />
       </>}
     </aside>
   );
