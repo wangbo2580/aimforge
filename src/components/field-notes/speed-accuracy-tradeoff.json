@@ -1,0 +1,110 @@
+{
+  "en": [
+    [
+      "Decide what faster has to earn",
+      "You finish a timed drill with three more hits than before. The faster round also contains several more misses. If you judge by total hits, the new rhythm looks promising. If you judge by accuracy alone, you might abandon it immediately. Give both numbers a job before you play. Pick the lowest click accuracy you are willing to accept for this exercise. Among the rounds that meet it, prefer the one that lands more hits in the time available.",
+      "This is a way to choose what to practice next. It does not predict a rank, identify the best sensitivity or prescribe a universal accuracy standard. Someone practicing a controlled stop may pick a stricter minimum than someone exploring a quicker target switch. Write the reason for your choice alongside the number. Later you can tell whether the winning rhythm actually served the purpose of that session."
+    ],
+    [
+      "Build a fair pair",
+      "Choose a timed exercise where you can count every scored click and each click earns at most one hit. Use the same duration twice. Keep target size, distance range, lifetime, input device and sensitivity fixed. If you can repeat a sequence, keep the order too. Otherwise make a note of any unusual run of easy or difficult targets. A pace that happened to draw short movements deserves another test before you keep it.",
+      "Call your familiar rhythm A. Give B one specific change you can repeat, such as starting the next movement immediately after confirming a hit. Avoid changing the speed of your hand, the point where you press and the time you allow for corrections all at once. If the next run goes badly, you want to know which instruction to undo. A phrase like “leave sooner after the hit” is easier to reproduce than “try harder.”",
+      "For each round record hits and physical clicks registered by the drill. An extra press that misses counts as a click. A target that disappears on its own adds no click. A scoreboard may combine expiry penalties with misses, so check the definition before adding hits and misses to reconstruct the denominator. Continuous tracking time, targets shown and first attempts are different units. Keep those measurements on a separate line."
+    ],
+    [
+      "Choose a minimum without moving the goalposts",
+      "A useful starting point is an accuracy level you have already reproduced during this exact exercise. For example, if your recent controlled rounds landed near four hits in five, you might choose eighty percent to protect that standard. If you deliberately want room to explore, choose a lower floor and state why. Neither number comes from a player population. This form accepts a whole percentage from one through one hundred.",
+      "Decide before looking at B. After a close loss it is tempting to lower the minimum just enough to admit a quicker run. You can explore how sensitive the decision is to a different rule by editing the field. Record that as a separate question and test it on a fresh pair. Keeping the original decision on paper protects you from repeatedly adjusting the rule until your preferred round wins."
+    ],
+    [
+      "Follow the arithmetic in the loaded pair",
+      "Load the example. Both rounds last thirty seconds and the selected floor is seventy five percent. A makes twenty two clicks and lands eighteen. That gives 81.82 percent accuracy, four misses and thirty six hits per minute. B makes thirty clicks and lands twenty one. Its accuracy is seventy percent, with nine misses and forty two hits per minute. The faster pace produced three additional hits in the actual window at the cost of five additional misses.",
+      "A clears the minimum. B falls short, so the tool recommends retesting A. This may feel surprising because the second row shows the higher pace. Read the rule from left to right. First decide which rows qualify, then count successful hits among those rows. If you change the minimum to seventy percent, B now qualifies exactly and takes the lead. You changed what you were prepared to accept. The two performances themselves stayed identical."
+    ],
+    [
+      "Turn the percentage into a whole number of hits",
+      "For a fixed click count, multiply clicks by your chosen percentage and divide by one hundred. Round the required hits up to the next whole hit whenever a fraction remains. At twenty two attempts and seventy five percent the product is sixteen and a half. Sixteen hits would fall short. Seventeen are enough. A has eighteen, leaving a margin of one. One of the recorded hits could have been a miss without pushing this row below the minimum.",
+      "B needs at least twenty three hits in thirty clicks because the unrounded requirement is twenty two and a half. It has twenty one. The shortfall of two describes replacing two misses with hits at the same volume. If the round is over, those attempts cannot be changed. Set a new target of twenty three out of thirty for a comparable run and check what happens to the timer when you try to reach it.",
+      "There is a different answer if you plan to add clicks. Two more successful clicks would produce twenty three out of thirty two, still below seventy five percent. Starting at twenty one out of thirty, you would need six consecutive extra hits to reach twenty seven out of thirty six. In a timed task those extra clicks also require seconds you might not have. Read the margin as a fixed volume exercise, never as a countdown of extra shots to fire."
+    ],
+    [
+      "Read a tie and a double failure",
+      "Set the timer to sixty seconds and the minimum to eighty. Give A twenty hits in twenty five clicks and B twenty hits in twenty two. The tool reports a tie. Both earn the same number of hits in the same time and both qualify. B spent fewer misses to get there. If conserving clicks matters to your drill, note that advantage. It is extra context outside the selection rule. Swap the order before deciding that the quieter rhythm is reliably easier.",
+      "Try eighteen hits from twenty four clicks against nineteen from twenty five with that same minimum. A makes seventy five percent and B reaches seventy six. Both are below eighty. Rather than selecting the lesser shortfall, the result asks you to slow down. Keep the timer, choose two more controlled rhythms and collect another pair. If your ordinary pace has unexpectedly fallen below the standard, check whether the task settings or input surface changed since you chose it."
+    ],
+    [
+      "Use the timer to interpret pace",
+      "Hits per minute scales the observed hits to sixty seconds. Twelve hits in twenty seconds display as thirty six per minute. This lets you describe the rhythm in familiar units. It does not establish that you can maintain it for the remaining forty seconds. A short sprint and a full minute can put different demands on your attention. That is why the calculator uses one duration shared by both rounds.",
+      "If one window lasted thirty seconds and the other forty five, leave the confirmation unchecked. Choose a duration both runs can support and repeat. When reviewing a recording, you can instead take the first thirty seconds of each run if you can recount every click and hit within those exact boundaries. Multiplying the shorter score to manufacture missing observations changes the weight of individual mistakes. It also discards whatever happened late in the longer run."
+    ],
+    [
+      "Protect the choice from small samples",
+      "With ten clicks, changing one hit to a miss moves accuracy by ten percentage points. With fifty clicks it moves by two. A tiny lead near the floor can vanish after a single borderline attempt. Look at the margin and the number of clicks together. A zero margin means the round met its minimum with no hits to spare. It can be worth keeping as a candidate even if you need a second pair to trust it.",
+      "The percentages are displayed to two decimal places. Qualification uses the counts before rounding. For a deliberately extreme arithmetic check, enter seventy nine thousand nine hundred and ninety nine hits from one hundred thousand clicks at an eighty percent minimum. The displayed rate rounds to eighty percent, but the row still needs one hit. Real practice logs are usually much smaller. The example explains why the whole hit requirement settles a disagreement with the displayed decimal."
+    ],
+    [
+      "Test the recommendation in reverse",
+      "Try B first on your next comparable pair. Give both runs the same preparation and the same rest. If the second position keeps winning regardless of rhythm, warming up may explain part of the difference. If the first position keeps winning, consider whether concentration falls later in the block. Record the order and keep the four rows separate so you can see the pattern before pooling any results.",
+      "A simple note might read “A then B, thirty seconds each, minimum seventy five, B leaves earlier after confirmation.” Under that line write each row as hits over clicks, followed by its margin and the reason for any interruption. On the next line reverse the order without rewriting the instruction. If one pace keeps qualifying and producing more hits in both orders, you have a practical reason to keep testing it on another day."
+    ],
+    [
+      "Carry the right numbers into your next drill",
+      "To check whether the faster round depended on extra corrections, mark the first press on each distinct target during a short replay. Compare the number cleared on that press with the eventual clears. Several additional hits may come from recovering the same kind of opening miss more quickly. That can be useful, but a drill intended to sharpen the opening movement calls for a separate check. Use the recovery calculator with target counts, keeping the click totals here.",
+      "When you finish, copy the timer, minimum, two pairs of counts and the chosen rhythm before leaving. Clearing the form removes the current comparison. The quick warmup link gives you a way to prepare for another attempt, while the aim assessment covers multiple tasks. Select one comparable click segment if you come back from a mixed routine. Combining unlike segments would give you a percentage without a clear instruction to repeat."
+    ]
+  ],
+  "zh": [
+    [
+      "先决定愿意为提速付出多少空枪",
+      "同样三十秒，第二轮比第一轮多打中三个目标，也多打空五枪。只看总命中，第二轮似乎更有潜力。只盯命中率，第一轮又显得更可靠。解决这个分歧的一种办法，是在开练前先给准确程度划一条底线，只有达到底线的节奏才进入下一步比较。在这些合格记录里，相同时间内打中更多的那一轮值得优先复测。",
+      "这条规则帮你决定下一轮怎么练。它没有用职业选手的成绩给你评分，也无法从两轮数字推算你的段位或最合适的灵敏度。今天要练的是移到目标上以后停稳再按，底线可以定得严格一些。明天如果打算摸清自己切换目标时能加快多少，可以另定要求。把选择这个数字的理由写在记录旁边，回看时才能知道获胜的节奏是否符合当初的练习目的。"
+    ],
+    [
+      "两轮之间只给自己一条不同的指令",
+      "选一个有固定时长的点击任务，每次计入的按键最多产生一个命中。两轮用同一个倒计时、同样大小的靶子、相同的距离范围和存续时间。鼠标、灵敏度、桌面空间也保持一致。如果练习允许重放相同顺序，可以固定顺序。如果目标随机出现，留意有没有一轮碰巧连续出现许多特别容易够到的近靶。在这种情况下，即便结果很漂亮，也值得再测一对。",
+      "把自己平常的节奏记成甲，也就是表单里的 A。给乙，也就是 B，一条具体到下次还能重复的指令。比如看到命中确认后，马上开始寻找下一个目标。先不要同时改动手臂移动速度、按下鼠标的时机和允许补枪的时间。一旦第二轮表现变差，如果你一次换了三件事，就很难知道应该先撤销哪一个变化。记录一句命中后早点离开，比笼统记一个快字更容易复现。",
+      "每轮都要记实际被练习接收的点击数和其中的命中次数。同一靶上多按了一次但没打中，也要算入点击。靶子自行消失没有产生按键，不能因此在点击数里加一。有些计分界面会把到期和点击失误合并扣分，先核对口径再决定能否用命中加失误反推点击。跟踪时长、出现的靶子数和不同目标上的第一次尝试都需要另开一行保存。"
+    ],
+    [
+      "最低命中率应该怎么选",
+      "可以先回看最近在完全相同条件下做过的几轮，挑一个自己反复达到过的水平。假设你在控制节奏时通常每五次能打中四次，今天又想保住这种稳定程度，就可以先把底线设成百分之八十。假如今天刻意想留一些试错空间，可以提前下调要求，顺便写明原因。表单接受一到一百之间的整数，输入八十就表示百分之八十，不需要在数字后面再打百分号。",
+      "最好在看到第二轮结果之前定好规则。差一点就达标时，人很容易临时把底线往下挪，直到自己偏爱的那轮恰好能赢。你当然可以修改表单里的数字，观察结论对门槛有多敏感。请把这次探索单列出来，再按新的目标跑一组。原先的记录不要擦掉，这样就能区分是自己的动作变稳了，还是接受更多空枪以后结果才变好看。"
+    ],
+    [
+      "跟着示例做一次取舍",
+      "点击载入示例。两轮都用三十秒，最低命中率设为百分之七十五。甲点击二十二次，命中十八次，实际空了四枪。十八除以二十二约为百分之八十一点八二。三十秒打中十八次，按每分钟折算是三十六次。乙点击三十次，命中二十一次，打空九枪，命中率正好百分之七十，折算每分钟四十二次。拿原来的三十秒窗口比较，乙用五次额外的空枪换来了三次额外命中。",
+      "按计算，页面建议优先复测甲。即使乙那一行的每分钟命中数更大，它还是没能过第一关。现在只改一个地方，把最低要求换成七十再算。乙刚好压线合格，甲也仍然达标。接下来才看谁在同一时长内拿到的命中更多，结果变成乙。两轮的实际表现没有发生任何变化，你改变的是这次选择愿意接受的代价。"
+    ],
+    [
+      "把小数变成必须打中的整枪数",
+      "先把点击总数乘以最低要求，再除以一百。只要出现不足一次的尾数，最低命中次数就必须向上取整。甲有二十二次点击，要求百分之七十五，算出来是十六点五次。十六次不够，至少要十七次。实际打中十八次，余量就是一。保持点击总数不变，把原来的一次命中换成空枪，这一轮仍然合格。再换一次就会掉到底线以下。",
+      "乙在三十次点击下得到的要求是二十二点五，实际至少要打中二十三次。现在只有二十一次，结果显示还差两次。可以把这个数字理解成，在原有三十次里需要有两次空枪变成命中。如果这一轮已经结束，下一次尝试可以把目标写成三十次中至少二十三次，同时观察为了多打准这两次，自己是否还来得及在限定时间内完成三十次点击。",
+      "如果你想在原记录后面继续加枪，计算办法就不同了。二十一中三十之后又连续打中两次，会变成二十三中三十二，仍然达不到百分之七十五。要连续再中六次，才能以二十七中三十六刚好过线。计时练习里未必还剩这么多时间。请把余量留给固定点击总数下的复盘，别把结果中的差两次当作接下来只要再按两下就可以停的提示。"
+    ],
+    [
+      "平局和两边都没达标怎么处理",
+      "把计时设为六十秒，最低要求换成八十。甲打中二十次，用了二十五次点击。乙同样打中二十次，只点了二十二次。两轮都合格，在相同时间内获得的命中总数完全一样，所以结果是平局。乙少花了三次点击。如果今天还关心减少无效动作，可以把这个优点另记下来。正式取舍仍按开练前定好的规则执行，建议换个先后顺序再做一次。",
+      "保持刚才的最低要求，试试甲二十四次中十八次，乙二十五次中十九次。前者是百分之七十五，后者是百分之七十六，都没有到八十。工具会建议放慢再试。先保留计时长度，选两种更可控的节奏重测。如果连平常一直能过线的速度也突然不行，先检查上次设定要求以后是否换了目标条件、鼠标垫或操作空间，避免拿已经变化的环境做比较。"
+    ],
+    [
+      "为什么两轮只填一个计时长度",
+      "每分钟命中把本轮打中的数量按六十秒折算，便于描述节奏。例如二十秒内打中十二次，显示每分钟三十六次。这个数字并不能说明接下来的四十秒还能保持相同表现。短时间冲一段和持续整分钟可能需要不同的注意力分配，所以表单只提供一个共同的计时长度。请填实际用于两轮练习的秒数，不要把分钟数直接填进来。",
+      "如果一轮三十秒，另一轮四十五秒，先不要勾选条件相同。最简单的处理是挑一个都能完成的时长重新练习。有完整录像时，也可以分别截取前面三十秒，前提是能对齐开始时刻并重新数出这段时间内的每次点击和命中。把较短一轮的命中数按比例放大，无法补回后面没有观察到的过程，也会改变一次偶然失误在对比里的分量。"
+    ],
+    [
+      "只差一枪时多看一眼分母",
+      "点十次的时候，原来一次命中换成一次空枪，命中率会下降十个百分点。点五十次，同样的改变只会影响两个百分点。看到很接近底线的结果，把余量和点击数放在一起看。余量为零说明当前合格，但已经没有可以损失的命中。这样的节奏可以留在候选里，最好再收集一对记录，看看一次擦边失误是否就足以让结论颠倒。",
+      "页面把百分比显示到小数点后两位，判断达标时使用原始计数。可以拿一个故意放大的算例核对舍入。最低要求八十，点击十万次，命中七万九千九百九十九次。显示的百分比会舍入为八十点零零，但距离八万次仍然少了一次。真实练习通常用不到这么大的数。这个例子解释了为什么显示看起来刚好压线时，仍然要以整枪数为准。"
+    ],
+    [
+      "交换先后顺序，再决定留下哪种节奏",
+      "下一组先练乙，再练甲，两轮开始前的准备办法和间隔尽量保持一致。如果不管换成哪种节奏，总是排在后面的那轮更好，熟悉任务的过程就可能解释一部分提升。如果总是第一轮更好，可以检查后面是否容易分心。把两组共四行数据分别留下，先观察顺序和节奏之间的关系，再考虑是否需要合并。过早求平均会把顺序带来的差异抹掉。",
+      "一条够用的记录可以写成先甲后乙、每轮三十秒、底线七十五、乙在命中确认后立刻转移。下面每轮单独记命中数、点击数、余量和中途有没有被打断。下次只改练习顺序，动作指令仍然照原文执行。如果同一种节奏在两个顺序下都能稳定过线，且总是拿到更多有效命中，就有理由把它留到另一天继续核对。"
+    ],
+    [
+      "把正确的数字带到下一个练习",
+      "想确认加快节奏之后增加的命中是不是主要来自补枪，可以找一段短回放，逐个标记每个目标上的第一次点击，再数最后真正打掉多少靶。你可能只是更快地补回了相同类型的首击失误。如果练习目标是改善第一次移动的落点，还需要单独看这一项。进入补中对照时带上按目标统计的数字，在本页则保留按实际点击统计的记录。",
+      "离开之前先抄下计时长度、最低要求、两组原始计数和准备复测的节奏。清空后当前比较会消失。快速热身可以作为下一对练习之前的准备，瞄准检测则包含多种不同任务。如果想从混合流程回到这里，挑出前后条件一致的一段点击练习，单独记录秒数。把持续跟踪和快速点击揉在一起，最后即便得到一个百分比，也很难知道下次具体要重复哪个动作。"
+    ]
+  ]
+}

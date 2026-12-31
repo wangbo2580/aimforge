@@ -1,0 +1,108 @@
+{
+  "en": [
+    [
+      "What happened to the targets you missed first?",
+      "Imagine ending a flick drill with twenty targets cleared. You remember making several small corrections, yet the total looks fine. Did you hit all twenty cleanly, or did a second attempt hide an early miss? A final hit count cannot answer that question alone. You need one other observation for each target you attacked. Did the first press land? The calculator keeps that answer separate from the eventual outcome, even if you needed several presses to finish.",
+      "Use this check when one hit closes a target and a target can expire before you land it. Pick a short part of the session that you can reconstruct. If your exercise keeps a target alive while it accumulates damage, tracking time or multiple hits, the bookkeeping below would count several successes for one object. Leave those rounds out. The check measures how a set of opportunities ended. It cannot grade a burst in a match or infer which bullet dealt damage."
+    ],
+    [
+      "Set a boundary you can defend",
+      "Pick the start and end of a round before looking at the percentages. Include targets that appeared within the interval and closed with either a hit or an expiry. A target still visible when the timer cuts off has no final outcome. Strike its entire row, including any opening miss, from your notes. An unfinished target is different from one that visibly ran out of time during play. Treating them alike can make the last second look unusually bad.",
+      "If you review just a portion of a recording, a target already visible at the start might have received an earlier press outside your clip. Move the start back to its appearance or exclude it. Otherwise a neat correction could masquerade as a first hit. Use the same convention for both sides of a comparison. Write down how many rows you discarded so that a shorter second clip does not look like a drop in activity."
+    ],
+    [
+      "Keep four marks on paper",
+      "Give each new target an identifier as it appears. Use a check for a hit on the opening press. Use a circle for a missed opening followed by a hit while that target was still active. Use a cross if at least one press was aimed at it but it expired unhit. Leave a small square for an expiry with no attempt. Every closed row gets exactly one mark. You can keep a separate column for extra presses without adding to the target count.",
+      "A quick way to rehearse this is to read six outcomes aloud. Clean hit, miss then hit, no attempt before expiry, clean hit, two misses before expiry, miss then miss then hit. You should have two checks, two circles, one cross and one square. There were five attempted targets and four eventual hits. Both the cross and the square count as expiries. Try entering five, two, four and two above. The result should show two recoveries and one untouched target."
+    ],
+    [
+      "Make the boxes agree with your notes",
+      "The first box combines checks, circles and crosses. Count a target only once even if you pressed four times. The second box holds checks alone. The third includes checks and circles, so do not add a separate first hit total to the number of cleared targets. The last box takes crosses and squares together. If your log already lists all expiries, adding the untouched ones again will inflate the number of opportunities.",
+      "An attempted target that never produced a hit must be among the expiries. Suppose your sheet shows twelve attempted targets and nine hits, with only two expired. At least three targets need a place to go. Look for a final row still open at the bell, an omitted expiry, or a correction recorded as a fresh target. The tool refuses that combination. Changing two to three merely to get an answer would conceal the discrepancy. Review the rows that actually support each number."
+    ],
+    [
+      "Work through the example in the calculator",
+      "Load the example and select Check. Of twenty four attempted targets, fifteen fell on the first press. That leaves nine initial misses. Twenty targets eventually fell, so five of the nine misses became hits. Four remained unresolved until they expired. Seven targets expired in total, which leaves three that never received a press. Adding fifteen, five, four and three gives twenty seven closed opportunities. That sum is a useful independent check against the length of your log.",
+      "The two percentages on the attempted line both use twenty four. Opening accuracy is 62.50 percent. Eventual success on the same set is 83.33 percent. Their difference, about 20.83 percentage points, describes how much the five corrections contributed across all attempted targets. Recovery answers a narrower question. Of the nine openings that missed, five became hits, giving 55.56 percent. A correction after three follow ups and one after a single follow up contribute equally to that fraction."
+    ],
+    [
+      "Find the missing denominator",
+      "Take the same example and include the three untouched targets. The completion fraction becomes twenty out of twenty seven, or 74.07 percent. It sits below the eventual percentage among attempted targets because the denominator now includes every closed opportunity. If someone compares 62.50 to 74.07 and calls the difference their correction rate, ask them to point to the list used for each percentage. The lists changed between calculations.",
+      "To measure the effect of one skipped target, change seven expiries to eight while leaving the other three boxes alone. The new target was never touched. The first, eventual and recovery percentages should all stay still. Overall completion becomes twenty out of twenty eight, or 71.43 percent. If the question is whether you reach enough targets before they disappear, this last figure and the untouched count tell you something the first press result cannot show."
+    ],
+    [
+      "Know when a blank rate is the right result",
+      "Enter eight attempted, eight first hits, eight final hits and two expired. Both attempted percentages read one hundred. There was no failed opening to recover, so recovery displays a dash. Overall completion still reads eighty percent. A perfect opening record can coexist with skipped targets. Trying to increase a nonexistent correction percentage would give you the wrong task for the next attempt.",
+      "Now put zero in the first three boxes and four in the expiry box. You can account for four opportunities, all untouched. Overall completion is zero, but there is no evidence about accuracy after a press. Contrast this with four attempted, zero first hits, zero final hits and four expiries. In that case four opening misses really occurred. Recovery is a measurable zero. If you never had a target close at all, save the empty sheet and run another segment."
+    ],
+    [
+      "Resolve ambiguous presses before interpreting the result",
+      "A recording with several targets on screen can leave the intended target unclear. A click between two circles may have been a late correction to one or an early movement toward the other. An arrow showing cursor position alone cannot settle intent. If you cannot assign the press consistently, repeat with a single active target or choose a clearly readable sequence. Removing only ambiguous misses would bias the opening percentage upward.",
+      "Do not lift the miss total from a score card and use it as a count of expired targets. In the practice engine an off target press can record a miss, and an expired target can also add a miss. The same target may contribute to both. A shot map documents recorded first attempts, while a target you never clicked has no first landing to plot. If all you saved was a percentage and a score, those fields cannot restore the missing target history."
+    ],
+    [
+      "Choose one change for the next pass",
+      "Start with the largest group that matters to your question. With many circles and few crosses, your final score may depend heavily on repairs. For the next short pass, keep the same target layout rules and allow a deliberate stop before the first press. Watch whether checks replace circles without increasing squares. If they do, repeat in the original order before crediting the change. If the squares rise, the extra pause may have cost opportunities.",
+      "When crosses dominate, review a few missed openings through to the expiry. Did you actually have time to make another press? Separate cases where the target vanished immediately from cases with room for a correction. The four boxes cannot supply that timing. If most losses were untouched, start by checking target selection and whether the practice area stayed active. A fresh short run with the same controls is more informative than changing sensitivity midway through an uncertain recording."
+    ],
+    [
+      "Save a comparison that survives the next session",
+      "Write one line with the drill, target lifetime, input device, interval and the four raw counts in box order. Add one sentence describing the rule for assigning a press. Include rejected rows and the reason for each rejection. On the next day reconstruct the four groups before reading the old percentages. You can now tell whether a rise in clears came from cleaner openings, more successful corrections or simply reaching more targets during the interval.",
+      "For a useful counterexample, compare the loaded example with twenty four attempts, seventeen first hits, twenty final hits and seven expiries. Both logs end at exactly the same completion fraction. The second requires only three recoveries out of seven initial misses. Its recovery percentage falls to 42.86 even though two more openings landed cleanly. Calling that a loss of correction skill would ignore the smaller group left to repair. Report both counts before deciding what to train.",
+      "If the next question concerns where the opening landed, use the first shot exercise to inspect a new set of attempts. For a question about how quickly you can work while keeping mistakes under control, record actual presses and elapsed seconds separately. Those values belong in the pace comparison. This page keeps your manual totals in the open form only. Copy your counts before clearing the fields or following a training link."
+    ]
+  ],
+  "zh": [
+    [
+      "明明打掉了二十个靶，为什么还要看第一枪",
+      "一轮甩枪结束，记分牌上有二十个命中。你记得有几次鼠标已经划过目标，又往回拉了一小段才点中。只要最后都打掉了，这些修正就很容易淹没在总数里。下一轮究竟要练停住再点，还是练打偏以后快速找回目标？先找一段能回看的记录，检查二十个靶里有多少第一次就中，有多少靠后面的点击补回来，再看还有多少靶根本没赶上。",
+      "这里的计算有个前提。一个目标只要被有效击中一次就退出，没打中则有机会在场上超时。每个已经结算的目标只有一个结局。持续跟踪时同一个物体可以不断贡献分数，要求累计多发伤害的目标也可能连续记录命中，这两种记录都不能直接套用。对局里一梭子打出几次伤害和这里的补中次数含义不同。请把练习范围限定在能够从出现追到结束的单个靶子上。"
+    ],
+    [
+      "先挑一段可以完整复查的记录",
+      "从目标刚出现的那一刻开始记。计时结束时，屏幕角落往往还留着一个没有消失的靶。哪怕刚才已经朝它点过一次，只要没有看到命中或超时，这个目标在四个输入框中都要排除。建议在纸上单列一行写上未结算，方便事后追溯。把最后半秒的未完成目标直接当成超时，会让短轮次平白多出一次失败。",
+      "如果只回放录像中间的十几秒，开始时就已经在画面里的目标也需要留心。你在片段里看到的第一次点击，可能是剪切之前那次空枪的修正。可以将播放位置退回到目标出现的时候，或者把这一行完整划掉。前后两次练习都要沿用相同的截取办法，同时记下各自删去了多少行。片段长度和排除的行数不同，不能只拿命中总量判断进步。"
+    ],
+    [
+      "在纸上用四种符号记下每个结局",
+      "给新出现的目标依次编号。第一下就命中，画一个勾。第一下偏了，随后在这个目标消失前打中，画一个圆。至少尝试过一次，直到超时都没打掉，画一个叉。从出现到超时都没有朝它点过，画一个方框。每个编号最后只能留下一个符号。如果还想了解补救成本，在另一列记实际按了几次鼠标，别因为按得多就给同一个目标增加编号。",
+      "拿六个目标做一次手工演练。第一靶直接命中，第二靶先偏再中，第三靶没有来得及点，第四靶直接命中，第五靶连续两次偏离后超时，第六靶偏了两次到第三次才打中。纸上应当有两个勾、两个圆、一个叉和一个方框。点过的共有五个，首击打掉两个，最终一共打掉四个，另外两个超时。把五、二、四、二依次填入计算器，就能核对两个补中和一个未点超时。"
+    ],
+    [
+      "四个输入框为什么不能直接相加",
+      "第一个框统计有过尝试的目标，包含勾、圆和叉。第二个框只取勾。第三个框合计勾和圆，其中已经包括首击就中的那些目标。如果你手里一共打掉十个靶，其中八个一次就中，第三栏填十，不能再加上八。最后一个框同时包含叉和方框。如果记录里已经有全部超时数，也不需要再把未点过的靶加进去。",
+      "有一种常见的矛盾很容易查出来。纸上有十二个目标被点过，最后只打掉九个，超时一栏却只写了两个。十二减去九以后至少还有三个结局需要解释。回放时先找最后那个尚未结束的靶，再检查有没有漏掉一次超时，最后看看是否把同靶补枪记成了新目标。不要为了让工具接受输入就直接把二改成三。那样虽然能算出百分比，却找不到真正漏掉的记录。"
+    ],
+    [
+      "跟着示例拆一次补中的来源",
+      "按载入示例，再按计算。这组假设数据中，二十四个靶收到过点击，十五个首击就中，说明第一次没有打准的有九个。最终命中二十个，比首击多五个，这五个就是补回来的目标。剩下四个虽然尝试过，却没能在时限内完成。超时总数为七，减去刚才的四个，还剩三个从来没有收到点击。把十五、五、四和三相加得到二十七，恰好是全部已经结算的靶数。",
+      "结果里带箭头的一行始终用二十四作分母。十五除以二十四得百分之六十二点五，二十除以二十四约为百分之八十三点三三。相差约二十点八三个百分点，表示在全部尝试过的目标里，后续修正增加了多大一块。补中率只看最初失误的九个，算五除以九，约为百分之五十五点五六。补一次就中与连续调整三次才中，在这个比例里各贡献一个成功目标。"
+    ],
+    [
+      "把没来得及点的目标放回来",
+      "还是刚才的例子，把三个完全没点过的目标放回统计范围。全部完成率按二十除以二十七计算，约为百分之七十四点零七。它低于只看尝试过的靶所得的最终命中率。如果有人用百分之七十四点零七减去百分之六十二点五来表示补枪效果，请先把两个分母写出来。前一个把没点到的也算了进去，后一个只看有过尝试的那部分，直接相减会把两种变化混在一起。",
+      "可以做个不需要重新训练的小实验。只把全部超时数从七改成八，其他三栏保持原值。新增的是一个没有尝试过就消失的目标。首击比例、同一批靶的最终命中率和补中率都应该保持原样。全部完成率则变成二十除以二十八，约为百分之七十一点四三。如果你关心的是能否及时照顾到更多目标，就应该盯着变化的这一项，再回头查看未点超时的数量。"
+    ],
+    [
+      "横线和零分别意味着什么",
+      "输入八个点过的靶、八个首击命中、八个最终命中和两个超时。对已经尝试的部分，首击与最终都是百分之百。这时没有一个首击失误可供修正，所以补中率显示横线。全部完成率依旧只有百分之八十。下一次练习可以先检查那两个没有机会点的目标出现在哪里。此时给自己定一个提高补中率的目标，很难得到有意义的反馈。",
+      "再把前三个框全部改为零，最后一个框填四。这一段仍有四个已知结局，全是没有尝试就超时。全部完成率为零，但没有依据评价按下鼠标时的准确程度。接着把第一栏改为四，其他值保持不动。现在确实出现四次首击失误，且没有一次补中，补中率才是可以计算的零。如果四栏全是零，说明还没有完整的目标记录，先收集一段再回来。"
+    ],
+    [
+      "处理看不出意图的点击",
+      "有多个目标同时存在时，落在两靶之间的一次点击有时难以归属。你可能是想拉回刚才错过的左边目标，也可能已经准备切换到右边。单靠光标最后停下的位置很难确定当时的选择。如果整段都分不清，换成每次只有一个目标的练习再记，或者选一段目标顺序明确的片段。只删掉含糊的空枪却留下清楚的命中，会把首击成绩抬高。",
+      "不要把记分牌上所有失误直接填进超时框。本站练习引擎会记录点击偏离，也会在靶子到期时增加失误。同一个靶可能先吃到一次空枪，随后又超时。首击偏差图可以帮助查看已有的落点，但从来没有点过的靶不会凭空留下一个首击坐标。只有一张总分截图和一个命中率时，许多不同的点击顺序都能产生同样的数值，无法唯一还原这四栏。"
+    ],
+    [
+      "下一轮只试一个具体变化",
+      "如果纸上的圆多、叉少，说明有相当一部分目标靠修正完成。下一小段保持相同的出靶条件，在第一次按下鼠标之前多留一点确认的时间。练完再看圆有没有变成勾，同时留意方框是否变多。假如干净的首击增加，完全没点到的靶也跟着增加，额外停顿可能挤占了寻找下一个目标的时间。把原节奏再做一轮，才能看出这种取舍是否反复出现。",
+      "叉比较多时，挑几个第一次没打中的目标，从第一次落点一直回看到它超时。刚点偏就消失和明明还有时间却迟迟没能修正，是两种需要分开处理的情况。上面四栏无法提供剩余时间。方框特别多时，可以先检查练习区域是否一直有焦点，目标出现以后是否及时被发现。先在设备和设置不变的前提下重新记录一小段，避免把窗口失焦当成灵敏度不合适。"
+    ],
+    [
+      "用两份总分相同的记录检查判断",
+      "把示例改成尝试二十四个、首击命中十七个、最终命中二十个、超时七个。两份记录的全部完成率完全相同。第二份只需要在七次首击失误中补回三个，补中率约为百分之四十二点八六，比原来低了不少。与此同时，第一次就命中的靶多了两个。如果只凭补中率下降就断定纠错能力退步，会忽略这次剩给修正的目标本来就少了，而且可能刚好比较难。",
+      "离开页面前按输入顺序抄下四个原始数，再写明练习模式、目标存续时间、输入设备、截取范围与每条作废记录的原因。隔天先从新记录重建四类结局，再对照旧结果。这样能辨别多打掉的几个目标到底来自首击更准、修正更及时，还是有更多靶被及时点到。表单只在当前页面保留输入，清空或跳转之前先把需要的数字带走。",
+      "如果你真正想查的是第一次落点偏在哪一边，接下来可以去做首击测试。若想比较不同点击节奏，还需要另外记下每次实际按下鼠标的总数和经过的秒数。补枪会增加实际点击次数，却不会增加本页的尝试靶数。带着这两套分开的记录去做速度与准度对照，就不会把按靶计算的百分比误当成每一枪的命中率。"
+    ]
+  ]
+}

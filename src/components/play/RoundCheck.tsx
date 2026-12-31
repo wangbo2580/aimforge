@@ -81,8 +81,10 @@ export default function RoundCheck({zh,sample}:{zh:boolean;sample:boolean}){
     </div>
     <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-sky-300 underline">
       {sample?<><Link href="/play/first-shot-accuracy">{t('First-shot test','首击测试')}</Link><Link href="/play/flicking">{t('Flick practice','甩枪练习')}</Link>
+        <Link href="/guides/first-vs-final-hit">{t('Check recoveries','核对补中')}</Link>
         <Link href="/guides/retest-after-warmup">{t('Compare rounds','两轮对照')}</Link></>:
         <><Link href="/play/quick-warmup">{t('Quick warm-up','快速热身')}</Link><Link href="/play/warmup">{t('Full warm-up','完整热身')}</Link>
+        <Link href="/guides/speed-accuracy-tradeoff">{t('Choose a pace','选择节奏')}</Link>
         <Link href="/guides/first-shot-sample-size">{t('Count first shots','计算首击样本')}</Link></>}
     </nav>
   </section>;
