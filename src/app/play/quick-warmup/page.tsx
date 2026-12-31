@@ -1,3 +1,5 @@
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/quick-warmup.json';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import WarmupClient from '@/components/play/WarmupClient';
@@ -66,6 +68,7 @@ export default function QuickWarmupPage() {
             </p>
           </section>
         </div>
+          <FieldNotes notes={notes}/>
       </article>
     </>
   );

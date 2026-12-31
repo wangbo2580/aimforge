@@ -1,3 +1,7 @@
+import CompareReports from './CompareReports';
+import Options from './Options';
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/upgrade.json';
 import type { Metadata } from 'next';
 import { getEntitlements } from '@/lib/entitlements';
 import UpgradeClient from './UpgradeClient';
@@ -46,12 +50,15 @@ export default async function UpgradePage() {
   const text = (en: string, chinese: string) => zh ? chinese : en;
 
   return (
-    <><Header /><main className="container mx-auto max-w-4xl px-4 py-14">
+    <><div className="max-md:min-h-[129px]"><Header /></div><main className="container mx-auto max-w-4xl px-4 py-14">
       <div className="mb-10 text-center">
         <h1 className="mb-3 text-3xl font-bold text-white">CS2 Practice Pro</h1>
         <p className="text-gray-400">
           {text('Core drills stay free. Pro organizes saved training and reassessment; progress is measured, not promised.', '核心训练保持免费。Pro 帮你组织保存的训练与复测；记录变化，不承诺进步。')}
         </p>
+      </div>
+      <Options zh={zh} pro={ent.isPro} />
+      <div className="mb-10 text-center">
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-300">
           {CHECKOUT_DISABLED
             ? text('Integration in progress. Paid checkout is temporarily unavailable while payment integration is in progress. Planned prices remain $4.99/month or $39.99/year, and the Pro benefits below are temporarily unavailable to purchase.', '接入中。支付接入进行中，付费结账暂时不可用。计划价格仍为每月 $4.99 或每年 $39.99，下方 Pro 权益暂时无法购买。')
@@ -60,7 +67,9 @@ export default async function UpgradePage() {
         <AiCoachDisclosure zh={zh} className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-400" />
       </div>
 
-      <section id="personal-program" className="mb-10 space-y-4 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
+
+      {ent.isPro&&<CompareReports zh={zh}/>}
+      <section id="personal-program"  className="mb-10 space-y-4 rounded-2xl border border-blue-500/30 bg-gray-900 p-6">
         <h2 className="text-2xl font-bold text-white">{text('Know what to practice—and whether it changed','知道该练什么，并核对是否真的改变')}</h2>
         <p className="text-gray-300">{PERSONAL_PROGRAM_OFFER_ENABLED?text('Personalized Pro connects your valid baseline to a saved 7-day schedule, one-click drill setup and same-condition reassessment.','个性化 Pro 将有效基线连接到保存的 7 日安排、一键加载练习和同条件复测。'):text('Personalized program preview: the saved service is awaiting release verification and is not yet included as a purchase promise. Existing Pro benefits are listed below.','个性化计划预览：可保存服务仍待发布验收，暂不作为购买承诺。现有 Pro 权益见下方。')}</p>
         <ol className="list-decimal space-y-2 pl-5 text-sm text-gray-300">
@@ -81,7 +90,7 @@ export default async function UpgradePage() {
         <Link href={ent.isPro?'/account/program':'/play/flicking'} className="inline-flex rounded-lg border border-blue-500 px-4 py-2 font-semibold text-blue-300">{ent.isPro?text('Open personal program','打开个性化计划'):text('Build a free baseline first','先免费建立基线')}</Link>
       </section>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div id="membership" className="scroll-mt-20 grid gap-6 md:grid-cols-2">
         {/* Free */}
         <div className="rounded-2xl border border-gray-800 bg-gray-900 p-6">
           <div className="text-sm font-semibold uppercase tracking-wide text-gray-500">Free</div>
@@ -130,6 +139,7 @@ export default async function UpgradePage() {
         <Link href="/cookies" className="text-blue-400 hover:underline">{text('Cookie Policy', 'Cookie 政策')}</Link>
         <Link href="/contact" className="text-blue-400 hover:underline">{text('Contact', '联系')}</Link>
       </nav>
+    <FieldNotes notes={notes} language={zh?'zh':'en'}/>
     </main></>
   );
 }

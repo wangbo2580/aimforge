@@ -53,6 +53,11 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: [{ key: 'Content-Security-Policy', value: PRODUCTION_CSP }],
       });
+      // Only the local replay worker may compile WebAssembly. No external scripts or requests.
+      headers.push({
+        source: '/replay/review.js',
+        headers: [{ key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'" }],
+      });
       for (const source of bannerPages) {
         headers.push({
           source,

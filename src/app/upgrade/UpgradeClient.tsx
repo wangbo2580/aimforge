@@ -120,6 +120,7 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
       )}
       <button
         type="button"
+        id="review-monthly"
         onClick={() => void startCheckout('monthly')}
         disabled={busy || CHECKOUT_DISABLED}
         className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-70"
@@ -132,6 +133,7 @@ export default function UpgradeClient({ signedIn, isPro }: { signedIn: boolean; 
       </button>
       <button
         type="button"
+        id="review-annual"
         onClick={() => void startCheckout('annual')}
         disabled={busy || CHECKOUT_DISABLED}
         className="w-full rounded-lg border border-blue-600 px-6 py-3 font-semibold text-blue-300 transition-colors hover:bg-blue-600/10 disabled:cursor-not-allowed disabled:opacity-70"

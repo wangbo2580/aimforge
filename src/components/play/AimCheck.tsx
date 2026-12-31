@@ -25,7 +25,15 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
   const [custom,setCustom]=useState<number|null>(null);
   const [message,setMessage]=useState('');
   const [redo,setRedo]=useState<number|null>(null);
-  const [question,setQuestion]=useState(false);
+  const offerSeen=useRef(false);
+  const [entry,setEntry]=useState('');
+  useEffect(()=>{
+    const init=window.setTimeout(()=>{
+      const route=location.hash.slice(1);
+      if(['quick-flicking','quick-gridshot','quick-tracking','pricing','match'].includes(route))setEntry(route);
+    },0);
+    return ()=>clearTimeout(init);
+  },[]);
   const [practice,setPractice]=useState<Task|null>(null);
   const [invite,setInvite]=useState<Task|null>(null);
   const [repeated,setRepeated]=useState(false);
@@ -79,11 +87,11 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
     }
     try{sessionStorage.removeItem('cs2:trial')}catch{}
     const kind=assessment?'assessment':full?'full':'trial';
-    setRedo(null);setQuestion(false);
+    setRedo(null);offerSeen.current=false;
     setRepeated(samples.length>0);
     if(samples.length)trackEvent('free_retry_start',{kind,reason:'full_repeat',flow_version:4});
     setSequence(plan(+sens,kind,delta));setSamples([]);setMessage('');
-    trackEvent('trial_started',{kind,flow_version:4});
+    trackEvent('trial_started',{kind,reason:entry||'direct',flow_version:5});
   }
   function done(s:Sample){
     const next=redo===null?[...samples,s]:replaceRound(samples,redo,s);
@@ -96,7 +104,7 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
     if(next.length===sequence.length){
       if(redo===null&&repeated)trackEvent('free_retry_done',{kind:mode,reason:'full_repeat',flow_version:4});
       if(redo===null)trackEvent('trial_finished',{kind:mode,flow_version:4});
-      if(next.every(sufficient))trackEvent('trial_valid',{kind:mode,flow_version:4});
+      if(next.every(sufficient))trackEvent('trial_valid',{kind:mode,reason:entry||'direct',flow_version:5});
     }
     setSamples(next);setRedo(null);
   }
@@ -116,11 +124,15 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
   };
   const winner=consistentChoice(samples,+sens);
   const name=(s:Stage)=>labels[s.task][zh?1:0];
+  const original=samples.filter(s=>s.task!=='tracking'&&s.sens===+sens);
+  const focus=original.slice().sort((a,b)=>(b.attempts-b.hits)-(a.attempts-a.hits))[0];
+  const misses=focus?focus.attempts-focus.hits:0;
   return <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white sm:p-8">
     {practice?<Practice task={practice} sens={+sens} zh={zh} onBack={()=>setPractice(null)}/>:<>
     {!sequence.length && !assessment && <DiagnosisOffer/>}
     {!sequence.length ? <>
       <h2 className="text-xl font-bold">{t('Your current CS2 setup','你当前的 CS2 设置')}</h2>
+      {entry&&<p className="mt-3 rounded-lg bg-sky-950 p-3 text-sky-100">{entry==='quick-tracking'?t('Watch time on target in check four. Keep the same starting settings.','重点看第四项的在靶时间，保持原有设置。'):entry==='quick-gridshot'?t('Look at target switching and click timing in checks five and six.','重点看第五项切靶和第六项点击时机。'):entry==='quick-flicking'?t('Compare the first click at two settings. Watch pace as well as hits.','用两档灵敏度对照首击，同时检查速度和命中。'):t('Start free. Check your result before deciding whether to pay.','先免费试测，看过结果再决定是否付费。')}</p>}
       <div className="my-5 grid gap-4 sm:grid-cols-3">
         <label>Mouse DPI<input type="number" min="100" max="32000" className={input} value={dpi} onChange={e=>setDpi(e.target.value)}/></label>
         <label>{t('CS2 sensitivity','CS2 灵敏度')}<input type="number" min="0.05" max="20" step="any" className={input} value={sens} onChange={e=>{setSens(e.target.value);if(custom!==null){setCustom(null);setDelta(-5)}}}/></label>
@@ -144,6 +156,13 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
     </> : <div role="status">
       <h2 className="text-xl font-bold">{t('Your comparison','你的对照结果')}</h2>
       <p className="my-4 text-blue-200">{assessment?t('Compare the same skill on your next run. Time on target is measured separately.','下轮请对照相同项目，在靶时间单独计算。'):mode==='trial'?verdict[conclusion]:winner?t('Consistent candidate for a retest: ','两轮一致，值得复测的候选值为 ')+winner.toFixed(4):t('No consistent winner. Keep your original.','两轮没有一致优势，保留原值。')}</p>
+      {missing<0&&mode!=='full'&&<>
+        {focus&&<div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl bg-emerald-950/60 p-4">
+          <p className="grow text-emerald-100">{name(focus)} · {focus.attempts} {t('attempts','次尝试')} · {misses} {t('misses','次未命中')}. {misses?t('Repeat on the same setting to check consistency.','先用原档复练，看失误能否重现。'):t('Keep this setting and check again on new targets.','保留原设置，换新目标再验证。')}</p>
+          <button onClick={()=>openPractice(focus.task)} className="font-semibold text-emerald-200 underline">{t('Practice original setting free · 30s','原档免费专项 · 30 秒')}</button>
+        </div>}
+        <DiagnosisOffer dpi={+dpi} sens={+sens} source={mode} impression={offerSeen} entry={entry}/>
+      </>}
       {missing>=0&&<div className="my-4 rounded-xl border border-amber-600/60 bg-amber-950/40 p-4">
         <h3 className="font-bold">{t('Keep your completed rounds','已完成的合格轮次已保留')}</h3>
         <p className="my-2">{t('Round ','第 ')}{missing+1}{t(' needs ',' 轮还差 ')}{minimumClicks-samples[missing].attempts}{t(' more clicks to qualify. Repeat that full round. Counts do not carry over.',' 次点击。请重做这一整轮，前后次数不累加。')}</p>
@@ -156,24 +175,16 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
         {assessment&&sufficient(s)&&<button type="button" onClick={()=>openPractice(s.task)} className="py-2 font-bold text-emerald-300 underline">{t('Practice free · 30s','免费专项 · 30 秒')}</button>}
         {assessment&&<Link className="text-blue-300 underline" href={'/play/'+actions[s.task]}>{t('Practice','复练')}</Link>}
       </div>)}</div>
-      {missing<0 && mode!=='full' && <div className="my-5 rounded-xl bg-slate-950 p-4">
-        <h3 className="font-bold">{t('What do you want to check next?','下一步想验证什么？')}</h3>
-        <p className="my-2 text-sm text-slate-300">{t('Keep this result for free. A personal check compares five settings and tests a correction on fresh targets.','本次结果免费。个人诊断会对照五档设置，并在新目标上验证纠错效果。')}</p>
-        {!assessment&&<button type="button" className="mr-4 py-3 font-bold text-emerald-300 underline" onClick={()=>openPractice('precision')}>{t('Practice original setting free · 30s','原档免费专项 · 30 秒')}</button>}
-        <button className={button} aria-expanded={question} onClick={()=>{
-          if(!question)trackEvent('problem_selected',{kind:mode,reason:'verify_settings',flow_version:4});
-          setQuestion(true);
-        }}>{t('Does a different sensitivity help me?','换灵敏度能改善我的表现吗？')}</button>
-        <Link className="ml-3 inline-block py-3 text-blue-200 underline" href="/guides/diagnostic-example">{t('Preview the report','查看报告样例')}</Link>
+      {missing<0 && mode!=='full' && <div className="my-5">
         {assessment&&<Link href="/tools/sensitivity-finder" className="mt-2 block text-blue-200 underline" onClick={()=>{
           try{sessionStorage.setItem('cs2:trial',JSON.stringify({at:Date.now(),dpi:+dpi,sens:+sens}))}catch{}
           trackEvent('problem_selected',{kind:mode,reason:'compare_free',flow_version:4});
         }}>{t('Compare two settings free','免费比较两档')}</Link>}
-        {question&&<DiagnosisOffer dpi={+dpi} sens={+sens} source={mode}/>}
+
       </div>}
       <button className={button} onClick={()=>start(mode==='full')}>{t('Repeat','重新测量')}</button>
     </div>}
-    {!!sequence.length && <button className="mt-5 block text-slate-300 underline" onClick={()=>{setSamples([]);setSequence([]);setRedo(null);setQuestion(false)}}>{t('Back to original settings','返回原设置')}</button>}
+    {!!sequence.length && <button className="mt-5 block text-slate-300 underline" onClick={()=>{setSamples([]);setSequence([]);setRedo(null);offerSeen.current=false}}>{t('Back to original settings','返回原设置')}</button>}
     </>}
   </section>
 }

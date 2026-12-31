@@ -1,0 +1,112 @@
+{
+  "en": [
+    [
+      "Run a ninety second check before the next map",
+      "If you have time for only three short runs, decide what question the last one should answer. You might want to know whether your hand is stopping where you expect, whether a moving target slips away during a turn, or whether you can leave one target cleanly for the next. The quick warm-up puts those questions in a fixed sequence. Start on the device you intend to use for practice. Keep your normal mouse grip, mouse pad space and chair height for the whole sequence.",
+      "The timer accounts for three periods of thirty seconds. Leave extra time to read the controls, capture the pointer, inspect each result and move to the next drill. A slow connection before the page loads does not give you a shorter exercise. If you have already accepted a match and need to watch for a confirmation dialog, keep that screen available. A focus change can interrupt an attempt and leave you with a poor reference.",
+      "Start at your ordinary speed. The information you want is how the first few movements feel before you have rehearsed them dozens of times. Set a stopping point now. One normal run and one focused repeat usually give you a clearer question to investigate than a string of restarts made in pursuit of a perfect score."
+    ],
+    [
+      "Protect your starting setup",
+      "Check which mouse profile is active before you begin. A button near the wheel may change DPI without changing the number in the browser. Make sure there is enough room to move to both sides without lifting the mouse during the widest turn. If you are using a laptop with an external display, put the practice window on the intended screen before starting the first timer.",
+      "Use the same window size and browser zoom throughout the comparison. A resized practice area changes the visible spacing between targets. If you switch from a trackpad to a mouse halfway through, label the whole session as familiarization and start a new reference later. A phone is useful for reading this routine or inspecting your result, but a touch gesture cannot answer a question about mouse travel.",
+      "Allow pointer capture when you are ready to start. If movement stops at the edge of the display, pause and check that the practice surface has focus. A second browser window or a system notification may have taken focus. Return to the tab, click inside the field when prompted and make one deliberate movement before judging your control. Keep the run separate if the input method changed."
+    ],
+    [
+      "First block · leave one target cleanly",
+      "In Gridshot, notice the moment you commit to leaving the current target. If you start moving toward the next circle just before the click lands, you can lose hits even when the path between targets looks efficient. Spend the opening seconds placing the cursor on a visible center. Click once and then look for the next center. Gradually shorten the pause while keeping the order of these actions intact.",
+      "Separate missed clicks from targets that disappeared before you fired. The first tells you a shot went somewhere unintended. The second may mean that you took too long to decide where to go. A large number of expirations alongside very few missed clicks can occur when you are waiting for certainty. Try choosing the next target sooner while keeping the final approach controlled.",
+      "For example, imagine you recorded twenty successful hits, six off-target clicks and two expired targets. On a repeat you have twenty hits, two missed clicks and six expirations. You have changed the type of error without increasing successful hits within the same time. Check both counts before deciding that the slower rhythm helped. A useful follow-up is the target switching section of the six-skill assessment."
+    ],
+    [
+      "Second block · follow a change of direction",
+      "During Tracking, keep watching the moving target through each turn. Notice whether you lose contact as soon as the target turns, or several moments later as your hand reaches an uncomfortable angle. The first pattern suggests testing how quickly you reverse direction. The second is worth checking with the mouse starting closer to the middle of your available space.",
+      "When you fall behind, make one smooth correction and try to match the target again. A large catch-up movement followed by an equally large reversal can keep you crossing the target without staying on it. For one repeat, concentrate on how long you remain close after catching up. A few controlled recoveries give you a specific observation to carry into the next test.",
+      "Read time on target separately from click accuracy. A tracking percentage describes contact over time. A flick percentage describes a different action. You cannot add a second of contact to a count of hits. Use the fourth section of the free assessment to check following control, then compare that section with itself on a later attempt. If tracking input was missing, recover pointer control before drawing a conclusion."
+    ],
+    [
+      "Third block · inspect the first landing",
+      "In Flicking, pick a visible stopping point before making the large movement. See where the cursor lands when you first slow down. If it stops short, notice whether you can finish the remaining distance in one controlled adjustment. If it passes the center, notice whether the return movement is short or almost as large as the first movement.",
+      "A late hit can hide a poorly placed first click. If you need several corrections before the hit registers, write down that pattern even when the final accuracy looks comfortable. The two-setting comparison gives each circle one first attempt, so you can examine that part of the movement separately. Keep your original sensitivity available before testing a nearby alternative.",
+      "One bad direction deserves a narrower experiment. If targets on your right consistently require lifting the mouse, move your starting position slightly left for the next practice block while keeping sensitivity fixed. If both sides show a similar overshoot, compare settings under otherwise identical conditions. A single miss near the edge is a weak reason to change a setup that works elsewhere."
+    ],
+    [
+      "Choose a free follow-up from the result",
+      "Look at the highlighted mode and the measurements beside it. This is a suggestion for where to spend the next minute. A mode can be flagged because one run was unusually difficult, because you were interrupted or simply because the other two modes went well. If the input was unreliable or the timer ended early, use a clean repeat before following a recommendation.",
+      "For a flicking signal, open the free first-click comparison. Confirm your physical DPI and the sensitivity you use in CS2. Choose one nearby change. Complete both hidden settings and make at least twenty deliberate attempts in each fifteen second block. Missed clicks count as attempts. If one block is short, repeat that full block while keeping the other result. Do not rush the last few clicks just to reach a number.",
+      "For a tracking or switching signal, the six checks keep the current setting fixed across different tasks. Each lasts twenty seconds. Read the tracking line separately and use the switching and timing lines to decide what to repeat. The optional original-setting drill gives you another thirty seconds without changing your saved game configuration. You can also use the ordinary practice link to return to the highlighted mode."
+    ],
+    [
+      "Spend ten extra minutes on one training task",
+      "Here is a one-day practice schedule you can use after the quick warm-up. Use the first two minutes for a six-skill check or several short comparisons with a pause between them. In the next two minutes, repeat only the task that reproduced the original problem. Keep a simple note of one action you intend to change, such as releasing the mouse button before moving on.",
+      "Spend the middle three minutes in a private practice environment if it is available. Choose a single angle that resembles the direction that gave you difficulty. Return to the same starting point between attempts. Keep the weapon, movement state and distance stable. Notice whether you were still moving at the shot. A browser exercise cannot separate that in-game movement error from a different reason for missing.",
+      "Use the last three minutes to return to the original exercise and compare one fresh attempt. Record what improved, what stayed uncertain and the condition you would keep tomorrow. If your hand is tired or the match is starting, finish after the first clean block instead. A partial routine with an honest note is more useful than an apparent improvement obtained by silently switching tasks."
+    ],
+    [
+      "Decide whether a different setting deserves another test",
+      "Imagine twenty hits from twenty-five clicks at the original setting and eighteen from twenty at the alternative. Accuracy rose from eighty to ninety percent. Over fifteen seconds, however, the first block produced eighty hits per minute and the second produced seventy-two. The extra precision came with less output. Keep the original for the next match and repeat the comparison on another occasion.",
+      "A stronger result would preserve pace while improving accuracy on two different sets of targets. Even then, verify the candidate in your own practice environment before changing a saved configuration. Browser movement, rendering and the absence of weapon mechanics limit how directly a result transfers to CS2. Keep the old number written down so you can restore it immediately.",
+      "The free conclusion remains available without a purchase. A personal report is useful if you specifically want a broader comparison, a correction based on your attempts and another check with unfamiliar targets. You can read the example before deciding. If the main issue was a blocked pointer, a different desk setup or an interruption, resolve that first. Paying for more measurements under the same faulty conditions will not make the comparison reliable."
+    ],
+    [
+      "Return tomorrow with a usable reference",
+      "Write down the date, the mode, the setting, the input method, and one pair of measurements that describe the problem. A short note such as “flicking, twenty hits, six missed clicks, one extra correction to the right” is easier to act on than an overall score. If you switch roles or devices, mark the change and keep separate notes until you have a comparable pair.",
+      "On the next day, repeat the original ninety seconds before loading a harder variation. Check the same stage first. If a faster pace comes with more misses, make the trade-off explicit. If two comparable runs disagree, leave the setting alone and look for differences in the starting conditions. Finish by choosing one action you can recognize during a real round, such as stopping before firing or keeping the cursor close through the first reversal."
+    ]
+  ],
+  "zh": [
+    [
+      "九十秒能帮你决定什么",
+      "排队之前，先想清楚今天最想验证的一个动作。有的人担心第一枪总是停在目标外侧，有的人觉得跟枪一转向就脱开，还有的人能看清下一个目标，却在离开上一个目标时提前移动。这里把三种动作放进固定顺序，让你在同一套设备和设置下分别观察，最后决定下一轮值得练哪一项。开始之前尽量使用稍后真正打算练习的那只鼠标，保持平常的握法、坐姿和鼠标垫位置。",
+      "页面所说的九十秒来自三段各三十秒的有效练习。阅读说明、等待指针捕获、查看每段结果和切换项目还要额外留出时间。如果你已经接受了对局，需要随时切回去确认，先处理游戏里的提示。中途切换窗口可能打断输入，这一段就很难用来判断手感。网络加载慢也不代表应该把最初几秒的操作压缩成连续乱点。",
+      "给自己定一个结束条件。例如完整跑一次，再专门重做最不确定的那一段，然后进训练地图核对。连续刷新直到出现最高分，会把你最想了解的开局状态藏起来。今天真正有用的记录可以很简单，例如刚开始时右侧目标容易甩过头，第二次放慢末端后能一次停住。这样的描述能直接指导下一轮操作。"
+    ],
+    [
+      "固定设备和起始条件",
+      "确认鼠标当前使用的配置。部分设备靠近滚轮的按键会切换硬件档位，网页中的数字却可能停留在上一次输入的值。如果平时有办公和游戏两套配置，先切回游戏配置，再检查垫子两侧的活动空间。起点偏向一侧，可能让宽角度的动作必须抬鼠重置，这时单靠改灵敏度很难找出问题。",
+      "接外屏的笔记本最好在开始前把浏览器放到准备练习的那块屏幕。保持缩放比例、窗口大小和显示方式一致，避免第二段突然改变目标在视野里的距离。若前半程使用触控板，后半程换成鼠标，可以把这次记录留作熟悉操作，之后重新建立一组完整的鼠标基线。手机适合阅读步骤和回看结果，触屏动作无法回答鼠标需要移动多远的问题。",
+      "开始时按照提示让练习区域获得指针控制。光标碰到屏幕边缘就停下时，先看是否弹出了系统通知，或其他窗口抢走了焦点。返回页面，按提示重新点击练习区域，做一次有意的左右移动。若控制方式发生了改变，单独标记这次练习。原始输入、普通指针锁定和浏览器回退模式之间的差异，可能掩盖设置本身的影响。"
+    ],
+    [
+      "第一段练切换，先看离开目标的时机",
+      "面对多个目标时，留意从当前圆点转向下一个圆点的那一瞬间。如果手腕已经动了，点击才落下，轨迹看起来很流畅，实际却可能频繁打在边缘。开头先选一个清楚的中心，移到中心，完成一次点击，再去看下一个。逐渐缩短中间停顿，保持操作顺序不变。遇到离得很近的点，也不要为了连点而省略最后的确认。",
+      "结果中有两类容易混淆的损失。点击落空说明已经按下按键，却没有击中预期位置。目标超时表示还没来得及处理，它就已经消失。若落空很少但超时很多，可能花了过多时间等待完全确定，也可能是在找下一个点时犹豫。下一次可以提早选定下一个方向，同时保留最后一小段减速。若落空比超时更突出，先试着把转向动作稍微推迟。",
+      "假设第一次命中二十次，点击落空六次，超时两个。第二次仍然命中二十次，落空降为两次，超时增加到六个。两轮成功命中的数量相同，损失从按得太早转到了来不及处理。不能只凭落空减少就认定慢下来一定更好。下一步适合打开免费的六项检测，分别检查第五项切靶和第六项点击时机，确认问题主要发生在哪一步。"
+    ],
+    [
+      "第二段练跟枪，分清反向与追赶",
+      "跟枪时让视线跟着移动目标，特别留意它反向之前和之后的短暂变化。目标刚刚转弯就马上脱靶，可以把下一轮的观察点放在手腕何时开始反向。如果总是沿同一方向移动较长距离之后才丢失，检查一下此时鼠标有没有挤到垫子边缘，手臂是否已经伸到不舒服的位置。先把起点调整到更居中的位置，再决定是否需要改变速度。",
+      "落后之后，试着用一次平稳的移动追回目标，接近时逐渐恢复与目标相似的速度。如果每次追上都冲过头，随后又用同样幅度往回拉，准星虽然反复穿过目标，却很难停留。重做这一段时，只观察追回之后能维持多久。两三次能清楚描述的恢复过程，比一个孤立的最高百分比更适合指导下一次练习。",
+      "跟枪的在靶比例描述持续接触，甩枪的准确率描述单次点击，两者的分母不同。不能把一秒钟的接触直接换算成多命中一个目标。进入六项检测后重点看第四段，并在下一次练习中和相同项目比较。若页面提示缺少有效移动，先恢复鼠标控制，再重新完成这一段。停在原地等时间走完得出的结果没有可比性。"
+    ],
+    [
+      "第三段练甩枪，记住第一次停下的位置",
+      "准备甩动前先看清预期停点。大幅移动结束时观察准星第一次减速的位置。如果停在目标前方，接下来是否能用一次小幅修正补上剩余距离。如果已经越过中心，回拉时是只需要移动一点，还是几乎又做了一次大幅甩动。第二种情况值得单独重练最后的减速过程。最后击中并不代表第一下就落得准。",
+      "习惯性多次修正可能被最终命中掩盖。可以在一轮结束后记下有多少次需要先向右、再向左才能落定。免费双档对照让每个圆点只接受一次首击，方便把这一段从后续修正中分开看。准备尝试候选值以前，先记下原来的游戏数值，确保任何变化都能恢复。",
+      "如果只有右边的大角度目标需要抬鼠，下一轮先让鼠标从稍偏左的位置开始，灵敏度保持原样。如果两边都经常冲过头，再试一档接近原值的候选。角落里偶尔一次失误，通常不足以解释整轮表现。需要先看相同方向的情况能否在新的目标顺序下重复出现。"
+    ],
+    [
+      "怎样从结果进入下一次免费测试",
+      "总结里突出显示的项目是一个值得先复查的方向。它可能来自某段难度恰好更高，可能是练习受到打断，也可能只是另外两段发挥比较好。先核对输入是否稳定、计时是否完整，再决定沿着推荐走还是直接复练。已有复练入口可以把你带回对应的单项训练，没必要为了看结论先付费。",
+      "如果结果指向甩枪，可以打开双档首击对照。核实实际鼠标 DPI 和当前游戏灵敏度，只改变一个相邻档位。每档十五秒，至少完成二十次认真点击，落空也计入尝试。某一档样本不够时，只重做缺少样本的完整一段，另一档的合格结果会保留。最后几秒不要为了达到次数而无目标地点击，重复一次通常更有解释价值。",
+      "如果结果指向跟枪或切换，可以保持原值做六项检测。每段二十秒。选择在靶时间、切换或点击时机中的一项继续观察，原档免费专项还可以练三十秒。对照前检查页面带入的数值和自己硬件一致。浏览器无法直接获知你是否刚刚切换了硬件配置，自动带入的值仍需本人确认。"
+    ],
+    [
+      "今天还能拿出十分钟时怎么安排",
+      "可以把这次热身的结果变成一张当日任务单。头两分钟做六项检测，或者把时间拆成短对照和中途休息。接下来两分钟只重复那个确实重现了问题的动作。在纸上记下准备改变的一件事，例如离开目标前先完成点击。先不要同时提高难度、缩小目标、改变鼠标速度，否则最后很难判断是哪一项起作用。",
+      "中间三分钟，如果有合适的私人练习环境，选一个方向与刚才问题相似的角度。每次回到同一个起点，保持武器、距离和移动状态一致。尤其要确认开枪时是否还在移动。网页测试不能替你分辨游戏里的移动误差、武器表现和对手突然改变位置带来的影响。观察真实游戏中的动作，才能判断网页里发现的问题是否值得继续练。",
+      "最后三分钟回到原项目，用一组新目标复查。写下哪些地方改善了，哪些仍然不确定，明天准备保留什么条件。手已经明显疲劳，或者对局马上要开始时，可以在第一组干净样本之后结束。留下一份明确说明限制的短记录，能避免把后来更换题目得到的高分误当作进步。"
+    ],
+    [
+      "速度和准确率发生冲突时",
+      "假设原档二十五次点击命中二十次，候选档二十次点击命中十八次。准确率从百分之八十上升到百分之九十。两段都是十五秒，换算成每分钟命中却从八十次降到七十二次。更高的准确率伴随着更少的有效输出。先保留原值，在另外一次状态相近的练习里再比较，看看速度下降是否仍然出现。",
+      "更有说服力的情况是换两组目标之后，准度都有改善，同时保持命中节奏。即使如此，也应先去自己的练习地图核对候选值。浏览器中的相对移动、画面呈现和没有武器机制的任务都会限制结果直接迁移到游戏里的程度。把原值记在旁边，任何时候都能切回。",
+      "当你确实想扩大对照范围、观察失误方向、再用不熟悉的目标核验纠错效果时，可以先看个人报告样例。如果问题来自指针失控、桌面位置变化或者中间被打断，先解决输入条件。相同故障下得到更多测量，也很难支持准确的决定。"
+    ],
+    [
+      "给明天留下一条能复查的记录",
+      "记下日期、项目、设置、输入方式，以及能概括问题的一对数据。例如甩枪命中二十次，六次落空，右侧常常多回拉一次。明天开始时先重复原来的九十秒，再考虑换到更困难的变体。角色或设备已经改变，就把新条件写明，分开保留两套结果。",
+      "下一次重点对照同一段。如果速度变快但落空也增加，把这种取舍同时写出来。两次条件接近的结果相互矛盾时，先保留灵敏度，回头找起始状态的区别。结束之前选一个进游戏也能辨认的动作，例如先停稳再开枪，或者目标第一次反向时尽量保持接触。"
+    ]
+  ]
+}

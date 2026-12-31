@@ -17,7 +17,9 @@ test('only the direct 728x90 placement is shipped, without assignment or fallbac
   assert.ok(slot.indexOf('root.appendChild(target)') < slot.indexOf('target.appendChild(tag)'));
   assert.doesNotMatch(slot, /srcdoc|<iframe|bauval\.org\/14|highperformanceformat|setInterval|document\.write|createElement\(['"]iframe/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /adsbygoogle/);
-  assert.doesNotMatch(read('next.config.ts'), /highperformanceformat|unsafe-eval|bauval\.org/);
+  const configSource = read('next.config.ts');
+  assert.equal(configSource.match(/'wasm-unsafe-eval'/g)?.length, 1);
+  assert.doesNotMatch(configSource.replace("'wasm-unsafe-eval'", ''), /highperformanceformat|unsafe-eval|bauval\.org/);
   for (const event of ['ad_slot_eligible', 'ad_slot_script_loaded', 'script_error', 'no_content', 'script_timeout', 'ad_leaderboard_content']) {
     assert.ok(slot.includes(event));
   }
@@ -54,6 +56,9 @@ test('only exact banner paths omit script restrictions, with other CSP directive
   assert.match(shared, /^connect-src .*; frame-src /);
   assert.doesNotMatch(shared, /script-src|default-src/);
   const paths = JSON.parse(read('src/config/banner-pages.json'));
+  const [replay] = rules.splice(1,1);
+  assert.equal(replay.source,'/replay/review.js');
+  assert.equal(replay.headers[0].value, "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'");
   assert.deepEqual(rules.slice(1).map(r => r.source), paths);
   for (const rule of rules.slice(1)) {
     assert.match(rule.source, /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/);

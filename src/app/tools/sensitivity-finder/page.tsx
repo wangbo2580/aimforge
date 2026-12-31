@@ -6,7 +6,7 @@ import AimCheck from '@/components/play/AimCheck';
 export const metadata = {"title": "CS2 Sensitivity Finder", "description": "Compare your current sensitivity with a hidden alternative in two 15-second rounds. See first-click accuracy and hits per minute together.", "alternates": {"canonical": "/tools/sensitivity-finder"}};
 
 export default function Page(){
-  return <div className="min-h-screen bg-gray-950 text-white"><Header/>
+  return <div className="min-h-screen bg-gray-950 text-white max-md:[&>header]:min-h-[129px]"><Header/>
     <main className="mx-auto max-w-5xl px-5 py-12">
       <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">CS2 Practice</p>
       <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">CS2 Sensitivity Finder</h1>

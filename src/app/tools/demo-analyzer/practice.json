@@ -1,6 +1,11 @@
 {
   "en": [
     [
+      "Read the event list before drawing a conclusion",
+      "Choose Scan round events to read a complete supported recording. The separate header check below reads just the start of a file. Choose the same player and side before comparing two matches. A roster may omit players with no readable events. Use only your own files or recordings you have permission to inspect. The analysis stays in browser memory. Large files may exceed your device capacity.",
+      "Locate a listed tick in your replay viewer and check the surrounding play. A recorded position is a point in time. It cannot show what someone intended, whether a teammate could see a target or whether a grenade was effective. A quick return kill is only a trade candidate. Watch the sequence before putting it in your practice notes. A missing event is not proof that an incident never happened."
+    ],
+    [
       "Choose the moment you want to review",
       "Start with one question you can answer by watching a short passage of your own recording. For example, did your first shot leave before you finished moving, or did you stop and then miss the placement? Keep the recording available in a player that can show its position in ticks. This page supplies a notebook and a limited header check. Playback, camera selection and the first observation still happen in your viewer.",
       "You can start immediately without choosing a file. Enter the round and tick, select a problem and save the marker. The line under the controls now contains a jump instruction and a practice path. If you plan to switch among recordings, choose the first file before making notes. Notes made before that selection stay in the manual group, even after the page recognizes a map.",
@@ -8,7 +13,7 @@
     ],
     [
       "What the local file check can tell you",
-      "The file input reads at most the first 256 KiB of the selected file into this page. The reader looks for the supported recording signature, then checks that the first message has a recognizable structure and fits inside the available bytes. From that message it tries to obtain a map name and a build number. It does not walk through subsequent rounds or download anything from a match service.",
+      "The optional header input in the manual section reads at most the first 256 KiB of the selected file into this page. The reader looks for the supported recording signature, then checks that the first message has a recognizable structure and fits inside the available bytes. From that message it tries to obtain a map name and a build number. It does not walk through subsequent rounds or download anything from a match service.",
       "A successful result might show a map such as de_mirage beside a number. Treat those two values as context for your notes. Two matches can share the same map and build. The group number assigned when you select a file is what keeps their markers separate within this tab. The number starts over in a new session and has no meaning in another person's copy of the tool.",
       "A missing build can appear as unknown when the map is readable. Keep the entry if you only need a reminder of which map to open. If your question depends on the exact version, confirm it independently before drawing conclusions. A readable header also says nothing about missing data later in the recording. Verify that you can actually reach the intended round in your viewer.",
       "The checker never needs your account password, a match sharing token or a public download link. The selected bytes are processed locally. The text export omits the original filename and contains the context shown in the notebook. Review the exported text before sharing it, particularly when a custom map name could identify a private session."
@@ -54,6 +59,11 @@
   ],
   "zh": [
     [
+      "先看事件，再回放核实",
+      "选择解析回合事件可以在本机读取受支持的完整录像。下方手动标记区的文件头检查只读取开头部分。跨局对照前，确认使用同一个玩家和同一阵营。没有可读事件的玩家可能不会出现在列表中。请只使用自己的文件或已获准检查的录像。分析在浏览器内存里完成，较大的文件可能超出设备承载能力。",
+      "找到事件旁边的刻度，回到播放器观察前后经过。坐标只代表当时的位置，无法单凭坐标判断玩家意图、队友视野或道具效果。快速击杀对方只能作为核查补枪的线索。先观看片段再把它记入训练计划。事件列表没有显示某个动作，也不能证明它没有发生过。"
+    ],
+    [
       "先选一段值得回看的交火",
       "如果一场比赛打完只记得自己输了几次对枪，可以先从印象最深的一次入手。把问题缩小到一个可见动作，例如第一枪之前准星是否已经贴近对手，或者对方变向后准星第一次偏离发生在什么位置。打开自己有权查看的比赛录像，用能显示播放刻度的播放器找到对应回合。保留播放器窗口，网页在另一侧负责记录。",
       "手上暂时没有录像文件，也可以直接填写回合和 Tick，选一个问题后保存。记录下方会出现可供回查的跳转文字和练习路径。选择文件之前保存的记录归入手动组。如果准备接连分析两场比赛，建议先选第一份文件，等页面确认文件头后再做第一条标记，这样导出的文本更容易和原始比赛对应。",
@@ -61,7 +71,7 @@
     ],
     [
       "本地读取能确认哪些信息",
-      "选择文件后，浏览器最多读取文件开头的二百五十六千字节。检查器先确认文件开头是否符合它支持的格式，再判断第一段消息的长度是否在已有数据范围内，最后尝试从这段消息中取出地图名和构建号。后面的回合、击杀、移动路径和视角变化都不会在这一步自动展开。",
+      "在手动标记区选择文件头检查时，浏览器最多读取文件开头的二百五十六千字节。检查器先确认文件开头是否符合它支持的格式，再判断第一段消息的长度是否在已有数据范围内，最后尝试从这段消息中取出地图名和构建号。后面的回合、击杀、移动路径和视角变化都不会在这一步自动展开。",
       "读取成功时可能出现地图标识和游戏构建号。用这两项核对自己有没有拿错文件，但不要把它们当成每场比赛唯一的编号。同一张地图、同一个版本可以打很多局。页面会在每次选取文件时另起一个本地编号，帮助区分本次打开的不同录像。重新打开网页后会从头编号，旧编号无法自动找到电脑上的文件。",
       "有些文件能读出地图，却没有可用的版本字段。此时版本显示未知。只想知道该回哪张地图检查时，这条线索依然有用。如果关心某次更新前后的差异，就需要另外确认版本。文件头可读也不能证明整场录像完好，尤其要检查比赛后半段的目标位置能否在播放器中正常打开。",
       "选择的文件片段留在当前浏览器内处理。无需登录游戏账号、提供分享令牌或者把整场录像发给其他人。导出的文本没有原始文件名，但可能带有自定义地图标识。将笔记交给队友之前，可以先看一遍内容，确认没有需要保留在自己电脑上的练习信息。"

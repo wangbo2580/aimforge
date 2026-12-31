@@ -6,7 +6,7 @@ import AimCheck from '@/components/play/AimCheck';
 export const metadata = {"title": "CS2 Aim Assessment", "description": "Six 20-second checks for timing, precision, small corrections, wide flicks, tracking and target switching. No account required.", "alternates": {"canonical": "/play/aim-assessment"}};
 
 export default function Page(){
-  return <div className="min-h-screen bg-gray-950 text-white"><Header/>
+  return <div className="min-h-screen bg-gray-950 text-white max-md:[&>header]:min-h-[129px]"><Header/>
     <main className="mx-auto max-w-5xl px-5 py-12">
       <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">CS2 Practice</p>
       <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">CS2 Aim Assessment</h1>
