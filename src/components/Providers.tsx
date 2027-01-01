@@ -4,6 +4,7 @@
 
 import { ReactNode, Suspense, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import BannerCoverage from '@/components/ads/BannerCoverage';
 import bannerPages from '@/config/banner-pages.json';
 import { I18nProvider } from '@/lib/i18n';
 import { EntitlementsProvider } from '@/lib/entitlements/context';
@@ -56,6 +57,7 @@ export default function Providers({ children }: { children: ReactNode }) {
           <Suspense fallback={null}>
             <CommunityAttributionTracker />
           </Suspense>
+          <BannerCoverage enabled={bannerPaths.has(path)} />
           {children}
           <AuthFlowTracker />
           <CloudSyncManager />

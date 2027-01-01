@@ -373,3 +373,77 @@ test('a partial provider insertion stops any network retry', () => {
   assert.equal(f.events.some(e=>e.name==='ad_tag_retry'),false);
   f.stop();
 });
+test('a quick disconnect followed by reconnect before the error callback recovers once', () => {
+  const f=fixture({duration:4});
+  const tag=f.mount();
+  f.listeners.get('offline')();
+  f.listeners.get('online')();
+  tag.onerror();
+  f.tick(1);
+  f.tick(1900);
+  const next=f.scripts[1];
+  assert.notEqual(next,tag);
+  next.onload();
+  f.content();
+  f.tick(30000);
+  assert.equal(f.events.filter(e=>e.name==='ad_tag_recovered').length,1);
+  assert.equal(f.events.filter(e=>e.name==='ad_slot_request').length,1);
+  f.stop();
+});
+
+test('a partial insertion receives its own deadline but no second tag', () => {
+  for(const loaded of [true,false]){
+    const f=fixture();
+    const tag=f.mount();
+    f.scripts[0].children.push({kind:'iframe'});
+    tag.onload();
+    f.tick(5100);
+    assert.equal(f.events.at(-1).name,'ad_content_wait');
+    if(loaded)f.content(90);
+    f.tick(10500);
+    assert.equal(f.events.some(e=>e.name==='ad_leaderboard_content'),loaded);
+    assert.equal(f.events.some(e=>e.name==='ad_failure_partial_content'),!loaded);
+    assert.equal(f.events.filter(e=>e.name==='ad_tag_retry').length,0);
+    f.stop();
+  }
+});
+
+test('known request timeout or server failure retries once, denied and rate limited requests stop',()=>{
+  for(const status of [408,500,403,429]){
+    const f=fixture({status,duration:100});
+    f.mount().onerror();
+    f.tick(1);
+    f.tick(2000);
+    const transient=status===408||status===500;
+    assert.equal(f.events.some(e=>e.name==='ad_tag_retry'),transient);
+    if(transient){
+      f.scripts[1].onerror();
+      f.tick(1);
+      f.tick(5000);
+    }
+    assert.equal(f.events.filter(e=>e.name==='ad_slot_error').length,1);
+    f.stop();
+  }
+});
+
+test('no masked zero-size response is labelled a confirmed empty script',()=>{
+  const f=fixture({duration:55,status:0});
+  f.mount().onload();
+  f.tick(5100);
+  assert.equal(f.events.some(e=>e.name==='ad_no_visible_child'),true);
+  assert.equal(f.events.some(e=>e.name==='ad_empty_response_possible'),false);
+  assert.equal(f.events.some(e=>e.name==='ad_tag_retry'),false);
+  f.stop();
+});
+
+test('a late child during network backoff cannot hang the slot or produce another request',()=>{
+  const f=fixture({duration:75,status:0});
+  f.mount().onerror();
+  f.tick(1);
+  f.scripts[0].children.push({kind:'div'});
+  f.tick(1900);
+  f.tick(10100);
+  assert.equal(f.events.filter(e=>e.name==='ad_failure_partial_content').length,1);
+  assert.equal(f.events.filter(e=>e.name==='ad_tag_retry').length,0);
+  f.stop();
+});

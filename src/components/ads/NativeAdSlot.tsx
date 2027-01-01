@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEntitlements } from '@/lib/entitlements/context';
 import { reportSiteEvent } from '@/lib/site-events';
+import AdPosition from './AdPosition';
 import { AdChoice, useAdChoice } from './AdChoice';
 
 // Keep the legacy import path for existing pages. The sole publisher script
@@ -28,8 +29,8 @@ export default function LeaderboardAdSlot(props: Props) {
 
   const id = props.slotId ?? path.split('/')[1] + '_content';
   const automatic = adMode === 'notice';
-  return <SizedSlot key={path} id={id} className={props.className} choice={choice}
-    automatic={automatic} />;
+  return <AdPosition key={path} path={path}><SizedSlot id={id} className={props.className} choice={choice}
+    automatic={automatic} /></AdPosition>;
 }
 
 function SizedSlot({ id, className, choice, automatic }: {
@@ -115,6 +116,13 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     let attempts = 0;
     let waiting = false;
     let recovery: number | undefined;
+    let lostConnection = false;
+    let awaitingTiming = false;
+    let hadProviderNodes = false;
+    let lastSignal = 'none';
+    function offlineDuringLoad() {
+      if (attempts && !settled && !scriptReady) lostConnection = true;
+    }
     let due = 0;
     let target: HTMLDivElement | undefined;
     let rendered = false;
@@ -125,7 +133,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // Keep the last observed phase even when the next page has already mounted.
       try {
         const props = {
-          slot_id: id, display_arm: 'leaderboard', tag_version: 'only_29592176', attempt: attempts, delivery_mode: initialDelivery, ad_format: '728x90', device_format: device, reason,
+          flow_version: 2, signal: lastSignal, slot_id: id, display_arm: 'leaderboard', tag_version: 'only_29592176', attempt: attempts, delivery_mode: initialDelivery, ad_format: '728x90', device_format: device, reason,
           phase: rendered ? 'content' : scriptReady ? 'script' : 'request',
           elapsed_ms: Math.round(performance.now() - started),
         };
@@ -160,6 +168,7 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     // A visible creative is a diagnostic signal only, never a paid impression.
     function observeContent() {
       if (!target || disposed || ended || settled) return;
+      if (hasCreative()) hadProviderNodes = true;
       for (const item of target.querySelectorAll('a[href], img, iframe, video, canvas')) {
         const rect = item.getBoundingClientRect();
         if (rect.width < 40 || rect.height < 16) continue;
@@ -183,15 +192,29 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     function hasCreative() {
       return !!target && Array.from(target.children).some(child => child !== tag);
     }
+    function resource() {
+      // Some WebViews expose the API but throw or populate the entry late.
+      try {
+        const entries = performance.getEntriesByName?.(displayTag, 'resource') ?? [];
+        const last = entries.at(-1) as PerformanceResourceTiming | undefined;
+        return last && last.startTime >= started ? last : undefined;
+      } catch { return undefined; }
+    }
     function onScriptFailure() {
       if (disposed || ended || settled || scriptReady || rendered || waiting) return;
       window.clearTimeout(timeout);
-      const entries = performance.getEntriesByName?.(displayTag, 'resource') ?? [];
-      const last = entries.at(-1) as PerformanceResourceTiming | undefined;
-      const timing = last && last.startTime >= started ? last : undefined;
+      const timing = resource();
+      if (!timing && !awaitingTiming && !lostConnection && navigator.onLine !== false) {
+        awaitingTiming = true;
+        recovery = window.setTimeout(onScriptFailure, 250);
+        return;
+      }
       const status = timing?.responseStatus;
       const offline = navigator.onLine === false;
       const gateway = status === 502 || status === 503 || status === 504;
+      const transient = gateway || status === 408 || status === 500;
+      lastSignal = status ? 'http_' + status : offline || lostConnection ? 'disconnected'
+        : !timing ? 'timing_missing' : timing.duration >= 50 ? 'network_window' : 'immediate';
       // Browsers usually mask cross-origin HTTP status. Use the resource's
       // own elapsed time, never a delayed JS callback, as a retry heuristic.
       // Leave immediate failures and missing timings alone. Never reload a
@@ -201,19 +224,27 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       if (!status && !offline) {
         report('ad_tag_error_timing', !timing ? 'missing' : delayed ? 'network_window' : 'immediate');
       }
-      if (!hasCreative() && attempts === 1 && (gateway || (!status && (offline || delayed)))) {
+      if (!hadProviderNodes && !hasCreative() && attempts === 1 && (transient || (!status && (offline || delayed || lostConnection)))) {
         waiting = true;
-        report('ad_tag_wait', offline ? 'offline' : gateway ? 'gateway' : 'opaque_delayed');
+        report('ad_tag_wait', offline ? 'offline' : transient ? 'gateway' : lostConnection ? 'connection_restored' : 'opaque_delayed');
         due = performance.now() + (offline ? 0 : 1800);
         if (!offline) recovery = window.setTimeout(resume, 1800);
         return;
       }
+      if (!status && !offline) report('ad_network_' + lastSignal);
       fail(offline && !status ? 'offline' : gateway ? 'gateway_error' : status === 403 ? 'http_forbidden'
         : status === 429 ? 'rate_limited' : 'script_error');
     }
     function resume() {
       if (!waiting || navigator.onLine === false || disposed || ended || settled || rendered || scriptReady
-        || document.hidden || hasCreative()) return;
+        || document.hidden) return;
+      if (hasCreative() || hadProviderNodes) {
+        // A late provider node cancels the retry, but still needs an end state.
+        waiting = false;
+        observeContent();
+        if (!settled) timeout = window.setTimeout(() => fail('partial_content'), 10000);
+        return;
+      }
       window.clearTimeout(recovery);
       const remaining = due - performance.now();
       if (remaining > 0) {
@@ -236,12 +267,16 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       // change must not create a second placement in this document.
       if (!attempts) {
         if (usedDocuments.has(document) || document.querySelector?.('script[src^="https://bauval.org/"]')) {
+          document.documentElement.setAttribute?.('data-placement-existing', '');
           setFailed(true);
           return;
         }
         usedDocuments.add(document);
       }
       started = performance.now();
+      lostConnection = false;
+      awaitingTiming = false;
+      hadProviderNodes = false;
       attempts++;
       if (document.getElementById(targetId)) {
         fail('duplicate_container');
@@ -254,16 +289,38 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       tag.fetchPriority = 'high';
       tag.setAttribute('data-cfasync', 'false');
       tag.src = displayTag;
-      tag.onerror = () => { recovery = window.setTimeout(onScriptFailure, 0); };
+      const current = tag;
+      tag.onerror = () => {
+        if (disposed || ended || settled || tag !== current) return;
+        window.clearTimeout(timeout);
+        recovery = window.setTimeout(onScriptFailure, 0);
+      };
       tag.onload = () => {
-        if (disposed || ended || (settled && !rendered) || scriptReady) return;
+        if (disposed || ended || (settled && !rendered) || scriptReady || tag !== current) return;
         scriptReady = true;
         report('ad_slot_script_loaded');
         if (!settled) {
           window.clearTimeout(timeout);
           timeout = window.setTimeout(() => {
             observeContent();
-            if (!settled) fail('no_content');
+            if (settled) return;
+            // A delayed provider child can resize or finish after the initial
+            // five seconds. Do not request another script or replace its frame.
+            if (hasCreative() || hadProviderNodes) {
+              report('ad_content_wait');
+              timeout = window.setTimeout(() => {
+                observeContent();
+                if (!settled) fail('partial_content');
+              }, 10000);
+              return;
+            }
+            const entry = resource();
+            // Zero sizes are also reported when cross-origin timing is masked.
+            lastSignal = entry && entry.responseStatus === 200 && entry.transferSize > 0
+              && entry.encodedBodySize === 0 && entry.decodedBodySize === 0
+              ? 'empty_response_possible' : 'no_visible_child';
+            report('ad_' + lastSignal);
+            fail('no_content');
           }, 5000);
           observeContent();
         }
@@ -279,6 +336,10 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
       }
       if (!settled) {
         if (attempts === 1) {
+          const doc = document.documentElement;
+          doc.setAttribute?.('data-placement-started', '');
+          const delayedBy = doc.getAttribute?.('data-placement-delay');
+          if (delayedBy) report('ad_late_start', delayedBy);
           report('ad_slot_eligible');
           report('ad_slot_request');
         } else {
@@ -288,12 +349,16 @@ function Banner({ id, width, delivery }: { id: string; width: number; delivery: 
     }
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('online', resume);
+    window.addEventListener('offline', offlineDuringLoad);
+    window.addEventListener('pageshow', resume);
     document.addEventListener('visibilitychange', resume);
     if (document.hidden) waiting = true;
     else request();
     return () => {
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('online', resume);
+      window.removeEventListener('offline', offlineDuringLoad);
+      window.removeEventListener('pageshow', resume);
       document.removeEventListener('visibilitychange', resume);
       window.clearTimeout(recovery);
       recordExit('unmounted');
