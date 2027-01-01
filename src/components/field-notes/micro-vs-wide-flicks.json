@@ -1,0 +1,105 @@
+{
+  "en": [
+    [
+      "Which movement costs you the first shot?",
+      "A player finishes a flick drill with most targets cleared. Two misses stand out. On a nearby target the crosshair started almost inside the circle, moved past the far rim and came back. On a target across the screen the first click landed short, followed by a clean correction. Both targets went down on the second try. A score built around finished targets gives little help with choosing between those two problems.",
+      "Start with a narrower question. When the target appeared close to the starting aim direction, how often did the first click connect? Ask the same question about longer movements from that run. This comparison keeps the first chance separate from the recovery. You can have excellent recovery and still have a clear reason to rehearse one kind of opening movement.",
+      "If you already have a result, find the first-shot map. Read the fraction beside Micro and the fraction beside Longer. Enter the top number of each fraction as hits and the bottom number as attempts. Choose Compare distances. Keep the map open in another tab if you want to inspect individual misses after the calculation. The example button replaces both sets of inputs, so try it before entering your own notes."
+    ],
+    [
+      "Where the ten degree line comes from",
+      "The map uses the difference between the starting aim direction and the target direction. Imagine a horizontal change of six degrees and a vertical change of eight. Square each change, add the squares and take the square root. The result is ten degrees. This attempt belongs to the micro group. A horizontal move of ten degrees plus a vertical move of one degree lands just over the boundary and belongs to the wide group.",
+      "The sign tells you which way to move. Reversing a horizontal change from positive six to negative six leaves the length unchanged. A player with trouble moving left can therefore get the same combined percentage as someone with trouble moving right. Return to the individual points on the map for that distinction. Keep a separate note if several misses happen on the same side of the desk.",
+      "Use this convention as a way to reproduce the site's split. A move just above the line can feel identical to one just below it. Rounding a distance before grouping can move attempts between columns. If you have the original map fractions, those take precedence over a reconstruction from rounded labels. Screen pixels, centimetres of mouse travel and the size of an opponent on a monitor all measure different things."
+    ],
+    [
+      "Build a clean set of attempts",
+      "Count one decision for each target you actually tried to hit. The first click either landed or missed. A hit after a miss still contributes one missed first attempt. Four clicks against one stubborn target also contribute just one entry. A target that disappeared before any click goes in a separate expired count. If many targets expired, write that number beside the result. Waiting until a shot feels easy can raise the displayed rate while reducing the number of targets attempted.",
+      "For manual notes use one line per attempt. With a positive distance in degrees, enter the distance, a comma and a one for a hit or a zero for a miss. With changes on both axes, enter horizontal change, vertical change and the same final flag. You may use spaces between values. Use a decimal point for a fraction and include a leading zero for distances below one degree. Leave out units, headers and comments.",
+      "Try the four sample lines in paste mode. The first reaches the boundary exactly and hits. The second travels slightly farther and misses. The third is an eight degree hit. The last moves nine degrees horizontally in the negative direction and twelve vertically, giving a length of fifteen and another hit. You should see two hits in two short attempts, one hit in two longer attempts and three in four overall.",
+      "The row reader accepts up to five digits after the decimal point and a positive length through 360 degrees. A pair of zero changes has no movement to compare. If a line fails, check its final flag first, then inspect separators, blank rows and units. Compare the combined number of attempts with the source before using the result. For a long record beyond five hundred lines or sixteen thousand characters, tally the groups separately and use the counts view."
+    ],
+    [
+      "Read the gap without losing the denominators",
+      "Suppose you hit sixteen of twenty micro attempts and eleven of twenty wide attempts. The short rate is eighty percent and the long rate is fifty five percent. The tool subtracts wide from micro. A gap of positive twenty five percentage points means the long group had the lower hit rate. Five additional wide hits at the same number of attempts would bring those two fractions level. The total is twenty seven successes from forty attempts.",
+      "Unequal samples make the overall figure harder to interpret. Consider eighteen hits in twenty short movements and three hits in ten long ones. Adding successes gives twenty one hits. Adding attempts gives thirty. The resulting seventy percent gives each attempt equal weight. Simply averaging ninety and thirty gives sixty percent and lets the smaller group influence the result as much as the larger group.",
+      "Now imagine the next run has ten short attempts and twenty long ones at those same rates. Nine short hits and six long hits produce fifty percent overall. Neither kind of movement got worse. Only the mix changed. Compare each fraction with its own earlier value before treating an overall drop as a reason to change your routine."
+    ],
+    [
+      "When to hold back a recommendation",
+      "The comparison waits for at least twenty first attempts in each group before it offers a drill for the lower rate. The map can already contain plenty of useful points while the longer group still has only a few examples. A single different outcome moves a group of five by twenty percentage points. Even at twenty attempts it moves the rate by five points. Treat a narrow lead as a question to repeat.",
+      "If a group has no attempts, enter zero for both of its fields. The dash beside that group means there was no opportunity to measure it. Zero hits out of eight attempts is a measured zero and calls for a different follow up. Four empty fields or two completely empty groups cannot produce an overall percentage. Check that each hit count fits within its own attempt count.",
+      "With equal rates and adequate samples, keep the same pace and repeat the comparison. When the fractions are very close, look at counts as well as displayed decimals. The calculation uses the original fractions before rounding. A very small difference may disappear in the displayed percentages. You can decline the suggested drill and keep both groups in the next run."
+    ],
+    [
+      "If small corrections are lower",
+      "Pick a close miss on the map. Look at the initial direction, the target centre and the first landing point. Did the crosshair pass through the available area before the click? Did it move mostly sideways while the required adjustment was diagonal? A dot beyond the centre can still be a hit. Start by distinguishing a missed edge from a successful landing away from the middle.",
+      "Use the short correction drill to try one instruction at a time. For a repeated overshoot, aim to finish the small movement inside the visible target and click once. For a repeated short stop, check whether you are clicking while the crosshair is still approaching the near edge. Keep the target size and your setup stable. Record how many attempts you managed, including the unsuccessful ones.",
+      "A useful counterexample is a better hit fraction accompanied by a large fall in attempts. You may have changed the decision about when to shoot. Try another run at the earlier cadence before crediting a change in mouse control. If the effect disappears, the next question concerns the pace you can sustain with a clean first click."
+    ],
+    [
+      "If wide flicks are lower",
+      "Inspect a few longer misses in different directions. A first point short of the target followed by a small correction suggests checking when you stop the main movement. A far side miss with a return movement suggests checking where you begin slowing down. The final landing point alone cannot tell you whether you clicked early, moved too far or lost sight of the destination.",
+      "Open the wide drill on a desktop with your usual mouse. Choose Play shared drill and spend the short block watching the first stop. Leave your sensitivity alone for this comparison. If a sweep runs into the keyboard or the edge of the pad, record the obstruction and reset your starting position before repeating. A problem that only happens near a physical limit needs a separate check with enough clear space.",
+      "For a diagonal miss, compare the vertical separation from the target with the error along the intended line. Repeated sideways deviations deserve a different note from stopping short. You can rehearse a selected missed target from the map, then return to a mixed set to check whether the correction holds when the destination changes."
+    ],
+    [
+      "Close the loop on a comparable run",
+      "The suggested thirty second challenge isolates a movement for practice. Its target sequence can differ from the mixed run that led you here. To judge the change, return to the original drill and compare the same two distance groups again. Preserve the input device, field of view, target settings and duration. Write down any interruption before deciding which results belong together.",
+      "A compact notebook entry can hold the drill name, both fractions, expired targets, one observation and the next action. For example, a player might note repeated short stops on long movements to the left, then check whether repositioning the mouse before the next run removes that pattern. Keep the first entry even when the second looks better. A third comparable result helps expose an unusually easy set.",
+      "When you take the observation into CS2, choose a specific angle to review. If the crosshair already sits near the likely head position, the final correction is the relevant part. If a second threat forces a large turn, watch the first stopping point after the turn. Movement, recoil, visibility and the opponent's timing can all change the outcome. The browser result gives you a question to inspect in play. It cannot predict how many duels you will win."
+    ]
+  ],
+  "zh": [
+    [
+      "打完一轮，怎么选下一项练习",
+      "假设一轮甩枪结束，你最后几乎清掉了所有目标，回想起来却有两种完全不同的失误。有一次准星离圆圈很近，手指轻轻一带，准星越过了另一侧边缘，第二下才拉回来。还有一次目标刷在屏幕另一端，第一下甩到半路就点了鼠标，接着补了一小段才命中。两颗目标都用了两枪，下一轮该先练哪一种动作？",
+      "先把问题缩小到第一次点击。目标刚出现时，如果准星离它很近，你有几次能直接打中？如果需要转过较大的角度，同一轮里又能打中几次？把两组命中和尝试分别记下来，能看出哪些目标主要靠补枪完成。即使最后的清除速度相近，第一次出手的稳定程度也可能差得很远。",
+      "手里已有成绩时，在首击偏差图找到微调和远甩两行。每行斜线前面的数字填入命中，后面的数字填入尝试。四格都填完再对照两组。可以把原图留在旁边，看到差距后马上回去找几次具体失误。如果想先试一遍操作，先点填入示例。这个按钮会同时改写两种输入里的内容，自己记的原始数据请另留一份。"
+    ],
+    [
+      "十度究竟量的是哪一段",
+      "想象目标出现的瞬间，准星朝着一个方向，目标中心对应另一个方向。把这两个方向的水平角度差和垂直角度差分别记下。偏差图采用的距离等于两项各自平方，相加以后开平方。水平相差六度，垂直相差八度，平方和是一百，开方得到十度。正好十度也算微调。水平十度再加一度垂直变化，合起来就超过了分界线。",
+      "方向的正负号在计算长度时会消失。往左六度和往右六度，只要垂直变化相同，就会进同一组。假如你向右很稳，向左经常差一点，合在一起可能看不出问题。遇到这种情况，回偏差图逐颗看，单独写下容易失误的方向。有时还要检查这一侧是不是刚好碰到键盘或者鼠标垫边缘。",
+      "离目标还有多远才点下鼠标，衡量的是落点误差。目标出现时需要转多少，决定这里的分组。举个例子，起点离目标中心二十度，第一枪停在距中心两度的位置，依然记作一次远甩。后面为了补中而移动的两度不用再登记一次。屏幕上的像素差和鼠标在桌面移动的厘米数也不能直接当作角度填进来。",
+      "分界是为了和站内首击图对上。九点九九度和十点零一度在手感上可能非常接近。手工抄写时先把数字取整，就可能把一次远甩划到微调一侧。如果手头既有两组原始分数，又有只保留整数的距离标签，优先用图中已经分好的命中和尝试。"
+    ],
+    [
+      "逐次记录怎样才算一条",
+      "遇到一个新目标并实际点过鼠标，就保留第一次点击的结果。第一枪落空，第二枪补中，仍然记一次首击失误。连续点了四下才打掉一个目标，也只有一条记录。目标消失前完全没有点过，另记为超时。要是大量目标超时，只挑容易的目标出手，同样可能拿到很高的命中率。复盘时把超时数量和两组分数放在一起看。",
+      "已经知道起始角度距离时，每行先写一个大于零的距离，再写逗号，最后用一代表命中，零代表没有打中。手里保留了两个方向的变化时，按水平、垂直、是否命中的顺序填三列，方向允许带正负号。列之间也可以用空格。小数点请用英文句点，小于一度记得在小数点前写零。别把角度符号、表头、行号或备注一起粘进来。",
+      "在逐条粘贴里试试示例。第一行水平六度、垂直八度，恰好压线并命中。第二行距离略大于十度，结果落空。第三行距离八度并命中。最后一行向负方向移动九度，另一个方向变化十二度，长度是十五度，也打中了。核对结果应该看到微调两次全中，远甩两次中一次，合在一起四次中三次。这四条足够核对输入方法，还不足以选训练重点。",
+      "每个角度最多保留五位小数，合成距离必须大于零，并且不超过三百六十度。两个方向都没有变化时，没有可供比较的移动距离。出现行号提示时，先看最后一列是不是单独的零或一，再查分隔符、夹在中间的空白行和多余单位。每批最多五百行，共一万六千个字符。记录很长时可以先分别汇总，再通过总数模式填写。完成后务必核对总尝试次数，防止漏掉末尾的几行。"
+    ],
+    [
+      "怎样看懂正负号和总命中率",
+      "假设微调二十次命中十六次，远甩二十次命中十一次。分别算出来是百分之八十和百分之五十五。页面固定用微调减去远甩，差值为正二十五个百分点，说明这轮远甩命中率更低。如果两边尝试次数保持不变，远甩需要多打中五颗才能追平。两组总共打中二十七次，总尝试四十次，综合命中率是百分之六十七点五。",
+      "换一组数量不相等的记录。短距离二十次打中十八次，长距离十次打中三次。把命中相加是二十一次，尝试相加是三十次，因此合计为百分之七十。直接把百分之九十和百分之三十相加除以二，会得到百分之六十，相当于让只有十次的那组占了总成绩的一半。",
+      "下一轮如果短距离出现十次，打中九次，长距离出现二十次，打中六次，两组各自的命中率和上一轮完全一致，综合却掉到了百分之五十。只是这轮更常碰到你本来就容易失误的目标。复测时先让微调和上一次微调比，远甩和上一次远甩比，最后再看综合成绩有没有变化。"
+    ],
+    [
+      "什么情况下应该再测一次",
+      "这里需要两边分别至少二十次尝试，才会为命中率较低的一组提供专项入口。首击图上可能已经有很多落点，但其中长距离只有三五次。五次里只要一颗结果改变，命中率就变化二十个百分点。即便凑够二十次，一颗也能改变五个百分点。差距很小时，优先看看下一轮还能不能观察到相同的方向。",
+      "某组完全没有出现时，两格都填零，横线表示没有机会测量。如果出现八次却一次也没打中，这一组会得到明确的零命中率。两种情况要分开处理。前一种需要找到包含该距离的场景，后一种可以直接从八个落点里找共同点。两组都没有尝试时无法计算合计。输入报错先确认有没有把命中和尝试的位置填反。",
+      "在样本够用且两边完全相等时，保持当前节奏再做一次。显示的小数会经过舍入，选择方向用的是原来的分数。如果屏幕上两组看起来一样，页面却给出了某一边的入口，可以检查原始分子和分母。很小的差异不值得立即改变整套训练。"
+    ],
+    [
+      "微调较低时，先找一次近距离落空",
+      "选一颗准星起点很靠近圆圈的目标，依次看起点、目标中心和第一次点击的位置。是已经穿过了圆圈才点下去，还是本来需要斜向修正，手却主要往水平方向带？落点偏离圆心但仍在目标内，依然算命中。可以先把真正擦边落空的几颗挑出来，再看它们有没有相似的方向。",
+      "短距离专项每轮只试一个动作提示。如果好几次都越过远侧边缘，试着把小幅移动收在目标范围里，然后只点一下。如果经常差一点够到近侧边缘，留意点击时准星是否还在接近目标。保持原来的设备和目标大小，记下这轮一共出手多少次，别只记打中的几次。",
+      "假如命中率提高，尝试次数却少了很多，你可能改变了出手节奏。用之前的节奏再做一轮，看看这种改善还能留下多少。要是速度一恢复，失误也跟着回来，接下来值得找的是还能稳定完成第一枪的速度。"
+    ],
+    [
+      "远甩较低时，把第一次停点找出来",
+      "选不同方向的几次长距离失误。第一下总是离目标还有一段，补一个小动作才够得到，可以检查主移动什么时候停下。经常越过目标再往回拉，可以关注自己从哪里开始减速。单看最后打中的位置，分不清第一枪是点得早、手移动得太多，还是过程中看丢了目标。",
+      "用平时的鼠标在电脑端打开远甩专项，选择挑战同题。这三十秒只关注第一次停下来的位置，保持原来的灵敏度。如果大幅横移碰到了键盘，或者鼠标已经滑到垫子边缘，先记下来，把鼠标放回能往两边充分移动的位置再试。只有靠近物理边界才发生的问题，应该在桌面空间足够时单独复查。",
+      "遇到斜向远甩时，可以想象从起点连一条线到目标中心。沿着这条线停得太短，和整段动作偏向线的侧面，需要分开记录。回原图选中一次打偏的目标进行复练，之后再回到随机出现的目标里，检查换个落点还能不能做出同样的调整。"
+    ],
+    [
+      "回到原来的任务验证",
+      "专项把一个动作拿出来练，刷出的目标顺序可能和原来的混合练习不同。判断这次练习有没有帮助，回原来的模式再比较两组。尽量保留设备、视野、靶子设置和训练时长。中途切走窗口或被队友叫走，记下中断再决定这轮是否适合放进对照。",
+      "一条够用的复盘记录可以写下模式名、两组分数、超时数量、一次观察和下次动作。比如向左长距离移动时总差一点，下一次先把鼠标往中间挪，检查相同方向还会不会停短。第二次分数再好也留着第一次记录。再做一次条件相近的对照，有助于发现某一轮碰巧刷了更多容易的目标。",
+      "回到实际对局时，挑一个明确的角度观察。架点已经贴近可能出现的头线，重点看最后一小段修正。第二个方向突然出现威胁，需要大幅转过去，就留意转身后的首次停点。移动状态、后坐力、遮挡和对手出现的时机都会影响交火结果。网页上的两组数字能帮助你确定回放里要看哪里，无法直接推算下一局能赢几次对枪。"
+    ]
+  ]
+}

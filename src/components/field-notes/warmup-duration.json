@@ -1,0 +1,114 @@
+{
+  "en": [
+    [
+      "How long can you actually practise before a match?",
+      "You have three minutes until the team wants you on the server. A ninety second warmup sounds easy to fit. Then you open the trainer, check the mouse, move between stages, read a result and switch back to the game. The useful question is how much of that three minute window you can spend aiming while still leaving enough time to join.",
+      "Start with the next moment that needs your attention. It might be accepting a queue, joining a private lobby or getting back to voice chat. Count the seconds until that moment. Put that number in the first box. Enter the time you need for everything outside the timed exercises in the second box. Choose one movement you would like to check if the schedule has room.",
+      "The checklist changes as you type. Read the active line first, then check switching, buffer and spare time against the total. A large number beside spare is allowed. You can use it to check a bind, look at the previous result or get back to your team early. The planner stops adding work once it has covered a routine and a limited number of follow ups."
+    ],
+    [
+      "Measure your own buffer once",
+      "On a quiet day, time a normal start from the moment you decide to practise. Include opening the page, selecting the correct settings, getting the mouse into the play area and starting the first live target. For a routine with several stages, note how long you spend between those stages. Finish by timing the trip from the final result back into a usable game window.",
+      "Suppose opening the page takes twelve seconds, internal transitions take another eighteen and returning to the lobby takes twenty. Those fifty seconds belong in the buffer. You could enter sixty to allow a little variation. On a different machine or connection, repeat the measurement. A saved desktop shortcut and a browser starting from scratch can lead to different plans even with exactly the same match time.",
+      "There is a separate allowance of fifteen seconds between adjacent checklist items. It covers a simple change of task, such as returning from the quick routine and choosing a targeted drill. One item has no separate switching charge. Three items have two changes. If your changes take longer, put the extra seconds in your own buffer. The planner has no access to the lobby clock."
+    ],
+    [
+      "When less than a minute remains",
+      "With fewer than thirty seconds left after the buffer, the checklist recommends skipping the drill. A partial timed test would be hard to compare with a completed one. If the team is about to join, use the short interval to put the mouse in a comfortable starting position and make sure the game window has focus. Keep the scheduled start intact.",
+      "With thirty through seventy four usable seconds, one short exercise fits. Pick the movement you want to observe before opening it. On the assessment page select Play shared drill for that single challenge. Starting the entire assessment instead would change the duration. You can tell which route you chose by checking the movement name and the displayed length before the first target appears.",
+      "At seventy five usable seconds, two thirty second turns fit with a fifteen second change. Use the first to identify a specific issue and the second to test a single correction. If a teammate calls during the first turn, stop and enter the remaining time again. Checking the box beside an activity only records your own progress on this page."
+    ],
+    [
+      "Why the ninety second button can give you a shorter drill",
+      "The preset buttons set the entire window. They keep the buffer you entered. With ninety seconds total and thirty seconds set aside, the available practice window is sixty seconds. A single thirty second challenge fits. Another challenge would need forty five more seconds including the change. To fit the quick routine while keeping that buffer, enter at least one hundred and twenty seconds total.",
+      "The quick routine contains three thirty second stages. Gridshot gives you a chance to move between visible targets, Tracking asks you to stay with a moving target, and Flicking asks you to acquire a new position. If all you need is a short pass through these actions, you can stop after the third stage. Include any pauses and setup between the stages when you estimate the buffer.",
+      "For a three minute window with thirty seconds reserved, the planner has one hundred and fifty seconds to allocate. The quick routine takes ninety. A change takes fifteen. A targeted drill takes thirty. Fifteen remain spare. The active line therefore shows two minutes even though you entered three. That difference tells you exactly where the rest of the time went."
+    ],
+    [
+      "Choosing between a quick pass and five minutes",
+      "Until you have three hundred usable seconds, the shorter routine stays on the list once it fits. You may see a sizeable gap after two targeted exercises. A player with four minutes available and forty seconds reserved has two hundred usable seconds. Ninety seconds of mixed work and two short exercises use one hundred and fifty active seconds. Two transitions use another thirty. Twenty seconds remain.",
+      "When you have five full minutes after the buffer, the longer routine takes priority. It spends two minutes on Gridshot, two on Tracking and one on Flicking. The longer stages let you watch whether the last part of a movement block feels different from the first. For instance, you may notice the cursor repeatedly drifting away only after several changes of direction.",
+      "A six minute slot with one minute reserved fits this routine exactly on paper. There is no spare time in that calculation. If the previous run took longer than expected, raise the buffer and accept a shorter list. Cutting the join allowance to reach a particular preset makes the schedule less useful when the server becomes available early."
+    ],
+    [
+      "What a longer window adds",
+      "After the five minute routine, the planner looks for enough room to include a broader check and one focused follow up. It needs another one hundred and eighty seconds. The check takes two minutes of active work, the targeted challenge takes thirty seconds and the two changes take fifteen seconds each. At eight usable minutes the three items fit together.",
+      "Consider a ten minute break with a minute kept for setup and joining. There are five hundred and forty seconds to work with. The long routine, six checks and two short turns use eight minutes of live practice. Three changes take forty five seconds. The remaining fifteen seconds are spare. A two minute assessment includes multiple tasks, so account for any extra time spent between them in the setup estimate.",
+      "If you have much longer, use the spare time to decide whether a second session would answer a different question. Repeating a test until you see a personal best makes the final score a poor description of your normal start. Save the first complete attempt and compare it with another day using the same settings. The planner accepts windows up to one hour and limits the number of repeats even at that length."
+    ],
+    [
+      "Pick the extra drill from the last thing you saw",
+      "Choose small corrections when you can get near a target but repeatedly move across the other edge before clicking. In a short turn, check where the first click lands relative to the rim. Choose wide flicks if reaching a distant position is the difficult part. Watch the first stop after the long movement and see whether you need a return sweep.",
+      "Choose time on target when your cursor reaches the moving target and then slips away during direction changes. Try to notice the point where contact breaks. For target switching, look at the move away from one completed target toward the next. If the crosshair keeps returning to the previous position, that is a useful observation to write down after the block.",
+      "Choose first click when your main question is how often the opening attempt connects. Keep the cadence close to the one you usually use. A higher hit rate reached by waiting through several targets tells a different story from the same rate at your normal pace. If the current schedule has room only for a mixed routine, your extra drill choice stays available for a later adjustment."
+    ],
+    [
+      "Carry the plan from a phone to a desktop",
+      "Set up the window on the device you have nearby. Use Copy plan for desktop and send the link to yourself through a channel you normally use. If your browser blocks clipboard access, select the address in the field below the button and copy it manually. The fragment after the hash contains the plan version, total seconds, reserve and exercise choice.",
+      "Opening the link restores those choices. Time spent getting to the desktop still counts against your real deadline. Check how much time remains before opening the first exercise. A link created with ten minutes to spare can describe a very different situation by the time you sit down. Edit the seconds to create the current plan and copy again if you want that version.",
+      "The link leaves out your checked boxes, scores and identity. Changing an input also clears the local checks because the list may have changed. Keep the planner tab open, launch each exercise in its own tab and return after finishing. A check mark records your decision to mark the item complete. It cannot verify the score or confirm that you joined the match."
+    ],
+    [
+      "Recover when the schedule changes",
+      "If the page rejects a time, enter whole seconds using digits. Two minutes and fifteen seconds becomes one hundred and thirty five. A reserve equal to the total leaves no practice time and is valid. A larger reserve needs correction. When a saved address gives an invalid plan warning, enter the values again and make a fresh copy. Check for a missing end of the address if it was split across lines.",
+      "If loading takes much longer than planned, leave the completed work alone and plan from the present moment. For example, after a routine ends you might have fifty seconds before a call and need twenty to return. That leaves enough room for one short challenge only if you have already allowed for opening it. If you are unsure, give the call priority.",
+      "After the match, note the planned duration, the actual time away from the game and one movement you noticed in the opening rounds. Next time, adjust the buffer using the actual delay. Compare similar starts on the same device before deciding that a longer warmup is worth keeping. A useful plan gets you back on time with a specific observation you can check in play."
+    ]
+  ],
+  "zh": [
+    [
+      "队友说三分钟后开，实际能练多久",
+      "离约好的开局时间还有三分钟，听起来足够做完一次九十秒热身。真正开始时，你要打开练习页、确认鼠标设置、进入各段训练、看结果，再切回游戏和队友汇合。决定这三分钟怎么用，先找出必须回到游戏的那个时刻。有人要点接受，有人要进约好的服务器，也有人需要提前回到语音里确认位置。",
+      "从现在到那个时刻一共还有多少秒，填在第一格。第二格填自己要留给准备和进服的时间。最后挑一项最想确认的动作。如果整套练习结束后还有余量，清单会把这个动作排进去。只够做短练习时，同一个选择也决定你直接打开哪项挑战。",
+      "边填边看下方时间表。先看真正动鼠标训练的时间，再把切换、预留和剩余加回去，应该刚好等于最初填的总时长。有时做完一套和两次专项，仍然有一大段空余。你可以用来查看上一轮的落点，确认快捷键，或者提前回到房间。清单在安排够用的复测后就停下来。"
+    ],
+    [
+      "第一次使用，先量自己的准备时间",
+      "找一次没有人在等你的机会，从决定开始热身的那一刻计时。记下打开训练页、确定设置、把鼠标放好、看到第一颗可以点击的目标，一共花了几秒。做多段练习时，再记一下两段之间看提示、调整姿势和继续下一段所占的时间。最后量一下从成绩出现到游戏窗口可以正常操作需要多久。",
+      "举个例子，打开页面用了十二秒，几段中间加起来停了十八秒，回到大厅又花了二十秒。加在一起五十秒都应该算在预留里。考虑到下一次载入速度可能不同，可以先填六十秒。同一台机器上，提前开好页面和临时启动浏览器的实际等待也有差别。换电脑或网络后，最好重新量一次。",
+      "清单里两个独立项目之间还会单列十五秒切换时间。比如结束快速热身，回到清单，选择专项，再打开下一项。只有一个项目就不用算这笔时间，三个项目有两次切换。要是自己通常要用二十五秒才能切完，每次多出的十秒要自己补到预留中。工具无法读取你所在房间的倒计时。"
+    ],
+    [
+      "只剩几十秒，先看够不够完成一次",
+      "扣掉预留以后，如果连三十秒都凑不出来，页面会建议跳过这次训练。只做半段的成绩很难拿来和完整尝试比较。此时可以确认鼠标放在一个左右都能移动的位置，游戏窗口已经拿到焦点，队友发来邀请时能直接响应。把时间留给马上就要发生的事情。",
+      "真正能用的时间在三十秒到七十四秒之间时，能放进一次短专项。打开前先想好要看哪个动作。到了六项检测页，选择挑战同题，核对显示的练习名字和时长。如果直接开始整套检测，需要的时间会变长。第一颗靶子出现之前就可以确认自己选对了入口。",
+      "到七十五秒，刚好可以做两轮三十秒专项，中间留十五秒。第一轮找一个明显的问题，第二轮只改变一件事。要是中间有人叫你提前进房，停下来重算剩余时间。清单左侧的勾只表示自己已经确认这一项做过，勾上以后不会自动扣减页面最上面的总秒数。"
+    ],
+    [
+      "为什么点九十秒，有时只得到三十秒",
+      "上面几个快捷按钮设置的是从现在到截止时刻的总长度。之前填写的准备时间会保留。选择九十秒，另外预留三十秒，实际只有六十秒可用。第一轮短练习占掉三十秒，要再放一轮，还需要三十秒训练和十五秒切换，所以列表只给出一项。要保留同样的准备时间，又想做九十秒整套，总秒数至少填一百二十。",
+      "快速热身分成三段，每段三十秒。第一段在可见目标之间移动准星，第二段跟住移动的靶子，第三段练习快速转到新出现的位置。如果你只是想在开局前把三个动作都做一遍，到第三段结束就可以回去。各段里面看说明、等待和停下来调整的时间，仍然要算进自己的预留。",
+      "如果一共还有三分钟，预留半分钟，剩下一百五十秒可以分配。整套先用掉九十秒，单独换项目十五秒，再做三十秒专项，最后多出十五秒。净训练显示两分钟。对照上面的总时长，另外一分钟分别花在了进服准备、项目切换和最后剩余的空档上。"
+    ],
+    [
+      "四分钟、五分钟和六分钟怎么选",
+      "够做快速热身，却还没有三百秒可用时，清单会保留较短的整套练习。假设距离集合还有四分钟，要预留四十秒，能用两百秒。九十秒综合练习，加两次三十秒专项，净训练是一百五十秒。两个间隔再占三十秒，最后还剩二十秒。这个方案能把同一个动作连续核对两次。",
+      "扣完预留还有整整五分钟时，清单优先安排较长的整套。先用两分钟在目标之间切换，再用两分钟持续跟靶，最后用一分钟做甩枪。较长的分段适合观察同一种动作开始和结束时有没有变化。例如刚开始几次转向都跟得住，连续几次变向以后准星才开始落到后面，这个现象在很短的练习里可能还来不及出现。",
+      "六分钟窗口留一分钟准备，刚好能放下完整五分钟。按计算没有多余时间。如果上一次从打开页面到回到游戏明显更久，先把预留提高，让清单自动换成较短的组合。为了刚好选中某个时长而少留进服时间，一旦队友提前叫人，最后一段很可能需要中途退出。"
+    ],
+    [
+      "多出来的几分钟怎么利用",
+      "五分钟整套排进去以后，清单会检查能不能再做一次较全面的检测，并紧跟一轮专项。两者加上切换一共还要一百八十秒。其中检测的实际操作时间是两分钟，专项三十秒，两次切换各十五秒。扣掉预留刚好有八分钟时，这三个项目可以连在一起完成。",
+      "如果有十分钟空档，准备和进服留一分钟，剩下五百四十秒。五分钟整套、六项检测、两轮短练习，加起来八分钟净训练。三个间隔占四十五秒，最后还有十五秒可用。六项检测内部也有不同任务，阅读提示和在结果页停留的时间，需要在一开始估算准备时间时一起考虑。",
+      "更长的空档可以拿来决定下一次练习究竟想回答什么问题。一直测到刷新个人纪录才停，最后那个分数很难代表平时开局的状态。保留第一次完整成绩，改天在相同设置下再做一轮，更容易判断平常表现有没有变化。工具最多接受一小时，即便填满一小时，也只安排有限次数的加练。"
+    ],
+    [
+      "按上一轮实际看到的动作选专项",
+      "准星很容易到目标附近，最后却经常越过另一侧边缘才按下鼠标，就选微调。短短一轮里只观察第一次点击落在圆圈哪一侧。如果最难的是一下子够到很远的位置，选远甩，看看大幅移动第一次停在哪里，之后还要不要往回拉。",
+      "准星已经追上移动目标，目标一变向却总会掉出来，可以选在靶时间。留意从什么时候开始脱离，往同一侧转向时是否反复发生。选切靶时，把注意力放在打掉上一颗到找到下一颗之间。如果视线和准星总会回到上一颗的位置，结束后把这个具体动作写下来。",
+      "想确认第一枪有多少次能直接命中，就选首击。尽量维持平常的出手节奏。等好几颗靶子消失，只挑有把握的再打，和用正常速度得到同一命中率，说明的问题完全不同。如果本轮只够排进一整套，选好的专项仍会保留，等调整总时长以后再看它能不能排进去。"
+    ],
+    [
+      "在手机排好，回到电脑接着用",
+      "可以先在身边的设备填好时间，点复制计划到电脑，再通过平时自己使用的渠道把链接带到桌面浏览器。浏览器如果没有放行剪贴板，选中按钮下面文本框里的完整地址，手动复制。井号后面依次保存计划版本、总秒数、预留秒数和专项方向，复制时记得带上最后一段。",
+      "打开链接会恢复这些选择。从手机走到电脑前消耗的时间仍然算在真实倒计时里。打开第一项之前重新看一眼离集合还有多久。离开时还有十分钟，坐下来可能只剩七分钟。把现在的秒数重新填进去，想保留新版就再复制一次。",
+      "链接里没有刚才勾过的完成状态、训练成绩和个人身份。改动输入后，本页已经勾选的项目也会清空，因为新方案里每个位置对应的任务可能不同。建议保留清单标签页，用单独的标签页打开每项练习，结束后回来确认。手工勾选无法核实实际得分，也无法确认有没有成功进入房间。"
+    ],
+    [
+      "遇到变动，按现在的时间重新排",
+      "时间输入只接受用数字填写的整秒。两分十五秒换成一百三十五秒再填。预留等于总时长时，计划有效，只是没有训练时间。预留更长时需要调整。打开旧链接看到无效提示，检查地址有没有在转发时被换行截断，也可以重新输入三项内容，再复制一条完整的链接。",
+      "如果第一项载入得很慢，做完以后从现在开始算，不用把已经完成的部分再排进去。比如离队友叫你还剩五十秒，回游戏要二十秒，理论上够一次三十秒专项。前提是打开这次专项的准备已经算过。只要没有把握按时结束，就先回房间。",
+      "对局结束后，记下计划时长、实际离开游戏多久，以及开局几轮里注意到的一个动作。下一次先用真实延迟修正预留，再考虑训练本身要不要加长。在同一设备上对照几次情况相近的开局，检查自己能否按时回来，以及热身里看到的那个问题是否也出现在实战中。"
+    ]
+  ]
+}

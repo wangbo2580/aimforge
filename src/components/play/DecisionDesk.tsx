@@ -57,8 +57,8 @@ export default function DecisionDesk({zh,pace}:{zh:boolean;pace:boolean}) {
       </>)}
     </div>
     <nav className="mt-4 flex flex-wrap gap-4 text-sm text-sky-300 underline">
-      {pace?<><Link href="/play/quick-warmup">{t('Quick warm-up','快速热身')}</Link><Link href="/play/aim-assessment">{t('Aim assessment','瞄准检测')}</Link><Link href="/guides/first-vs-final-hit">{t('Check recoveries','核对补中')}</Link></>:
-      <><Link href="/play/first-shot-accuracy">{t('First-shot test','首击测试')}</Link><Link href="/play/flicking">{t('Flick practice','甩枪练习')}</Link><Link href="/guides/speed-accuracy-tradeoff">{t('Choose a pace','选择节奏')}</Link></>}
+      {pace?<><Link href="/guides/warmup-duration">{t('Plan warm-up time','安排热身时间')}</Link><Link href="/play/quick-warmup">{t('Quick warm-up','快速热身')}</Link><Link href="/play/aim-assessment">{t('Aim assessment','瞄准检测')}</Link><Link href="/guides/first-vs-final-hit">{t('Check recoveries','核对补中')}</Link></>:
+      <><Link href="/guides/micro-vs-wide-flicks">{t('Micro vs wide flicks','微调与远甩')}</Link><Link href="/play/first-shot-accuracy">{t('First-shot test','首击测试')}</Link><Link href="/play/flicking">{t('Flick practice','甩枪练习')}</Link><Link href="/guides/speed-accuracy-tradeoff">{t('Choose a pace','选择节奏')}</Link></>}
     </nav>
   </section>;
 }
