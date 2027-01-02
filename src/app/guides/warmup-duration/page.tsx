@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import FieldNotes from '@/components/field-notes/FieldNotes';
 import notes from '@/components/field-notes/warmup-duration.json';
 import { Budget } from '@/components/play/PracticeWindow';
@@ -19,7 +20,11 @@ export default async function Page(){
    <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
    <p className="mb-5 mt-3 max-w-3xl leading-7 text-slate-300">{description}</p>
    <Budget zh={zh}/>
-   <FieldNotes language={zh?'zh':'en'} notes={notes}/>
+   <nav aria-label={zh?'复练选择':'Review a run'} className="my-5 flex flex-wrap gap-5 text-sky-200 underline">
+        <Link href="/guides/warmup-readiness">{zh?'检查近期热身波动':'Check your recent warmup range'}</Link>
+        <Link href="/guides/incomplete-warmup">{zh?'恢复中断的练习':'Recover an incomplete warmup'}</Link>
+      </nav>
+      <FieldNotes language={zh?'zh':'en'} notes={notes}/>
   </main>
  </div>;
 }

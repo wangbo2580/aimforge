@@ -1,0 +1,92 @@
+{
+  "en": [
+    [
+      "What are you checking before the next match?",
+      "Imagine finishing a familiar Gridshot block at seventy five percent. Yesterday you finished at eighty two. A seven point drop feels large when yesterday is the only comparison you can remember. Now suppose your last five mornings were seventy three, eighty two, seventy six, seventy five and seventy eight. The new score sits inside that group. Yesterday was the highest morning in the set. Treating it as your minimum would send you back to practice almost every day.",
+      "This check answers a small question before you commit more time to warming up. Does one completed drill look unusual beside a short record of the same exercise? The answer helps you choose between moving on, checking your pace and repeating one movement. It cannot predict the next match. Positioning, timing a peek with a teammate and reading a round do not enter the calculation.",
+      "Start with the movement you expect to use first. Someone struggling to leave one target cleanly can pick Gridshot. Someone losing contact during a change of direction can use Tracking. A player repeatedly moving past the intended point can choose Flicking. Keep a separate reference for each. A tracking percentage and a clicking percentage can look identical on a results panel while describing different actions."
+    ],
+    [
+      "Choose previous runs before looking at today",
+      "Use three to seven earlier results from the same point in your routine. One simple rule is the first completed block of that type on each of your last five practice days. Write the rule down before you decide which numbers look respectable. Keeping a difficult morning makes the range more useful when the next difficult morning arrives. Replace a run only for a reason that would still matter if its score had been excellent.",
+      "Count only the earlier attempts in the history box. Put the new value in its own field. Including today in the earlier list changes the reference you are trying to test. It can even move the lower edge down to the exact score you wanted to investigate. Enter plain percentages separated by spaces or commas. A decimal point is allowed with one following digit. Use 82.5 for eighty two and a half percent. A comma separates two records here.",
+      "If you have just started keeping notes, leave the result open and collect another comparable block on a later day. Repeating seven times now gives a good picture of this particular sitting. It gives little evidence about how you usually arrive at the computer. If you deliberately choose a within-session comparison, label the notes that way and use the result only to decide when to stop that session."
+    ],
+    [
+      "Decide whether two blocks belong together",
+      "The short routine uses thirty seconds for each of its three drills. In the full routine Gridshot and Tracking each last two minutes and Flicking lasts one minute. A thirty second block may end before the part of a longer run where you usually lose concentration. Select records with the same duration even when both screens describe the exercise by the same name. A standalone drill can also have different options. Check them before copying its result.",
+      "Look for changes in target size, number of active targets, movement pattern, speed and input mode. If a browser asked you to switch to a different way of controlling the pointer, start a separate group for that session. Keep the hardware DPI and game sensitivity together in your notes. A browser update, a different monitor or a move to another desk is worth recording even when you decide the movement still feels comparable.",
+      "An interruption is a reason to investigate the record. A clean pause followed by a long break can give you extra rest in the middle of a demanding block. A frozen scene can cost you a correction on a moving target. Leave that attempt in your practice notes and exclude it from a continuous comparison. The interruption checklist linked above helps you decide which completed parts can still guide today’s training."
+    ],
+    [
+      "Read the median and the edges",
+      "The tool orders the earlier percentages from low to high. With an odd number of entries, the middle value becomes your median. The example button loads seventy eight, eighty two, eighty, eighty one and seventy nine. After sorting, eighty sits in the center. Today’s seventy five is five percentage points below that center and three points below the lowest earlier value. Those two differences describe different features of the same morning.",
+      "With four entries, the center is halfway between the two inside numbers. Try 76.2, 78.3, 80 and 81. The middle pair gives 79.15. Enter 78.3 for today. The difference is minus 0.85 percentage points. That second decimal comes from averaging the middle values. It does not mean the original trainer measured performance to a hundredth of a point.",
+      "A score exactly equal to the lowest or highest recorded value still falls inside the range. Try entering 81 in the previous example. You are above the middle and still inside. A change to 81.1 moves the result above the range by one tenth. The label changes immediately at the boundary. Your decision should also consider how much difference a single additional hit could make.",
+      "For a clicking drill with twenty attempts, one hit changes the result by five points if the attempt count stays fixed. With a hundred attempts it changes the result by one point. That calculation is useful when the range is narrow. Do not apply the same shortcut to time spent following a moving target. The observations during a continuous movement have a different meaning from twenty separate clicks."
+    ],
+    [
+      "Check what you traded for accuracy",
+      "Read the pace option before trusting an encouraging result. Consider two thirty second blocks. In the first you hit twenty four targets in thirty attempts. In the second you hit eighteen in twenty. Accuracy rises from eighty to ninety percent, but successful hits per minute fall from forty eight to thirty six. You produced a cleaner-looking number while landing fewer shots in the same amount of time.",
+      "If that slower pace was intentional, keep the second attempt as a control exercise. Choose the slower option on the form and look at the arithmetic without treating it as a reason to change settings. Use the two-run retest page when you have both sets of counts and want to compare the rates directly. The readiness check accepts your judgment about pace. It cannot reconstruct a click count from a percentage alone.",
+      "For Tracking, compare the target movement and the demands of the route. A slower target may let you spend longer near the center. An easier pattern can also remove the turns that used to expose a delayed response. Keep a separate record for a deliberately easier exercise. If you cannot establish which pattern was active, leave pace unknown and collect a fresh reference under known conditions."
+    ],
+    [
+      "Choose a small response to a surprising score",
+      "When the result falls below the group at a familiar pace, repeat only the selected drill once. Keep the setup unchanged. Before starting, name the one action you want to watch. In Gridshot, notice whether you move to the next target before the current click finishes. In Tracking, notice the first direction change. In Flicking, notice whether you stop short or reverse after passing the center.",
+      "If the repeat returns to the usual range, keep both results in your notes. The first remains the appropriate record if your history rule uses first attempts. The second describes what happened after one extra block. If both remain below the range, take the specific movement into a short practice session or check the same action in a private game. An isolated low percentage cannot tell you which hardware setting to change.",
+      "When the result lands above the entire group, repeat the comparison on another day using fresh targets. A sequence you have just learned can make the second attempt feel unusually easy. Check the original input settings before treating a higher score as evidence for the new mouse or sensitivity. If the comparison is inside the range and the pace feels normal, close the tool and use the remaining time to join your team."
+    ],
+    [
+      "Keep tomorrow’s comparison honest",
+      "A useful record fits on one line. Include the date, routine, drill, duration, input mode, percentage and a short pace note. Add a reason if a run was interrupted or excluded. Keep at most the latest seven comparable entries on the form and archive older notes separately. The tool calculates from the numbers on screen. It does not retrieve your account history or save this list as a training result.",
+      "After a deliberate setup change, keep the old group intact and begin a new one. During the first few days, compare individual attempts at each setting with the retest tool. Once you have enough comparable days, use each group to judge its own variation. A narrower range can be useful even when the best score barely changes. It may mean that the movement you care about is easier to reproduce, which you can check again in a real practice round.",
+      "Finally, decide how much of your available time this question deserves. If only a minute remains before the team connects, one short, controlled movement can give you a practical cue. Leave a longer comparison for a day when you can finish it without rushing. A readiness check earns its place when it helps you stop at a sensible point as often as it suggests another drill."
+    ]
+  ],
+  "zh": [
+    [
+      "开局前的一次低分值得加练吗",
+      "假设今天第一组网格点击的命中率是百分之七十五，昨天是百分之八十二。单看两天，少了七个百分点，很容易让人想再练几轮。把之前五个早晨的记录翻出来，依次是七十三、八十二、七十六、七十五和七十八。今天这个数字还在平常出现过的范围里。昨天恰好是这组记录的最高点，如果每次都拿最高点当作开局标准，多数日子都会觉得准备不足。",
+      "这个工具适合在你准备决定是否多花一段时间练枪时使用。它把一个已经完成的项目放回你自己的近期记录，帮你看出今天处在什么位置，再决定继续进服、先核实节奏，还是单独重练一个动作。比赛里的选位、和队友一起拉出的时机、对回合信息的判断都没有进入计算。结果不能用来预报下一局的胜负，也不能换算成段位。",
+      "先选一个最值得在今天观察的动作。经常在上一枪还没点稳时就切走，可以选网格点击。横向移动的目标一转身就跟丢，可以选跟枪。大幅移动之后总要反向拉回一点，可以选甩枪。三个项目各留一组参照，即使成绩屏幕上都带百分号，也不要把跟随目标的表现和点击命中率放进同一列。"
+    ],
+    [
+      "先想好怎样取样，再看今天的数字",
+      "在历史输入框里填写之前三至七次相同项目的成绩。一个容易坚持的办法，是每天只拿第一次完整做完的那一段，连续记五个练习日。先把这个办法写下来，再去翻以前的分数。某天手感很差，只要设备和练习条件正常，也照常保留。判断是否剔除时可以反过来问自己，如果那次恰好拿到最高分，我还会因为同样的理由删掉它吗？",
+      "今天的成绩放在右边单独一栏。若把它也塞进过去的记录，参照范围就会跟着今天移动。尤其在今天创下近期最低值时，把它加进去会直接把下界拉到今天的位置，原本想检查的异常就看不出来了。输入时只写数值，用空格、英文逗号或中文逗号分开。小数使用点号，最多保留一位。例如八十二点五填 82.5，不用另外加上百分号。",
+      "如果目前只有两天记录，可以先把今天保存到自己的笔记里，等下一次条件相近时再回来。连续坐在桌前做七次，能说明这一次练习过程中波动有多大，却很难说明你每天刚坐到电脑前通常是什么状态。如果确实想比较同一晚的表现，就在记录里写明是当晚连续练习，把结果用在决定这一晚什么时候结束。"
+    ],
+    [
+      "同名的训练也可能需要分组",
+      "快速热身由三段各三十秒的练习组成。完整热身里，网格点击和跟枪分别持续两分钟，甩枪持续一分钟。你在较长练习里容易分心的阶段，可能在短版结束时还没有开始。即使两个结果上都写着同一个项目名，时长不同也要分开。独立专项还能修改难度，打开后最好先看设置，再决定这轮是否能和整套热身里的记录一起使用。",
+      "接下来核对目标大小、同时出现的目标数量、移动方式和速度。浏览器如果让你换一种方式控制指针，最好把这次结果单独放一组。硬件档位和游戏灵敏度一起记。换了显示器、换到另一张桌子、浏览器刚刚更新，都可以在旁边加个短备注。以后发现成绩从某天开始整体改变时，就能回头找到值得验证的原因。",
+      "中途停顿也需要看发生在什么地方。在一组很吃力的跟枪练习中间休息了一段时间，哪怕回到页面之后计时正常，实际动作还是得到了额外恢复。画面突然卡住也可能刚好落在目标转向的一刻，让你错过一次修正机会。可以把这轮留在练习记录里，同时将它排除在连续表现的比较之外。上方的中断恢复清单会帮你分清哪些项目仍然可以保留。"
+    ],
+    [
+      "读懂中间值和范围边缘",
+      "工具会先把过去的百分比从小到大排好。历史记录有奇数条时，正中间的数字就是中位数。点一下填入示例，可以看到七十八、八十二、八十、八十一和七十九。排好以后八十在中间。今天输入的七十五比中位数少五个百分点，比过去最低的一次少三个百分点。前一个差值描述离平常中心有多远，后一个差值描述超出了过去的范围多少。",
+      "历史有四条时，要把中间两条加起来除以二。试着输入 76.2、78.3、80 和 81，注意实际输入框里请用空格分隔。中间两条的平均值是 79.15。今天填 78.3，结果会显示低了 0.85 个百分点。这里多出来的第二位小数来自两条记录的平均，不能理解为原来的练习已经精确到了百分之一个点。",
+      "恰好等于过去最低或最高值时，仍然算在范围里面。拿刚才那组数继续试，把今天改为八十一，结果在中位数上方，但还没有超过过去的范围。再把它改为八十一点一，标签就会变成超过范围。边界只差零点一，操作建议却可能发生变化，这时候要回头看一次点击能让百分比改变多少。",
+      "如果一轮总共点了二十次，在尝试次数不变的情况下，多中一枪就能增加五个百分点。总共点了一百次，多中一枪只增加一个百分点。历史范围很窄时，这个换算能帮助判断差距是否值得花额外时间。跟枪时的连续在靶表现不能照搬这个算法，移动过程中的观测和分开的二十次按键含义不同。"
+    ],
+    [
+      "为了命中率有没有把动作放慢",
+      "读到好成绩时，先看节奏一栏。想象两轮都是三十秒，第一轮三十次尝试命中二十四次，第二轮二十次尝试命中十八次。命中率从八成变到九成，每分钟命中数却从四十八下降到三十六。同样长的一段时间里，第二轮实际打中的目标更少。这组结果说明你在放慢之后可以点得更稳，还需要回到原来的速度重新验证。",
+      "如果这一轮本来就是刻意慢练，可以把它留作控制动作的例子，在表单里选今天更慢。此时仍然能看到过去的中位数和差距，先别拿差距去决定是否换设置。两轮都有完整点击数和命中数时，可以进入热身后复测页，直接查看每分钟命中数怎样变化。这里的状态对照需要你自己确认节奏，单独一个百分比推不出当时按了多少次。",
+      "选择跟枪时，把节奏理解成目标的速度与路线要求。移动慢一点，准星就可能在目标附近多停留一会儿。换成更简单的轨迹，也可能正好避开你过去最容易延迟的那几次转向。主动降低难度时另记一组。若记不清之前选了哪种轨迹，就把节奏留在不确定，下一次在明确条件下重新积累参照。"
+    ],
+    [
+      "分数超出范围时只改一个动作",
+      "当今天低于近期范围，而且操作节奏和过去差不多，可以先把选中的专项再练一次。设备和难度保持不动，开始之前只给自己一个观察目标。做网格点击时，看看当前一次按键完成前手有没有已经向下一个目标移动。做跟枪时，注意第一次转向。做甩枪时，留意第一下是没走够，还是过头之后又反向拉回。",
+      "如果复练回到平常范围，把两次都写进笔记。之前约定只用每天第一次成绩，就继续使用第一轮建立历史。第二次单独说明多练一段之后发生了什么。若两次都低于近期范围，可以把刚才发现的具体动作带进短练习，或者回私人地图验证一次。单个低分没有足够的信息告诉你应该把哪项硬件设置调大或调小。",
+      "如果超过过去所有记录，改天换一批新目标再试。刚刚熟悉的目标顺序可能让第二轮变得格外顺手。想把新高归功于新鼠标或新灵敏度之前，先检查当时的输入条件。若成绩还在范围里面，节奏也正常，就可以把剩余时间留给进服、确认队友位置和准备开局。"
+    ],
+    [
+      "给明天留一条能直接复查的记录",
+      "一条可用的记录可以只占一行。写下日期、热身版本、练习项目、时长、输入方式、百分比和一句节奏说明。遇到中断或者主动排除的结果，补一句原因。表单最多对照最近七条相同条件的记录，更早的内容留在自己的笔记里。工具只根据屏幕上的数字计算，不会去读取你的账号历史，也不会把这次计算当作一轮已经完成的训练。",
+      "主动更换设置之后，旧的一组保留原样，新设置另外开始记录。头几天可以先用两轮复测工具做相邻尝试的对照。等两边都有足够的同条件记录，再各自检查波动。即使最高分没有明显变化，若新设置下每天的表现更集中，也值得回游戏确认那个动作是否更容易稳定完成。",
+      "最后给这个问题安排一个合理的时间上限。如果还有一分钟队友就要进服，短短一轮有明确观察目标的动作已经足够提供提示。更长的比较留到可以从容完成的练习日。判断热身状态的价值，也包括帮助你在证据已经够用时及时停下来。"
+    ]
+  ]
+}

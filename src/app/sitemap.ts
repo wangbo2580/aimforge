@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 静态路由
   const staticRoutes: MetadataRoute.Sitemap = [
     {url: BASE_URL+'/guides/warmup-duration',lastModified,changeFrequency:'monthly',priority:0.7},
+    {url: BASE_URL+'/guides/warmup-readiness',lastModified,changeFrequency:'monthly',priority:0.7},
+    {url: BASE_URL+'/guides/incomplete-warmup',lastModified,changeFrequency:'monthly',priority:0.7},
     {url: BASE_URL+'/guides/micro-vs-wide-flicks',lastModified,changeFrequency:'monthly',priority:0.7},
     {url: BASE_URL+'/play/tracking-recovery',lastModified,changeFrequency:'monthly',priority:0.7},
     {url: BASE_URL+'/guides/mouse-lock-fix',lastModified,changeFrequency:'monthly',priority:0.7},

@@ -1,0 +1,94 @@
+{
+  "en": [
+    [
+      "Rescue the useful part of an interrupted CS2 warmup",
+      "Leave the training tab where it is for a moment. Look at the last thing you can still see. A countdown, a paused drill, a score with a continue button and a fresh start screen call for different actions. If the game is still paused, keep that tab open. You can use this checklist in another tab while you decide what to do. A new page cannot reconnect to a running exercise that was closed.",
+      "Think of the warmup as three separate pieces of evidence. You may have finished Gridshot cleanly, lost mouse capture during Tracking and never reached Flicking. The first result still tells you something about your clicking. The final exercise has no result yet. Recording a zero for either missing piece would turn a technical interruption into a claim about your aim.",
+      "Select the routine you actually started. The quick version assigns thirty seconds to each movement. The full version assigns two minutes each to Gridshot and Tracking, then one minute to Flicking. Changing the routine clears the three selections on the form. This protects you from carrying a short drill into a plan for a longer one. The saved checklist changes only when you choose to save again or clear it."
+    ],
+    [
+      "Decide what the screen still allows",
+      "If you left before the countdown ended, check whether play ever started. A mouse request can close before the first target becomes active. In that case choose Not started for the current drill. Return to the original start control and begin when the page has focus. There is no measured interval to salvage from a cancelled countdown. Keep any earlier completed step separate.",
+      "During play, this trainer listens for the page becoming hidden and for the window losing focus. A switch to another application can take focus away even when part of the training page remains visible. Losing pointer capture can also bring up a pause. These paths can look similar to the player. The useful distinction is whether the original exercise is still present and offers a way to continue.",
+      "Choose Paused mid-drill only for an exercise you were actually playing. Check the box below the rows if its original control is still there. The plan then tells you to return to the original tab. It does not attempt to start a second game on top of the first. Only one row can be paused in a single sequence. If two look unfinished, identify the one that is still open and mark the other as lost.",
+      "If the results panel has already appeared, read it before restarting anything. A clean result followed by a break between exercises can remain in your notes. Continue to the next exercise in the original routine where possible. Use the repeat control on a step review if that specific attempt was compromised. Completing the last quick step can take you directly to a summary, so you may no longer have the same step controls."
+    ],
+    [
+      "Distinguish missing input from a difficult round",
+      "When the page comes back, check the pointer and the exercise state. A visible mouse cursor over the game can mean the browser has released capture. Use the trainer’s resume action and wait for input to respond before trying to score. Clicking rapidly in different parts of the page can make it harder to tell whether the browser accepted the request or you simply clicked a surrounding control.",
+      "This trainer checks whether it can return to the original input mode. If the original request used raw movement and the browser now offers another kind of capture, the exercise can stay paused. Read the message and make one deliberate retry in the original tab. If the same problem returns, mark that attempt incomplete and use the mouse capture guide before starting again. Keep results from different input modes in different comparison groups.",
+      "A low score alone is a poor reason to discard a run. If the timer finished normally, the pointer responded throughout and you stayed with the exercise, record the score you earned. A simple way to check your decision is to ask whether you would exclude the same attempt after a personal best. Apply the same rule to both outcomes."
+    ],
+    [
+      "Handle a frozen picture or a jump in the timer",
+      "A pause has a visible control. A brief stall may leave the exercise running without one. In the browser, drawing work is scheduled in frames. Some frames arrive late. A long gap can occur while the page is still in front of you, so a visibility event alone cannot tell you whether the movement was smooth. Remember what happened near the first unusual target before assigning a status.",
+      "The simulation limits the time it applies in a single update to fifty milliseconds. For example, a gap of three hundred milliseconds can contribute only fifty milliseconds to that update. The remaining quarter of a second cannot give you the missing visual information. On an uneven machine the displayed exercise clock and a stopwatch on your desk can therefore disagree. Do not add those missing milliseconds back into an accuracy percentage.",
+      "Choose Timing felt uneven when a target visibly jumped, a turn appeared to skip part of its path or a cluster of delayed frames made your input hard to judge. The plan reserves another complete block for that movement. Record the original as a technical observation. The checklist does not inspect frame timing or decide that a particular browser was at fault. If you merely suspect a stall, try the same task again under stable conditions before drawing a conclusion.",
+      "Close an unnecessary background video, let a heavy page finish loading or try a smaller number of open tabs. Change one thing at a time. Keep the drill length and target settings fixed while you test. If the issue returns at the same point, note the exercise, browser, approximate time into the block and whether the timer continued. That description is more useful for troubleshooting than a single low percentage."
+    ],
+    [
+      "Budget time for the remaining work",
+      "Try the quick routine in the form. Mark Gridshot clean, Tracking paused and Flicking unstarted. With the original resume control available, the list keeps one result and reserves sixty seconds. The first action is to resume Tracking. The second is to complete Flicking. Even if you remember having only ten seconds of Tracking left, the estimate keeps the full thirty seconds available in case capture cannot be restored.",
+      "Uncheck the original control and look again. The time estimate stays at sixty seconds, but the action for Tracking changes to a complete repeat. This is intentional. The form does not know how much of a live drill remains, and a memory of elapsed time cannot recreate the previous targets. The estimate includes practice time only. Leave a separate allowance for changing tabs, reading the step review and joining your server.",
+      "Now switch to the full version. Mark the first two exercises clean and the last one uneven. The replacement needs sixty seconds of practice. Mark the first exercise uneven as well and the reserve becomes three minutes. With only a minute available, pick the movement most relevant to the next round and leave the other item on the checklist. A partial plan can still be useful without pretending the whole routine is complete."
+    ],
+    [
+      "Save a checklist without confusing it with game progress",
+      "Saving writes the routine choice and the three status labels to session storage for this tab. It leaves out your score, mouse path, remaining seconds and target positions. Reload this checklist in the same tab and choose Restore checklist to retrieve those selections. You must check the original resume control again. A game that was open when you saved the plan might have disappeared in the meantime.",
+      "The saved list is a snapshot. Changing a row on the screen does not update it until you press Save checklist again. Clear removes the stored copy when browser storage is available. A different tab, another browser profile or a phone can lack that information. If storage is blocked, leave the form open or write the three statuses on paper. You can still follow the recommended order without signing in.",
+      "A link to a separate drill opens a new exercise. Match the duration, difficulty, movement and input mode before using the result as a comparison. The new score cannot fill an empty position in the original routine summary. If a single continuous summary is important to you, start a fresh routine with enough uninterrupted time for all three steps. Use the saved checklist as a record of why the first attempt ended."
+    ],
+    [
+      "Decide which results to carry into tomorrow",
+      "Suppose your first attempt ended when a call took you away from the desk. Gridshot was complete. Half of Tracking was finished and Flicking had not begun. Later you returned and repeated both missing movements as separate exercises. Keep three dated results if each finished cleanly. Mark the longer break beside the second result. A future comparison of continuous warmups should use a different reference day.",
+      "If you are keeping a record of the first clean attempt each morning, choose the qualifying attempt for each movement before looking at its score. A repeated step after a technical failure may be the first usable measurement for that exercise. A repeat after an ordinary miss remains an extra practice attempt. Preserving that difference keeps an interruption from turning into an excuse to report only your best scores.",
+      "Before you leave, check the three rows against what actually happened. Set each completed exercise to clean only after you have seen its result and judged the conditions. If all three qualify, the reserve drops to zero. Close the checklist or clear it on a shared computer. When the same interruption happens again, use the record of the exact step and the state of the original tab to choose the next action quickly."
+    ]
+  ],
+  "zh": [
+    [
+      "热身做到一半，先看还留着什么",
+      "先别急着刷新训练页。看一下眼前最后保留下来的画面，是还在倒数、已经暂停、刚刚出现单段成绩，还是重新回到了开始画面。这四种情况需要的操作不同。如果练习还停在暂停画面，先保留原来的标签页，另开一个标签看这份清单。已经关闭的练习无法靠新开的网页重新接上当时的目标和计时。",
+      "可以把一套热身拆成三份单独的记录来想。假设网格点击已经正常结束，跟枪时鼠标突然失去锁定，甩枪还没来得及开始。第一份记录仍然可以帮助你判断今天的点击节奏。最后一项没有产生任何成绩。给后面两个项目补上零分，就会把一次技术中断变成对瞄准水平的错误判断。",
+      "先在上方选择实际开始的热身方案。快速版的三个项目各占三十秒，完整版的网格点击和跟枪各占两分钟，最后的甩枪占一分钟。切换方案会重置当前表单中的三项选择，避免把已经练过的短版直接套进长版。之前保存在标签页里的清单要等你再次点击保存或者清除，才会被替换或移除。"
+    ],
+    [
+      "判断原来的训练界面还能做什么",
+      "如果离开时还在倒数，先弄清正式训练有没有开始。浏览器有时在第一个目标生效前就结束了鼠标锁定请求。这时当前项目选还未开始。回到原来的开始按钮，等浏览器焦点回到练习区域后再试。倒计时取消没有产生可以接着计算的正式成绩，之前已经完成的其他项目仍然单独保留。",
+      "进入正式练习后，训练页会观察标签页是否变为隐藏，以及浏览器窗口是否失去焦点。切到另一个应用时，即使原网页还有一半露在屏幕上，也可能已经失去焦点。鼠标锁定被释放同样可能引起暂停。几种情形看起来很像，真正影响下一步的是原练习还在不在，页面是否提供了可以继续的操作。",
+      "只给确实进行到一半的项目选择中途暂停。如果原页面还提供继续按钮，勾选三行下面的确认框。清单会提醒你切回原标签页，便于继续那一段。同一套顺序练习一次只能暂停一个项目。若两行看上去都没有做完，找到现在仍然开着的那一段，把另一段标成未完成或丢失，避免照着两个互相矛盾的暂停记录操作。",
+      "已经出现单段成绩时，先把结果看完再决定下一步。两段之间接了一个电话，通常还能保留刚才正常结束的那一段。原流程仍在时优先使用它的继续按钮。如果有问题的那一段刚好还在成绩回顾画面，可以使用重练本段的操作。快速版最后一段做完时可能已经进入整套总结，这时候原来的单段按钮未必还在。"
+    ],
+    [
+      "分清鼠标没有响应和这一轮确实没打好",
+      "回到原页面时先看鼠标指针和练习状态。游戏区域上方出现普通鼠标箭头，可能说明浏览器释放了锁定。使用训练页提供的继续操作，确认移动已经恢复之后再开始正式点击。连续在周围不同位置点很多下，很难分清到底是浏览器已经接受了请求，还是刚好点到了训练区域外的控件。",
+      "恢复过程中，训练页会核对当前可用的输入方式和原来是否相同。原来使用原始鼠标输入，回来之后浏览器却只能提供另一种锁定方式，这轮可能继续保持暂停。先看提示，回原页面认真重试一次。问题仍然存在，就把这轮记为未完成，按照鼠标锁定排查页检查后再重开。采用不同输入方式的成绩要分开比较。",
+      "单纯分数低并不足以剔除一轮。如果计时正常结束，指针一直有响应，你也完整做完了要求的动作，就保留实际成绩。一个简单的检查办法是反问自己，如果当时打出了个人最高分，还会因为同样的原因把这轮排除吗？在看到分数以前想好规则，能减少事后只挑好成绩的倾向。"
+    ],
+    [
+      "遇到画面卡住或者计时不连贯",
+      "正常暂停会给你一个可以继续的界面，短暂卡顿却可能让原来的练习继续运行。浏览器按帧安排绘制工作，其中一帧也可能迟迟没有到来。即使训练页一直摆在眼前，画面仍然可能不连贯。仅凭页面是否可见，无法确定这次动作是否足够平稳。选状态之前，回忆第一次看见异常目标时发生了什么。",
+      "本站训练模拟每次更新最多计入五十毫秒。举例来说，如果两次画面更新之间隔了三百毫秒，这次更新最多只会把五十毫秒计入模拟。剩下的四分之一秒没有提供本应出现的连续画面。电脑负载比较高的时候，桌上的秒表和训练页的倒计时可能因此走得不一样。事后不能把丢失的毫秒直接补进命中率。",
+      "如果目标突然跳到另一个位置，转向过程像是少了一截，或者一连串延迟让你无法判断自己什么时候移动了鼠标，选择掉帧或节奏异常。清单会为这一项重新预留完整时长。原来的结果可以作为排查记录保留。工具本身不会扫描帧率，也不会断定一定是某个浏览器造成的。如果只是不太确定，先在相对稳定的环境里重复一次相同动作。",
+      "关闭一个不需要的后台视频，等正在载入的大页面完成，或者减少同时打开的标签页。一次只动一个条件，保持靶子和时长不变。若问题总在相近的位置发生，记下项目名称、浏览器、进入这一段大概多少秒、当时计时是否继续。反馈里写清楚这些现象，比只告诉别人自己拿到了一个低分更容易找到复现办法。"
+    ],
+    [
+      "算一算补完还要留多少时间",
+      "可以在上方选快速版，第一项标记正常完成，第二项选中途暂停，第三项保持还未开始。确认原标签页仍能继续，清单会保留一个结果，并建议预留六十秒。第一步回原标签页恢复跟枪，第二步做完甩枪。即使你记得跟枪只剩下十秒，这里也会给它预留完整的三十秒，以防鼠标锁定无法恢复，最后必须重来。",
+      "取消原页面还能继续的勾选，再看一次操作建议。预留时间仍然是六十秒，跟枪的操作已经变成从头重做本段。表单读不到另一标签页里剩余的时间，凭记忆填上已经过去的秒数也无法找回当时的位置。估算只包括实际练习时长，切换窗口、查看单段成绩和加入比赛服务器需要另外留时间。",
+      "接着切到完整版，把前两段标记正常完成，最后一段标记为节奏异常。补完最后一段需要一分钟。再将第一段也标成节奏异常，预留时间会变为三分钟。如果队友只给你留了一分钟，优先做和开局最相关的动作，把另一项留在清单里。部分补练仍然有价值，只是不能把它记成一整套连续完成的热身。"
+    ],
+    [
+      "保存清单之后哪些东西可以找回来",
+      "点击保存时，工具会把热身版本和三行状态写入当前标签页的会话存储。里面没有分数、鼠标轨迹、剩余秒数或目标坐标。在同一个标签页重新载入这份清单，点恢复清单可以找回之前的选择。原页面是否还有继续按钮需要重新确认。保存时还开着的那一局，等你再回来时可能已经被关闭了。",
+      "保存留下的是当时那一份清单。在屏幕上修改某一行之后，要再次按保存，之前的记录才会更新。点击清除会在浏览器允许访问存储时移除已保存的副本。换到另一台设备、另一个浏览器配置，或者重新打开不同的标签页，都可能找不到这份记录。若浏览器限制存储，先保留表单，或者把三行状态手写下来。无需登录也能按照建议的顺序练习。",
+      "独立专项链接会打开一轮新的训练。把时长、难度、移动方式和输入模式都核对一遍，再决定这轮能不能用作对照。独立专项产生的成绩不能回填原来热身总结里缺少的位置。如果你需要一份连贯的整套总结，应该在时间充足时重新开始一套完整热身。保留之前的清单，可以解释为什么第一次练习会提前结束。"
+    ],
+    [
+      "明天复查时怎样处理今天的补练",
+      "假设上午接到电话时，网格点击已经做完，跟枪做到一半，甩枪还没开始。晚些时候你分别打开两个专项，把缺的动作练完。三段如果各自都正常完成，可以保留三条带日期的练习结果，同时在第二条旁边注明中间休息了很久。将来想比较连续热身表现时，要另选没有这种长间隔的练习日。",
+      "如果记录的是每天第一次正常完成的尝试，先确定每个项目哪一次符合条件，再看分数。遇到技术故障后重新开始的那轮，可能是这个项目当天第一次可以使用的测量。因为普通失误主动再练一次，仍然算额外练习。区分这两种情况，能防止一次中断变成只记录最好成绩的借口。",
+      "离开之前把清单从上到下再核对一次。只有亲眼看见结果并确认过程正常，才把对应项目改成正常完成。三项都符合条件后，建议预留的时间会降到零。多人共用的电脑可以清掉清单。下次遇到同样的中断，先确认停在哪一段、原标签页处于什么状态，就能更快选出下一步。"
+    ]
+  ]
+}
