@@ -1,5 +1,7 @@
 'use client';
 
+import DiagnosisOffer from './DiagnosisOffer';
+import { validSettings } from '@/lib/aim-check';
 import NativeAdSlot from '@/components/ads/NativeAdSlot';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -583,12 +585,16 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
     const weakRun = [...results].reverse().find(run =>
       run.trainingType === summary.weakMode && run.runValidity === 'valid');
     const repeatSetup = weakRun ? buildResumeSetup(weakRun) : null;
+    // Use the measured run, even if the player changed settings later.
+    const profile = isQuickRoutine ? weakRun?.sensitivityProfile : coachSensitivityProfile;
+    const readyProfile = profile?.game === 'cs2' && validSettings(profile.dpi, profile.sensitivity)
+      ? profile : undefined;
     const selectProblem = (reason: string) => {
       trackEvent('problem_selected', { kind:'warmup', routine_id:routine.id, reason, flow_version:4 });
       if (reason === 'repeat') return;
       try {
-        if (coachSensitivityProfile.game === 'cs2') {
-          const { dpi, sensitivity } = coachSensitivityProfile;
+        if (readyProfile) {
+          const { dpi, sensitivity } = readyProfile;
           sessionStorage.setItem('cs2:trial', JSON.stringify({ dpi, sens:sensitivity, at:new Date().getTime() }));
         } else sessionStorage.removeItem('cs2:trial');
       } catch { /* The player can always enter their own settings. */ }
@@ -626,6 +632,14 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                 :(weakRun.clickMisses!=null&&weakRun.expiredTargets!=null?text((weakRun.clickMisses??0)+' missed clicks · '+(weakRun.expiredTargets??0)+' expired targets. ',(weakRun.clickMisses??0)+' 次点击落空，'+(weakRun.expiredTargets??0)+' 个目标超时。'):'')+
                  (focusMode==='flicking'?text('Compare first clicks at two settings before changing your sensitivity.','先比较两档首击表现，再决定要不要改灵敏度。'):text('Test switching and timing separately before adjusting speed.','分别检查切靶与点击时机，再决定是否调整节奏。'))}</p>
               <Link className="inline-block rounded-lg bg-sky-300 px-4 py-3 font-bold text-slate-950" href={focusTarget+'#quick-'+focusMode} onClick={()=>selectProblem('quick-'+focusMode)}>{focusMode==='flicking'?text('Free first-click comparison · 30s','免费首击对照 · 30 秒'):text('Free six-skill check · 2 min','免费六项检测 · 2 分钟')} →</Link>
+              <Link onNavigate={repeatFocus} className="inline-block px-3 py-3 text-sky-100 underline" href={'/play/'+focusMode}>
+                {text('Practice again', '免费复练')} · {summary.weakModeLabel}
+              </Link>
+              <p className="mt-3 text-sm text-slate-300">{readyProfile
+                ? readyProfile.dpi+' DPI × '+readyProfile.sensitivity+' · '+text('Only your settings carry over. The next test starts with fresh targets.', '只带入设置，新测试重新采样。')
+                : text('Check your DPI and CS2 sensitivity on the next screen.', '下一步请手动确认 DPI 和 CS2 灵敏度。')}</p>
+              {readyProfile && <DiagnosisOffer source="warmup" entry={'quick-'+focusMode}
+                dpi={readyProfile.dpi} sens={readyProfile.sensitivity} />}
               <details className="mt-4">
                 <summary className="cursor-pointer text-sky-200">{text('My free practice plan for today','今天的免费练习安排')}</summary>
                 <ol className="ml-5 mt-3 list-decimal space-y-3">
@@ -633,15 +647,19 @@ export default function WarmupClient({ routineId = CS2_WARMUP_ROUTINE_ID }: Warm
                   <li><Link className="underline" target="_blank" rel="noopener" href={'/play/'+focusMode}>{text('Repeat your focus mode','重练本轮重点')} · {summary.weakModeLabel}</Link> — {focusMode==='tracking'?text('follow the first turn','盯紧第一次变向'):focusMode==='gridshot'?text('finish the click before switching','完成点击后再切换'):text('settle before firing','停稳后再点')}</li>
                   <li><Link className="underline" target="_blank" rel="noopener" href="/play/quick-warmup">{text('Repeat the same 90 seconds','同条件复测九十秒')}</Link>. {text('Compare the same mode, keeping input and pace steady.','保持输入方式和节奏，对比同一项目。')}</li>
                 </ol>
+                <Link className="mr-4 inline-block py-3 underline" onClick={()=>selectProblem(focusMode==='flicking'?'six_checks':'compare_free')}
+                  href={focusMode==='flicking'?'/play/aim-assessment':'/tools/sensitivity-finder'}>
+                  {focusMode==='flicking'?text('Check all six skills', '六项检测'):text('Compare two settings free','免费对照两档设置')}
+                </Link>
                 <Link className="mt-3 inline-block underline" target="_blank" rel="noopener" href="/upgrade#personal-program">{text('How to save a week of practice','了解如何保存一周计划')}</Link>
               </details>
               <Link className="ml-3 inline-block py-3 underline" href="/guides/diagnostic-example"  target="_blank" rel="noopener">{text('Preview a personal report','查看个人报告样例')}</Link>
             </section>}
-            <div className="mt-4 flex flex-wrap gap-3">
+            {!(isQuickRoutine && weakRun && focusMode) && <div className="mt-4 flex flex-wrap gap-3">
               <Link onNavigate={repeatFocus} href={`/play/${summary.weakMode}`} className="rounded-lg bg-blue-600 px-4 py-3 font-bold text-white">{text('Practice again', '免费复练')} · {summary.weakModeLabel}</Link>
               <Link onClick={()=>selectProblem('compare_free')} href="/tools/sensitivity-finder" className="rounded-lg border border-blue-500 px-4 py-3 text-blue-200">{text('Compare two settings free', '免费对照两档设置')}</Link>
               <Link onClick={()=>selectProblem('six_checks')} href="/play/aim-assessment" className="rounded-lg border border-gray-600 px-4 py-3">{text('Check all six skills', '六项检测')}</Link>
-            </div>
+            </div>}
           </div>
 
           <div className="grid gap-4 md:grid-cols-4">

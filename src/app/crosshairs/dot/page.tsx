@@ -1,3 +1,6 @@
+import DotBench from './DotBench';
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/dot-checks.json';
 import LocaleSection from '@/components/LocaleSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -44,7 +47,7 @@ const headingClass = 'text-2xl font-bold text-white';
 const subheadingClass = 'text-lg font-semibold text-white';
 
 export default function DotCrosshairsPage() {
-  return <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col max-md:[&>header>div>div>div:first-child]:min-h-[52px] max-md:[&>header_nav>a]:whitespace-nowrap max-md:[&>header_nav]:min-h-[60px]">
     <Header />
     <LocaleSection zh={
     <main lang="zh-CN" className="container mx-auto max-w-3xl space-y-10 px-4 py-12 text-gray-300">
@@ -57,6 +60,7 @@ export default function DotCrosshairsPage() {
         <h2 id="dot-presets" className="mb-4 text-2xl font-bold text-white">点准星预设（{dots.length} 款）</h2>
         <DotCrosshairList items={dots} />
       </section>
+      {featuredDots[0] && <DotBench original={featuredDots[0].code} />}
 
       <section aria-labelledby="what-is-dot" className="space-y-3">
         <h2 id="what-is-dot" className={headingClass}>什么是点准星</h2>
@@ -154,6 +158,7 @@ export default function DotCrosshairsPage() {
         <h3 className={subheadingClass}>点准星能在官方匹配里用吗？</h3>
         <p>普通准星是客户端设置，不需要开启作弊选项。导入后可在竞技、优先和死亡竞赛等模式里使用。</p>
       </section>
+      <FieldNotes notes={notes} />
     </main>
     }>
     <main lang="en" className="container mx-auto max-w-3xl space-y-10 px-4 py-12 leading-7 text-gray-300">
@@ -166,6 +171,7 @@ export default function DotCrosshairsPage() {
         <h2 id="dot-presets" className={headingClass}>Preview and copy a preset</h2>
         <DotCrosshairList items={dots} />
       </section>
+      {featuredDots[0] && <DotBench original={featuredDots[0].code} />}
       <section id="cs2-dot-code" className="space-y-4">
         <h2 className={headingClass}>Which dot should I try?</h2>
         <p>Test both against a light wall and a dark doorway at your usual game resolution. Browser previews are enlarged. For more contrast, try an outline in the <Link href="/tools/crosshair-generator" className={linkClass}>crosshair generator</Link>.</p>
@@ -198,6 +204,7 @@ export default function DotCrosshairsPage() {
           </details>
         ))}
       </section>
+      <FieldNotes notes={notes} />
     </main>
     </LocaleSection>
   </div>;

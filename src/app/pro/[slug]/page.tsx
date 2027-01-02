@@ -1,3 +1,6 @@
+import DonkDesk from './DonkDesk';
+import FieldNotes from '@/components/field-notes/FieldNotes';
+import notes from '@/components/field-notes/donk-checks.json';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -155,7 +158,7 @@ export default async function ProPlayerPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={player.slug === 'donk' ? 'min-h-screen flex flex-col max-md:[&>header>div>div>div:first-child]:min-h-[52px] max-md:[&>header_nav>a]:whitespace-nowrap max-md:[&>header_nav]:min-h-[60px]' : 'min-h-screen flex flex-col'}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -169,13 +172,13 @@ export default async function ProPlayerPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <main className="flex-1 py-12 px-4">
+      <main className={player.slug==='donk' ? 'min-w-0 flex-1 px-4 py-12 [overflow-wrap:anywhere] [&_pre]:whitespace-pre-wrap [&_pre]:break-all [&_table]:table-fixed' : 'flex-1 py-12 px-4'}>
         {player.slug === 'donk' && (
           <section
             aria-label="donk CS2 sensitivity and eDPI quick answer"
             className="container mx-auto max-w-4xl mb-8 rounded-xl border border-blue-500/40 bg-gradient-to-r from-blue-600/15 to-purple-600/15 p-6"
           >
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-blue-300">\              donk CS2 sensitivity — quick answer
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-blue-300">donk CS2 sensitivity — quick answer
             </h2>
             <table className="mt-4 w-full text-sm">
               <caption className="sr-only">donk CS2 sensitivity, DPI, eDPI and crosshair code</caption>
@@ -209,6 +212,7 @@ export default async function ProPlayerPage({ params }: Props) {
         )}
         {player.slug === 'donk' && (
           <div className="container mx-auto max-w-4xl space-y-8 mb-8">
+            <DonkDesk edpi={player.edpi} />
             <section
               id="donk-sensitivity-converter"
               aria-label="Convert donk sensitivity to your own DPI"
@@ -230,7 +234,7 @@ export default async function ProPlayerPage({ params }: Props) {
                 </li>
                 <li>
                   Divide donk&apos;s eDPI ({player.edpi}) by your own mouse DPI. At 400 DPI that gives{' '}
-                  {player.edpi / 400} sensitivity; at 1600 DPI it gives {(player.edpi / 1600).toFixed(2)}. donk
+                  {player.edpi / 400} sensitivity; at 1600 DPI it gives {(player.edpi / 1600).toFixed(3)}. donk
                   sensitivity CS2 values scale cleanly this way because turn distance depends on the DPI ×
                   sensitivity product, not either number alone.
                 </li>
@@ -244,17 +248,15 @@ export default async function ProPlayerPage({ params }: Props) {
 
             <section id="donk-why-this-sensitivity" className="bg-gray-800 rounded-xl p-6 md:p-8">
               <h2 className="text-xl font-bold text-white mb-3">
-                Why donk uses {player.sensitivity} @ {player.dpi} DPI: tracking style and view speed
+                Testing donk sensitivity at {player.sensitivity} @ {player.dpi} DPI: tracking style and view speed
               </h2>
               <p className="text-sm text-gray-300 leading-relaxed">
-                {player.edpi} eDPI puts donk in the faster half of the pro rifle range — about{' '}
-                {player.cm360.toFixed(1)} cm per 360°. That view speed matches how he plays: entry swings, wide
-                shoulder peeks, and spray transfers need a crosshair that crosses a target quickly without a full
-                arm throw. It is still slow enough that his one-taps at range stay precise, which is exactly the
-                trade an entry fragger wants.
+                {player.edpi} eDPI corresponds to about {player.cm360.toFixed(1)} cm per 360° at default yaw.
+                For entry swings, shoulder peeks and spray transfers, check both the initial turn and the small
+                correction at the end. The listed settings cannot establish why a player chose them.
               </p>
               <p className="mt-3 text-sm text-gray-300 leading-relaxed">
-                If you play a slower, position-first style, donks sensitivity will feel fast; treat it as a test
+                If you play a slower, position-first style, donk’s sensitivity may feel fast; treat it as a test
                 baseline, not a prescription.
               </p>
             </section>
@@ -342,6 +344,7 @@ zoom_sensitivity_ratio_mouse "${player.zoomSensitivity}"`}
         )}
         <a className="container mx-auto mb-5 block max-w-4xl text-blue-300 underline" href={`/tools/pro-settings-compare?player=${player.slug}`}>Compare {player.name} at my DPI →</a>
         <ProPlayerDetailContent player={player} similarPlayers={similarPlayers} />
+        {player.slug === 'donk' && <FieldNotes notes={notes} />}
       </main>
     </div>
   );

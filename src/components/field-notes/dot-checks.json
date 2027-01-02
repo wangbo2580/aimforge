@@ -1,0 +1,92 @@
+{
+  "en": [
+    [
+      "Pick a CS2 dot crosshair code you can actually see",
+      "Start with the thin green preset. Save the crosshair you already use in a separate note, then put the green code on the next line. Put a short label beside each one. Keep the label outside the text you paste into the game. When you compare several codes in a row, a familiar color is a surprisingly poor way to identify the original.",
+      "Choose one reason to try a dot. Perhaps the arms of a small cross hide the edge of a head when you hold a long angle. Perhaps the gap makes it hard to tell which pixel you are aiming at during a slow adjustment. These problems require different checks. For the first, watch how much of the target remains visible. For the second, watch where you place the center before you shoot. Neither check requires changing the speed of your mouse.",
+      "The presets above belong to this site. The green and cyan examples change both color and thickness. A preference between those two gives you a starting point, but it cannot tell you which property made the difference. Use the comparison panel to separate those choices before you save a final code."
+    ],
+    [
+      "Read the comparison panel without guessing",
+      "A stays green at thickness one. B begins cyan at the same thickness. Both drawings use the background you select. Start with the sandy surface, then set the background to a dark blue grey. Try one more surface close to the color of the dot. That third test gives you a useful failure case. If green almost disappears there, check whether cyan remains easy to locate before changing the size.",
+      "You can use a color picked from a local screenshot. Take a frame in your usual game settings, open it in a local image editor and sample a patch next to the angle you hold. Enter that color in the background control if your system picker accepts its value. Leave the screenshot on your computer. Try a second patch just above the first. A doorway can look uniform from a distance while the actual line of sight crosses a bright trim.",
+      "The number below each drawing describes the difference in relative luminance between two solid colors. The calculation converts the red, green and blue channels from sRGB to linear light, weights those channels and divides the lighter luminance plus 0.05 by the darker luminance plus 0.05. Identical colors read 1.00 to 1. Pure black against pure white reads 21 to 1. Use these endpoints to check the controls.",
+      "The ratio ignores the area of the dot. Two fills can also look different in hue while giving nearly the same number. A black outline introduces another boundary that this reading does not include. You may find the outlined version easier to locate even though the ratio never moves. That is exactly why the drawing and the number appear together. There is no universal passing value for an aim point this small."
+    ],
+    [
+      "Separate thickness from color",
+      "To reproduce the thicker cyan example, leave B cyan and choose thickness two with the outline off. Change it back to one while watching the background immediately beside the mark. Then set B to green and repeat. You now have four combinations. Save only the two you can distinguish reliably at your normal viewing distance. A narrow choice makes the in-game comparison easier to interpret.",
+      "Try a black outline when a bright fill vanishes against a bright wall. Inspect the same version against a shadow next. The dark edge may merge with the shadow, leaving only the colored center to guide you. If the edge helps in one scene and obscures the head in another, try the smaller fill with the edge enabled. This preserves a border while reducing the amount of solid color over the target.",
+      "The diagrams are enlarged and the preset codes carry a reference height of 1080. The thickness selector controls a field in the code. A value of two does not promise a two pixel mark on your physical display. Browser zoom, display scaling, game resolution and stretching can all change what you see. Judge the final footprint inside CS2 at your normal resolution before keeping it."
+    ],
+    [
+      "Make a reversible import",
+      "Copy the code for B after the last change. Select the text by hand if the clipboard prompt fails. Paste into a plain text note first and check that you have a single code without quotation marks or an extra color value. The background is a testing surface and stays on this page. A new background alone should leave the exported code unchanged.",
+      "In the game, open the crosshair settings and use the share or import control. Preview the import where available. Check the center, color and border, then return to your practice position. Keep your old share code within reach until you have switched away and back successfully. If a match is about to start, keep the familiar setup and postpone the comparison. A rushed change gives you little information and makes recovery harder.",
+      "If the game rejects a code, copy a preset directly from the list and try that first. Compare the beginning and end of the pasted text with the original. Check which game build you opened. The legacy command groups on this page go into the older console as separate settings. A console line pasted into the share field cannot serve as a reference test for a CS2 code."
+    ],
+    [
+      "Use a lane with two distances",
+      "Stand where you can see a nearby edge and a much smaller target beyond it. Choose a seam or corner under your feet so you can return to the same position. Keep the weapon, stance, resolution and zoom state fixed. Start with the original crosshair, place its center on the distant target and pause. Can you still see enough of the left and right edges to tell whether the center is drifting?",
+      "Now turn toward the near edge and come back to the same target. Stop before firing. Count a lost center when you have to search for the dot after the turn. Count a covered target when you can find the dot immediately but cannot tell where the target begins. Keep those marks in separate columns. A larger dot can reduce the first count while increasing the second.",
+      "Try ten returns with each code, alternate the direction of the turn, then reverse the order of the codes. This is a suggested practice routine. The sample is too small to establish a permanent advantage. Reversing the order gives the older setup a chance after your hand is warm and lets you see whether the new setup only felt good because it came second."
+    ],
+    [
+      "Read a mixed result",
+      "Suppose the original cross loses the center once and hides the edge four times across twenty returns. The thin dot loses the center five times and hides the edge once. Those totals describe two different costs. A player holding a long lane may accept a slower first search. A player clearing close corners may value a center that appears immediately after a turn. Write down which situation actually caused trouble in your last match.",
+      "Try one adjustment that addresses the more frequent problem. In this example, keep the thin size and add an outline before trying a larger dot. Repeat the difficult background first. If the center still disappears there, change color while keeping the outline fixed. When two changes are made together, save the intermediate code so that a good result can be traced back to one decision.",
+      "If the dot stays visible and the aim still stops beside the target, return to the original crosshair for a few slow attempts. Watch where your hand stops. Similar misses with both shapes point toward a separate practice question. Try a short first click drill with your existing sensitivity before changing another visual setting."
+    ],
+    [
+      "Check the cases a static picture misses",
+      "Follow a teammate or a moving practice target against a busy background without firing. Notice whether your eyes remain on the moving shape or keep returning to the center mark. Then run a short burst with your usual weapon. A single point gives you no horizontal arms to reference during the burst. If you relied on those arms, compare a compact cross with a small gap before committing to the dot.",
+      "Check your recording at normal playback speed. A paused frame can reveal whether the center covered the target, but it cannot show how long it took you to find the center after a quick movement. Watch once at full speed, mark the troublesome turn, then inspect a frame on either side. A compressed clip viewed on a phone can lose fine detail, so settle the choice on the monitor where you play.",
+      "Keep a short record with the code, display mode, two backgrounds, returns attempted, lost centers and covered edges. Include your original code on the same page. On another day, repeat the weaker scene before warming up. If the result reverses or the difference amounts to one uncertain return, keep the setup that causes fewer distractions. You have a repeatable way to revisit the decision when a display change makes the old dot hard to see.",
+      "A quick way to check whether you saved the right version is to reset the panel, restore your chosen fill, thickness and border, then compare the two exported strings in a text editor. The same inputs should produce the same code. If they differ, verify the outline checkbox first. It can be difficult to spot that thin border on a dark background even when it changes the saved settings."
+    ]
+  ],
+  "zh": [
+    [
+      "先弄清你需要点准星解决什么问题",
+      "在复制新的 CS2 点准星代码之前，先从游戏里导出当前使用的分享码。把它贴进一份空白笔记，第一行写原版，第二行开始再放候选。标签单独占一行，复制时只选代码。绿色细点和绿色粗点在缩略图里很像，试过三四轮之后只靠颜色很难找回最初那一款。最好先在练习环境里做一次恢复，确认备份能用，再开始下面的对照。",
+      "回想最近一次架枪看不清的场景。有人把小十字压到远处头线上时，两侧短线挡住了露出来的一点轮廓。有人能看见目标，却始终拿不准十字中间的空隙落在哪里。前一种情况需要检查目标被盖住多少，后一种情况更适合观察停枪的一刻中心落在何处。两种问题都可以先保持灵敏度不动，这样换完准星后才知道究竟是哪一步产生了变化。",
+      "上方的绿色细点和青色粗点都是本站预设。直接把两者换着用，一次动了颜色和粗细两个条件。即使你觉得青色那款更顺眼，也很难说清究竟是颜色醒目，还是面积增加让眼睛更快找到中心。下面的做法能让你分别检查这两种可能，最后只留下真正需要的改动。"
+    ],
+    [
+      "在同一块背景上读懂两个比值",
+      "对照面板左边的 A 固定为绿色细点，右边的 B 起初是同样粗细的青色点。先看默认的浅沙色，再把背景切到偏暗的蓝灰色。第三次故意挑一块接近绿色的背景，观察 A 什么时候开始难以辨认。把这个容易看丢的位置留下来，先只改 B 的颜色。如果中心重新出现，就可以暂时不动粗细。",
+      "要复现自己常守的角度，可以在本机打开一张游戏截图，用取色工具在准星旁边的墙面取样。不要点在准星本身、弹孔、击中特效或队友标记上。如果系统的颜色选择器支持手动输入，就把刚才的颜色填到背景一栏。再沿着敌人可能走出的方向多取两处。门框的亮边、墙面和深色门洞在同一条水平线上，中心经过它们时，清晰度往往会变好几次。整张截图都可以留在本地。",
+      "预览下方的数字比较两块纯色的相对亮度。程序先把红绿蓝三个通道从屏幕颜色值换算为线性光强，再按不同权重合成亮度。较亮的一方加上零点零五，除以较暗的一方加上零点零五，得到面板里的比值。想自己核对读数，可以把背景和 B 都设为白色，结果应为一比一。背景保持白色，把 B 改为纯黑，比值会变成二十一比一。",
+      "这个数字没有计算点占了多大面积，也没有把黑色描边算进填充色。两个颜色看起来差别明显，亮度却可能很接近。打开描边后数字不变，眼睛反而更容易找到边界，这两件事完全可以同时发生。很小的瞄准点没有一个适合所有显示器和场景的合格分数。保留你在不同背景上都能快速找到的组合，别为了把比值做大而牺牲轮廓。"
+    ],
+    [
+      "用四个组合分清颜色和大小",
+      "让 B 保持初始青色，先关掉描边，将粗细从一改到二。这时可以对照上面的青色粗点预设。再退回一档，把 B 调成和 A 相同的绿色，重复刚才的动作。现在你看过绿色细点、绿色粗点、青色细点和青色粗点。先选出正常坐姿下容易区分的两个候选，进游戏只轮流验证这两个。每次换色都重新开始，会让眼睛适应明暗的时间也跟着变。",
+      "浅色墙面容易吞掉明亮的小点，可以先给较细的一款加上黑边。接着切换到深色门洞，看黑边与阴影连成一片后，中心剩下的颜色够不够醒目。如果在浅色墙上确实容易看见，却遮住了远处模型的轮廓，可以保留描边，把内部的点缩小一档。这样既留下明暗分界，又减少了中心实色盖住目标的面积。",
+      "面板是放大的形状示意。本站这组代码使用一千零八十的参考高度，粗细一栏写的是分享码中的参数。选择二档并不能保证实际显示器上恰好占两个物理像素。浏览器缩放、桌面缩放、游戏分辨率和拉伸方式都会影响你看到的效果。最终的判断要在自己平时采用的显示模式下完成。若经常在两台不同分辨率的电脑上玩，给每台电脑分别留一条记录。"
+    ],
+    [
+      "导入之后还能退回原来的样子",
+      "完成最后一次调整再复制 B 的分享码。系统不允许自动写入剪贴板时，手动选中面板中的整行代码。先贴进纯文本笔记，核对头尾，检查有没有多余的引号、行首空格或颜色值。背景只是比较用的色块，改变背景本身不会改写分享码。你可以先记下末尾一组字符，改一下背景，再对照完整字符串来确认。",
+      "进游戏打开准星设置，找到分享或导入入口，粘贴刚才保存的那一行。先核对形状、填充色和边框，再进入熟悉的练习位置。原版代码要一直留到你成功换回一次为止。马上开始排位时，优先沿用熟悉的配置。匆忙换完就进比赛，失误后很难判断是刚开始适应，还是新点在某处背景下确实有问题。",
+      "遇到导入失败，先从预设列表直接复制一条未经修改的代码，排除选取文本时漏掉字符的情况。接着确认当前运行的游戏版本和粘贴位置。页面上的旧版 CS:GO 命令组要在对应版本的控制台中执行，分享输入框读取的是整条分享码。把控制台命令直接贴进分享框，再拿报错去判断新版点准星是否可用，会把两个不同的问题混在一起。"
+    ],
+    [
+      "在同一个架枪位安排近远两次停枪",
+      "挑一个同时看得见近处门边与远处小目标的位置，用脚下的接缝或墙角标记站位。武器、姿势、分辨率和是否开镜保持不变。先用原准星，把中心放在远处头部，停一下再开枪。看一看头部左右两边还剩多少轮廓。把准星稍微往旁边移一点，试着判断第一次看出偏移时中心已经离开了多远。",
+      "接着转向近处门边，再回到刚才的远处目标。每次回来先停住，不急着开火。如果需要专门寻找准星，记一次找不到中心。如果准星很清楚，头部边缘却完全被盖住，记一次挡住目标。两项分开统计。把点调粗有可能让第一列明显下降，同时让第二列上升，只记录总命中率很容易错过这个代价。",
+      "每款先做十次返回，轮流向左右转身。第二组交换先后顺序，让原版也有机会在手热之后再试一次。这里的十次是一个方便执行的练习建议。样本很少，无法据此断定某一款永远占优。交换顺序可以检查新准星是不是碰巧排在后面，赶上了你对目标位置更加熟悉的时候。"
+    ],
+    [
+      "两列结果各有输赢时怎么选",
+      "假设二十次返回中，原来的小十字有一次找不到中心，四次遮住边缘。细点有五次找不到中心，却只遮住了一次边缘。对于经常守远距离窄缝的玩家，提前架好位置后可以接受多花一点时间找中心。经常冲出近距离拐角的玩家则可能更看重转身后立即知道准星在哪里。回头看上一局真正让自己丢掉机会的是哪种情况。",
+      "如果细点在浅色背景上经常消失，先保留粗细，单独打开描边，直接重复最难看清的那个角度。如果问题还在，再固定描边换颜色。每走一步存一次中间代码，最后才知道是哪一次调整有用。若两版都能清楚看见中心，停枪却总在目标旁边，换回原版做几次慢速首击，看看手在什么位置停下。两种形状都出现的偏差，值得单独安排一次首击练习。"
+    ],
+    [
+      "用移动画面检查静态预览遗漏的细节",
+      "跟随移动中的练习目标经过复杂背景，先不开枪，留意视线能否一直跟着目标，还是经常回到屏幕中央重新寻找那一点。然后用习惯的武器做一次短连发。纯点没有水平短线可以辅助观察偏移，如果你过去一直依靠那两条线，可以把间隙较小的短十字也放进候选，保留更容易控制的一版。",
+      "看录像时先按正常速度播放，标记看不清的那一次转身，再暂停查看前后画面。静止帧可以判断中心有没有盖住目标，却无法说明快速移动之后找回中心花了多久。手机上经过压缩的视频容易丢掉很细的边缘，最后还是回到玩游戏的屏幕上确认。",
+      "记录代码、显示模式、两种背景、尝试次数和两列问题，把原版放在同一页。隔天还没热手时先重复表现较差的场景。若优劣颠倒，或者只差一次自己也拿不准的返回，就保留平时更少分心的配置。下次换显示器或调整游戏分辨率后，你可以按相同的站位、背景和判定方式再做一次，直接找出变化发生在哪一步。"
+    ]
+  ]
+}

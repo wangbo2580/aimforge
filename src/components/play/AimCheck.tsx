@@ -126,6 +126,9 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
   const name=(s:Stage)=>labels[s.task][zh?1:0];
   const original=samples.filter(s=>s.task!=='tracking'&&s.sens===+sens);
   const focus=original.slice().sort((a,b)=>(b.attempts-b.hits)-(a.attempts-a.hits))[0];
+  const turn=samples.find(s=>s.task==='tracking');
+  const switchTest=samples.find(s=>s.task==='switch');
+  const timing=samples.find(s=>s.task==='timing');
   const misses=focus?focus.attempts-focus.hits:0;
   return <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white sm:p-8">
     {practice?<Practice task={practice} sens={+sens} zh={zh} onBack={()=>setPractice(null)}/>:<>
@@ -161,6 +164,17 @@ export default function AimCheck({assessment=false}:{assessment?:boolean}){
           <p className="grow text-emerald-100">{name(focus)} · {focus.attempts} {t('attempts','次尝试')} · {misses} {t('misses','次未命中')}. {misses?t('Repeat on the same setting to check consistency.','先用原档复练，看失误能否重现。'):t('Keep this setting and check again on new targets.','保留原设置，换新目标再验证。')}</p>
           <button onClick={()=>openPractice(focus.task)} className="font-semibold text-emerald-200 underline">{t('Practice original setting free · 30s','原档免费专项 · 30 秒')}</button>
         </div>}
+        <div data-result-evidence className="my-3 rounded-xl border border-sky-800 px-4 py-3">
+          <h3 className="font-bold">{t('What your free test establishes','本次免费测试能说明什么')}</h3>
+          {!assessment&&baseline&&candidate&&<p className="mt-1 text-blue-100">
+            {t('First clicks at ','首击对照 ')}{baseline.sens.toFixed(4)} → {candidate.sens.toFixed(4)} · {t('accuracy change','命中率变化')} {Number((candidate.accuracy-baseline.accuracy).toFixed(1))} {t('percentage points','个百分点')} · {t('hits per minute change','每分钟命中数变化')} {Number((candidate.pace-baseline.pace).toFixed(1))}/min.
+            {' '}{t('One pair cannot tell you whether that gap will repeat at other settings.','仅测一组，还无法判断这段差距在其他档位能否重现。')}
+          </p>}
+          {assessment&&turn&&switchTest&&timing&&<p className="mt-1 text-blue-100">
+            {t('Time on target','在靶时间')} {turn.accuracy.toFixed(1)}% · {t('switch hits','切靶命中')} {switchTest.hits}/{switchTest.attempts} · {t('timing hits','时机命中')} {timing.hits}/{timing.attempts}.
+            {' '}{t('All six used one sensitivity. To test a settings change, compare first clicks separately.','六项都用了同一档。要判断换档是否有效，需单独对照首击。')}
+          </p>}
+        </div>
         <DiagnosisOffer dpi={+dpi} sens={+sens} source={mode} impression={offerSeen} entry={entry}/>
       </>}
       {missing>=0&&<div className="my-4 rounded-xl border border-amber-600/60 bg-amber-950/40 p-4">

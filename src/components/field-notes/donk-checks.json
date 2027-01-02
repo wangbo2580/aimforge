@@ -1,0 +1,91 @@
+{
+  "en": [
+    [
+      "Check which part of donk’s setup you are matching",
+      "The useful starting point in this profile is a pair of mouse values. The public listing dated December 31, 2026 shows 800 DPI and 1.25 sensitivity. Their product is 1000. You can reproduce that product on a different mouse without changing its hardware stage. This answers a narrow question about turning in CS2. It cannot establish how quickly another player recognizes a target or how much space they leave between their crosshair and a corner.",
+      "Read the date beside each source before copying anything. A mouse value can stay the same while a crosshair or a piece of equipment changes. The comparison here uses the newer mouse listing. The equipment record lower on the page comes from an earlier snapshot. The displayed crosshair code was constructed from reported fields. You can use it as a starting shape, but a code generated from a description cannot establish what was on the player’s screen in a particular match.",
+      "If you are checking an older clip, write down the event and the date beside the setting you want to reproduce. A recent listing cannot tell you what was active during that clip. When two sources disagree, keep each complete pair together. Combining the DPI from one date with the sensitivity from another can produce a speed neither source ever reported."
+    ],
+    [
+      "Match the turn at your own DPI",
+      "Start by finding the active hardware stage. Some mice have a button that cycles through several values, and a game profile may select a different stage when the game takes focus. Check the value used during play. Enter that number in the first field and the sensitivity you currently use in the second. The example in the calculator is editable. It has no access to your mouse driver or local game configuration.",
+      "At 1600 DPI, divide 1000 by 1600 to obtain 0.625. A player starting at 0.5 has 800 effective DPI. Moving to 0.625 raises angular speed by a quarter. The hand distance to reach a fixed angle falls by one fifth because travel is inversely proportional to speed. If a thirty centimetre motion used to cover a particular turn, a twenty four centimetre motion would now cover the same angle under these assumptions.",
+      "Keep enough decimal places when entering the value. Rounding 0.625 to 0.63 gives 1008 effective DPI. Rounding down to 0.62 gives 992. Both differ by eight units from the reference. The discrepancy is small, yet it can explain why a second calculator reports a slightly different distance. Use the unrounded quotient for a comparison and record the value the game actually retains after you apply it.",
+      "If your device is already on 800 DPI with sensitivity 1.25, the speed change should read zero. Check this combination before entering your own numbers. The travel result can still change when you edit the third field. That field represents your physical room to move and has no effect on the matched sensitivity."
+    ],
+    [
+      "Measure the room you can use",
+      "Lay a ruler across your pad and put the mouse where your hand naturally rests when holding an angle. Pick one reference point on the shell. Move toward the keyboard until another movement would hit it or push your grip into an awkward position. Measure how far the reference point moved. Repeat toward the outside edge. Enter the smaller distance if you want one conservative estimate for both directions.",
+      "Do not treat the advertised width of a desk mat as the available sweep. A keyboard may cover part of it. The mouse body needs clearance at both ends and your arm may stop moving comfortably before you reach the edge. A pad forty five centimetres wide can leave much less than half that distance on one side. If the two measurements differ substantially, run the calculator separately for each side.",
+      "At the reference speed and a horizontal yaw coefficient of 0.022, each inch of travel turns the view by twenty two degrees. One hundred and eighty degrees needs about 20.78 centimetres. With eighteen centimetres available, the estimated sweep is about 156 degrees. The missing distance is about 2.78 centimetres. Try moving the resting position or making room beside the keyboard before deciding to change your speed again.",
+      "A positive margin means the geometry fits. It says nothing about control near the end of the sweep. Leave enough room for a correction after you arrive. If the calculator shows a few millimetres left and your hand repeatedly touches the edge, treat the full turn as a movement that needs a reset. A comfortable shorter motion is more useful than a theoretical half turn you can only finish by twisting your wrist."
+    ],
+    [
+      "Verify the calculation in a practice session",
+      "Save the original sensitivity, choose a quiet practice position and line up with a distinct vertical feature. Use a nearby mark to remember the starting mouse position. Keep the weapon unscoped. Turn horizontally toward a feature in the opposite direction and check where the mouse finishes. Repeat from the same mark in the other direction. For a more precise reference, turn a full circle back to the original feature if you have enough room.",
+      "If the measured distance is far from the prediction, check for a second DPI stage, a custom yaw value or a different active game profile. Make sure you measured the movement of the mouse rather than the width of the pad. A turn made along a curved path can travel farther than its horizontal component. Repeat slowly along a straight line before changing any setting to compensate.",
+      "The browser drills give you a separate way to rehearse stopping and correcting. Pointer lock, browser input handling and a game client can behave differently. A useful browser score can identify a movement worth repeating. Use the actual game to confirm the physical turn. Keep the two measurements in separate columns so that a change in browser behavior never overwrites your game reference."
+    ],
+    [
+      "Compare short corrections with entry turns",
+      "Choose two neighboring marks near head height. Begin on one and move to the other with a single deliberate stop. Count how often you have to reverse direction to come back. Then choose a much wider pair that requires your forearm to move. Count how often you stop short or run out of pad. Keep the short and wide counts separate because a faster setting can help one and make the other harder.",
+      "Try ten movements at your familiar setting, ten at the matched value, then repeat in reverse order. Use the same marks and the same starting side for each pair. Take a short break if your grip tightens. Record the time you took as well as the corrections. Slowing down enough to eliminate every error changes the task. A comparison made at a similar pace gives you a better reason to repeat a candidate.",
+      "Suppose your original produces three reversals on small movements and four short stops on wide movements. The matched setting produces six reversals and one short stop. Both totals happen to be seven. If your recent losses came from fine corrections after a peek, keep your original for the next practice and work on the longer turn separately. If the wider turn repeatedly reaches the desk edge, check the physical setup again before choosing a permanent change."
+    ],
+    [
+      "Keep the visual settings independent",
+      "Changing a stretched image to a different aspect ratio can change how fast a target appears to cross the monitor. With the same horizontal input parameters, the angle you turn for a fixed hand movement still follows the mouse calculation. Check that angle before trying to compensate for the appearance of speed. Preserve your usual resolution during the first comparison and leave any display experiment for a separate session.",
+      "The viewmodel settings control where the held weapon appears. They can make a lower corner easier to inspect, but the desk estimate does not use those values. Similarly, the unscoped calculation does not predict the feel of each zoom level. If the problem appears only through a scope, restore the original unscoped setting and test the scoped movement against a fixed reference on its own.",
+      "Keep the crosshair unchanged during the movement test. If you later try the reconstructed code, save your own code first and check a bright and a dark angle. Decide whether the center stays visible after a wide turn and whether it covers the distant mark. A visual improvement can make the same hand movement easier to judge. Changing the shape and speed together would leave you guessing which one helped."
+    ],
+    [
+      "Leave a record you can undo",
+      "Write down the date, active DPI, original value, matched value, measured space on each side, and the two separate correction counts. Include the reason you tested the change. Restore the original setting after the first session and return to the same marks another day. When a candidate only helps while you are warmed up, that distinction matters more than a single high score. Use a repeatable improvement in the movement you actually need as the reason to keep it.",
+      "For a compact record, use one line per attempt and mark the direction first. A left turn that ends early beside the keyboard tells a different story from a right turn that stops with plenty of room. When most short stops occur on one side, swap the order of the starting marks and inspect your resting position before adjusting a global value that would affect both directions. Keep a separate note when lifting the mouse was intentional so a planned reset never gets counted as a missed turn."
+    ]
+  ],
+  "zh": [
+    [
+      "先确认这次要复现的是哪组数据",
+      "查看 donk 的 CS2 设置时，先把鼠标这组数单独记下来。二零二六年十二月三十一日更新的公开资料列出八百 DPI、游戏灵敏度一点二五，两者相乘得到一千 eDPI。如果你习惯用另一档鼠标速度，仍然可以在不改硬件档位的情况下得到相同的理论转角。这个结果只能帮助比较转身所需的手部位移，无法推算一名选手看见对手的速度，也无法告诉你他会在墙角外预留多少提前量。",
+      "同一份人物资料里的参数可能来自不同时间。这里的鼠标参数按较新的公开列表复核，下方装备仍然对应早先的记录。页面展示的准星代码根据公布的字段复原，可以拿来观察形状。仅凭这串代码，无法确定某场比赛中选手屏幕上显示的准星。准备模仿某段录像时，把赛事日期和资料日期一起写下来，先确认两者相隔多久。",
+      "如果两个来源给出的灵敏度不同，先把每个来源的硬件档位和游戏数值配成一对，再分别计算。用去年的鼠标档位乘上近期的游戏灵敏度，有可能拼出一个从未出现过的组合。遇到只提供一半参数的截图，保留空缺，等另一项得到核实再决定要不要加入对照。"
+    ],
+    [
+      "用自己的鼠标换算相同转速",
+      "先查看游戏运行时鼠标实际启用的档位。部分鼠标可以用按键轮换速度，也有驱动会在游戏获得焦点时切换配置。把实际使用的 DPI 填进第一栏，把游戏里当前的灵敏度填进第二栏。计算器打开时显示的是便于检查的示例值。网页无法替你读取驱动中的硬件档位，也不会把结果写入游戏。",
+      "假设平时用一千六百 DPI，原灵敏度为零点五。把参考值一千除以一千六百，得到零点六二五。原来的有效速度只有八百，换到新档以后，相同的手部移动会多转四分之一。若要求转过相同角度，手部行程只需原来的五分之四。之前要移动三十厘米的动作，现在理论上移动二十四厘米就够了。速度和距离互为倒数，所以两项的百分比变化并不相等。",
+      "输入时尽量保留足够的小数位。把零点六二五四舍五入成零点六三，有效速度会变成一千零八。向下取零点六二，结果又成了九百九十二。两者都和目标相差八个单位。差异虽小，却足以让另一个计算器显示稍有不同的转身距离。先用完整商值对照，再记录游戏应用后实际保留的数值。",
+      "想快速检查输入关系，可以先填八百和一点二五，此时转速变化应当为零。随后仅修改第三栏，能转过的角度会发生变化，同速档应该保持不动。第三栏记录的是桌面还允许鼠标走多远，改变它不会改动用于匹配灵敏度的前两个参数。"
+    ],
+    [
+      "量出键盘旁边真正能用的距离",
+      "把直尺沿鼠标垫横向摆好，手自然放在平时架枪的位置。在鼠标外壳上选一个固定参照点，先向键盘方向移动，直到继续移动就会碰到键盘或者必须拧动手腕。读出刚才那个参照点走过的距离。再回到起点，向桌面外侧重复一次。如果希望一个结果同时照顾左右两边，就用两次测量中较小的数。",
+      "整张桌垫的标称宽度不能直接当作鼠标行程。键盘会占去一部分，鼠标外壳两侧都需要留空，前臂也可能在靠近垫边之前就已经不方便继续伸展。即使垫子宽四十五厘米，某一侧真正可以使用的距离也可能远小于一半。左右差别很大时，分别输入两边的距离，看看哪一个方向更需要提前调整起手位置。",
+      "采用参考档位，水平转向系数按零点零二二计算，鼠标每移动一英寸，视角转过二十二度。转身一百八十度需要大约二十点七八厘米。假设键盘旁只能留出十八厘米，对应的转角约为一百五十六度，还差接近二点七八厘米。先试着挪动键盘或者调整鼠标平常停靠的位置，看能否腾出这段距离，再考虑是否需要改变速度。",
+      "面板显示还有余量，说明长度在理论上够用。实际到达目标之后，还需要给回拉和小幅修正留一点位置。如果只剩几毫米，每次大幅转动都碰到边缘，就把这个动作当作需要抬鼠重置的动作来练。能够稳定完成的小角度转动，比每次勉强拧到尽头才做出的半圈更有参考价值。"
+    ],
+    [
+      "在练习地图上核实计算结果",
+      "备份原灵敏度，找一处安静的位置，让准星对准一条清楚的竖直边线。在鼠标旁做一个方便移除的起点标记。保持腰射，沿水平方向转向身后提前看好的参照物，观察鼠标停在哪里。回到同一标记，再往另一侧重复。如果桌面足够宽，可以直接转一整圈回到原来的竖线，减少判断正后方位置时带来的误差。",
+      "实测距离明显偏离预测时，先检查是否误触了第二个鼠标档位，是否修改过水平系数，游戏是否载入另一套配置。量的是鼠标从起点到终点的水平位移，沿弧线划动时，实际走过的路径会长一些。放慢速度，沿直线重新做一次。先排除这些测量差异，避免为了补偿一次量错而把灵敏度越调越偏。",
+      "浏览器练习适合观察停枪和回拉的过程。鼠标锁定、浏览器输入处理和游戏客户端之间仍可能存在差异。网页分数可以帮助你决定接下来重复哪个动作，实际需要多少厘米则回游戏确认。把两类记录分栏保存，这样浏览器环境变化后也不会覆盖原先在游戏里量出的参考距离。"
+    ],
+    [
+      "把小幅修正和突破转身分开记录",
+      "在头部高度选两个相邻标记，从一个移向另一个，尽量一次停稳。记下有多少次需要朝反方向拉回来。然后再选间隔很远的两个标记，让前臂也必须参与移动，记录多少次提前停下，多少次碰到桌边。两种动作分开记，因为加快速度可能改善大范围转动，却让细小修正变得更难控制。",
+      "先用熟悉的设置做十次，再用换算值做十次，休息片刻后反过来重复。每一对动作使用相同的标记和相同的起始方向。发现握鼠越来越紧时先停一下。除了修正次数，也记下每组用时。如果第二轮为了减少失误明显放慢速度，两组完成的任务已经发生变化。节奏相近时得到的结果更适合用来决定是否继续试这档。",
+      "假设原档小幅移动需要回拉三次，大幅动作有四次停早。换成参考档以后，回拉增加到六次，停早下降到一次。两边加起来恰好都是七次，但实际代价完全不同。如果最近总在探身后的微调上丢掉机会，下一次可以保留原档，另外安排大角度训练。如果大幅转身经常撞到键盘，先重新检查物理空间，再决定长期设置。"
+    ],
+    [
+      "单独检查分辨率、持枪位置和开镜",
+      "拉伸画面换到另一种宽高比时，目标扫过显示器的视觉速度可能发生变化。在水平输入参数相同的条件下，同样的手部位移对应的游戏转角仍按鼠标计算。先核实这个角度，再决定是否需要补偿视觉上的速度差。第一次对照保持平时的分辨率，显示方式留给下一轮单独尝试。",
+      "持枪视角影响武器模型出现在画面的哪个位置，调整之后可能更容易看清下方一角。桌面行程计算没有使用这些参数。腰射结果也不能直接预测每一档开镜的手感。如果问题只在开镜后出现，先恢复原来的腰射灵敏度，再用固定参照物单独检查开镜动作。",
+      "移动测试期间保留原准星。之后如果想试复原代码，先保存自己的分享码，再分别查看明亮和阴暗的角度。确认大幅转动后还能迅速找到中心，也确认远处的标记没有被遮住。形状更清楚时，同样的停枪动作也会更容易判断。若同时换掉形状和速度，做完之后很难追溯哪一项真正有用。"
+    ],
+    [
+      "留下一份可以撤销的对照",
+      "记下日期、实际硬件档位、原灵敏度、换算值、两侧行程和两种动作各自的修正次数。再写一句当初想解决的具体失误。第一次结束后恢复原档，隔天回到同一组标记前重新测试。如果某个候选只有充分热身之后才见效，记录这个条件比记住一次最高分更有帮助。等你真正需要改善的动作在不同练习日都表现稳定，再决定长期保留哪一档。"
+    ]
+  ]
+}
