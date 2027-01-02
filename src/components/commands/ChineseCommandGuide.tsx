@@ -16,10 +16,10 @@ const GUIDES: Record<string, { title: string; intro: string; code: string; steps
   'esp-command-practice': { title: 'CS2 私人服务器骨骼显示练习（sv_cheats）', intro: '只在你控制的离线地图或私人服务器中，用官方 sv_cheats 指令显示玩家骨骼，用来核对预瞄和非常规站位。', code: 'sv_cheats 1\nent_skeleton *', steps: ['在私人服务器开启 sv_cheats 1。', '加入机器人后启用实体骨骼显示。', '沿常用路线检查准星是否提前落在正确位置。'], note: '这是官方练习指令，不是外挂产品，也不能用于 Valve 匹配。CS2 Practice 不出售外挂、账号、代练或游戏内物品。练习完成后重启地图恢复显示。' },
 };
 
-export default function ChineseCommandGuide({ slug }: { slug: string }) {
+export default function ChineseCommandGuide({ slug, children }: { slug: string; children?: React.ReactNode }) {
   const guide = GUIDES[slug];
   if (!guide) return null;
-  return <div className="min-h-screen"><Header /><main className="mx-auto max-w-3xl px-4 py-12">
+  return <div className={children ? 'min-h-screen [overflow-wrap:anywhere] [&_pre]:min-w-0 max-md:[&>header>div>div>div:first-child]:min-h-[52px] max-md:[&>header_nav>a]:whitespace-nowrap max-md:[&>header_nav]:min-h-[60px]' : 'min-h-screen'}><Header /><main className="mx-auto max-w-3xl px-4 py-12">
     <nav className="mb-6 text-sm text-gray-400"><Link href="/commands" className="hover:text-white">CS2 指令</Link><span className="mx-2">/</span><span className="text-white">{guide.title}</span></nav>
     <h1 className="text-3xl font-black text-white md:text-4xl">{guide.title}</h1><p className="mt-4 text-lg leading-8 text-gray-300">{guide.intro}</p>
     {(slug === 'esp-command-practice' || slug === 'cheats-commands-list') && <PracticeCommandDisclosure zh className="mt-6" />}
@@ -29,5 +29,6 @@ export default function ChineseCommandGuide({ slug }: { slug: string }) {
     <section className="mt-8 rounded-xl border border-yellow-500/25 bg-yellow-500/10 p-5"><h2 className="font-bold text-yellow-100">注意事项</h2><p className="mt-2 text-sm leading-6 text-yellow-50/80">{guide.note}</p></section>
     <p className="mt-8 text-gray-300">这些指令只改私人服务器，不代替点击练习。浏览器里的 <Link href="/" className="text-blue-400 underline">CS2 aim trainer</Link> 用来单独练瞄准。{(slug === 'esp-command-practice' || slug === 'noclip-bind' || slug === 'cheats-commands-list') && <> 在创意工坊打机器人，用 <Link href="/maps/aim-training" className="text-blue-400 underline">workshop aim maps</Link>。</>}</p>
     <div className="mt-10 flex flex-wrap gap-3"><Link href="/commands" className="rounded-lg bg-gray-800 px-5 py-3 font-semibold text-white hover:bg-gray-700">查看更多指令</Link>{slug !== 'bhop-console' && <Link href="/play/quick-warmup" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-500">配置完成，开始 90 秒热身</Link>}</div>
+    {children}
   </main></div>;
 }

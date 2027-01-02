@@ -57,7 +57,7 @@ const articleSchema = {
   description:
     'Complete reference of practice-only CS2 console commands, including the buddha command that replaced god, noclip, give weapon, grenade trajectory and show impacts.',
   datePublished: '2026-05-18',
-  dateModified: '2026-05-18',
+  dateModified: '2027-01-02',
   author: {
     '@type': 'Organization',
     name: 'CS2 Practice',
@@ -109,14 +109,47 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
 }
 
 export default async function CheatsCommandsListPage() {
-  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="cheats-commands-list" />;
+  if ((await cookies()).get('aimforge-locale')?.value === 'zh') return <ChineseCommandGuide slug="cheats-commands-list">
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">先确定这次私人训练要验证什么</h2>
+      <p>打开私人练习地图之前，先给自己定一个可以复查的结果。练烟雾弹时，可以要求自己从同一个角落出发，连续几次把烟送到指定门口。练急停首发时，可以观察停步之后的第一发是否落在选定的墙面标记附近。这两个任务需要的辅助画面不同。如果刚进去就把所有提示全打开，最后即使打得顺手，也很难说清究竟是哪一项帮助了你。</p>
+      <p>只在自己控制的离线地图或经过授权的私人训练服上使用这些设置。与队友共用地图时，先确认当前由谁管理服务器，说明要改哪些练习条件，尤其留意结束热身和重新开始回合的操作。地图另一侧的人可能正在对准一个投掷参照点，突然重开会让他刚才的站位消失。平常比赛使用的配置和这次练习用的命令分开保存，方便退出之后找回熟悉的环境。</p>
+      <p>上面的复制按钮会把多行文本一起交给剪贴板。第一次使用时，可以先贴进本地文本编辑器，逐行读一遍，再选出眼前需要的一条。等地图加载完，打开控制台，先确认当前会话允许修改相关设置，再逐项检查实际效果。控制台能识别一个名字、服务器允许修改它、画面出现预期变化，这三件事要分开验证。最后一条如果需要已经存在的投掷记录，空白回合里就没有可供重复的样本。</p>
+    </section>
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">用一颗烟验证站位和出手</h2>
+      <p>选定起点时，给脚下和准星各找一个参照。脚下可以使用墙角与地面接缝，眼前可以选择屋顶边缘的一处突起。把站姿、是否贴墙、按键方式和松手时机一起记下来。需要向前移动时，另记起跑的位置和松手时经过的标记。许多人只截一张准星对着房顶的画面，第二天回来才发现脚下还能站出好几种角度。</p>
+      <p>学习路线时先观察第一次碰撞发生在哪里。站位只偏移一点，投掷物就可能从碰到台阶正面变成擦过上沿，最后落点相差很远。先让第一次碰撞稳定，再考虑怎样修正最后的落点。假如连续几次的第一处反弹都不一样，优先回到起点检查身体有没有贴紧墙角，出手时是否还在移动，暂时别追着最后的烟团改瞄点。</p>
+      <p>有了一次理想的投掷之后，再看重复上一颗投掷物的功能。它适合让你换一个观察位置，检查刚才那一条路线覆盖了哪里。它无法证明你能够亲手连续做出同样的动作。把重复观察和重新出手分别记在两列，尤其不要把一次成功之后反复观看的几次回放算成多次成功。</p>
+      <p>走到对方可能经过的通道，从入口旁边、远处和不同高度分别看一看。站在投掷位置上觉得已经封住的门口，换到门框边缘有时还能看见一条细缝。如果有队友，安排一个人留在投掷位置，另一个人站在需要遮挡的角度，先约定观察的是门框哪一边。两个人各说一句看到的范围，比笼统地问烟好不好更容易发现差异。</p>
+    </section>
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">去掉轨迹后再做五次</h2>
+      <p>离开刚才的墙角，按实际回合可能经过的路线重新走过去。第一次把起点找准之后，关掉辅助预览，用同一种出手方式试五次。每次都从墙角外重新进入，避免一直贴着原位置只重复按键。记下第一次找到参照需要多长时间，烟是否落到预定范围，出手后能不能及时回到安全的位置。</p>
+      <p>假设五次里面有四次封住了门口，一次撞在近处墙面上。先回想失败的那一次是不是提前松手，或者身体还没走到标记就开始出手。其余四次都成功，说明原来的参照仍然值得保留。下一组只练进角落和松手这两步。如果五次都偏向门框同一侧，才考虑把瞄点移动很小的一段，并给新的位置单独留张记录。</p>
+      <p>在私人地图上能够从容摆好位置，只能说明线路本身可行。再给自己加一个出发时间，从平常可能停留的位置开始走，找到站位，完成投掷，然后回到预定的架枪点。如果路线太远，等烟落下时队友已经经过需要掩护的区域，就要和队友重新安排分工。练习记录里最好同时写清谁出手、谁等烟、谁负责看近点。</p>
+    </section>
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">把停步首发和连续射击分开观察</h2>
+      <p>选一面平整墙壁，在接近头部高度的地方找一个小记号。固定武器和距离，先保持静止，一次只打一发。每次开火之间留出恢复时间，弹孔重叠以后换到相邻的干净位置。查看落点可以知道这一发落在了哪里，但单独一个弹孔无法辨别偏差来自鼠标、脚步，还是武器自身的散布。</p>
+      <p>第二组从横向移动开始，停住之后再点一次。把这一组同刚才的静止组放在一起看。如果新增偏差都出现在刚刚停步的那一刻，先降低移动节奏，给自己多一点确认停稳的时间。若静止时落点已经很分散，可以先站近一些，换一个更容易辨认的墙面标记，确认准星停下的位置，再逐步退回原距离。</p>
+      <p>换到另一块墙面做短连发，第一发的位置单独记下来。第一发正好落在记号上，后面几发逐渐向上走，和第一发就已经偏向侧面，需要安排的练习不一样。无限弹药能省去重复准备的时间，最终还是要换回正常弹量和换弹节奏，检查你是否会在不合适的时候用光弹匣。</p>
+    </section>
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">命令组只有一部分生效时</h2>
+      <p>如果整组粘贴后没有变化，先读控制台最早出现的提示。确认地图加载完成，当前确实是自己建立的练习会话。服务器明确拒绝修改时就停止，在自己控制的地图重新开始，或者请训练服管理员按实际需求设置。能打开控制台并不代表拥有远程服务器的管理权限。普通匹配里也不应尝试修改受保护的服务器规则。</p>
+      <p>如果只有某一行没有反应，把这一行单独放到新回合里检查。去掉从网页带来的标题、说明文字和编辑器自动补上的引号，对照当前版本控制台显示的候选名称。旧版攻略里存在的项目，在当前版本里可能已经变化。把无法识别的那一项先留在笔记里，继续使用其他已经验证过的功能。保留具体提示，下次更新后才知道该从哪一行重新检查。</p>
+      <p>如果效果只出现了一小会儿，刚重新开始回合就消失，记下当时的执行顺序。先让回合进入正常状态，然后只启用一种视觉提示，比较它与回合开始前执行的差别。这个小实验可以帮助分清时机问题和版本问题。不要为了修一项临时效果，就把整份练习配置写进每次游戏启动都会运行的文件。</p>
+    </section>
+    <section data-practical className="mt-10 space-y-4 leading-8 text-gray-300"><h2 className="text-xl font-semibold text-white">结束练习时留一份能让队友复现的记录</h2>
+      <p>结束当前训练会话，重新打开一张采用日常设置的本地地图。先确认行走、弹药、换弹和视野都恢复正常，再做一遍不依赖轨迹提示和自由移动的动作。把地图名称、站位、出手方式、有效的命令行和关闭辅助后的结果写在同一页。地图更新之后，先核对原先使用的墙角和道具位置。碰撞表面发生变化，即使配置完全相同，投掷路线也可能改变。</p>
+      <p>最后请一名队友只看你的文字记录，自己从出生点走到练习位置。不要提前演示，观察他在哪一步停下来。如果他找对了墙角却看向另一扇窗，就把瞄点附近的第二个参照补进笔记。如果位置和窗口都正确，投掷物却总在出手时碰到墙，重点补充移动和松手的时机。这样留下的记录才方便下次直接拿来训练。</p>
+      <p>可以把最后一轮写成一份简短的交接记录。例如第一位队员从箱子左侧出发，第二位队员固定在门框右侧观察，五次里有三次看不到通道，两次还能看见靠墙的半个身位。接下来先让观察者移到门框左侧，投掷者仍按原方法出手。若缺口总在同一边，就把需要封住的具体位置画在地图笔记上。若缺口跟着观察者变化，说明之前用来验收的视角太单一，需要为两个方向分别定一个观察点。</p>
+      <p>下次只有几分钟练习时间时，优先复现上次失败的那一步。先用一次正常出手确认问题还能出现，再决定是否需要打开轨迹提示。如果地图结构已经变化，把旧记录标记为待复查，另存这次的站位与落点。这样就能分清旧方法已经失效，还是今天恰好少走了一步。</p>
+    </section>
+  </ChineseCommandGuide>;
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col max-md:[&>header>div>div>div:first-child]:min-h-[52px] max-md:[&>header_nav>a]:whitespace-nowrap max-md:[&>header_nav]:min-h-[60px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header />
 
-      <main className="flex-1 py-12 px-4">
+      <main className="min-w-0 flex-1 py-12 px-4 [overflow-wrap:anywhere] [&_pre]:min-w-0">
         <article className="container mx-auto max-w-3xl">
           <nav className="mb-6 text-sm">
             <Link href="/commands" className="text-gray-400 hover:text-white">Commands</Link>
@@ -140,19 +173,16 @@ export default async function CheatsCommandsListPage() {
               <h2 className="text-2xl font-bold text-white mb-3">Step 1: Enable cheats</h2>
               <CodeBlock code={ENABLE_CHEATS} label="Required before any cheat command works" />
               <p>
-                Every command on this page needs{' '}
+                For protected commands on this page, enable{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats 1</code>{' '}
-                first. It only works on offline maps (loaded via{' '}
+                first. Use an offline map (loaded via{' '}
                 <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">map de_mirage</code>{' '}
-                in the console) and on private community servers. Try it on Valve matchmaking or
+                in the console) or a private community server you control. Try it on Valve matchmaking or
                 Premier and the console will tell you &ldquo;Can&apos;t use cheats on a server that
                 is not a private/local game.&rdquo;
               </p>
               <p className="mt-3">
-                None of these get you VAC-banned. They&apos;re built into the game by Valve for
-                exactly this practice use case. The anti-cheat targets external programs and
-                modified clients, not the built-in <code className="bg-gray-800 px-1.5 py-0.5 rounded text-green-400">sv_cheats</code>{' '}
-                system.
+                Keep these exercises in your own private practice environment. This reference covers built-in console settings. It does not cover third-party software or modified clients.
               </p>
             </section>
 
@@ -309,9 +339,7 @@ export default async function CheatsCommandsListPage() {
                   ESEA all block these. Trying to type them just shows an error in the console.
                 </li>
                 <li>
-                  <strong className="text-white">No VAC risk.</strong> These are Valve&apos;s own
-                  commands. The anti-cheat doesn&apos;t care about them. You won&apos;t get
-                  flagged.
+                  <strong className="text-white">VAC and server rules.</strong> Check the rules of the server you use. No guide can guarantee an account outcome. Leave protected settings out of your matchmaking configuration.
                 </li>
                 <li>
                   <strong className="text-white">Some commands changed from CS:GO.</strong>{' '}
@@ -386,6 +414,34 @@ export default async function CheatsCommandsListPage() {
               </Link>
             </div>
           </aside>
+          <div className="my-10 space-y-8 leading-7 text-gray-300">
+            <section data-practical className="space-y-4"><h2 className="text-xl font-semibold text-white">Build a private practice session you can repeat</h2>
+              <p>Choose a result before copying a block. For a smoke lineup, a useful result is reaching the same landing area from the same starting corner several times in a row. For first bullet practice, it might be placing an impact near a chosen mark after stopping. These tasks benefit from different visual aids. Loading every aid at once makes it harder to notice which one changed the outcome.</p>
+              <p>Start a local practice map that you control. If you are using a private server with teammates, confirm that the person managing it agrees to the settings and that everyone is ready before restarting a round. A restart can interrupt another player who is checking a lineup on the other side of the map. Keep a clean copy of your regular configuration separate from a temporary practice block.</p>
+              <p>Copy a single line first and read the console response before adding anything else. When a line is unavailable in your current build, leave it out of the block. Keep a note of the exact spelling and the response so you can identify the same problem on a future visit. A command being recognized, permission to change a value and a visible change in the world are three separate checks.</p>
+            </section>
+            <section data-practical className="space-y-4"><h2 className="text-xl font-semibold text-white">Rehearse one grenade from both ends</h2>
+              <p>Pick a starting corner with two clear references. One reference should tell you where to put your feet. The other should tell you where to aim. An edge on a distant roof can be easy to find while the position against a nearby wall is ambiguous. Make a short note of both. Use the same stance and release method each time. If you move forward before releasing, mark where the movement starts and where the release happens.</p>
+              <p>Use the trajectory aid while learning how the grenade travels. Watch where the first bounce occurs. A slight change in the starting position can move that bounce from one side of a ledge to the other, producing a large difference at the landing point. Compare the bounce before trying to correct the final position. If the first bounce changes on every throw, work on your setup first.</p>
+              <p>After finding a promising throw, inspect the landing area from the path an opponent could take. A smoke that looks solid from the throwing position may leave a gap at the edge of a doorway. Check from a second height or a slightly different angle. Use free movement only for inspection, then return to normal movement and walk back into the setup. Starting in a position you could never reach during a round gives you an unusable reference.</p>
+              <p>Give yourself five attempts without the visual preview. Leave the starting corner after each attempt and return to it. Count how often you reach the intended area without searching for the reference. Write down the failure you saw most often. If four throws land correctly and one hits the near wall, practice the release position before changing the aim point that worked four times.</p>
+            </section>
+            <section data-practical className="space-y-4"><h2 className="text-xl font-semibold text-white">Separate the first shot from a burst</h2>
+              <p>For an impact check, stand at a repeatable distance from a flat surface. Choose a small feature on the wall at head height. Begin with one deliberate shot at a time. Pause between attempts and move to a fresh mark when the old impacts overlap. Keep the weapon and distance fixed. A visible mark describes where a shot landed. It cannot by itself tell you whether the miss came from your hand, movement or weapon spread.</p>
+              <p>Make a second set after stepping sideways and stopping. Compare that set with the stationary one before changing any mouse settings. If most of the new errors appear just after the step, repeat the movement at a slower pace and give yourself more time to settle. If the stationary shots are already scattered, move closer and choose a clearer reference to make the next comparison easier to read.</p>
+              <p>Next try a short burst on a different patch of wall. Keep the first shot separate in your notes. A group that starts on the chosen mark and then climbs calls for a different practice block from a group whose first shot already starts to one side. Unlimited ammunition can make repetition convenient during this stage. Return to ordinary ammunition and reload timing before testing whether the routine works under normal constraints.</p>
+            </section>
+            <section data-practical className="space-y-4"><h2 className="text-xl font-semibold text-white">Diagnose a block that only partly works</h2>
+              <p>If the whole block seems to do nothing, confirm that the map has finished loading and you are in the intended local session. Review the first console response. When a server rejects a protected setting, stop there. Move the exercise to a practice session you own or ask its administrator to configure it. Being able to open the console does not give a player control over a remote server.</p>
+              <p>If only one item fails, isolate it in a new practice round. Remove copied formatting, quotation marks added by a text editor and any explanatory labels. Read the current build’s console suggestions and compare the spelling with the copied line. Do not assume that a name from an old guide still exists or behaves in the same way. Leave out an unsupported item and keep the working part of the session.</p>
+              <p>If an effect appears briefly and disappears after a restart, note the order of operations. Try starting the round first and applying one visual aid after the round settles. Compare the result with applying it before the restart. This small experiment can distinguish a timing problem from an unsupported command. Keep the sequence that worked for your local build in a dated practice note.</p>
+            </section>
+            <section data-practical className="space-y-4"><h2 className="text-xl font-semibold text-white">Finish with an unaided round</h2>
+              <p>End the practice session and start a fresh local map with your regular settings. Check that you walk normally, use normal ammunition and see the usual game view. Repeat the throw or the movement without a preview, impact overlay or free movement. Start from a position you would actually occupy during a round and include the travel time to the lineup. A throw that always lands from a prepared corner can still be impractical if getting there takes too long.</p>
+              <p>Keep a short record of the map, starting position, weapon or grenade, command group, supported lines and results without assistance. If the map changes, revisit the physical reference first. A moved prop or a changed collision surface can invalidate a familiar lineup even when the configuration is identical. Save the previous note until you have checked the new version so you can explain the difference to a teammate.</p>
+              <p>For a shared practice, ask a teammate to follow your written instructions without watching your demonstration. Observe where they hesitate. If they find the right corner but aim at a different window, improve the visual reference in the note. If they choose the correct window but miss the release, describe the movement more precisely. This is a practical way to check whether another person can reproduce the task without copying every setting you used.</p>
+            </section>
+          </div>
         </article>
       </main>
     </div>
